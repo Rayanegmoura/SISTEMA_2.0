@@ -832,6 +832,70 @@ async function salvarProduto() {
         alert("Erro ao enviar dados.");
     }
 }
+
+
+// Verificar se há parâmetro de edição na URL
+const urlParams = new URLSearchParams(window.location.search);
+const editId = urlParams.get('edit');
+
+if (editId) {
+    // Carregar produto para edição
+    carregarProdutoParaEdicao(editId);
+}
+
+async function carregarProdutoParaEdicao(id) {
+    try {
+        const res = await fetch('http://localhost:3000/produtos');
+        const dados = await res.json();
+        const produto = dados.produtos.find(p => p.id === id);
+
+        if (!produto) {
+            alert("Produto não encontrado!");
+            return;
+        }
+
+        // Preencher campos com dados do produto
+        document.getElementById('nome').value = produto.nome || '';
+        document.getElementById('colecao').value = produto.colecao || '';
+        document.getElementById('categoria_id').value = produto.categoria_id || '';
+        document.getElementById('subcategoria').value = produto.subcategoria || '';
+        document.getElementById('preco_compra').value = produto.preco_compra || '';
+        document.getElementById('preco').value = produto.preco || '';
+        document.getElementById('preco_promocional').value = produto.preco_promocional || '';
+        document.getElementById('tags').value = produto.tags?.[0] || '';
+        document.getElementById('fornecedor').value = produto.fornecedor || '';
+        document.getElementById('descricao').value = produto.descricao || '';
+        document.getElementById('peso_produto').value = produto.medidas?.peso_produto || '';
+        document.getElementById('busto').value = produto.medidas?.busto || '';
+        document.getElementById('cintura').value = produto.medidas?.cintura || '';
+        document.getElementById('quadril').value = produto.medidas?.quadril || '';
+        document.getElementById('comprimento').value = produto.medidas?.comprimento || '';
+        document.getElementById('manga').value = produto.medidas?.manga || '';
+        document.getElementById('observacoes-medidas').value = produto.medidas?.['observacoes-medidas'] || '';
+        document.getElementById('marketing').value = produto.marketing?.notas || '';
+        document.getElementById('obs_internas').value = produto.observacoes || '';
+        document.getElementById('status_produto').value = produto.status_produto || '';
+
+        // Preencher variações (se houver)
+        if (produto.variacoes && produto.variacoes.length > 0) {
+            // Para simplificar, assuma que há pelo menos um card; você pode expandir para múltiplos
+            const primeiraVariacao = produto.variacoes[0];
+            document.querySelector('.v-cor').value = primeiraVariacao.cor || '';
+            // Adicione lógica para preencher estoques se necessário
+        }
+
+        // Atualizar título e botão
+        document.querySelector('h2').innerHTML = '🚀 Editando Produto';
+        document.querySelector('button[type="button"]').innerText = 'ATUALIZAR PRODUTO';
+
+        // Definir ID para edição
+        editandoID = id;
+
+    } catch (erro) {
+        console.error("Erro ao carregar produto:", erro);
+        alert("Erro ao carregar produto para edição.");
+    }
+}
     </script>
 </body>
 

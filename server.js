@@ -226,6 +226,21 @@ app.post('/salvar-configuracoes', (req, res) => {
     res.json({ sucesso: true, mensagem: 'Configurações salvas com sucesso!' });
 });
 
+// Endpoint DELETE /deletar-produto/:id: Remove um produto
+app.delete('/deletar-produto/:id', (req, res) => {
+    const dados = lerProdutos();
+    const id = req.params.id;
+    const index = dados.produtos.findIndex(p => p.id === id);
+
+    if (index === -1) {
+        return res.json({ sucesso: false, erro: 'Produto não encontrado.' });
+    }
+
+    dados.produtos.splice(index, 1); // Remove o produto
+    salvarProdutos(dados);
+    res.json({ sucesso: true });
+});
+
 // Iniciar o servidor
 app.listen(PORT, () => {
     console.log(`Servidor rodando em http://localhost:${PORT}`);
