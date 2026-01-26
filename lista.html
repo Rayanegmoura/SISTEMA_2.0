@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque - ER Fashion</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --bg: #0f1020;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --accent: #7c3aed;
+            --text: #e5e7eb;
+            --cyan: #22d3ee;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, #2b2f77, transparent 40%), #0f1020;
+            color: var(--text);
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: rgba(15, 16, 32, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            margin: 0;
+            background: linear-gradient(90deg, #c084fc, var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 28px;
+        }
+
+        /* BARRA DE BUSCA */
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .btn-novo {
+            background: linear-gradient(135deg, var(--accent), var(--cyan));
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-novo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        /* TABELA */
+        .table-container { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            color: #a5b4fc;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tr.product-row {
+            background: rgba(255, 255, 255, 0.03);
+            transition: 0.2s;
+        }
+
+        tr.product-row:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        td {
+            padding: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        td:first-child { border-left: 1px solid rgba(255,255,255,0.05); border-radius: 12px 0 0 12px; }
+        td:last-child { border-right: 1px solid rgba(255,255,255,0.05); border-radius: 0 12px 12px 0; }
+
+        .img-thumb {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .badge-estoque {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .ok { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+        .esgotado { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+
+        .acoes { display: flex; gap: 10px; }
+        .acoes button {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .btn-edit { background: rgba(34, 211, 238, 0.1); color: var(--cyan); }
+        .btn-delete { background: rgba(239, 68, 68, 0.1); color: #fca5a5; }
+
+        .btn-edit:hover { background: var(--cyan); color: black; }
+        .btn-delete:hover { background: #ef4444; color: white; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>📦 Estoque Geral</h2>
+        
+        <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="text" id="inputBusca" placeholder="Buscar por nome, SKU ou categoria..." onkeyup="filtrar()">
+        </div>
+
+        <a href="index.html" class="btn-novo"><i class="bi bi-plus-lg"></i> Novo Produto</a>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Foto</th>
+                    <th>SKU</th>
+                    <th>Produto</th>
+                    <th>Preço</th>
+                    <th>Estoque</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-corpo">
+                </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    let todosProdutos = [];
+
+    async function carregarLista() {
+        try {
+            const resposta = await fetch('http://localhost:3000/produtos');
+            const dados = await resposta.json();
+            todosProdutos = dados.produtos || [];
+            renderizar(todosProdutos);
+        } catch (erro) {
+            console.error("Erro ao carregar:", erro);
+        }
+    }
+
+    function renderizar(lista) {
+        const corpo = document.getElementById('tabela-corpo');
+        corpo.innerHTML = '';
+
+        lista.forEach(p => {
+            const estoqueTotal = p.variacoes.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0);
+            const isEsgotado = estoqueTotal <= 0;
+
+            corpo.innerHTML += `
+                <tr class="product-row">
+                    <td><img src="${p.imagem_principal || 'https://via.placeholder.com/50'}" class="img-thumb"></td>
+                    <td style="font-family: monospace; color: var(--cyan)">${p.sku}</td>
+                    <td>
+                        <div style="font-weight: bold">${p.nome}</div>
+                        <div style="font-size: 11px; color: #9ca3af">${p.categoria_id}</div>
+                    </td>
+                    <td style="color: #4ade80; font-weight: bold">R$ ${Number(p.preco).toFixed(2)}</td>
+                    <td>
+                        <span class="badge-estoque ${isEsgotado ? 'esgotado' : 'ok'}">
+                            ${isEsgotado ? 'ESGOTADO' : estoqueTotal + ' un'}
+                        </span>
+                    </td>
+                    <td class="acoes">
+                        <button class="btn-edit" onclick="editar('${p.id}')"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="btn-delete" onclick="deletar('${p.id}')"><i class="bi bi-trash-fill"></i></button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    function filtrar() {
+        const termo = document.getElementById('inputBusca').value.toLowerCase();
+        const filtrados = todosProdutos.filter(p => 
+            p.nome.toLowerCase().includes(termo) || 
+            p.sku.toLowerCase().includes(termo) || 
+            p.categoria_id.toLowerCase().includes(termo)
+        );
+        renderizar(filtrados);
+    }
+
+    function editar(id) {
+        window.location.href = `index.html?edit=${id}`;
+    }
+
+    async function deletar(id) {
+        if(confirm("Deseja realmente excluir permanentemente?")) {
+            try {
+                // Aqui usa a rota do seu server.js
+                const res = await fetch(`http://localhost:3000/deletar-produto/${id}`, { method: 'DELETE' });
+                location.reload();
+            } catch (err) { alert("Erro ao deletar"); }
+        }
+    }
+
+    window.onload = carregarLista;
+</script>
+
+</body>
+</html>
