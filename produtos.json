@@ -2,9 +2,10 @@
   "site_em_manutencao": false,
   "modo_vip": false,
   "senha_vip": "1234",
-  "hora_inicio_vip": 14,
-  "hora_fim_vip": 20,
+  "hora_inicio_vip": "19",
+  "hora_fim_vip": "22",
   "lucro_padrao_percentual": 100,
+  "mensagem_alerta": "COLEÇÃO NOVA DISPONIVEL AGORA ",
   "categorias": [
     {
       "id": "CRO",
@@ -200,7 +201,5 @@
     "tik-tok",
     "facebook"
   ],
-  "produtos": [
-    
-  ]
+  "produtos": []
 }

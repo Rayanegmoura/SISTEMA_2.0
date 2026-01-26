@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Configurações - ER Fashion</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        /* Reutilizando sua base visual aprovada */
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top left, #1e2250, transparent 40%), #0f1020;
+            color: #e5e7eb;
+            font-family: 'Inter', sans-serif;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(15, 16, 32, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        h2 { 
+            text-align: center; 
+            background: linear-gradient(90deg, #c084fc, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+        }
+
+        .config-card {
+            background: rgba(255,255,255,0.03);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .info h3 { margin: 0; font-size: 18px; color: #a5b4fc; }
+        .info p { margin: 5px 0 0; font-size: 13px; color: #9ca3af; }
+
+        /* Estilo do Toggle (Interruptor) */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #374151;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px; width: 18px;
+            left: 4px; bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: #7c3aed; }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        .grid-horas { display: flex; gap: 15px; margin-top: 20px; }
+        input[type="number"], input[type="text"] {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(124,58,237,0.3);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #94A3B8;
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.05);
+        }
+
+        .btn-salvar {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #7c3aed, #6366f1);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        /* Campo de Senha VIP - Ajustado para bloco completo e ícone */
+        .senha-container {
+            position: relative;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        input[type="password"] {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(124,58,237,0.3);
+            color: white;
+            padding: 10px 40px 10px 10px; /* Espaço para o ícone */
+            border-radius: 10px;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .toggle-senha {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #9ca3af;
+            font-size: 16px;
+        }
+
+        .toggle-senha:hover {
+            color: #a5b4fc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2><i class="bi bi-gear-fill"></i> Painel de Controle</h2>
+
+    <div class="config-card">
+        <div class="info">
+            <h3>Modo Manutenção</h3>
+            <p>Ative para impedir compras enquanto atualiza o site.</p>
+        </div>
+        <label class="switch">
+            <input type="checkbox" id="site_em_manutencao">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="config-card" style="display: block;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="info">
+                <h3>Acesso VIP (Lançamentos)</h3>
+                <p>Habilita a página VIP e restrição de horário.</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="modo_vip">
+                <span class="slider"></span>
+            </label>
+        </div>
+        
+        <div class="grid-horas">
+            <div>
+                <label style="font-size: 11px; color: #9ca3af;">Início (Hora: 0-23)</label>
+                <input type="number" id="hora_inicio_vip" min="0" max="23">
+            </div>
+            <div>
+                <label style="font-size: 11px; color: #9ca3af;">Fim (Hora: 0-23)</label>
+                <input type="number" id="hora_fim_vip" min="0" max="23">
+            </div>
+        </div>
+    </div>
+
+    <div class="config-card" style="display: block;">
+        <div class="info">
+            <h3>Mensagem de Alerta</h3>
+            <p>Aparece no topo do site (Ex: "Frete Grátis acima de R$299")</p>
+        </div>
+        <input type="text" id="mensagem_alerta" placeholder="Digite o aviso aqui..." style="margin-top: 15px;">
+    </div>
+
+    <div class="config-card" style="display: block;">
+        <div class="info">
+            <h3>Senha VIP</h3>
+            <p>Digite a senha para acesso antecipado aos lançamentos.</p>
+        </div>
+        <div class="senha-container">
+            <input type="password" id="senha_vip" placeholder="Ex: 1234">
+            <i class="bi bi-eye toggle-senha" onclick="toggleSenha()"></i>
+        </div>
+    </div>
+
+    <button class="btn-salvar" onclick="salvarConfiguracoes()">SALVAR ALTERAÇÕES</button>
+</div>
+
+<script>
+    // Ao abrir, carregar o que já está no JSON
+    async function carregarConfiguracoes() {
+        const res = await fetch('http://localhost:3000/produtos');
+        const dados = await res.json();
+
+        document.getElementById('site_em_manutencao').checked = dados.site_em_manutencao;
+        document.getElementById('modo_vip').checked = dados.modo_vip;
+        document.getElementById('hora_inicio_vip').value = dados.hora_inicio_vip;
+        document.getElementById('hora_fim_vip').value = dados.hora_fim_vip;
+        document.getElementById('mensagem_alerta').value = dados.mensagem_alerta || "";
+        document.getElementById('senha_vip').value = dados.senha_vip || "";
+    }
+
+    async function salvarConfiguracoes() {
+        const config = {
+            site_em_manutencao: document.getElementById('site_em_manutencao').checked,
+            modo_vip: document.getElementById('modo_vip').checked,
+            hora_inicio_vip: document.getElementById('hora_inicio_vip').value,
+            hora_fim_vip: document.getElementById('hora_fim_vip').value,
+            mensagem_alerta: document.getElementById('mensagem_alerta').value,
+            senha_vip: document.getElementById('senha_vip').value
+        };
+
+        const res = await fetch('http://localhost:3000/salvar-configuracoes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(config)
+        });
+
+        if (res.ok) alert("Configurações aplicadas com sucesso!");
+    }
+
+    // Função para mostrar/ocultar senha
+    function toggleSenha() {
+        const input = document.getElementById('senha_vip');
+        const icon = document.querySelector('.toggle-senha');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.className = 'bi bi-eye-slash toggle-senha'; // Ícone de olho fechado
+        } else {
+            input.type = 'password';
+            icon.className = 'bi bi-eye toggle-senha'; // Ícone de olho aberto
+        }
+    }
+
+    window.onload = carregarConfiguracoes;
+</script>
+
+</body>
+</html>

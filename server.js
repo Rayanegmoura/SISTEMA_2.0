@@ -210,6 +210,22 @@ app.post('/atualizar-produto', upload.array('fotos', 10), (req, res) => {
     res.json({ sucesso: true });
 });
 
+// Endpoint POST /salvar-configuracoes: Salva configurações globais
+app.post('/salvar-configuracoes', (req, res) => {
+    const dados = lerProdutos();
+    const config = req.body;
+
+    // Atualizar apenas os campos de configuração (mantém produtos e listas intactos)
+    dados.site_em_manutencao = config.site_em_manutencao || false;
+    dados.modo_vip = config.modo_vip || false;
+    dados.hora_inicio_vip = config.hora_inicio_vip || 0;
+    dados.hora_fim_vip = config.hora_fim_vip || 24;
+    dados.mensagem_alerta = config.mensagem_alerta || '';
+
+    salvarProdutos(dados);
+    res.json({ sucesso: true, mensagem: 'Configurações salvas com sucesso!' });
+});
+
 // Iniciar o servidor
 app.listen(PORT, () => {
     console.log(`Servidor rodando em http://localhost:${PORT}`);
