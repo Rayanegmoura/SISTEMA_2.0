@@ -1,0 +1,418 @@
+/* =========================
+   BOTÃO HAMBÚRGUER MODERNO
+   ========================= */
+
+.menu-hamburguer {
+  position: absolute;
+  /* fixo no topo */
+  top: 25%;
+  left: 0;
+  display: none;
+  /* só aparece no mobile */
+  width: 100%;
+  text-align: right;
+  padding: 12px 20px;
+  box-sizing: border-box;
+  z-index: 1000;
+}
+
+.menu-hamburguer button {
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 14px;
+
+  transition: all 0.3s ease;
+}
+
+/* =========================
+   MENU DROPDOWN CHIC
+   ========================= */
+.menu-mobile {
+  display: none;
+  /* escondido por padrão */
+  position: absolute;
+  top: 100%;
+  /* logo abaixo do botão */
+  left: 0;
+  width: 100%;
+  background: #F7F2EB;
+  /* bege claro */
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  text-align: center;
+  transform: translateY(-20px);
+  opacity: 0;
+  transition: all 0.35s ease;
+  z-index: 999;
+}
+
+.menu-mobile.abrir-menu {
+  display: block;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Lista de links */
+.menu-mobile ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-mobile ul li a {
+  display: block;
+  padding: 16px 20px;
+  text-decoration: none;
+  color: #202020;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Hover elegante */
+.menu-mobile ul li a:hover {
+  color: #a88542;
+}
+
+.menu-mobile ul li a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 2px;
+  background: #E89AA3;
+  /* rosa chic */
+  transition: width 0.3s ease;
+}
+
+.menu-mobile ul li a:hover::after {
+  width: 60%;
+}
+
+/* RESPONSIVIDADE */
+@media screen and (max-width: 830px) {
+  .menu-hamburguer {
+    display: block;
+  }
+
+  .menu-desktop, .redes-sociais-topo{
+    display: none;
+  }
+}
+
+/* RESPONSIVIDADE */
+
+@media screen and (max-width: 768px) {
+
+  /* MENU */
+  .menu-desktop,
+  .btn-topo,
+  .redes-sociais-topo {
+    display: none;
+  }
+
+  .btn-flutuante {
+    bottom: 16px;
+    right: 14px;
+  }
+
+  .btn-flutuante .balao {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+
+  .btn-flutuante button {
+    width: 52px;
+    height: 52px;
+    font-size: 24px;
+  }
+
+  /* ===== RESET VISUAL ===== */
+  body {
+    font-size: 15px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  .subtitle-topo {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+
+  .interface {
+    padding: 0 5%;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    height: auto;
+    position: relative;
+  }
+
+  .txt-topo-menu {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+
+  .logo img {
+    position: relative;
+    width: 65px;
+    top: auto;
+    left: auto;
+    display: block;
+    margin: 10px auto 0;
+  }
+
+  main {
+    padding-top: 0;
+  }
+
+  /* ===== TOPO CATÁLOGO ===== */
+  .topo-catalogo {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .topo-catalogo strong {
+    font-size: 35px;
+    line-height: 1.2;
+  }
+
+  .topo-catalogo span {
+    font-size: 14px;
+  }
+
+  /* ===== COLEÇÃO DA SEMANA ===== */
+  section.box-colecao-da-semana {
+    padding: 20px 0;
+  }
+
+  .shop-controls {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .filter-wrapper {
+    padding: 6px 12px;
+  }
+
+  .filter-wrapper select {
+    font-size: 0.75rem;
+  }
+
+  /* GRID DE PRODUTOS */
+  .produtos-destaque {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* CARD PRODUTO */
+  .produtos-destaque .tela-produto {
+    width: 100%;
+    height: auto;
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  /* IMAGEM */
+  .tela-produto img {
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .slider-dots {
+    margin-top: 5px;
+    gap: 4px;
+  }
+
+  /* TEXTO DO PRODUTO */
+  .produtos-destaque .tela-produto h3 {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .produtos-destaque .tela-produto p {
+    font-size: 22px;
+    margin-top: 4px;
+  }
+
+  /* BOTÃO PADRÃO */
+  button.comprar-agora {
+    width: 100%;
+    font-size: 14px;
+    padding: 12px 0;
+    margin-top: 10px;
+    border-radius: 30px;
+  }
+
+  /* ===== BOX CLIENTE VIP ===== */
+
+  .box-cliente-vip .flex {
+    padding: 32px 25px;
+  }
+
+  .box-cliente-vip h2 {
+    font-size: 24px;
+  }
+
+  .box-cliente-vip p {
+    font-size: 14px;
+  }
+
+  .vantagens-clube li {
+    font-size: 14px;
+  }
+
+  .descricao-vantagens {
+    font-size: 13px;
+  }
+
+  .btn-vip {
+    width: 100%;
+    font-size: 14px;
+    padding: 14px 0;
+  }
+
+  /* ===== CONEXÃO ER FASHION ===== */
+  .conexao-erfashion {
+    padding: 60px 0;
+  }
+
+  .conexao-topo h2 {
+    font-size: 24px;
+  }
+
+  .conexao-cta {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card-rede {
+    padding: 24px;
+  }
+
+  .card-rede h3 {
+    font-size: 16px;
+  }
+
+  .card-rede p {
+    font-size: 14px;
+  }
+
+  .card-rede a {
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+  }
+
+  /* ===== LOJA FÍSICA ===== */
+
+  .miniatura {
+    width: 45px;
+    height: 45px;
+  }
+
+  .foto-principal img {
+    height: 350px;
+    /* Diminui um pouco a principal no celular */
+  }
+
+
+  /* ===== FOOTER ===== */
+  .footer-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-info h4 {
+    font-size: 13px;
+  }
+
+  .footer-redes {
+    justify-content: center;
+  }
+
+  .footer-bottom h4 {
+    font-size: 13px;
+  }
+
+  .footer-bottom p {
+    font-size: 12px;
+  }
+}
+
+
+
+/* ===============================
+   RESPONSIVO
+   =============================== */
+
+@media (max-width: 480px) {
+    #carrinho-lateral {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .produtos-destaque .tela-produto {
+        height: auto; /* libera o card */
+    }
+
+    .acoes-produto {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .acoes-produto button,
+  .acoes-produto a {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  .acoes-produto .btn-carrinho {
+    height: 42px;
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  .acoes-produto,
+  .botoes-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px;
+  }
+
+  .acoes-produto button,
+  .acoes-produto a,
+  .comprar-agora,
+  .add-carrinho {
+    width: 100% !important;
+    border-radius: 10px !important;
+  }
+
+  .comprar-agora {
+    padding: 12px 0 !important;
+    font-size: 14px !important;
+  }
+
+  .add-carrinho {
+    padding: 11px 0 !important;
+    font-size: 14px;
+  }
+}

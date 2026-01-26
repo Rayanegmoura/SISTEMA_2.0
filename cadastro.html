@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Cadastro Pro</title>
+    <style>
+        :root {
+            --bg-body: #F8F9FA;
+            --bg-card: #FFFFFF;
+            --primary-text: #1A1D23;
+            --secondary-text: #64748B;
+            --accent: #0F172A;
+            /* Preto do botão Agendar */
+            --border-color: #E2E8F0;
+            --input-bg: #FFFFFF;
+            --success: #22C55E;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--primary-text);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Estilo do Título igual ao 'Minha Saúde' */
+        h2 {
+            text-align: left;
+            color: var(--primary-text);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        h2::after {
+            content: 'Acompanhe e gerencie os detalhes do produto abaixo';
+            display: block;
+            font-size: 14px;
+            color: var(--secondary-text);
+            font-weight: 400;
+            margin-top: 4px;
+            letter-spacing: 0;
+        }
+
+        /* Cards - Estilo 'Sinais Vitais' */
+        .section {
+            background: var(--bg-card);
+            margin-bottom: 24px;
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-text);
+            margin-bottom: 20px;
+            display: block;
+            border-bottom: none;
+        }
+
+        /* Grid e Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        /* Labels e Inputs estilo Minimalista */
+        label {
+            font-size: 13px;
+            color: var(--secondary-text);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background-color: var(--input-bg);
+            color: var(--primary-text);
+            font-size: 14px;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #94A3B8;
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.05);
+        }
+
+        /* Variações e Preços */
+        .variacao-preco {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .variacao-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 120px;
+            gap: 12px;
+            background: #F1F5F9;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        /* Botões estilo Dashboard */
+        .btn-add {
+            background: #F8F9FA;
+            border: 1px dashed #CBD5E1;
+            color: var(--secondary-text);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            width: auto;
+        }
+
+        .btn-add:hover {
+            background: #F1F5F9;
+            border-color: #94A3B8;
+        }
+
+        .btn-save {
+            background: var(--accent);
+            /* Preto sólido igual Agendar Consulta */
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 30px;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-save:hover {
+            transform: translateY(-1px);
+            background: #1E293B;
+        }
+
+        /* Checkboxes e Radios */
+        .status-postagem,
+        .redes-sociais {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        /* Estilo para campos Readonly (Criação/Atualização) */
+        input[readonly] {
+            background-color: #F8F9FA;
+            color: #94A3B8;
+            border-style: dashed;
+        }
+
+        /* Ajuste fino para o campo de Descrição */
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .variacao-item {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .variacao-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .variacao-header {
+            display: flex;
+            gap: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 15px;
+        }
+
+        .field-group {
+            flex: 1;
+        }
+
+        .grid-tamanhos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tamanho-item {
+            background: #f8fafc;
+            border: 1px solid #edf2f7;
+            padding: 8px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .tamanho-item span {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        .tamanho-item input {
+            width: 100%;
+            padding: 4px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 12px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>🚀 Cadastro de Produto Profissional</h2>
+
+        <form id="formProduto">
+            <div class="section">
+                <div class="section-title">Identificação e Preços</div>
+                <div class="grid">
+                    <div>
+                        <label>Nome do Produto</label>
+                        <input type="text" id="nome" required placeholder="Digite o nome do produto">
+                    </div>
+                    <div>
+                        <label>Coleção</label>
+                        <input type="text" id="colecao" placeholder="Qual coleção ele pertence?">
+                    </div>
+                    <div>
+                        <label>Categoria</label>
+                        <select id="categoria_id" required>
+                            <option value="">Nenhuma Categoria</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Subcategoria</label>
+                        <input type="text" id="subcategoria" placeholder="Ex: Jeans, Floral...">
+                    </div>
+                </div>
+                <div id="lista-precos">
+                    <div class="variacao-preco">
+                        <div class="preco-item">
+                            <label style="margin-top:10px;">Valor de Compra (R$)</label>
+                            <input type="number" id="preco_compra" step="0.01" placeholder="0.00" required>
+                        </div>
+                        <div class="preco-item">
+                            <label style="margin-top:10px;">Preço de Venda (R$)</label>
+                            <input type="number" id="preco" step="0.01" placeholder="0.00" required>
+                        </div>
+                        <div class="preco-item">
+                            <label style="margin-top:10px;">Preço Promocional (R$)</label>
+                            <input type="number" id="preco_promocional" step="0.01" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div>
+                        <label style="margin-top:10px;">Tag do Produto</label>
+                        <select id="tags">
+                            <option value="">Nenhuma Tag</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="margin-top:10px;">Fornecedor</label>
+                        <select id="fornecedor">
+                            <option value="">Nenhum Fornecedor</option>
+                        </select>
+                    </div>
+                </div>
+                <label style="margin-top:10px;">Descrição</label>
+                <textarea id="descricao"></textarea>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Fotos do Produto</div>
+                <input type="file" id="fotos" multiple accept="image/*">
+                <small>Selecione as fotos direto do seu PC</small>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Variações (Cor e Tamanho)</div>
+                <div id="listaVariacoes">
+                    <div class="variacao-card">
+                        <div class="variacao-header">
+                            <div class="field-group">
+                                <label>Cor</label>
+                                <select class="v-cor">
+                                    <option value="">Carregando cores...</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label>Tipo de Grade</label>
+                                <select class="v-grade" onchange="gerarGrade(this)">
+                                    <option value="">Selecione a Grade...</option>
+                                    <option value="pp-g3">Vestuário (PP ao G3)</option>
+                                    <option value="unico">Tamanho Único</option>
+                                    <option value="sapatos">Sapatos (34 ao 40)</option>
+                                    <option value="numeracao">Numeração (34 ao 52)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid-tamanhos">
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-add" onclick="addNovaCor()">+ Adicionar Outra Cor</button>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Medidas e Tamanhos</div>
+                <div class="grid">
+                    <div>
+                        <label>Peso do Produto (kg)</label>
+                        <input type="number" step="0.001" id="peso_produto" />
+                    </div>
+                    <div>
+                        <label>Busto (cm)</label>
+                        <input type="number" id="busto" placeholder="0">
+                    </div>
+                    <div>
+                        <label>Cintura (cm)</label>
+                        <input type="number" id="cintura" placeholder="0">
+                    </div>
+                    <div>
+                        <label>Quadril (cm)</label>
+                        <input type="number" id="quadril" placeholder="0">
+                    </div>
+                    <div>
+                        <label>Comprimento (cm)</label>
+                        <input type="number" id="comprimento" placeholder="0">
+                    </div>
+                    <div>
+                        <label>Manga (cm)</label>
+                        <input type="number" id="manga" placeholder="0">
+                    </div>
+                </div>
+                <div>
+                    <label style="margin-top:10px;">Observações das Medidas</label>
+                    <textarea id="observacoes-medidas" placeholder="Notas sobre o caimento..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Redes Sociais & Marketing</div>
+
+                <!-- Status da postagem -->
+                <div class="status-postagem">
+                    <span>Status da postagem:</span>
+                    <label><input type="radio" name="status_postagem" value="nao" checked> Não</label>
+                    <label><input type="radio" name="status_postagem" value="sim"> Sim</label>
+                    <label><input type="radio" name="status_postagem" value="agendado"> Agendado</label>
+                </div>
+
+                <!-- Data programada -->
+                <div style="margin-bottom: 15px;">
+                    <label>Data Programada para Postar</label>
+                    <input type="date" id="data_programada">
+                </div>
+
+                <!-- Redes sociais -->
+                <div class="redes-sociais">
+                    <label><input type="checkbox" name="redes_sociais" value="instagram"> Instagram</label>
+                    <label><input type="checkbox" name="redes_sociais" value="status-whatsapp"> Status WhatsApp</label>
+                    <label><input type="checkbox" name="redes_sociais" value="lista-transmicao"> Lista
+                        Transmissão</label>
+                    <label><input type="checkbox" name="redes_sociais" value="canal-whatsapp"> Canal WhatsApp</label>
+                    <label><input type="checkbox" name="redes_sociais" value="grupo-vip"> Grupo VIP</label>
+                    <label><input type="checkbox" name="redes_sociais" value="tik-tok"> TikTok</label>
+                    <label><input type="checkbox" name="redes_sociais" value="facebook"> Facebook</label>
+                </div>
+
+                <!-- Observações -->
+                <div>
+                    <label>Observações do Marketing / Legenda</label>
+                    <textarea id="marketing" placeholder="Ex: Legenda pronta..."></textarea>
+                </div>
+            </div>
+
+
+            <div class="section">
+                <div class="section-title">Status e Registro</div>
+                <!-- Status do Produto dinâmico -->
+                <div>
+                    <label for="status_produto">Status do Produto</label>
+                    <select id="status_produto">
+                        <option value="">Selecione o status do produto</option>
+                    </select>
+                </div>
+                <div class="grid">
+
+                    <div>
+                        <label style="margin-top:10px;" for="criado_em">Data de Criação</label>
+                        <input type="text" id="criado_em" readonly placeholder="Gerado automaticamente">
+                    </div>
+
+                    <div>
+                        <label style="margin-top:10px;" for="atualizado_em">Última Atualização</label>
+                        <input type="text" id="atualizado_em" readonly placeholder="Gerado automaticamente">
+                    </div>
+                </div>
+
+                <label style="margin-top:10px;" for="obs_internas">Observações Internas (Final)</label>
+                <textarea id="obs_internas" placeholder="Notas sobre estoque ou defeitos..."></textarea>
+            </div>
+
+            <button type="button" onclick="salvarProduto()">Finalizar Cadastro</button>
+
+        </form>
+    </div>
+
+    <script>
+        let editandoID = null;
+let coresDisponiveis = [];
+
+// 1. Carregar dados ao iniciar a página
+window.onload = async () => {
+    try {
+        const res = await fetch('http://localhost:3000/dados-iniciais');
+        const data = await res.json();
+        
+        coresDisponiveis = data.cores || [];
+
+        // Preencher Selects
+        preencherSelect('categoria_id', data.categorias, "Selecione a Categoria");
+        preencherSelect('fornecedor', data.fornecedores, "Selecione o Fornecedor");
+        preencherSelect('tags', data.tags, "Selecione a Tag"); // ID corrigido para bater com seu HTML
+
+        // Popular cor do primeiro card
+        popularSelectCores(document.querySelector('.v-cor'));
+
+    } catch (e) {
+        console.error("Erro ao carregar dados:", e);
+        alert("Erro ao conectar com o servidor.");
+    }
+};
+
+// --- FUNÇÕES AUXILIARES ---
+
+function preencherSelect(id, lista, textoPadrao) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = `<option value="">${textoPadrao}</option>`;
+    lista.forEach(item => {
+        const valor = item.id || item.nome;
+        el.innerHTML += `<option value="${valor}">${item.nome}</option>`;
+    });
+}
+
+function popularSelectCores(selectElement) {
+    if (!selectElement) return;
+    selectElement.innerHTML = '<option value="">Selecione a Cor</option>';
+    coresDisponiveis.forEach(c => {
+        selectElement.innerHTML += `<option value="${c.nome}">${c.nome}</option>`;
+    });
+}
+
+function gerarGrade(selectElement) {
+    const card = selectElement.closest('.variacao-card');
+    const gridTamanhos = card.querySelector('.grid-tamanhos');
+    const grade = selectElement.value;
+
+    gridTamanhos.innerHTML = '';
+    let tamanhosParaExibir = [];
+
+    if (grade === 'pp-g3') tamanhosParaExibir = ['PP', 'P', 'M', 'G', 'GG', 'G1', 'G2', 'G3'];
+    else if (grade === 'unico') tamanhosParaExibir = ['ÚNICO'];
+    else if (grade === 'sapatos') tamanhosParaExibir = ['34', '35', '36', '37', '38', '39', '40'];
+    else if (grade === 'numeracao') tamanhosParaExibir = ['34', '36', '38', '40', '42', '44', '46', '48', '50', '52'];
+
+    tamanhosParaExibir.forEach(tam => {
+        const div = document.createElement('div');
+        div.className = 'tamanho-item';
+        div.innerHTML = `
+            <span>${tam}</span>
+            <input type="number" class="v-estoque" data-tamanho="${tam}" placeholder="0">
+        `;
+        gridTamanhos.appendChild(div);
+    });
+}
+
+function addNovaCor() {
+    const lista = document.getElementById('listaVariacoes');
+    const primeiroCard = lista.querySelector('.variacao-card');
+    const novoCard = primeiroCard.cloneNode(true);
+    
+    // Resetar campos do novo card
+    novoCard.querySelector('.grid-tamanhos').innerHTML = '';
+    novoCard.querySelector('.v-grade').value = '';
+    popularSelectCores(novoCard.querySelector('.v-cor'));
+    
+    lista.appendChild(novoCard);
+}
+
+// --- FUNÇÃO DE SALVAMENTO ---
+
+async function salvarProduto() {
+    const formData = new FormData();
+    
+    // 1. Coletar Variações
+    const variacoes = [];
+    document.querySelectorAll('.variacao-card').forEach(card => {
+        const cor = card.querySelector('.v-cor').value;
+        card.querySelectorAll('.v-estoque').forEach(input => {
+            const qtd = parseInt(input.value);
+            if (qtd > 0) {
+                variacoes.push({
+                    cor: cor,
+                    tamanho: input.dataset.tamanho,
+                    estoque: qtd
+                });
+            }
+        });
+    });
+
+    if (variacoes.length === 0) {
+        alert("Adicione pelo menos um tamanho com estoque!");
+        return;
+    }
+
+    // 2. Montar objeto (seguindo a estrutura do seu produtos.json)
+    const dados = {
+        id: editandoID,
+        nome: document.getElementById('nome').value,
+        colecao: document.getElementById('colecao').value,
+        categoria_id: document.getElementById('categoria_id').value,
+        subcategoria: document.getElementById('subcategoria').value,
+        preco_compra: parseFloat(document.getElementById('preco_compra').value) || 0,
+        preco: parseFloat(document.getElementById('preco').value) || 0,
+        preco_promocional: parseFloat(document.getElementById('preco_promocional').value) || 0,
+        tags: document.getElementById('tags').value, 
+        fornecedor: document.getElementById('fornecedor').value,
+        descricao: document.getElementById('descricao').value,
+        variacoes: variacoes,
+        medidas: {
+            busto: document.getElementById('busto').value,
+            cintura: document.getElementById('cintura').value,
+            quadril: document.getElementById('quadril').value,
+            comprimento: document.getElementById('comprimento').value,
+            manga: document.getElementById('manga').value,
+            "observacoes-medidas": document.getElementById('observacoes-medidas').value
+        }
+    };
+
+    // 3. Fotos
+    const inputFotos = document.getElementById('fotos');
+    if (inputFotos.files.length > 0) {
+        for (let i = 0; i < inputFotos.files.length; i++) {
+            formData.append('fotos', inputFotos.files[i]);
+        }
+    }
+
+    formData.append('dados', JSON.stringify(dados));
+
+    try {
+        const url = editandoID ? 'http://localhost:3000/atualizar-produto' : 'http://localhost:3000/adicionar-produto';
+        const res = await fetch(url, { method: 'POST', body: formData });
+        const info = await res.json();
+
+        if (info.sucesso) {
+            alert("Produto salvo com sucesso! SKU: " + (info.sku || "Atualizado"));
+            location.reload();
+        } else {
+            alert("Erro: " + info.erro);
+        }
+    } catch (err) {
+        console.error(err);
+        alert("Erro ao enviar dados.");
+    }
+}
+    </script>
+</body>
+
+</html>
