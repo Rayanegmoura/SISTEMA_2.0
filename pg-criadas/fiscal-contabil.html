@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <title>ER Fashion - Módulo Fiscal e Contábil</title>
@@ -18,199 +19,627 @@
             --purple: #7c3aed;
         }
 
-        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-main); margin: 0; padding: 30px; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 30px;
+        }
 
         /* HEADER */
-        .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; }
-        .page-header h1 { font-size: 22px; font-weight: 700; margin: 0; }
-        .page-header p { color: var(--text-sub); margin: 5px 0 0; font-size: 13px; }
-        .header-actions { display: flex; gap: 10px; }
-        .btn-white { background: #fff; border: 1px solid var(--border); padding: 8px 15px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; }
-        .btn-black { background: #000; color: #fff; border: none; padding: 8px 15px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .page-header p {
+            color: var(--text-sub);
+            margin: 5px 0 0;
+            font-size: 13px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-white {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-black {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
         /* CARDS INDICADORES */
-        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 25px; }
-        .stat-card { background: #fff; padding: 20px; border-radius: 16px; border: 1px solid var(--border); }
-        .stat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .stat-header span { font-size: 12px; color: var(--text-sub); font-weight: 500; }
-        .stat-value { font-size: 24px; font-weight: 800; display: block; }
-        .stat-footer { margin-top: 10px; font-size: 11px; font-weight: 600; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-header span {
+            font-size: 12px;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            display: block;
+        }
+
+        .stat-footer {
+            margin-top: 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
 
         /* DASHBOARD SECTION */
-        .dashboard-row { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; margin-bottom: 25px; }
-        .chart-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-        .chart-card h2 { font-size: 14px; font-weight: 700; margin: 0 0 20px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px; }
+        .dashboard-row {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .chart-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .chart-card h2 {
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0 0 20px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 15px;
+        }
 
         /* TRIBUTOS E LIVROS */
-        .tax-item { margin-bottom: 18px; }
-        .tax-info { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
-        .tax-bar-bg { height: 6px; background: #f1f5f9; border-radius: 10px; position: relative; }
-        .tax-bar-fill { height: 100%; background: var(--blue); border-radius: 10px; }
-        .tax-tag { position: absolute; right: 0; top: -20px; font-size: 10px; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: var(--text-sub); }
+        .tax-item {
+            margin-bottom: 18px;
+        }
 
-        .book-row { display: flex; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid #f1f5f9; border-radius: 10px; margin-bottom: 10px; }
-        .book-info { display: flex; align-items: center; gap: 12px; }
-        .book-icon { width: 32px; height: 32px; background: #eff6ff; color: var(--blue); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
-        .status-pill { padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 700; }
-        .pill-closed { background: #ecfdf5; color: var(--green); }
-        .pill-open { background: #fffbeb; color: var(--orange); }
+        .tax-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tax-bar-bg {
+            height: 6px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .tax-bar-fill {
+            height: 100%;
+            background: var(--blue);
+            border-radius: 10px;
+        }
+
+        .tax-tag {
+            position: absolute;
+            right: 0;
+            top: -20px;
+            font-size: 10px;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--text-sub);
+        }
+
+        .book-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            border: 1px solid #f1f5f9;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .book-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .book-icon {
+            width: 32px;
+            height: 32px;
+            background: #eff6ff;
+            color: var(--blue);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status-pill {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .pill-closed {
+            background: #ecfdf5;
+            color: var(--green);
+        }
+
+        .pill-open {
+            background: #fffbeb;
+            color: var(--orange);
+        }
 
         /* BALANÇO PATRIMONIAL */
-        .balance-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 25px; }
-        .balance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-        .balance-header { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; margin-bottom: 20px; }
-        .balance-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f8fafc; font-size: 12px; }
-        .balance-footer { display: flex; justify-content: space-between; padding-top: 15px; margin-top: 5px; font-weight: 800; font-size: 14px; }
+        .balance-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .balance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .balance-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .balance-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f8fafc;
+            font-size: 12px;
+        }
+
+        .balance-footer {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            margin-top: 5px;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+       :root {
+            --sidebar-bg: #ffffff;
+            --sidebar-text: #64748b;
+            --sidebar-active-bg: #eff6ff;
+            --sidebar-active-text: #2563eb;
+            --sidebar-hover: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-main: #1e293b;
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            display: flex;
+            margin: 0;
+            font-family: var(--font-family);
+            background-color: #f8fafc;
+        }
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+
+        /* Brand */
+        .brand {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 10;
+        }
+
+        .brand h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0;
+            color: #000;
+        }
+
+        .brand span {
+            font-size: 11px;
+            color: var(--sidebar-text);
+        }
+
+        /* Navegação */
+        .nav-section {
+            padding: 8px 16px;
+        }
+
+        .section-title {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin: 16px 0 8px 12px;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 9px 12px;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            margin-bottom: 2px;
+        }
+
+        .nav-item i {
+            font-size: 17px;
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-item:hover {
+            background: var(--sidebar-hover);
+            color: var(--text-main);
+        }
+
+        .nav-item.active {
+            background: var(--sidebar-active-bg);
+            color: var(--sidebar-active-text);
+            font-weight: 600;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            padding: 40px;
+        }
     </style>
 </head>
+
 <body>
 
-<div class="page-header">
-    <div>
-        <h1>Módulo Fiscal e Contábil</h1>
-        <p>DRE, impostos e livros fiscais</p>
-    </div>
-    <div class="header-actions">
-        <button class="btn-white"><i class="bi bi-calendar3"></i> Período</button>
-        <button class="btn-black"><i class="bi bi-download"></i> Exportar</button>
-    </div>
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>ER Fashion</h2>
+            <span>Sistema de Gestão ERP</span>
+        </div>
+
+        <div class="nav-section">
+            <a href="dashboard.html" class="nav-item"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+            <a href="analytics.html" class="nav-item"><i class="bi bi-bar-chart-line-fill"></i> Analytics</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Controladoria</div>
+            <a href="financeiro.html" class="nav-item"><i class="bi bi-wallet2"></i> Resumo Financeiro</a>
+            <a href="fiscal-contabil.html" class="nav-item"><i class="bi bi-journal-text"></i> Fiscal & Contábil</a>
+            <a href="fluxo-caixa.html" class="nav-item"><i class="bi bi-graph-up-arrow"></i></i>Fluxo de Caixa</a>
+            <a href="relatorio-financeiro.html" class="nav-item">
+    <i class="bi bi-file-earmark-bar-graph"></i> Relatório Financeiro
+</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Vendas & Canais</div>
+            <a href="pdv.html" class="nav-item"><i class="bi bi-cpu"></i> Frente de Caixa (PDV)</a>
+            <a href="marketplace.html" class="nav-item"><i class="bi bi-shop"></i> Marketplaces</a>
+            <a href="pedidos.html" class="nav-item"><i class="bi bi-cart3"></i> Pedidos</a>
+            <a href="clientes.html" class="nav-item"><i class="bi bi-people"></i> CRM Clientes</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Operacional</div>
+            <a href="lista-produtos.html" class="nav-item"><i class="bi bi-box-seam"></i> Catálogo de Produtos</a>
+            <a href="nota-fiscal.html" class="nav-item">
+    <i class="bi bi-receipt-cutoff"></i> Notas Fiscais
+</a>
+
+            
+            <!--<a href="auditoria-estoque.html" class="nav-item"><i class="bi bi-clipboard-check"></i> Auditoria de Estoque</a>-->
+            <a href="movimentacao-estoque.html" class="nav-item"><i class="bi bi-arrow-left-right"></i> Movimentação</a>
+            <a href="fornecedores.html" class="nav-item"><i class="bi bi-truck"></i> Fornecedores</a>
+            <a href="registrar-compra.html" class="nav-item">
+    <i class="bi bi-bag-plus-fill"></i> Registrar Nova Compra
+</a>
+            
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Logística</div>
+            <a href="envios.html" class="nav-item"><i class="bi bi-truck-flatbed"></i> Gestão de Envios</a>
+            <a href="logistica-reversa.html" class="nav-item"><i class="bi bi-arrow-counterclockwise"></i> Logística
+                Reversa</a>
+        </div>
+
+        <div class="nav-section">
+    <div class="section-title">Mídias Sociais</div>
+    <a href="marketing.html" class="nav-item">
+        <i class="bi bi-megaphone"></i> Planejamento Social
+    </a>
+    <a href="analytics-social.html" class="nav-item">
+        <i class="bi bi-graph-up"></i> Performance Social
+    </a>
 </div>
 
-<div class="stats-grid">
-    <div class="stat-card">
-        <div class="stat-header"><span>Receita Total</span><i class="bi bi-graph-up-arrow" style="color: var(--green);"></i></div>
-        <span class="stat-value">R$ 112.000</span>
-        <div class="stat-footer" style="color: var(--green);">+14.3% <span style="color: var(--text-sub)">vs mês anterior</span></div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-header"><span>Despesas</span><i class="bi bi-graph-down-arrow" style="color: var(--red);"></i></div>
-        <span class="stat-value">R$ 61.000</span>
-        <div class="stat-footer" style="color: var(--red);">+8.9% <span style="color: var(--text-sub)">vs mês anterior</span></div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-header"><span>Lucro Líquido</span><i class="bi bi-currency-dollar" style="color: var(--blue);"></i></div>
-        <span class="stat-value">R$ 51.000</span>
-        <div class="stat-footer"><span style="color: var(--text-sub)">Margem:</span> <span style="color: var(--blue)">45.5%</span></div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-header"><span>Impostos</span><i class="bi bi-calculator" style="color: var(--purple);"></i></div>
-        <span class="stat-value">R$ 30.300</span>
-        <div class="stat-footer"><span style="color: var(--text-sub)">Carga tributária</span></div>
-    </div>
+<div class="nav-section">
+    <div class="section-title">Promoções & Ofertas</div>
+    <a href="promocoes.html" class="nav-item">
+        <i class="bi bi-percent"></i> Campanhas Ativas
+    </a>
+    <a href="cupom.html" class="nav-item">
+        <i class="bi bi-ticket-perforated"></i> Cupons de Desconto
+    </a>
+    <a href="combos.html" class="nav-item">
+        <i class="bi bi-tags-fill"></i> Gestão de Combos
+    </a>
+    <a href="presentes.html" class="nav-item">
+        <i class="bi bi-gift"></i> Gestão de Presentes
+    </a>
 </div>
 
-<div class="dashboard-row">
-    <div class="chart-card">
-        <h2>DRE - Demonstrativo de Resultados</h2>
-        <canvas id="dreChart" height="150"></canvas>
-    </div>
-    <div class="chart-card">
-        <h2>Evolução do Lucro</h2>
-        <canvas id="lucroChart" height="225"></canvas>
-    </div>
-</div>
+        <div class="nav-section">
+            <div class="section-title">Equipe & Suporte</div>
+            <a href="funcionarios.html" class="nav-item"><i class="bi bi-person-badge"></i> Funcionários</a>
+            <a href="metas.html" class="nav-item"><i class="bi bi-trophy"></i> Metas & KPIs</a>
+            <a href="atendimento.html" class="nav-item"><i class="bi bi-headset"></i> SAC / Atendimento</a>
+        </div>
 
-<div class="dashboard-row">
-    <div class="chart-card">
-        <h2>Tributos e Impostos</h2>
-        <div class="tax-item">
-            <div class="tax-info"><span>ICMS</span><span>R$ 12.500</span></div>
-            <div class="tax-bar-bg"><div class="tax-bar-fill" style="width: 85%;"></div><span class="tax-tag">18%</span></div>
+        <div class="nav-section"
+            style="margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 10px; margin-bottom: 10px;">
+            <a href="config.html" class="nav-item"><i class="bi bi-gear"></i> Configurações</a>
         </div>
-        <div class="tax-item">
-            <div class="tax-info"><span>PIS</span><span>R$ 1.100</span></div>
-            <div class="tax-bar-bg"><div class="tax-bar-fill" style="width: 20%;"></div><span class="tax-tag">1.65%</span></div>
-        </div>
-        <div class="tax-item">
-            <div class="tax-info"><span>COFINS</span><span>R$ 5.000</span></div>
-            <div class="tax-bar-bg"><div class="tax-bar-fill" style="width: 45%;"></div><span class="tax-tag">7.6%</span></div>
-        </div>
-        <div class="tax-item">
-            <div class="tax-info"><span>IRPJ</span><span>R$ 8.500</span></div>
-            <div class="tax-bar-bg"><div class="tax-bar-fill" style="width: 70%;"></div><span class="tax-tag">15%</span></div>
-        </div>
-        <div style="display: flex; justify-content: space-between; margin-top: 30px; font-weight: 800; border-top: 1px solid #f1f5f9; padding-top: 15px;">
-            <span>Total de Impostos</span><span style="color: var(--purple);">R$ 30.300</span>
-        </div>
-    </div>
+    </aside>
 
-    <div class="chart-card">
-        <h2>Livros Fiscais</h2>
-        <div class="book-row">
-            <div class="book-info">
-                <div class="book-icon"><i class="bi bi-file-earmark-text"></i></div>
-                <div><div style="font-weight: 700; font-size: 12px;">Livro de Entrada</div><div style="font-size: 10px; color: var(--text-sub);">Janeiro/2026</div></div>
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Módulo Fiscal e Contábil</h1>
+                <p>DRE, impostos e livros fiscais</p>
             </div>
-            <span class="status-pill pill-closed">Fechado</span>
-        </div>
-        <div class="book-row">
-            <div class="book-info">
-                <div class="book-icon"><i class="bi bi-file-earmark-text"></i></div>
-                <div><div style="font-weight: 700; font-size: 12px;">Livro de Saída</div><div style="font-size: 10px; color: var(--text-sub);">Janeiro/2026</div></div>
+            <div class="header-actions">
+                <button class="btn-white"><i class="bi bi-calendar3"></i> Período</button>
+                <button class="btn-black"><i class="bi bi-download"></i> Exportar</button>
             </div>
-            <span class="status-pill pill-closed">Fechado</span>
         </div>
-        <div class="book-row">
-            <div class="book-info">
-                <div class="book-icon"><i class="bi bi-file-earmark-text"></i></div>
-                <div><div style="font-weight: 700; font-size: 12px;">Apuração ICMS</div><div style="font-size: 10px; color: var(--text-sub);">Janeiro/2026</div></div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header"><span>Receita Total</span><i class="bi bi-graph-up-arrow"
+                        style="color: var(--green);"></i></div>
+                <span class="stat-value">R$ 112.000</span>
+                <div class="stat-footer" style="color: var(--green);">+14.3% <span style="color: var(--text-sub)">vs mês
+                        anterior</span></div>
             </div>
-            <span class="status-pill pill-open">Em Aberto</span>
+            <div class="stat-card">
+                <div class="stat-header"><span>Despesas</span><i class="bi bi-graph-down-arrow"
+                        style="color: var(--red);"></i></div>
+                <span class="stat-value">R$ 61.000</span>
+                <div class="stat-footer" style="color: var(--red);">+8.9% <span style="color: var(--text-sub)">vs mês
+                        anterior</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header"><span>Lucro Líquido</span><i class="bi bi-currency-dollar"
+                        style="color: var(--blue);"></i></div>
+                <span class="stat-value">R$ 51.000</span>
+                <div class="stat-footer"><span style="color: var(--text-sub)">Margem:</span> <span
+                        style="color: var(--blue)">45.5%</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header"><span>Impostos</span><i class="bi bi-calculator"
+                        style="color: var(--purple);"></i></div>
+                <span class="stat-value">R$ 30.300</span>
+                <div class="stat-footer"><span style="color: var(--text-sub)">Carga tributária</span></div>
+            </div>
         </div>
-        <button class="btn-black" style="width: 100%; justify-content: center; margin-top: 15px; padding: 12px;">
-            <i class="bi bi-lightning-fill"></i> Gerar SPED Fiscal
-        </button>
-    </div>
-</div>
 
-<div class="balance-card">
-    <h2 style="font-size: 14px; margin: 0 0 25px;">Balanço Patrimonial</h2>
-    <div class="balance-grid">
-        <div class="balance-col">
-            <div class="balance-header" style="color: var(--green);"><i class="bi bi-graph-up"></i> ATIVO</div>
-            <div class="balance-item"><span>Caixa e Bancos</span><strong>R$ 45.000</strong></div>
-            <div class="balance-item"><span>Contas a Receber</span><strong>R$ 82.500</strong></div>
-            <div class="balance-item"><span>Estoque</span><strong>R$ 135.200</strong></div>
-            <div class="balance-item"><span>Imobilizado</span><strong>R$ 95.000</strong></div>
-            <div class="balance-footer"><span>Total do Ativo</span><span style="color: var(--green);">R$ 357.700</span></div>
+        <div class="dashboard-row">
+            <div class="chart-card">
+                <h2>DRE - Demonstrativo de Resultados</h2>
+                <canvas id="dreChart" height="150"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>Evolução do Lucro</h2>
+                <canvas id="lucroChart" height="225"></canvas>
+            </div>
         </div>
-        <div class="balance-col">
-            <div class="balance-header" style="color: var(--red);"><i class="bi bi-graph-down"></i> PASSIVO</div>
-            <div class="balance-item"><span>Fornecedores</span><strong>R$ 38.500</strong></div>
-            <div class="balance-item"><span>Empréstimos</span><strong>R$ 55.000</strong></div>
-            <div class="balance-item"><span>Impostos a Pagar</span><strong>R$ 18.200</strong></div>
-            <div class="balance-item"><span>Patrimônio Líquido</span><strong>R$ 246.000</strong></div>
-            <div class="balance-footer"><span>Total do Passivo</span><span style="color: var(--red);">R$ 357.700</span></div>
+
+        <div class="dashboard-row">
+            <div class="chart-card">
+                <h2>Tributos e Impostos</h2>
+                <div class="tax-item">
+                    <div class="tax-info"><span>ICMS</span><span>R$ 12.500</span></div>
+                    <div class="tax-bar-bg">
+                        <div class="tax-bar-fill" style="width: 85%;"></div><span class="tax-tag">18%</span>
+                    </div>
+                </div>
+                <div class="tax-item">
+                    <div class="tax-info"><span>PIS</span><span>R$ 1.100</span></div>
+                    <div class="tax-bar-bg">
+                        <div class="tax-bar-fill" style="width: 20%;"></div><span class="tax-tag">1.65%</span>
+                    </div>
+                </div>
+                <div class="tax-item">
+                    <div class="tax-info"><span>COFINS</span><span>R$ 5.000</span></div>
+                    <div class="tax-bar-bg">
+                        <div class="tax-bar-fill" style="width: 45%;"></div><span class="tax-tag">7.6%</span>
+                    </div>
+                </div>
+                <div class="tax-item">
+                    <div class="tax-info"><span>IRPJ</span><span>R$ 8.500</span></div>
+                    <div class="tax-bar-bg">
+                        <div class="tax-bar-fill" style="width: 70%;"></div><span class="tax-tag">15%</span>
+                    </div>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; margin-top: 30px; font-weight: 800; border-top: 1px solid #f1f5f9; padding-top: 15px;">
+                    <span>Total de Impostos</span><span style="color: var(--purple);">R$ 30.300</span>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h2>Livros Fiscais</h2>
+                <div class="book-row">
+                    <div class="book-info">
+                        <div class="book-icon"><i class="bi bi-file-earmark-text"></i></div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 12px;">Livro de Entrada</div>
+                            <div style="font-size: 10px; color: var(--text-sub);">Janeiro/2026</div>
+                        </div>
+                    </div>
+                    <span class="status-pill pill-closed">Fechado</span>
+                </div>
+                <div class="book-row">
+                    <div class="book-info">
+                        <div class="book-icon"><i class="bi bi-file-earmark-text"></i></div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 12px;">Livro de Saída</div>
+                            <div style="font-size: 10px; color: var(--text-sub);">Janeiro/2026</div>
+                        </div>
+                    </div>
+                    <span class="status-pill pill-closed">Fechado</span>
+                </div>
+                <div class="book-row">
+                    <div class="book-info">
+                        <div class="book-icon"><i class="bi bi-file-earmark-text"></i></div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 12px;">Apuração ICMS</div>
+                            <div style="font-size: 10px; color: var(--text-sub);">Janeiro/2026</div>
+                        </div>
+                    </div>
+                    <span class="status-pill pill-open">Em Aberto</span>
+                </div>
+                <button class="btn-black"
+                    style="width: 100%; justify-content: center; margin-top: 15px; padding: 12px;">
+                    <i class="bi bi-lightning-fill"></i> Gerar SPED Fiscal
+                </button>
+            </div>
         </div>
-    </div>
-</div>
 
-<script>
-    // Configurações idênticas aos gráficos do ERP
-    const dreCtx = document.getElementById('dreChart').getContext('2d');
-    new Chart(dreCtx, {
-        type: 'bar',
-        data: {
-            labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
-            datasets: [
-                { label: 'Despesas', data: [55, 58, 60, 52, 55, 61], backgroundColor: '#ef4444' },
-                { label: 'Lucro', data: [35, 38, 30, 48, 42, 51], backgroundColor: '#2563eb' },
-                { label: 'Receita', data: [90, 96, 90, 100, 97, 112], backgroundColor: '#10b981' }
-            ]
-        },
-        options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } } }, scales: { y: { display: false }, x: { grid: { display: false } } } }
-    });
+        <div class="balance-card">
+            <h2 style="font-size: 14px; margin: 0 0 25px;">Balanço Patrimonial</h2>
+            <div class="balance-grid">
+                <div class="balance-col">
+                    <div class="balance-header" style="color: var(--green);"><i class="bi bi-graph-up"></i> ATIVO</div>
+                    <div class="balance-item"><span>Caixa e Bancos</span><strong>R$ 45.000</strong></div>
+                    <div class="balance-item"><span>Contas a Receber</span><strong>R$ 82.500</strong></div>
+                    <div class="balance-item"><span>Estoque</span><strong>R$ 135.200</strong></div>
+                    <div class="balance-item"><span>Imobilizado</span><strong>R$ 95.000</strong></div>
+                    <div class="balance-footer"><span>Total do Ativo</span><span style="color: var(--green);">R$
+                            357.700</span></div>
+                </div>
+                <div class="balance-col">
+                    <div class="balance-header" style="color: var(--red);"><i class="bi bi-graph-down"></i> PASSIVO
+                    </div>
+                    <div class="balance-item"><span>Fornecedores</span><strong>R$ 38.500</strong></div>
+                    <div class="balance-item"><span>Empréstimos</span><strong>R$ 55.000</strong></div>
+                    <div class="balance-item"><span>Impostos a Pagar</span><strong>R$ 18.200</strong></div>
+                    <div class="balance-item"><span>Patrimônio Líquido</span><strong>R$ 246.000</strong></div>
+                    <div class="balance-footer"><span>Total do Passivo</span><span style="color: var(--red);">R$
+                            357.700</span></div>
+                </div>
+            </div>
+        </div>
+    </main>
 
-    const lucroCtx = document.getElementById('lucroChart').getContext('2d');
-    new Chart(lucroCtx, {
-        type: 'line',
-        data: {
-            labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
-            datasets: [{ label: 'Lucro Líquido', data: [32, 38, 35, 48, 42, 52], borderColor: '#2563eb', tension: 0.4, fill: false, pointBackgroundColor: '#fff', pointBorderWidth: 2 }]
-        },
-        options: { plugins: { legend: { display: false } }, scales: { y: { display: false }, x: { grid: { display: false } } } }
-    });
-</script>
+    <script>
+        // Configurações idênticas aos gráficos do ERP
+        const dreCtx = document.getElementById('dreChart').getContext('2d');
+        new Chart(dreCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+                datasets: [
+                    { label: 'Despesas', data: [55, 58, 60, 52, 55, 61], backgroundColor: '#ef4444' },
+                    { label: 'Lucro', data: [35, 38, 30, 48, 42, 51], backgroundColor: '#2563eb' },
+                    { label: 'Receita', data: [90, 96, 90, 100, 97, 112], backgroundColor: '#10b981' }
+                ]
+            },
+            options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } } }, scales: { y: { display: false }, x: { grid: { display: false } } } }
+        });
+
+        const lucroCtx = document.getElementById('lucroChart').getContext('2d');
+        new Chart(lucroCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+                datasets: [{ label: 'Lucro Líquido', data: [32, 38, 35, 48, 42, 52], borderColor: '#2563eb', tension: 0.4, fill: false, pointBackgroundColor: '#fff', pointBorderWidth: 2 }]
+            },
+            options: { plugins: { legend: { display: false } }, scales: { y: { display: false }, x: { grid: { display: false } } } }
+        });
+    </script>
 
 </body>
+
 </html>

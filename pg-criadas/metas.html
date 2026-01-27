@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <title>ER Fashion - Metas e KPIs</title>
@@ -17,181 +18,603 @@
             --orange: #f59e0b;
         }
 
-        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-main); margin: 0; padding: 30px; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 30px;
+        }
 
         /* HEADER */
-        .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; }
-        .page-header h1 { font-size: 20px; font-weight: 700; margin: 0; }
-        .page-header p { color: var(--text-sub); margin: 5px 0 0; font-size: 13px; }
-        .btn-black { background: #000; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .page-header p {
+            color: var(--text-sub);
+            margin: 5px 0 0;
+            font-size: 13px;
+        }
+
+        .btn-black {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
         /* STATS CARDS */
-        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
-        .stat-card { background: #fff; padding: 20px; border-radius: 16px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-        .stat-label { font-size: 11px; color: var(--text-sub); font-weight: 600; text-transform: uppercase; }
-        .stat-value { font-size: 22px; font-weight: 800; display: block; margin-top: 5px; }
-        .icon-box { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-sub);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 800;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
 
         /* LAYOUT COLUNAS */
-        .content-grid { display: grid; grid-template-columns: 1.8fr 1fr; gap: 25px; }
-        .section-title { font-size: 14px; font-weight: 700; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 1fr;
+            gap: 25px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
         /* METAS ATIVAS */
-        .goal-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 15px; }
-        .goal-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-        .goal-icon { width: 32px; height: 32px; border-radius: 8px; background: #ecfdf5; color: var(--green); display: flex; align-items: center; justify-content: center; }
-        .goal-title { font-size: 13px; font-weight: 700; }
-        .goal-meta { font-size: 10px; background: #f1f5f9; padding: 2px 8px; border-radius: 4px; color: var(--text-sub); margin-left: 10px; }
-        
-        .progress-container { margin-bottom: 15px; position: relative; }
-        .progress-bar-bg { height: 12px; background: #f1f5f9; border-radius: 10px; overflow: hidden; }
-        .progress-bar-fill { height: 100%; border-radius: 10px; }
-        .progress-perc { position: absolute; right: 0; top: -20px; font-size: 11px; font-weight: 800; }
+        .goal-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
 
-        .goal-footer { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-sub); border-top: 1px solid #f1f5f9; pt: 12px; margin-top: 15px; padding-top: 12px; }
-        .goal-footer strong { color: var(--text-main); }
+        .goal-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .goal-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #ecfdf5;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .goal-title {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .goal-meta {
+            font-size: 10px;
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--text-sub);
+            margin-left: 10px;
+        }
+
+        .progress-container {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .progress-bar-bg {
+            height: 12px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        .progress-perc {
+            position: absolute;
+            right: 0;
+            top: -20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .goal-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-sub);
+            border-top: 1px solid #f1f5f9;
+            pt: 12px;
+            margin-top: 15px;
+            padding-top: 12px;
+        }
+
+        .goal-footer strong {
+            color: var(--text-main);
+        }
 
         /* RANKING */
-        .ranking-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-        .rank-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f8fafc; }
-        .rank-user { display: flex; align-items: center; gap: 12px; }
-        .rank-pos { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; background: #eff6ff; color: var(--blue); }
-        .rank-name { font-size: 12px; font-weight: 700; }
-        .rank-stats { text-align: right; font-size: 11px; font-weight: 700; }
+        .ranking-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .rank-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f8fafc;
+        }
+
+        .rank-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rank-pos {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 800;
+            background: #eff6ff;
+            color: var(--blue);
+        }
+
+        .rank-name {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .rank-stats {
+            text-align: right;
+            font-size: 11px;
+            font-weight: 700;
+        }
 
         /* PREMIO DO MES */
-        .prize-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 20px; margin-top: 25px; text-align: center; }
-        .prize-badge { background: #fff; border: 1px solid #fde68a; padding: 15px; border-radius: 10px; margin-top: 15px; }
-        .prize-value { font-size: 18px; font-weight: 800; color: #92400e; display: block; }
+        .prize-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .prize-badge {
+            background: #fff;
+            border: 1px solid #fde68a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .prize-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: #92400e;
+            display: block;
+        }
+
+
+       :root {
+            --sidebar-bg: #ffffff;
+            --sidebar-text: #64748b;
+            --sidebar-active-bg: #eff6ff;
+            --sidebar-active-text: #2563eb;
+            --sidebar-hover: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-main: #1e293b;
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            display: flex;
+            margin: 0;
+            font-family: var(--font-family);
+            background-color: #f8fafc;
+        }
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+
+        /* Brand */
+        .brand {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 10;
+        }
+
+        .brand h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0;
+            color: #000;
+        }
+
+        .brand span {
+            font-size: 11px;
+            color: var(--sidebar-text);
+        }
+
+        /* Navegação */
+        .nav-section {
+            padding: 8px 16px;
+        }
+
+        .section-title {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin: 16px 0 8px 12px;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 9px 12px;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            margin-bottom: 2px;
+        }
+
+        .nav-item i {
+            font-size: 17px;
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-item:hover {
+            background: var(--sidebar-hover);
+            color: var(--text-main);
+        }
+
+        .nav-item.active {
+            background: var(--sidebar-active-bg);
+            color: var(--sidebar-active-text);
+            font-weight: 600;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            padding: 40px;
+        }
     </style>
 </head>
+
 <body>
 
-<div class="page-header">
-    <div>
-        <h1>Metas e KPIs</h1>
-        <p>Acompanhe metas e performance da equipe</p>
-    </div>
-    <button class="btn-black"><i class="bi bi-plus-lg"></i> Nova Meta</button>
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>ER Fashion</h2>
+            <span>Sistema de Gestão ERP</span>
+        </div>
+
+        <div class="nav-section">
+            <a href="dashboard.html" class="nav-item"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+            <a href="analytics.html" class="nav-item"><i class="bi bi-bar-chart-line-fill"></i> Analytics</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Controladoria</div>
+            <a href="financeiro.html" class="nav-item"><i class="bi bi-wallet2"></i> Resumo Financeiro</a>
+            <a href="fiscal-contabil.html" class="nav-item"><i class="bi bi-journal-text"></i> Fiscal & Contábil</a>
+            <a href="fluxo-caixa.html" class="nav-item"><i class="bi bi-graph-up-arrow"></i></i>Fluxo de Caixa</a>
+            <a href="relatorio-financeiro.html" class="nav-item">
+    <i class="bi bi-file-earmark-bar-graph"></i> Relatório Financeiro
+</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Vendas & Canais</div>
+            <a href="pdv.html" class="nav-item"><i class="bi bi-cpu"></i> Frente de Caixa (PDV)</a>
+            <a href="marketplace.html" class="nav-item"><i class="bi bi-shop"></i> Marketplaces</a>
+            <a href="pedidos.html" class="nav-item"><i class="bi bi-cart3"></i> Pedidos</a>
+            <a href="clientes.html" class="nav-item"><i class="bi bi-people"></i> CRM Clientes</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Operacional</div>
+            <a href="lista-produtos.html" class="nav-item"><i class="bi bi-box-seam"></i> Catálogo de Produtos</a>
+            <a href="nota-fiscal.html" class="nav-item">
+    <i class="bi bi-receipt-cutoff"></i> Notas Fiscais
+</a>
+
+            
+            <!--<a href="auditoria-estoque.html" class="nav-item"><i class="bi bi-clipboard-check"></i> Auditoria de Estoque</a>-->
+            <a href="movimentacao-estoque.html" class="nav-item"><i class="bi bi-arrow-left-right"></i> Movimentação</a>
+            <a href="fornecedores.html" class="nav-item"><i class="bi bi-truck"></i> Fornecedores</a>
+            <a href="registrar-compra.html" class="nav-item">
+    <i class="bi bi-bag-plus-fill"></i> Registrar Nova Compra
+</a>
+            
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Logística</div>
+            <a href="envios.html" class="nav-item"><i class="bi bi-truck-flatbed"></i> Gestão de Envios</a>
+            <a href="logistica-reversa.html" class="nav-item"><i class="bi bi-arrow-counterclockwise"></i> Logística
+                Reversa</a>
+        </div>
+
+        <div class="nav-section">
+    <div class="section-title">Mídias Sociais</div>
+    <a href="marketing.html" class="nav-item">
+        <i class="bi bi-megaphone"></i> Planejamento Social
+    </a>
+    <a href="analytics-social.html" class="nav-item">
+        <i class="bi bi-graph-up"></i> Performance Social
+    </a>
 </div>
 
-<div class="stats-grid">
-    <div class="stat-card">
-        <div><span class="stat-label">Total de Metas</span><strong class="stat-value">5</strong></div>
-        <div class="icon-box" style="background: #eff6ff; color: var(--blue);"><i class="bi bi-target"></i></div>
-    </div>
-    <div class="stat-card">
-        <div><span class="stat-label">Metas Atingidas</span><strong class="stat-value" style="color: var(--green);">1</strong></div>
-        <div class="icon-box" style="background: #ecfdf5; color: var(--green);"><i class="bi bi-award"></i></div>
-    </div>
-    <div class="stat-card">
-        <div><span class="stat-label">Performance Média</span><strong class="stat-value" style="color: var(--purple);">87.3%</strong></div>
-        <div class="icon-box" style="background: #f5f3ff; color: var(--purple);"><i class="bi bi-graph-up"></i></div>
-    </div>
-    <div class="stat-card">
-        <div><span class="stat-label">Dias Restantes</span><strong class="stat-value" style="color: var(--orange);">4</strong></div>
-        <div class="icon-box" style="background: #fff7ed; color: var(--orange);"><i class="bi bi-calendar-event"></i></div>
-    </div>
+<div class="nav-section">
+    <div class="section-title">Promoções & Ofertas</div>
+    <a href="promocoes.html" class="nav-item">
+        <i class="bi bi-percent"></i> Campanhas Ativas
+    </a>
+    <a href="cupom.html" class="nav-item">
+        <i class="bi bi-ticket-perforated"></i> Cupons de Desconto
+    </a>
+    <a href="combos.html" class="nav-item">
+        <i class="bi bi-tags-fill"></i> Gestão de Combos
+    </a>
+    <a href="presentes.html" class="nav-item">
+        <i class="bi bi-gift"></i> Gestão de Presentes
+    </a>
 </div>
 
-<div class="content-grid">
-    <div>
-        <div class="section-title">Metas Ativas</div>
-        
-        <div class="goal-card">
-            <div class="goal-header">
-                <div class="goal-icon"><i class="bi bi-currency-dollar"></i></div>
-                <span class="goal-title">Meta de Receita Janeiro</span>
-                <span class="goal-meta">Mensal • Equipe de Vendas</span>
+        <div class="nav-section">
+            <div class="section-title">Equipe & Suporte</div>
+            <a href="funcionarios.html" class="nav-item"><i class="bi bi-person-badge"></i> Funcionários</a>
+            <a href="metas.html" class="nav-item"><i class="bi bi-trophy"></i> Metas & KPIs</a>
+            <a href="atendimento.html" class="nav-item"><i class="bi bi-headset"></i> SAC / Atendimento</a>
+        </div>
+
+        <div class="nav-section"
+            style="margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 10px; margin-bottom: 10px;">
+            <a href="config.html" class="nav-item"><i class="bi bi-gear"></i> Configurações</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Metas e KPIs</h1>
+                <p>Acompanhe metas e performance da equipe</p>
             </div>
-            <div class="progress-container">
-                <span class="progress-perc" style="color: var(--orange);">68.5%</span>
-                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 68.5%; background: var(--orange);"></div></div>
+            <button class="btn-black"><i class="bi bi-plus-lg"></i> Nova Meta</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div><span class="stat-label">Total de Metas</span><strong class="stat-value">5</strong></div>
+                <div class="icon-box" style="background: #eff6ff; color: var(--blue);"><i class="bi bi-target"></i>
+                </div>
             </div>
-            <div class="goal-footer">
-                <span>Realizado: <strong>R$ 68.500</strong></span>
-                <span>Meta: <strong>R$ 100.000</strong></span>
+            <div class="stat-card">
+                <div><span class="stat-label">Metas Atingidas</span><strong class="stat-value"
+                        style="color: var(--green);">1</strong></div>
+                <div class="icon-box" style="background: #ecfdf5; color: var(--green);"><i class="bi bi-award"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div><span class="stat-label">Performance Média</span><strong class="stat-value"
+                        style="color: var(--purple);">87.3%</strong></div>
+                <div class="icon-box" style="background: #f5f3ff; color: var(--purple);"><i class="bi bi-graph-up"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div><span class="stat-label">Dias Restantes</span><strong class="stat-value"
+                        style="color: var(--orange);">4</strong></div>
+                <div class="icon-box" style="background: #fff7ed; color: var(--orange);"><i
+                        class="bi bi-calendar-event"></i></div>
             </div>
         </div>
 
-        <div class="goal-card">
-            <div class="goal-header">
-                <div class="goal-icon" style="background: #eff6ff; color: var(--blue);"><i class="bi bi-cart"></i></div>
-                <span class="goal-title">Vendas do Trimestre</span>
-                <span class="goal-meta">Trimestral • Todos</span>
-            </div>
-            <div class="progress-container">
-                <span class="progress-perc" style="color: var(--orange);">71.2%</span>
-                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 71.2%; background: var(--orange);"></div></div>
-            </div>
-            <div class="goal-footer">
-                <span>Realizado: <strong>356</strong></span>
-                <span>Meta: <strong>500</strong></span>
-            </div>
-        </div>
+        <div class="content-grid">
+            <div>
+                <div class="section-title">Metas Ativas</div>
 
-        <div class="goal-card">
-            <div class="goal-header">
-                <div class="goal-icon" style="background: #f5f3ff; color: var(--purple);"><i class="bi bi-person-plus"></i></div>
-                <span class="goal-title">Novos Clientes Janeiro</span>
-                <span class="goal-meta">Mensal • Marketing</span>
-            </div>
-            <div class="progress-container">
-                <span class="progress-perc" style="color: var(--orange);">76.0%</span>
-                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 76%; background: var(--orange);"></div></div>
-            </div>
-            <div class="goal-footer">
-                <span>Realizado: <strong>38</strong></span>
-                <span>Meta: <strong>50</strong></span>
-            </div>
-        </div>
-    </div>
+                <div class="goal-card">
+                    <div class="goal-header">
+                        <div class="goal-icon"><i class="bi bi-currency-dollar"></i></div>
+                        <span class="goal-title">Meta de Receita Janeiro</span>
+                        <span class="goal-meta">Mensal • Equipe de Vendas</span>
+                    </div>
+                    <div class="progress-container">
+                        <span class="progress-perc" style="color: var(--orange);">68.5%</span>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 68.5%; background: var(--orange);"></div>
+                        </div>
+                    </div>
+                    <div class="goal-footer">
+                        <span>Realizado: <strong>R$ 68.500</strong></span>
+                        <span>Meta: <strong>R$ 100.000</strong></span>
+                    </div>
+                </div>
 
-    <div>
-        <div class="section-title">Ranking de Vendedores</div>
-        <div class="ranking-card">
-            <div class="rank-item">
-                <div class="rank-user">
-                    <div class="rank-pos" style="background: #fef3c7; color: #d97706;"><i class="bi bi-trophy-fill"></i></div>
-                    <span class="rank-name">Carlos Santos</span>
+                <div class="goal-card">
+                    <div class="goal-header">
+                        <div class="goal-icon" style="background: #eff6ff; color: var(--blue);"><i
+                                class="bi bi-cart"></i></div>
+                        <span class="goal-title">Vendas do Trimestre</span>
+                        <span class="goal-meta">Trimestral • Todos</span>
+                    </div>
+                    <div class="progress-container">
+                        <span class="progress-perc" style="color: var(--orange);">71.2%</span>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 71.2%; background: var(--orange);"></div>
+                        </div>
+                    </div>
+                    <div class="goal-footer">
+                        <span>Realizado: <strong>356</strong></span>
+                        <span>Meta: <strong>500</strong></span>
+                    </div>
                 </div>
-                <div class="rank-stats">
-                    <span style="color: var(--green);"><i class="bi bi-graph-up"></i> 129.7%</span>
-                    <div style="font-size: 9px; color: var(--text-sub)">76 vendas • R$ 38.900</div>
-                </div>
-            </div>
-            <div class="rank-item">
-                <div class="rank-user">
-                    <div class="rank-pos">2</div>
-                    <span class="rank-name">Ana Silva</span>
-                </div>
-                <div class="rank-stats">
-                    <span style="color: var(--blue);"><i class="bi bi-graph-up"></i> 91.2%</span>
-                    <div style="font-size: 9px; color: var(--text-sub)">89 vendas • R$ 45.600</div>
-                </div>
-            </div>
-            <div class="rank-item">
-                <div class="rank-user">
-                    <div class="rank-pos">3</div>
-                    <span class="rank-name">Maria Costa</span>
-                </div>
-                <div class="rank-stats">
-                    <span style="color: var(--green);"><i class="bi bi-graph-up"></i> 108.3%</span>
-                    <div style="font-size: 9px; color: var(--text-sub)">65 vendas • R$ 32.500</div>
-                </div>
-            </div>
-        </div>
 
-        <div class="prize-box">
-            <div style="font-size: 13px; font-weight: 700; color: #92400e;"><i class="bi bi-gift" style="margin-right: 8px;"></i> Prêmio do Mês</div>
-            <p style="font-size: 11px; color: #b45309; margin: 5px 0;">Para quem bater 120% da meta</p>
-            <div class="prize-badge">
-                <span class="prize-value">R$ 1.000 em Bônus</span>
-                <span style="font-size: 10px; color: var(--text-sub);">+ Certificado de Destaque</span>
+                <div class="goal-card">
+                    <div class="goal-header">
+                        <div class="goal-icon" style="background: #f5f3ff; color: var(--purple);"><i
+                                class="bi bi-person-plus"></i></div>
+                        <span class="goal-title">Novos Clientes Janeiro</span>
+                        <span class="goal-meta">Mensal • Marketing</span>
+                    </div>
+                    <div class="progress-container">
+                        <span class="progress-perc" style="color: var(--orange);">76.0%</span>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 76%; background: var(--orange);"></div>
+                        </div>
+                    </div>
+                    <div class="goal-footer">
+                        <span>Realizado: <strong>38</strong></span>
+                        <span>Meta: <strong>50</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-title">Ranking de Vendedores</div>
+                <div class="ranking-card">
+                    <div class="rank-item">
+                        <div class="rank-user">
+                            <div class="rank-pos" style="background: #fef3c7; color: #d97706;"><i
+                                    class="bi bi-trophy-fill"></i></div>
+                            <span class="rank-name">Carlos Santos</span>
+                        </div>
+                        <div class="rank-stats">
+                            <span style="color: var(--green);"><i class="bi bi-graph-up"></i> 129.7%</span>
+                            <div style="font-size: 9px; color: var(--text-sub)">76 vendas • R$ 38.900</div>
+                        </div>
+                    </div>
+                    <div class="rank-item">
+                        <div class="rank-user">
+                            <div class="rank-pos">2</div>
+                            <span class="rank-name">Ana Silva</span>
+                        </div>
+                        <div class="rank-stats">
+                            <span style="color: var(--blue);"><i class="bi bi-graph-up"></i> 91.2%</span>
+                            <div style="font-size: 9px; color: var(--text-sub)">89 vendas • R$ 45.600</div>
+                        </div>
+                    </div>
+                    <div class="rank-item">
+                        <div class="rank-user">
+                            <div class="rank-pos">3</div>
+                            <span class="rank-name">Maria Costa</span>
+                        </div>
+                        <div class="rank-stats">
+                            <span style="color: var(--green);"><i class="bi bi-graph-up"></i> 108.3%</span>
+                            <div style="font-size: 9px; color: var(--text-sub)">65 vendas • R$ 32.500</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prize-box">
+                    <div style="font-size: 13px; font-weight: 700; color: #92400e;"><i class="bi bi-gift"
+                            style="margin-right: 8px;"></i> Prêmio do Mês</div>
+                    <p style="font-size: 11px; color: #b45309; margin: 5px 0;">Para quem bater 120% da meta</p>
+                    <div class="prize-badge">
+                        <span class="prize-value">R$ 1.000 em Bônus</span>
+                        <span style="font-size: 10px; color: var(--text-sub);">+ Certificado de Destaque</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-</div>
+    </main>
 
 </body>
+
 </html>

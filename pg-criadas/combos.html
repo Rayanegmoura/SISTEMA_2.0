@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,8 +34,17 @@
             margin-bottom: 24px;
         }
 
-        .header h1 { font-size: 24px; margin: 0; color: var(--primary); }
-        .header p { margin: 4px 0 0; color: var(--text-muted); font-size: 14px; }
+        .header h1 {
+            font-size: 24px;
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .header p {
+            margin: 4px 0 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
 
         .btn-primary {
             background: var(--primary);
@@ -64,10 +74,26 @@
             border: 1px solid var(--border);
         }
 
-        .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
-        .stat-value { font-size: 24px; font-weight: 700; margin-top: 12px; display: block; }
-        .text-green { color: var(--success); }
-        .text-blue { color: var(--info); }
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 12px;
+            display: block;
+        }
+
+        .text-green {
+            color: var(--success);
+        }
+
+        .text-blue {
+            color: var(--info);
+        }
 
         /* Lista de Combos */
         .main-container {
@@ -94,7 +120,8 @@
 
         .search-container i {
             position: absolute;
-            right: 280px; /* Ajustado para o input à direita */
+            right: 280px;
+            /* Ajustado para o input à direita */
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-muted);
@@ -111,144 +138,410 @@
             align-items: center;
         }
 
-        .combo-info-left { display: flex; flex-direction: column; gap: 8px; }
-        
-        .combo-title { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
-        .status-badge { background: #000; color: #fff; font-size: 10px; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
-
-        .combo-items-list { display: flex; gap: 8px; margin-top: 8px; }
-        .item-tag { 
-            background: #f8fafc; 
-            border: 1px solid var(--border); 
-            padding: 4px 8px; 
-            border-radius: 6px; 
-            font-size: 12px; 
-            color: var(--text-muted); 
+        .combo-info-left {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        .validity { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+        .combo-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .status-badge {
+            background: #000;
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .combo-items-list {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .item-tag {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .validity {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
 
         /* Pricing Area */
-        .pricing-grid { display: flex; gap: 40px; text-align: right; align-items: center; }
-        .price-label { font-size: 12px; color: var(--text-muted); display: block; }
-        .original-price { color: var(--text-muted); text-decoration: line-through; font-weight: 500; }
-        .combo-price { color: var(--success); font-weight: 700; font-size: 18px; }
-        .economy { color: var(--info); font-weight: 600; font-size: 16px; }
+        .pricing-grid {
+            display: flex;
+            gap: 40px;
+            text-align: right;
+            align-items: center;
+        }
 
-        .actions { display: flex; gap: 12px; margin-left: 20px; }
-        .btn-icon { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; }
-        .btn-icon:hover { color: var(--primary); }
+        .price-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .original-price {
+            color: var(--text-muted);
+            text-decoration: line-through;
+            font-weight: 500;
+        }
+
+        .combo-price {
+            color: var(--success);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .economy {
+            color: var(--info);
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-left: 20px;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-icon:hover {
+            color: var(--primary);
+        }
+
+       :root {
+            --sidebar-bg: #ffffff;
+            --sidebar-text: #64748b;
+            --sidebar-active-bg: #eff6ff;
+            --sidebar-active-text: #2563eb;
+            --sidebar-hover: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-main: #1e293b;
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            display: flex;
+            margin: 0;
+            font-family: var(--font-family);
+            background-color: #f8fafc;
+        }
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+
+        /* Brand */
+        .brand {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 10;
+        }
+
+        .brand h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0;
+            color: #000;
+        }
+
+        .brand span {
+            font-size: 11px;
+            color: var(--sidebar-text);
+        }
+
+        /* Navegação */
+        .nav-section {
+            padding: 8px 16px;
+        }
+
+        .section-title {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin: 16px 0 8px 12px;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 9px 12px;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            margin-bottom: 2px;
+        }
+
+        .nav-item i {
+            font-size: 17px;
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-item:hover {
+            background: var(--sidebar-hover);
+            color: var(--text-main);
+        }
+
+        .nav-item.active {
+            background: var(--sidebar-active-bg);
+            color: var(--sidebar-active-text);
+            font-weight: 600;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            padding: 40px;
+        }
     </style>
 </head>
+
 <body>
 
-    <header class="header">
-        <div>
-            <h1>Combos de Produtos</h1>
-            <p>Crie combos promocionais</p>
-        </div>
-        <button class="btn-primary"><i class="fas fa-plus"></i> Novo Combo</button>
-    </header>
-
-    <section class="stats-grid">
-        <div class="stat-card">
-            <span class="stat-label">Total de Combos</span>
-            <span class="stat-value">2</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-label">Combos Ativos</span>
-            <span class="stat-value text-green">2</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-label">Desconto Médio</span>
-            <span class="stat-value text-blue">13.2%</span>
-        </div>
-    </section>
-
-    <main class="main-container">
-        <div class="search-container">
-            <i class="fas fa-search"></i>
-            <input type="text" id="searchInput" placeholder="Buscar combos...">
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>ER Fashion</h2>
+            <span>Sistema de Gestão ERP</span>
         </div>
 
-        <div id="combosList">
-            <div class="combo-card">
-                <div class="combo-info-left">
-                    <div class="combo-title">
-                        <i class="fas fa-box text-blue"></i> Combo Home Office <span class="status-badge">Ativo</span>
+        <div class="nav-section">
+            <a href="dashboard.html" class="nav-item"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+            <a href="analytics.html" class="nav-item"><i class="bi bi-bar-chart-line-fill"></i> Analytics</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Controladoria</div>
+            <a href="financeiro.html" class="nav-item"><i class="bi bi-wallet2"></i> Resumo Financeiro</a>
+            <a href="fiscal-contabil.html" class="nav-item"><i class="bi bi-journal-text"></i> Fiscal & Contábil</a>
+            <a href="fluxo-caixa.html" class="nav-item"><i class="bi bi-graph-up-arrow"></i></i>Fluxo de Caixa</a>
+            <a href="relatorio-financeiro.html" class="nav-item">
+    <i class="bi bi-file-earmark-bar-graph"></i> Relatório Financeiro
+</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Vendas & Canais</div>
+            <a href="pdv.html" class="nav-item"><i class="bi bi-cpu"></i> Frente de Caixa (PDV)</a>
+            <a href="marketplace.html" class="nav-item"><i class="bi bi-shop"></i> Marketplaces</a>
+            <a href="pedidos.html" class="nav-item"><i class="bi bi-cart3"></i> Pedidos</a>
+            <a href="clientes.html" class="nav-item"><i class="bi bi-people"></i> CRM Clientes</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Operacional</div>
+            <a href="lista-produtos.html" class="nav-item"><i class="bi bi-box-seam"></i> Catálogo de Produtos</a>
+            <a href="nota-fiscal.html" class="nav-item">
+    <i class="bi bi-receipt-cutoff"></i> Notas Fiscais
+</a>
+
+            
+            <!--<a href="auditoria-estoque.html" class="nav-item"><i class="bi bi-clipboard-check"></i> Auditoria de Estoque</a>-->
+            <a href="movimentacao-estoque.html" class="nav-item"><i class="bi bi-arrow-left-right"></i> Movimentação</a>
+            <a href="fornecedores.html" class="nav-item"><i class="bi bi-truck"></i> Fornecedores</a>
+            <a href="registrar-compra.html" class="nav-item">
+    <i class="bi bi-bag-plus-fill"></i> Registrar Nova Compra
+</a>
+            
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Logística</div>
+            <a href="envios.html" class="nav-item"><i class="bi bi-truck-flatbed"></i> Gestão de Envios</a>
+            <a href="logistica-reversa.html" class="nav-item"><i class="bi bi-arrow-counterclockwise"></i> Logística
+                Reversa</a>
+        </div>
+
+        <div class="nav-section">
+    <div class="section-title">Mídias Sociais</div>
+    <a href="marketing.html" class="nav-item">
+        <i class="bi bi-megaphone"></i> Planejamento Social
+    </a>
+    <a href="analytics-social.html" class="nav-item">
+        <i class="bi bi-graph-up"></i> Performance Social
+    </a>
+</div>
+
+<div class="nav-section">
+    <div class="section-title">Promoções & Ofertas</div>
+    <a href="promocoes.html" class="nav-item">
+        <i class="bi bi-percent"></i> Campanhas Ativas
+    </a>
+    <a href="cupom.html" class="nav-item">
+        <i class="bi bi-ticket-perforated"></i> Cupons de Desconto
+    </a>
+    <a href="combos.html" class="nav-item">
+        <i class="bi bi-tags-fill"></i> Gestão de Combos
+    </a>
+    <a href="presentes.html" class="nav-item">
+        <i class="bi bi-gift"></i> Gestão de Presentes
+    </a>
+</div>
+
+        <div class="nav-section">
+            <div class="section-title">Equipe & Suporte</div>
+            <a href="funcionarios.html" class="nav-item"><i class="bi bi-person-badge"></i> Funcionários</a>
+            <a href="metas.html" class="nav-item"><i class="bi bi-trophy"></i> Metas & KPIs</a>
+            <a href="atendimento.html" class="nav-item"><i class="bi bi-headset"></i> SAC / Atendimento</a>
+        </div>
+
+        <div class="nav-section"
+            style="margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 10px; margin-bottom: 10px;">
+            <a href="config.html" class="nav-item"><i class="bi bi-gear"></i> Configurações</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div>
+                <h1>Combos de Produtos</h1>
+                <p>Crie combos promocionais</p>
+            </div>
+            <button class="btn-primary"><i class="fas fa-plus"></i> Novo Combo</button>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">Total de Combos</span>
+                <span class="stat-value">2</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Combos Ativos</span>
+                <span class="stat-value text-green">2</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Desconto Médio</span>
+                <span class="stat-value text-blue">13.2%</span>
+            </div>
+        </section>
+
+        <main class="main-container">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Buscar combos...">
+            </div>
+
+            <div id="combosList">
+                <div class="combo-card">
+                    <div class="combo-info-left">
+                        <div class="combo-title">
+                            <i class="fas fa-box text-blue"></i> Combo Home Office <span
+                                class="status-badge">Ativo</span>
+                        </div>
+                        <div class="combo-items-list">
+                            <span class="item-tag">Notebook Dell Inspiron x1</span>
+                            <span class="item-tag">Mouse Logitech MX Master x1</span>
+                            <span class="item-tag">Teclado Mecânico RGB x1</span>
+                        </div>
+                        <div class="validity">Válido de 31/12/2024 até 30/03/2025</div>
                     </div>
-                    <div class="combo-items-list">
-                        <span class="item-tag">Notebook Dell Inspiron x1</span>
-                        <span class="item-tag">Mouse Logitech MX Master x1</span>
-                        <span class="item-tag">Teclado Mecânico RGB x1</span>
+
+                    <div class="pricing-grid">
+                        <div>
+                            <span class="price-label">Preço Original</span>
+                            <span class="original-price">R$ 5.500</span>
+                        </div>
+                        <div>
+                            <span class="price-label">Preço Combo</span>
+                            <span class="combo-price">R$ 4.800</span>
+                        </div>
+                        <div>
+                            <span class="price-label">Economia</span>
+                            <span class="economy">12.7%</span>
+                        </div>
+                        <div class="actions">
+                            <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                            <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                        </div>
                     </div>
-                    <div class="validity">Válido de 31/12/2024 até 30/03/2025</div>
                 </div>
 
-                <div class="pricing-grid">
-                    <div>
-                        <span class="price-label">Preço Original</span>
-                        <span class="original-price">R$ 5.500</span>
+                <div class="combo-card">
+                    <div class="combo-info-left">
+                        <div class="combo-title">
+                            <i class="fas fa-box text-blue"></i> Combo Gamer <span class="status-badge">Ativo</span>
+                        </div>
+                        <div class="combo-items-list">
+                            <span class="item-tag">Monitor LG 27" 4K x1</span>
+                            <span class="item-tag">Teclado Mecânico RGB x1</span>
+                            <span class="item-tag">Headset Gamer HyperX x1</span>
+                        </div>
+                        <div class="validity">Válido de 14/01/2025 até 27/02/2025</div>
                     </div>
-                    <div>
-                        <span class="price-label">Preço Combo</span>
-                        <span class="combo-price">R$ 4.800</span>
-                    </div>
-                    <div>
-                        <span class="price-label">Economia</span>
-                        <span class="economy">12.7%</span>
-                    </div>
-                    <div class="actions">
-                        <button class="btn-icon"><i class="fas fa-eye"></i></button>
-                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+
+                    <div class="pricing-grid">
+                        <div>
+                            <span class="price-label">Preço Original</span>
+                            <span class="original-price">R$ 3.130</span>
+                        </div>
+                        <div>
+                            <span class="price-label">Preço Combo</span>
+                            <span class="combo-price">R$ 2.700</span>
+                        </div>
+                        <div>
+                            <span class="price-label">Economia</span>
+                            <span class="economy">13.7%</span>
+                        </div>
+                        <div class="actions">
+                            <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                            <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                        </div>
                     </div>
                 </div>
             </div>
+        </main>
 
-            <div class="combo-card">
-                <div class="combo-info-left">
-                    <div class="combo-title">
-                        <i class="fas fa-box text-blue"></i> Combo Gamer <span class="status-badge">Ativo</span>
-                    </div>
-                    <div class="combo-items-list">
-                        <span class="item-tag">Monitor LG 27" 4K x1</span>
-                        <span class="item-tag">Teclado Mecânico RGB x1</span>
-                        <span class="item-tag">Headset Gamer HyperX x1</span>
-                    </div>
-                    <div class="validity">Válido de 14/01/2025 até 27/02/2025</div>
-                </div>
-
-                <div class="pricing-grid">
-                    <div>
-                        <span class="price-label">Preço Original</span>
-                        <span class="original-price">R$ 3.130</span>
-                    </div>
-                    <div>
-                        <span class="price-label">Preço Combo</span>
-                        <span class="combo-price">R$ 2.700</span>
-                    </div>
-                    <div>
-                        <span class="price-label">Economia</span>
-                        <span class="economy">13.7%</span>
-                    </div>
-                    <div class="actions">
-                        <button class="btn-icon"><i class="fas fa-eye"></i></button>
-                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
-                    </div>
-                </div>
-            </div>
-        </div>
     </main>
 
     <script>
         // Lógica de busca simples
-        document.getElementById('searchInput').addEventListener('keyup', function() {
+        document.getElementById('searchInput').addEventListener('keyup', function () {
             const searchTerm = this.value.toLowerCase();
             const cards = document.querySelectorAll('.combo-card');
 
             cards.forEach(card => {
                 const title = card.querySelector('.combo-title').innerText.toLowerCase();
-                if(title.includes(searchTerm)) {
+                if (title.includes(searchTerm)) {
                     card.style.display = 'flex';
                 } else {
                     card.style.display = 'none';
@@ -257,4 +550,5 @@
         });
     </script>
 </body>
+
 </html>

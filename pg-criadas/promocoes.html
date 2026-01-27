@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <title>ER Fashion - Promoções e Cupons</title>
@@ -16,202 +17,630 @@
             --blue: #2563eb;
         }
 
-        body { font-family: 'Inter', sans-serif; background: var(--bg-gray); color: var(--text-main); margin: 0; padding: 30px; }
-        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gray);
+            color: var(--text-main);
+            margin: 0;
+            padding: 30px;
+        }
+
         /* HEADER */
-        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
-        .page-header h1 { font-size: 24px; font-weight: 700; margin: 0; }
-        .btn-black { background: #000; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .btn-black {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
         /* DASHBOARD CARDS */
-        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
-        .stat-card { background: #fff; padding: 24px; border-radius: 16px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-        .stat-card span { color: var(--text-sub); font-size: 13px; font-weight: 500; }
-        .stat-card strong { font-size: 24px; font-weight: 800; display: block; margin-top: 8px; }
-        .icon-circle { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-card span {
+            color: var(--text-sub);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .stat-card strong {
+            font-size: 24px;
+            font-weight: 800;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
 
         /* TABS ESTILO ERP */
-        .tabs-nav { display: flex; gap: 5px; background: #f1f5f9; padding: 5px; border-radius: 12px; width: fit-content; margin-bottom: 25px; }
-        .tab-btn { padding: 8px 35px; border: none; background: transparent; border-radius: 10px; cursor: pointer; font-weight: 600; color: var(--text-sub); font-size: 14px; transition: 0.2s; }
-        .tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .tabs-nav {
+            display: flex;
+            gap: 5px;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 12px;
+            width: fit-content;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            padding: 8px 35px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-sub);
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: #fff;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
 
         /* CONTAINER BRANCO PRINCIPAL */
-        .main-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 25px; }
+        .main-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+        }
 
         /* BUSCA E FILTRO */
-        .search-bar { display: flex; gap: 15px; margin-bottom: 25px; }
-        .input-search { flex: 1; padding: 12px 15px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; font-size: 14px; }
+        .search-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .input-search {
+            flex: 1;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            font-size: 14px;
+        }
 
         /* TABELA DE PROMOÇÕES */
-        .promo-table { width: 100%; border-collapse: collapse; }
-        .promo-table th { text-align: left; padding: 15px; border-bottom: 1px solid var(--border); color: var(--text-sub); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .promo-table td { padding: 18px 15px; border-bottom: 1px solid var(--border); font-size: 14px; }
-        .status-pill { padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
-        .active-pill { background: #ecfdf5; color: #10b981; }
-        .scheduled-pill { background: #eff6ff; color: #2563eb; }
+        .promo-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .promo-table th {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-sub);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .promo-table td {
+            padding: 18px 15px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .status-pill {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .active-pill {
+            background: #ecfdf5;
+            color: #10b981;
+        }
+
+        .scheduled-pill {
+            background: #eff6ff;
+            color: #2563eb;
+        }
 
         /* GRID DE CUPONS */
-        .cupons-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
-        .cupom-card { border: 1px solid var(--border); border-radius: 20px; padding: 25px; background: #fff; position: relative; transition: 0.3s; }
-        .cupom-card:hover { border-color: var(--purple); box-shadow: 0 10px 20px rgba(124, 58, 237, 0.05); }
-        .cupom-tag { background: #7c3aed; color: #fff; padding: 5px 15px; border-radius: 8px; font-weight: 800; font-size: 11px; display: inline-block; margin-bottom: 20px; }
-        .cupom-val { font-size: 24px; font-weight: 800; margin: 10px 0; color: var(--blue); }
-        .progress-container { margin: 20px 0; }
-        .progress-bar-bg { height: 8px; background: #f1f5f9; border-radius: 10px; overflow: hidden; }
-        .progress-fill { height: 100%; background: #10b981; border-radius: 10px; }
-        .cupom-footer { display: flex; gap: 10px; margin-top: 20px; }
-        .btn-outline { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-weight: 600; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .cupons-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
 
-        .hidden { display: none; }
+        .cupom-card {
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+            background: #fff;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .cupom-card:hover {
+            border-color: var(--purple);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.05);
+        }
+
+        .cupom-tag {
+            background: #7c3aed;
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 11px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .cupom-val {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 10px 0;
+            color: var(--blue);
+        }
+
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-bar-bg {
+            height: 8px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #10b981;
+            border-radius: 10px;
+        }
+
+        .cupom-footer {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-outline {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+       :root {
+            --sidebar-bg: #ffffff;
+            --sidebar-text: #64748b;
+            --sidebar-active-bg: #eff6ff;
+            --sidebar-active-text: #2563eb;
+            --sidebar-hover: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-main: #1e293b;
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            display: flex;
+            margin: 0;
+            font-family: var(--font-family);
+            background-color: #f8fafc;
+        }
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+
+        /* Brand */
+        .brand {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 10;
+        }
+
+        .brand h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0;
+            color: #000;
+        }
+
+        .brand span {
+            font-size: 11px;
+            color: var(--sidebar-text);
+        }
+
+        /* Navegação */
+        .nav-section {
+            padding: 8px 16px;
+        }
+
+        .section-title {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin: 16px 0 8px 12px;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 9px 12px;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            margin-bottom: 2px;
+        }
+
+        .nav-item i {
+            font-size: 17px;
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-item:hover {
+            background: var(--sidebar-hover);
+            color: var(--text-main);
+        }
+
+        .nav-item.active {
+            background: var(--sidebar-active-bg);
+            color: var(--sidebar-active-text);
+            font-weight: 600;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            padding: 40px;
+        }
     </style>
 </head>
+
 <body>
 
-<div class="page-header">
-    <div>
-        <h1>Promoções e Cupons</h1>
-        <p style="color: var(--text-sub); margin-top: 5px;">Gerencie suas campanhas promocionais e cupons de desconto</p>
-    </div>
-    <button class="btn-black" id="main-btn"><i class="bi bi-plus-lg"></i> Nova Promoção</button>
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>ER Fashion</h2>
+            <span>Sistema de Gestão ERP</span>
+        </div>
+
+        <div class="nav-section">
+            <a href="dashboard.html" class="nav-item"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+            <a href="analytics.html" class="nav-item"><i class="bi bi-bar-chart-line-fill"></i> Analytics</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Controladoria</div>
+            <a href="financeiro.html" class="nav-item"><i class="bi bi-wallet2"></i> Resumo Financeiro</a>
+            <a href="fiscal-contabil.html" class="nav-item"><i class="bi bi-journal-text"></i> Fiscal & Contábil</a>
+            <a href="fluxo-caixa.html" class="nav-item"><i class="bi bi-graph-up-arrow"></i></i>Fluxo de Caixa</a>
+            <a href="relatorio-financeiro.html" class="nav-item">
+    <i class="bi bi-file-earmark-bar-graph"></i> Relatório Financeiro
+</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Vendas & Canais</div>
+            <a href="pdv.html" class="nav-item"><i class="bi bi-cpu"></i> Frente de Caixa (PDV)</a>
+            <a href="marketplace.html" class="nav-item"><i class="bi bi-shop"></i> Marketplaces</a>
+            <a href="pedidos.html" class="nav-item"><i class="bi bi-cart3"></i> Pedidos</a>
+            <a href="clientes.html" class="nav-item"><i class="bi bi-people"></i> CRM Clientes</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Operacional</div>
+            <a href="lista-produtos.html" class="nav-item"><i class="bi bi-box-seam"></i> Catálogo de Produtos</a>
+            <a href="nota-fiscal.html" class="nav-item">
+    <i class="bi bi-receipt-cutoff"></i> Notas Fiscais
+</a>
+
+            
+            <!--<a href="auditoria-estoque.html" class="nav-item"><i class="bi bi-clipboard-check"></i> Auditoria de Estoque</a>-->
+            <a href="movimentacao-estoque.html" class="nav-item"><i class="bi bi-arrow-left-right"></i> Movimentação</a>
+            <a href="fornecedores.html" class="nav-item"><i class="bi bi-truck"></i> Fornecedores</a>
+            <a href="registrar-compra.html" class="nav-item">
+    <i class="bi bi-bag-plus-fill"></i> Registrar Nova Compra
+</a>
+            
+        </div>
+
+        <div class="nav-section">
+            <div class="section-title">Logística</div>
+            <a href="envios.html" class="nav-item"><i class="bi bi-truck-flatbed"></i> Gestão de Envios</a>
+            <a href="logistica-reversa.html" class="nav-item"><i class="bi bi-arrow-counterclockwise"></i> Logística
+                Reversa</a>
+        </div>
+
+        <div class="nav-section">
+    <div class="section-title">Mídias Sociais</div>
+    <a href="marketing.html" class="nav-item">
+        <i class="bi bi-megaphone"></i> Planejamento Social
+    </a>
+    <a href="analytics-social.html" class="nav-item">
+        <i class="bi bi-graph-up"></i> Performance Social
+    </a>
 </div>
 
-<div class="stats-grid">
-    <div class="stat-card">
-        <div><span>Promos Ativas</span><strong>3</strong></div>
-        <div class="icon-circle" style="background: #ecfdf5; color: #10b981;"><i class="bi bi-tag"></i></div>
-    </div>
-    <div class="stat-card">
-        <div><span>Total de Usos</span><strong>932</strong></div>
-        <div class="icon-circle" style="background: #eff6ff; color: #2563eb;"><i class="bi bi-people"></i></div>
-    </div>
-    <div class="stat-card">
-        <div><span>Receita Gerada</span><strong style="color: #7c3aed;">R$ 54.520</strong></div>
-        <div class="icon-circle" style="background: #f5f3ff; color: #7c3aed;"><i class="bi bi-currency-dollar"></i></div>
-    </div>
-    <div class="stat-card">
-        <div><span>Taxa Conversão</span><strong style="color: #f59e0b;">23.5%</strong></div>
-        <div class="icon-circle" style="background: #fffbeb; color: #f59e0b;"><i class="bi bi-graph-up-arrow"></i></div>
-    </div>
+<div class="nav-section">
+    <div class="section-title">Promoções & Ofertas</div>
+    <a href="promocoes.html" class="nav-item">
+        <i class="bi bi-percent"></i> Campanhas Ativas
+    </a>
+    <a href="cupom.html" class="nav-item">
+        <i class="bi bi-ticket-perforated"></i> Cupons de Desconto
+    </a>
+    <a href="combos.html" class="nav-item">
+        <i class="bi bi-tags-fill"></i> Gestão de Combos
+    </a>
+    <a href="presentes.html" class="nav-item">
+        <i class="bi bi-gift"></i> Gestão de Presentes
+    </a>
 </div>
 
-<div class="main-card">
-    <div class="tabs-nav">
-        <button class="tab-btn active" onclick="toggleTab('promos', this)">Promoções</button>
-        <button class="tab-btn" onclick="toggleTab('cupons', this)">Cupons</button>
-    </div>
+        <div class="nav-section">
+            <div class="section-title">Equipe & Suporte</div>
+            <a href="funcionarios.html" class="nav-item"><i class="bi bi-person-badge"></i> Funcionários</a>
+            <a href="metas.html" class="nav-item"><i class="bi bi-trophy"></i> Metas & KPIs</a>
+            <a href="atendimento.html" class="nav-item"><i class="bi bi-headset"></i> SAC / Atendimento</a>
+        </div>
 
-    <div class="search-bar">
-        <input type="text" class="input-search" placeholder="Buscar..." id="search-input">
-        <button class="btn-outline" style="flex: 0; padding: 0 20px;"><i class="bi bi-filter"></i> Filtrar</button>
-    </div>
+        <div class="nav-section"
+            style="margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 10px; margin-bottom: 10px;">
+            <a href="config.html" class="nav-item"><i class="bi bi-gear"></i> Configurações</a>
+        </div>
+    </aside>
 
-    <div id="view-promos">
-        <table class="promo-table">
-    <thead>
-        <tr>
-            <th>Nome</th>
-            <th>Código</th>
-            <th>Tipo</th>
-            <th>Desconto</th>
-            <th>Período</th>
-            <th>Uso</th> <th>Status</th>
-            <th>Receita</th>
-            <th style="text-align: right;">Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><strong>Black Friday 2026</strong></td>
-            <td><span style="font-family: monospace; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; font-size: 12px;">BLACKFRIDAY</span></td>
-            <td>% Percentual</td>
-            <td style="color: var(--blue); font-weight: 700;">50%</td>
-            <td style="font-size: 12px; color: var(--text-sub);">26/11/26 - 29/11/26</td>
-            <td>
-                <div style="width: 120px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
-                        <span>Consumido</span>
-                        <strong>0/1000</strong>
-                    </div>
-                    <div style="height: 6px; background: #f1f5f9; border-radius: 10px; overflow: hidden;">
-                        <div style="height: 100%; width: 0%; background: var(--success); border-radius: 10px;"></div>
-                    </div>
-                </div>
-            </td>
-            <td><span class="status-pill scheduled-pill"><i class="bi bi-clock"></i> Agendada</span></td>
-            <td style="font-weight: 600; color: var(--success);">R$ 0</td>
-            <td style="text-align: right;"><i class="bi bi-three-dots-vertical" style="cursor:pointer; color: var(--text-sub);"></i></td>
-        </tr>
-        <tr>
-            <td><strong>Frete Grátis Janeiro</strong></td>
-            <td><span style="font-family: monospace; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; font-size: 12px;">FRETEGRATIS</span></td>
-            <td>🚚 Frete Grátis</td>
-            <td style="color: var(--blue); font-weight: 700;">Grátis</td>
-            <td style="font-size: 12px; color: var(--text-sub);">31/12/25 - 30/01/26</td>
-            <td>
-                <div style="width: 120px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
-                        <span>Consumido</span>
-                        <strong>245/500</strong>
-                    </div>
-                    <div style="height: 6px; background: #f1f5f9; border-radius: 10px; overflow: hidden;">
-                        <div style="height: 100%; width: 49%; background: var(--success); border-radius: 10px;"></div>
-                    </div>
-                </div>
-            </td>
-            <td><span class="status-pill active-pill"><i class="bi bi-check-circle"></i> Ativa</span></td>
-            <td style="font-weight: 600; color: var(--success);">R$ 12.500</td>
-            <td style="text-align: right;"><i class="bi bi-three-dots-vertical" style="cursor:pointer; color: var(--text-sub);"></i></td>
-        </tr>
-    </tbody>
-</table>
-    </div>
+    <main class="main-content">
 
-    <div id="view-cupons" class="hidden">
-        <div class="cupons-grid">
-            <div class="cupom-card">
-                <span class="cupom-tag">CLIENTE10</span>
-                <div class="cupom-val">10% OFF</div>
-                <div class="progress-container">
-                    <div style="display:flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px;">
-                        <span>Utilização</span>
-                        <strong>45/100</strong>
+        <div class="page-header">
+            <div>
+                <h1>Promoções e Cupons</h1>
+                <p style="color: var(--text-sub); margin-top: 5px;">Gerencie suas campanhas promocionais e cupons de
+                    desconto</p>
+            </div>
+            <button class="btn-black" id="main-btn"><i class="bi bi-plus-lg"></i> Nova Promoção</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div><span>Promos Ativas</span><strong>3</strong></div>
+                <div class="icon-circle" style="background: #ecfdf5; color: #10b981;"><i class="bi bi-tag"></i></div>
+            </div>
+            <div class="stat-card">
+                <div><span>Total de Usos</span><strong>932</strong></div>
+                <div class="icon-circle" style="background: #eff6ff; color: #2563eb;"><i class="bi bi-people"></i></div>
+            </div>
+            <div class="stat-card">
+                <div><span>Receita Gerada</span><strong style="color: #7c3aed;">R$ 54.520</strong></div>
+                <div class="icon-circle" style="background: #f5f3ff; color: #7c3aed;"><i
+                        class="bi bi-currency-dollar"></i></div>
+            </div>
+            <div class="stat-card">
+                <div><span>Taxa Conversão</span><strong style="color: #f59e0b;">23.5%</strong></div>
+                <div class="icon-circle" style="background: #fffbeb; color: #f59e0b;"><i
+                        class="bi bi-graph-up-arrow"></i></div>
+            </div>
+        </div>
+
+        <div class="main-card">
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="toggleTab('promos', this)">Promoções</button>
+                <button class="tab-btn" onclick="toggleTab('cupons', this)">Cupons</button>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" class="input-search" placeholder="Buscar..." id="search-input">
+                <button class="btn-outline" style="flex: 0; padding: 0 20px;"><i class="bi bi-filter"></i>
+                    Filtrar</button>
+            </div>
+
+            <div id="view-promos">
+                <table class="promo-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Código</th>
+                            <th>Tipo</th>
+                            <th>Desconto</th>
+                            <th>Período</th>
+                            <th>Uso</th>
+                            <th>Status</th>
+                            <th>Receita</th>
+                            <th style="text-align: right;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Black Friday 2026</strong></td>
+                            <td><span
+                                    style="font-family: monospace; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; font-size: 12px;">BLACKFRIDAY</span>
+                            </td>
+                            <td>% Percentual</td>
+                            <td style="color: var(--blue); font-weight: 700;">50%</td>
+                            <td style="font-size: 12px; color: var(--text-sub);">26/11/26 - 29/11/26</td>
+                            <td>
+                                <div style="width: 120px;">
+                                    <div
+                                        style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+                                        <span>Consumido</span>
+                                        <strong>0/1000</strong>
+                                    </div>
+                                    <div
+                                        style="height: 6px; background: #f1f5f9; border-radius: 10px; overflow: hidden;">
+                                        <div
+                                            style="height: 100%; width: 0%; background: var(--success); border-radius: 10px;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="status-pill scheduled-pill"><i class="bi bi-clock"></i> Agendada</span>
+                            </td>
+                            <td style="font-weight: 600; color: var(--success);">R$ 0</td>
+                            <td style="text-align: right;"><i class="bi bi-three-dots-vertical"
+                                    style="cursor:pointer; color: var(--text-sub);"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Frete Grátis Janeiro</strong></td>
+                            <td><span
+                                    style="font-family: monospace; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; font-size: 12px;">FRETEGRATIS</span>
+                            </td>
+                            <td>🚚 Frete Grátis</td>
+                            <td style="color: var(--blue); font-weight: 700;">Grátis</td>
+                            <td style="font-size: 12px; color: var(--text-sub);">31/12/25 - 30/01/26</td>
+                            <td>
+                                <div style="width: 120px;">
+                                    <div
+                                        style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+                                        <span>Consumido</span>
+                                        <strong>245/500</strong>
+                                    </div>
+                                    <div
+                                        style="height: 6px; background: #f1f5f9; border-radius: 10px; overflow: hidden;">
+                                        <div
+                                            style="height: 100%; width: 49%; background: var(--success); border-radius: 10px;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="status-pill active-pill"><i class="bi bi-check-circle"></i> Ativa</span>
+                            </td>
+                            <td style="font-weight: 600; color: var(--success);">R$ 12.500</td>
+                            <td style="text-align: right;"><i class="bi bi-three-dots-vertical"
+                                    style="cursor:pointer; color: var(--text-sub);"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="view-cupons" class="hidden">
+                <div class="cupons-grid">
+                    <div class="cupom-card">
+                        <span class="cupom-tag">CLIENTE10</span>
+                        <div class="cupom-val">10% OFF</div>
+                        <div class="progress-container">
+                            <div
+                                style="display:flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px;">
+                                <span>Utilização</span>
+                                <strong>45/100</strong>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-fill" style="width: 45%;"></div>
+                            </div>
+                        </div>
+                        <div class="cupom-footer">
+                            <button class="btn-outline"><i class="bi bi-pencil"></i> Editar</button>
+                            <button class="btn-outline"><i class="bi bi-copy"></i> Copiar</button>
+                        </div>
                     </div>
-                    <div class="progress-bar-bg"><div class="progress-fill" style="width: 45%;"></div></div>
-                </div>
-                <div class="cupom-footer">
-                    <button class="btn-outline"><i class="bi bi-pencil"></i> Editar</button>
-                    <button class="btn-outline"><i class="bi bi-copy"></i> Copiar</button>
                 </div>
             </div>
-            </div>
-    </div>
-</div>
+        </div>
+    </main>
 
-<script>
-    function toggleTab(type, btn) {
-        // Alternar botões
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+    <script>
+        function toggleTab(type, btn) {
+            // Alternar botões
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
 
-        // Alternar visões
-        const promos = document.getElementById('view-promos');
-        const cupons = document.getElementById('view-cupons');
-        const mainBtn = document.getElementById('main-btn');
-        const searchInput = document.getElementById('search-input');
+            // Alternar visões
+            const promos = document.getElementById('view-promos');
+            const cupons = document.getElementById('view-cupons');
+            const mainBtn = document.getElementById('main-btn');
+            const searchInput = document.getElementById('search-input');
 
-        if(type === 'promos') {
-            promos.classList.remove('hidden');
-            cupons.classList.add('hidden');
-            mainBtn.innerHTML = '<i class="bi bi-plus-lg"></i> Nova Promoção';
-            searchInput.placeholder = "Buscar promoções...";
-        } else {
-            promos.classList.add('hidden');
-            cupons.classList.remove('hidden');
-            mainBtn.innerHTML = '<i class="bi bi-plus-lg"></i> Novo Cupom';
-            searchInput.placeholder = "Buscar cupons...";
+            if (type === 'promos') {
+                promos.classList.remove('hidden');
+                cupons.classList.add('hidden');
+                mainBtn.innerHTML = '<i class="bi bi-plus-lg"></i> Nova Promoção';
+                searchInput.placeholder = "Buscar promoções...";
+            } else {
+                promos.classList.add('hidden');
+                cupons.classList.remove('hidden');
+                mainBtn.innerHTML = '<i class="bi bi-plus-lg"></i> Novo Cupom';
+                searchInput.placeholder = "Buscar cupons...";
+            }
         }
-    }
-</script>
+    </script>
 
 </body>
+
 </html>
