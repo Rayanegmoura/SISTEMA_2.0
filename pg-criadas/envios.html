@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ER Fashion - Gestão de Envios</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --success: #10b981;
+            --info: #3b82f6;
+            --warning: #f59e0b;
+            --uber: #000000;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-body: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); margin: 0; padding: 40px; }
+
+        /* Header */
+        .header-flex { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px; }
+        .header h1 { font-size: 24px; margin: 0; font-weight: 700; }
+        .header p { margin: 5px 0 0; color: var(--text-muted); font-size: 14px; }
+
+        .btn-primary-action { 
+            background: var(--primary); color: #fff; border: none; padding: 12px 20px; 
+            border-radius: 10px; font-weight: 700; cursor: pointer; 
+            display: flex; align-items: center; gap: 8px; font-size: 13px;
+        }
+
+        /* Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: var(--white); padding: 24px; border-radius: 16px; border: 1px solid var(--border); }
+        .stat-card span { display: block; color: var(--text-muted); font-size: 13px; font-weight: 600; margin-bottom: 15px; }
+        .stat-card strong { font-size: 24px; font-weight: 800; }
+
+        /* Main Container */
+        .main-card { background: var(--white); border-radius: 20px; border: 1px solid var(--border); padding: 25px; }
+        
+        /* Filtros/Busca */
+        .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .search-box { position: relative; width: 350px; }
+        .search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .search-box input { 
+            width: 100%; padding: 10px 10px 10px 38px; border: 1px solid var(--border); 
+            border-radius: 10px; background: #f8fafc; font-size: 13px; outline: none;
+        }
+
+        /* Shipping Item Card */
+        .ship-item { 
+            border: 1px solid var(--border); border-radius: 15px; padding: 20px; 
+            margin-bottom: 20px; position: relative; transition: 0.2s;
+        }
+        .ship-item:hover { border-color: #cbd5e1; }
+
+        .ship-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .order-id { font-weight: 800; font-size: 15px; }
+        .ship-type { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; display: flex; align-items: center; gap: 5px; color: #fff; }
+        
+        .type-uber { background: var(--uber); }
+        .type-correios { background: #ffce00; color: #003157; }
+        .type-jadlog { background: #ed1c24; }
+
+        .ship-body { display: grid; grid-template-columns: 1.5fr 1fr 1fr 100px; gap: 20px; align-items: center; }
+        
+        .customer-info h4 { margin: 0; font-size: 14px; }
+        .customer-info p { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); }
+
+        .tracking-code { background: #f1f5f9; padding: 8px; border-radius: 8px; font-family: monospace; font-size: 13px; color: var(--primary); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .tracking-code i { color: var(--text-muted); cursor: pointer; }
+
+        .status-pill { padding: 4px 12px; border-radius: 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; text-align: center; }
+        .st-transito { background: #e0f2fe; color: #0369a1; }
+        .st-entregue { background: #dcfce7; color: #15803d; }
+        .st-pendente { background: #fef3c7; color: #92400e; }
+
+        .actions-group { display: flex; gap: 8px; justify-content: flex-end; }
+        .btn-outline { background: #fff; border: 1px solid var(--border); padding: 8px; border-radius: 8px; cursor: pointer; color: var(--text-muted); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-flex">
+        <div class="header">
+            <h1>Logística e Envios</h1>
+            <p>Monitore suas entregas e códigos de rastreio</p>
+        </div>
+        <button class="btn-primary-action"><i class="bi bi-box-seam"></i> Novo Envio</button>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card"><span>Total de Envios</span><strong>42</strong></div>
+        <div class="stat-card"><span>Em Trânsito</span><strong style="color: var(--info);">12</strong></div>
+        <div class="stat-card"><span>Entregues (Mês)</span><strong style="color: var(--success);">28</strong></div>
+        <div class="stat-card"><span>Uber Flash Hoje</span><strong style="color: var(--warning);">5</strong></div>
+    </div>
+
+    <div class="main-card">
+        <div class="toolbar">
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="text" id="shipSearch" placeholder="Buscar por pedido, rastreio ou cliente...">
+            </div>
+        </div>
+
+        <div id="shipList">
+            <div class="ship-item">
+                <div class="ship-header">
+                    <span class="order-id">PEDIDO #8842</span>
+                    <span class="ship-type type-uber"><i class="bi bi-lightning-fill"></i> Uber Flash</span>
+                </div>
+                <div class="ship-body">
+                    <div class="customer-info">
+                        <h4>Ana Beatriz Oliveira</h4>
+                        <p>Entrega local: Rua das Flores, 123 - Centro</p>
+                    </div>
+                    <div class="tracking-link">
+                        <span class="tracking-code"><i class="bi bi-geo-alt"></i> Ver Mapa em Tempo Real</span>
+                    </div>
+                    <div class="status-pill st-transito">Motorista a caminho</div>
+                    <div class="actions-group">
+                        <button class="btn-outline" title="WhatsApp"><i class="bi bi-whatsapp"></i></button>
+                        <button class="btn-outline" title="Detalhes"><i class="bi bi-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ship-item">
+                <div class="ship-header">
+                    <span class="order-id">PEDIDO #8839</span>
+                    <span class="ship-type type-correios"><i class="bi bi-mailbox"></i> Correios (SEDEX)</span>
+                </div>
+                <div class="ship-body">
+                    <div class="customer-info">
+                        <h4>Marcos Vinícius</h4>
+                        <p>São Paulo - SP | CEP: 01001-000</p>
+                    </div>
+                    <div class="tracking-link">
+                        <span class="tracking-code">QI123456789BR <i class="bi bi-copy"></i></span>
+                    </div>
+                    <div class="status-pill st-entregue">Objeto Entregue</div>
+                    <div class="actions-group">
+                        <button class="btn-outline"><i class="bi bi-printer"></i></button>
+                        <button class="btn-outline"><i class="bi bi-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ship-item">
+                <div class="ship-header">
+                    <span class="order-id">PEDIDO #8845</span>
+                    <span class="ship-type type-jadlog"><i class="bi bi-truck"></i> Jadlog</span>
+                </div>
+                <div class="ship-body">
+                    <div class="customer-info">
+                        <h4>Cláudia Souza</h4>
+                        <p>Curitiba - PR | CEP: 80010-010</p>
+                    </div>
+                    <div class="tracking-link">
+                        <span class="tracking-code">10082200345 <i class="bi bi-copy"></i></span>
+                    </div>
+                    <div class="status-pill st-pendente">Aguardando Coleta</div>
+                    <div class="actions-group">
+                        <button class="btn-outline"><i class="bi bi-printer"></i></button>
+                        <button class="btn-outline"><i class="bi bi-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de busca simples
+        document.getElementById('shipSearch').addEventListener('keyup', function() {
+            const term = this.value.toLowerCase();
+            const items = document.querySelectorAll('.ship-item');
+
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                item.style.display = text.includes(term) ? 'block' : 'none';
+            });
+        });
+
+        // Simulação de "Copiar Código"
+        document.querySelectorAll('.bi-copy').forEach(icon => {
+            icon.onclick = function() {
+                alert('Código de rastreio copiado!');
+            }
+        });
+    </script>
+</body>
+</html>

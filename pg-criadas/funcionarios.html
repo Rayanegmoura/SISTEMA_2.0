@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>ER Fashion - Gestão de Funcionários</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --blue: #2563eb;
+            --green: #10b981;
+            --purple: #7c3aed;
+            --orange: #f59e0b;
+            --red: #ef4444;
+        }
+
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-main); margin: 0; padding: 30px; }
+
+        /* HEADER */
+        .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; }
+        .page-header h1 { font-size: 22px; font-weight: 700; margin: 0; }
+        .page-header p { color: var(--text-sub); margin: 5px 0 0; font-size: 13px; }
+        .btn-black { background: #000; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+
+        /* INDICADORES */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 25px; }
+        .stat-card { background: #fff; padding: 20px; border-radius: 16px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .stat-info span { font-size: 11px; color: var(--text-sub); font-weight: 600; text-transform: uppercase; }
+        .stat-info strong { font-size: 22px; font-weight: 800; display: block; margin-top: 8px; }
+        .stat-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+
+        /* TABELA DE FUNCIONÁRIOS */
+        .main-container { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 25px; }
+        .search-bar { width: 100%; padding: 12px 15px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 25px; font-size: 14px; box-sizing: border-box; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 15px; font-size: 12px; color: var(--text-sub); border-bottom: 1px solid var(--border); font-weight: 600; }
+        td { padding: 18px 15px; font-size: 13px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+
+        .user-info { display: flex; flex-direction: column; }
+        .user-name { font-weight: 700; color: var(--text-main); }
+        .user-date { font-size: 11px; color: var(--text-sub); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+        
+        .department-pill { background: #f1f5f9; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+        
+        .perf-container { display: flex; align-items: center; gap: 10px; width: 120px; }
+        .perf-bar-bg { flex: 1; height: 6px; background: #f1f5f9; border-radius: 10px; overflow: hidden; }
+        .perf-bar-fill { height: 100%; background: var(--blue); }
+        .perf-value { font-size: 11px; font-weight: 800; min-width: 30px; }
+
+        .status-badge { background: #ecfdf5; color: var(--green); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+        
+        .action-btns { display: flex; gap: 8px; }
+        .btn-action { background: none; border: 1px solid var(--border); padding: 6px; border-radius: 6px; cursor: pointer; color: var(--text-sub); transition: 0.2s; }
+        .btn-action:hover { background: #f8fafc; color: var(--text-main); }
+        .btn-delete:hover { color: var(--red); border-color: var(--red); }
+    </style>
+</head>
+<body>
+
+<div class="page-header">
+    <div>
+        <h1>Gestão de Funcionários</h1>
+        <p>Gerencie colaboradores, metas e comissões</p>
+    </div>
+    <button class="btn-black"><i class="bi bi-plus-lg"></i> Novo Funcionário</button>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-info"><span>Total de Funcionários</span><strong>6</strong></div>
+        <div class="stat-icon" style="background: #eff6ff; color: var(--blue);"><i class="bi bi-people"></i></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-info"><span>Colaboradores Ativos</span><strong>6</strong></div>
+        <div class="stat-icon" style="background: #ecfdf5; color: var(--green);"><i class="bi bi-person-check"></i></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-info"><span>Performance Média</span><strong>110.1%</strong></div>
+        <div class="stat-icon" style="background: #f5f3ff; color: var(--purple);"><i class="bi bi-graph-up-arrow"></i></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-info"><span>Comissões Totais</span><strong>R$ 14.480</strong></div>
+        <div class="stat-icon" style="background: #fff7ed; color: var(--orange);"><i class="bi bi-piggy-bank"></i></div>
+    </div>
+</div>
+
+<div class="main-container">
+    <input type="text" class="search-bar" placeholder="Buscar funcionários por nome, cargo ou departamento...">
+    
+    <table>
+        <thead>
+            <tr>
+                <th>NOME</th>
+                <th>CARGO</th>
+                <th>DEPARTAMENTO</th>
+                <th>CONTATO</th>
+                <th>META</th>
+                <th>PERFORMANCE</th>
+                <th>COMISSÃO</th>
+                <th>STATUS</th>
+                <th>AÇÕES</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <div class="user-info">
+                        <span class="user-name">Ana Silva</span>
+                        <span class="user-date"><i class="bi bi-calendar3"></i> Desde 14/01/2023</span>
+                    </div>
+                </td>
+                <td><i class="bi bi-briefcase" style="color: var(--text-sub); margin-right: 5px;"></i> Gerente de Vendas</td>
+                <td><span class="department-pill">Vendas</span></td>
+                <td style="font-size: 11px; line-height: 1.4; color: var(--text-sub);">
+                    ana.silva@empresa.com<br>(11) 98765-4321
+                </td>
+                <td><strong>R$ 50.000</strong><br><span style="font-size: 10px; color: var(--text-sub)">Meta mensal</span></td>
+                <td>
+                    <div class="perf-container">
+                        <div class="perf-bar-bg"><div class="perf-bar-fill" style="width: 91%;"></div></div>
+                        <span class="perf-value">91%</span>
+                    </div>
+                    <span style="font-size: 10px; color: var(--text-sub)">R$ 45.600</span>
+                </td>
+                <td style="color: var(--green); font-weight: 800;">R$ 4.560</td>
+                <td><span class="status-badge">Ativo</span></td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn-action"><i class="bi bi-pencil-square"></i></button>
+                        <button class="btn-action btn-delete"><i class="bi bi-trash"></i></button>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="user-info">
+                        <span class="user-name">Carlos Santos</span>
+                        <span class="user-date"><i class="bi bi-calendar3"></i> Desde 19/03/2023</span>
+                    </div>
+                </td>
+                <td><i class="bi bi-person-badge" style="color: var(--text-sub); margin-right: 5px;"></i> Vendedor</td>
+                <td><span class="department-pill">Vendas</span></td>
+                <td style="font-size: 11px; line-height: 1.4; color: var(--text-sub);">
+                    carlos.santos@empresa.com<br>(11) 98765-4322
+                </td>
+                <td><strong>R$ 30.000</strong></td>
+                <td>
+                    <div class="perf-container">
+                        <div class="perf-bar-bg"><div class="perf-bar-fill" style="width: 100%; background: var(--green);"></div></div>
+                        <span class="perf-value">130%</span>
+                    </div>
+                    <span style="font-size: 10px; color: var(--text-sub)">R$ 38.900</span>
+                </td>
+                <td style="color: var(--green); font-weight: 800;">R$ 3.890</td>
+                <td><span class="status-badge">Ativo</span></td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn-action"><i class="bi bi-pencil-square"></i></button>
+                        <button class="btn-action btn-delete"><i class="bi bi-trash"></i></button>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

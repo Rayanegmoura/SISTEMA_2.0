@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Compra - ERP ER Fashion</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: #e2e8f0;
+            --primary: #000;
+            --blue-info: #eff6ff;
+            --blue-text: #1e40af;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-page); color: var(--text-main); margin: 0; padding: 40px; }
+
+        .header-area { margin-bottom: 30px; }
+        .header-area h1 { margin: 0; font-size: 24px; font-weight: 700; }
+        .header-area p { margin: 5px 0 0; color: var(--text-sub); font-size: 14px; }
+
+        .main-layout { display: grid; grid-template-columns: 1fr 350px; gap: 30px; align-items: start; }
+
+        /* Blocos de Conteúdo */
+        .card { background: var(--white); border-radius: 16px; border: 1px solid var(--border); padding: 24px; margin-bottom: 24px; }
+        .card-title { font-size: 16px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; }
+
+        /* Formulários */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        label { font-size: 13px; font-weight: 600; color: var(--text-main); }
+        label span { color: var(--danger); }
+        
+        input, select { 
+            padding: 12px; border: 1px solid var(--border); border-radius: 10px; 
+            background: #f8fafc; outline: none; font-size: 14px; color: var(--text-main);
+        }
+
+        /* Itens da Compra */
+        .item-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 40px; gap: 15px; align-items: end; margin-top: 15px; }
+        .btn-add { background: #000; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .btn-remove { background: none; border: none; color: var(--danger); cursor: pointer; font-size: 18px; padding-bottom: 8px; }
+
+        .total-preview { color: var(--info); font-weight: 700; font-size: 14px; padding-bottom: 12px; }
+
+        /* Coluna Lateral */
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; }
+        .summary-row.total { border-top: 1px solid var(--border); pt: 15px; margin-top: 15px; font-weight: 800; font-size: 18px; color: #3b82f6; }
+        .summary-row .label { color: var(--text-sub); }
+        .summary-row .value.neg { color: var(--danger); }
+
+        .info-box { background: var(--blue-info); border-radius: 12px; padding: 20px; border-left: 4px solid #3b82f6; margin-bottom: 20px; }
+        .info-box h4 { margin: 0 0 10px; font-size: 14px; color: var(--blue-text); }
+        .info-box ul { margin: 0; padding-left: 18px; color: var(--blue-text); font-size: 13px; line-height: 1.6; }
+
+        .btn-main { background: #000; color: #fff; border: none; width: 100%; padding: 14px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-bottom: 12px; font-size: 14px; }
+        .btn-secondary { background: #fff; color: var(--text-main); border: 1px solid var(--border); width: 100%; padding: 12px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 14px; }
+
+        .condicoes-pagamento { font-size: 13px; }
+        .condicoes-pagamento div { margin-bottom: 8px; display: flex; justify-content: space-between; }
+        .condicoes-pagamento strong { color: var(--text-main); }
+    </style>
+</head>
+<body>
+
+    <div class="header-area">
+        <h1>Nova Compra</h1>
+        <p>Registre uma nova compra de fornecedor</p>
+    </div>
+
+    <div class="main-layout">
+        <div class="content-left">
+            
+            <div class="card">
+                <div class="card-title">Informações da Compra</div>
+                <div class="form-grid">
+                    <div class="form-group" style="grid-column: span 1;">
+                        <label>Fornecedor <span>*</span></label>
+                        <select>
+                            <option>Selecione um fornecedor</option>
+                            <option>Fornecedor Tech Ltda</option>
+                            <option>Têxtil Brasil</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Data da Compra <span>*</span></label>
+                        <input type="date" value="2026-01-26">
+                    </div>
+                    <div class="form-group">
+                        <label>Previsão de Entrega <span>*</span></label>
+                        <input type="date" value="2026-02-05">
+                    </div>
+                    <div class="form-group">
+                        <label>Prazo de Pagamento <span>*</span></label>
+                        <select>
+                            <option>30 dias</option>
+                            <option>À vista</option>
+                            <option>30/60/90 dias</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    Itens da Compra
+                    <button class="btn-add"><i class="bi bi-plus-lg"></i> Adicionar Item</button>
+                </div>
+                
+                <div class="item-row">
+                    <div class="form-group">
+                        <label>Produto <span>*</span></label>
+                        <select>
+                            <option>Selecione um produto</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantidade <span>*</span></label>
+                        <input type="number" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Custo Unit. <span>*</span></label>
+                        <input type="number" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Total</label>
+                        <div class="total-preview">R$ 0,00</div>
+                    </div>
+                    <button class="btn-remove"><i class="bi bi-trash"></i></button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="content-right">
+            
+            <div class="card">
+                <div class="card-title">Resumo da Compra</div>
+                <div class="summary-row">
+                    <span class="label">Subtotal:</span>
+                    <span class="value">R$ 0,00</span>
+                </div>
+                <div class="summary-row">
+                    <span class="label">Frete:</span>
+                    <span class="value">R$ 250,00</span>
+                </div>
+                <div class="summary-row">
+                    <span class="label">Impostos (8%):</span>
+                    <span class="value">R$ 0,00</span>
+                </div>
+                <div class="summary-row total">
+                    <span class="label">Total:</span>
+                    <span class="value">R$ 250,00</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Condições de Pagamento</div>
+                <div class="condicoes-pagamento">
+                    <div><span class="label">Prazo:</span> <strong>30 dias</strong></div>
+                    <div><span class="label">Vencimento:</span> <strong>24/02/2026</strong></div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>Informações</h4>
+                <ul>
+                    <li>Verifique os preços antes de confirmar</li>
+                    <li>O estoque será atualizado após o recebimento</li>
+                    <li>A conta a pagar será gerada automaticamente</li>
+                </ul>
+            </div>
+
+            <button class="btn-main">Registrar Compra</button>
+            <button class="btn-secondary">Salvar como Rascunho</button>
+
+        </div>
+    </div>
+
+</body>
+</html>

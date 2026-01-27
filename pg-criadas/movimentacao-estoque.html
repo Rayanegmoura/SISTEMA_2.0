@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimentações de Estoque - ERP ER Fashion</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: #e2e8f0;
+            --primary: #000;
+            --success: #10b981;
+            --info: #3b82f6;
+            --warning: #f59e0b;
+        }
+
+        * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-page); color: var(--text-main); margin: 0; padding: 40px; }
+
+        .header-flex { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px; }
+        .header-flex h1 { margin: 0; font-size: 24px; font-weight: 700; }
+        .header-flex p { margin: 5px 0 0; color: var(--text-sub); font-size: 14px; }
+
+        /* Cards de Métricas */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+        .stat-card { 
+            background: var(--white); padding: 20px; border-radius: 16px; border: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .stat-info span { display: block; color: var(--text-sub); font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+        .stat-info strong { font-size: 22px; font-weight: 700; }
+        .stat-icon { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        
+        .bg-blue-light { background: #eff6ff; color: #3b82f6; }
+        .bg-green-light { background: #ecfdf5; color: var(--success); }
+        .bg-yellow-light { background: #fffbeb; color: var(--warning); }
+
+        /* Container Principal */
+        .main-card { background: var(--white); border-radius: 20px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        
+        .toolbar { padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 15px; }
+        .search-box { position: relative; flex: 1; max-width: 600px; }
+        .search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-sub); }
+        .search-box input { width: 100%; padding: 12px 12px 12px 44px; border: 1px solid var(--border); border-radius: 10px; background: #f8fafc; outline: none; font-size: 14px; }
+
+        .btn-tool { padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+
+        .filters { padding: 15px 20px; display: flex; gap: 10px; border-bottom: 1px solid var(--border); }
+        .tab-btn { padding: 8px 18px; border-radius: 10px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 13px; font-weight: 600; }
+        .tab-btn.active { background: #000; color: #fff; border-color: #000; }
+
+        /* Tabela */
+        table { width: 100%; border-collapse: collapse; }
+        th { padding: 16px 20px; text-align: left; font-size: 11px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; border-bottom: 1px solid var(--border); }
+        td { padding: 18px 20px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: middle; }
+
+        .date-cell { font-size: 13px; color: var(--text-main); font-weight: 500; }
+        .date-cell span { display: block; font-size: 11px; color: var(--text-sub); }
+
+        .product-name { font-weight: 700; }
+
+        /* Badges de Tipo */
+        .type-badge { padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+        .type-entrada { background: #ecfdf5; color: #065f46; }
+        .type-saida { background: #eff6ff; color: #1e40af; }
+        .type-ajuste { background: #fffbeb; color: #92400e; }
+
+        /* Quantidades Coloridas */
+        .qty-plus { color: var(--success); font-weight: 700; }
+        .qty-minus { color: var(--info); font-weight: 700; }
+        .qty-adjust { color: var(--warning); font-weight: 700; }
+
+        .origin-cell { color: var(--text-main); font-weight: 600; font-size: 13px; }
+        .obs-cell { color: var(--text-sub); font-size: 13px; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-flex">
+        <div>
+            <h1>Movimentações de Estoque</h1>
+            <p>Acompanhe todas as movimentações do estoque</p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-info">
+                <span>Total de Movimentações</span>
+                <strong>8</strong>
+            </div>
+            <div class="stat-icon bg-blue-light"><i class="bi bi-box-seam"></i></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-info">
+                <span>Entradas</span>
+                <strong style="color: var(--success);">4</strong>
+            </div>
+            <div class="stat-icon bg-green-light"><i class="bi bi-arrow-up-circle"></i></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-info">
+                <span>Saídas</span>
+                <strong style="color: var(--info);">3</strong>
+            </div>
+            <div class="stat-icon bg-blue-light"><i class="bi bi-arrow-down-circle"></i></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-info">
+                <span>Ajustes</span>
+                <strong style="color: var(--warning);">1</strong>
+            </div>
+            <div class="stat-icon bg-yellow-light"><i class="bi bi-sliders"></i></div>
+        </div>
+    </div>
+
+    <div class="main-card">
+        <div class="toolbar">
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Buscar por produto, código ou origem...">
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-tool"><i class="bi bi-filter"></i> Filtros</button>
+                <button class="btn-tool"><i class="bi bi-download"></i> Exportar</button>
+            </div>
+        </div>
+
+        <div class="filters">
+            <button class="tab-btn active">Todas</button>
+            <button class="tab-btn">Entradas</button>
+            <button class="tab-btn">Saídas</button>
+            <button class="tab-btn">Ajustes</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Data/Hora</th>
+                    <th>Produto</th>
+                    <th>Tipo</th>
+                    <th>Quantidade</th>
+                    <th>Origem</th>
+                    <th>Usuário</th>
+                    <th>Observações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>MOV-1245</td>
+                    <td class="date-cell">26/01/2026 <span>14:30</span></td>
+                    <td class="product-name">Notebook Dell Inspiron</td>
+                    <td><span class="type-badge type-entrada"><i class="bi bi-plus-circle-fill"></i> Entrada</span></td>
+                    <td class="qty-plus">+15 un</td>
+                    <td class="origin-cell">Compra #COM-245</td>
+                    <td>João Silva</td>
+                    <td class="obs-cell" title="Pedido de reposição">Pedido de reposição</td>
+                </tr>
+
+                <tr>
+                    <td>MOV-1244</td>
+                    <td class="date-cell">26/01/2026 <span>11:20</span></td>
+                    <td class="product-name">Mouse Logitech MX</td>
+                    <td><span class="type-badge type-saida"><i class="bi bi-dash-circle-fill"></i> Saída</span></td>
+                    <td class="qty-minus">-12 un</td>
+                    <td class="origin-cell">Pedido #PED-1245</td>
+                    <td>Maria Santos</td>
+                    <td class="obs-cell" title="Venda para Tech Solutions">Venda para Tech Solutions</td>
+                </tr>
+
+                <tr>
+                    <td>MOV-1240</td>
+                    <td class="date-cell">24/01/2026 <span>09:00</span></td>
+                    <td class="product-name">Webcam Full HD</td>
+                    <td><span class="type-badge type-ajuste"><i class="bi bi-exclamation-circle-fill"></i> Ajuste</span></td>
+                    <td class="qty-adjust">3 un</td>
+                    <td class="origin-cell">Inventário</td>
+                    <td>João Silva</td>
+                    <td class="obs-cell" title="Ajuste de inventário - produtos danificados">Ajuste de inventário - produtos danificados</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

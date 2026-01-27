@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios Financeiros - ERP ER Fashion</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: #e2e8f0;
+            --blue: #3b82f6;
+            --green: #10b981;
+            --red: #ef4444;
+            --purple: #8b5cf6;
+            --orange: #f59e0b;
+        }
+
+        * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-page); color: var(--text-main); margin: 0; padding: 40px; }
+
+        .header-area { margin-bottom: 30px; }
+        .header-area h1 { margin: 0; font-size: 24px; font-weight: 700; }
+        .header-area p { margin: 5px 0 0; color: var(--text-sub); font-size: 14px; }
+
+        .dashboard-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+        .full-width { grid-column: span 2; }
+
+        .card { background: var(--white); border-radius: 16px; border: 1px solid var(--border); padding: 24px; position: relative; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .card-header h3 { margin: 0; font-size: 15px; font-weight: 700; }
+
+        .btn-group { display: flex; gap: 8px; }
+        .btn-opt { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 11px; font-weight: 600; cursor: pointer; }
+
+        /* Estilo específico para a legenda da pizza */
+        .pie-legend { margin-top: 20px; font-size: 12px; }
+        .legend-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #f1f5f9; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+
+        /* Margem de Lucro Info */
+        .margin-info { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border); }
+        .margin-val { font-size: 20px; font-weight: 800; color: var(--green); }
+        .margin-label { font-size: 12px; color: var(--text-sub); }
+    </style>
+</head>
+<body>
+
+    <div class="header-area">
+        <h1>Relatórios Financeiros</h1>
+        <p>Análise detalhada do desempenho financeiro</p>
+    </div>
+
+    <div class="dashboard-grid">
+        
+        <div class="card full-width">
+            <div class="card-header">
+                <h3>Receitas, Despesas e Lucro</h3>
+                <div class="btn-group">
+                    <button class="btn-opt">6 Meses</button>
+                    <button class="btn-opt">Ano</button>
+                    <button class="btn-opt"><i class="bi bi-download"></i> Exportar</button>
+                </div>
+            </div>
+            <canvas id="mainChart" height="80"></canvas>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Despesas por Categoria</h3>
+            </div>
+            <div style="width: 200px; margin: 0 auto;">
+                <canvas id="pieChart"></canvas>
+            </div>
+            <div class="pie-legend">
+                <div class="legend-item"><span><span class="dot" style="background: var(--blue);"></span>Folha de Pagamento</span> <strong>R$ 35.000</strong></div>
+                <div class="legend-item"><span><span class="dot" style="background: var(--purple);"></span>Compras</span> <strong>R$ 28.000</strong></div>
+                <div class="legend-item"><span><span class="dot" style="background: var(--green);"></span>Despesas Fixas</span> <strong>R$ 15.000</strong></div>
+                <div class="legend-item"><span><span class="dot" style="background: var(--orange);"></span>Marketing</span> <strong>R$ 8.000</strong></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Margem de Lucro (%)</h3>
+            </div>
+            <canvas id="marginChart" height="150"></canvas>
+            <div class="margin-info">
+                <div>
+                    <span class="margin-label">Margem de Lucro Atual</span>
+                    <div class="margin-val">28.4%</div>
+                </div>
+                <div style="text-align: right;">
+                    <span class="margin-label">Média 6 meses</span>
+                    <div class="margin-val" style="color: var(--text-main);">22.3%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card full-width">
+            <div class="card-header">
+                <h3>Receita por Categoria de Produto</h3>
+            </div>
+            <canvas id="categoryChart" height="80"></canvas>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Gráfico de Linhas (Evolução)
+        new Chart(document.getElementById('mainChart'), {
+            type: 'line',
+            data: {
+                labels: ['Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez', 'Jan'],
+                datasets: [
+                    { label: 'Receita', data: [42000, 45000, 52000, 48000, 61000, 55000, 67000], borderColor: '#10b981', tension: 0.4 },
+                    { label: 'Despesa', data: [35000, 38000, 42000, 39000, 45000, 41000, 48000], borderColor: '#ef4444', tension: 0.4 },
+                    { label: 'Lucro', data: [7000, 7000, 10000, 9000, 16000, 14000, 19000], borderColor: '#3b82f6', tension: 0.4 }
+                ]
+            },
+            options: { plugins: { legend: { position: 'bottom' } } }
+        });
+
+        // 2. Gráfico de Pizza
+        new Chart(document.getElementById('pieChart'), {
+            type: 'pie',
+            data: {
+                labels: ['Folha', 'Compras', 'Fixas', 'Marketing'],
+                datasets: [{
+                    data: [36, 29, 15, 8],
+                    backgroundColor: ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b']
+                }]
+            },
+            options: { plugins: { legend: { display: false } } }
+        });
+
+        // 3. Margem de Lucro (Barras Verdes)
+        new Chart(document.getElementById('marginChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez', 'Jan'],
+                datasets: [{
+                    label: 'Margem %',
+                    data: [16, 15, 19, 18, 26, 25, 28.4],
+                    backgroundColor: '#10b981',
+                    borderRadius: 4
+                }]
+            },
+            options: { plugins: { legend: { display: false } } }
+        });
+
+        // 4. Receita por Categoria (Barras Agrupadas)
+        new Chart(document.getElementById('categoryChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Eletrônicos', 'Vestuário', 'Alimentos', 'Móveis', 'Outros'],
+                datasets: [
+                    { label: 'Dezembro', data: [30000, 25000, 38000, 22000, 15000], backgroundColor: '#8b5cf6' },
+                    { label: 'Janeiro', data: [35000, 28000, 42000, 25000, 18000], backgroundColor: '#3b82f6' },
+                    { label: 'Novembro', data: [32000, 24000, 41000, 28000, 16000], backgroundColor: '#10b981' }
+                ]
+            },
+            options: { plugins: { legend: { position: 'bottom' } } }
+        });
+    </script>
+</body>
+</html>
