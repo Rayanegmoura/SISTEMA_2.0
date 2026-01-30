@@ -94,6 +94,10 @@
   ],
   "cores": [
     {
+      "nome": "COLORIDO",
+      "sigla": "CL"
+    },
+    {
       "nome": "ROSA",
       "sigla": "RS"
     },
@@ -116,6 +120,10 @@
     {
       "nome": "BRANCO",
       "sigla": "BR"
+    },
+    {
+      "nome": "VERDE CLARO",
+      "sigla": "VDC"
     },
     {
       "nome": "VERDE BANDEIRA",
@@ -1139,6 +1147,643 @@
       "observacoes": "",
       "criado_em": "2026-01-30T03:22:17.290Z",
       "atualizado_em": "2026-01-30T03:22:17.290Z"
+    },
+    {
+      "id": "fb458cb6-3565-460a-aabc-97c8d3ac467a",
+      "nome": "Vestido Costas Nua",
+      "colecao": "Coleção 2025",
+      "categoria_id": "VEC",
+      "subcategoria": "POLIAMIDA",
+      "sku": "VEC0001",
+      "preco_compra": 45,
+      "preco": 89.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 4,
+          "sku_variacao": "VEC0001VMU"
+        },
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "VEC0001VDCU"
+        },
+        {
+          "cor": "AMARELO MANTEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0001ARMU"
+        },
+        {
+          "cor": "NUDE ESCURO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0001NDEU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769748932966-IMG_8474.jpg",
+      "imagens": [
+        "uploads/produtos/1769748932966-IMG_8474.jpg",
+        "uploads/produtos/1769748932976-IMG_8476.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T04:55:32.878Z",
+      "atualizado_em": "2026-01-30T04:55:32.878Z"
+    },
+    {
+      "id": "1eed4db3-e5fc-48be-a336-6d5e87eaa3a5",
+      "nome": "Calça Cirrê Botão",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CAL",
+      "subcategoria": "",
+      "sku": "CAL0003",
+      "preco_compra": 30,
+      "preco": 69.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "PP",
+          "estoque": 1,
+          "sku_variacao": "CAL0003PRPP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 2,
+          "sku_variacao": "CAL0003PRGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769751032089-IMG_7217.jpg",
+      "imagens": [
+        "uploads/produtos/1769751032089-IMG_7217.jpg",
+        "uploads/produtos/1769751032093-IMG_7221.jpg",
+        "uploads/produtos/1769751032109-IMG_7222.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T05:30:32.022Z",
+      "atualizado_em": "2026-01-30T05:30:32.022Z"
+    },
+    {
+      "id": "4545eaa6-25b0-4389-a854-cdebebe09dbe",
+      "nome": "Vestido Arrastão",
+      "colecao": "Carnaval 2026",
+      "categoria_id": "CAR",
+      "subcategoria": "",
+      "sku": "CAR0001",
+      "preco_compra": 13,
+      "preco": 34.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Carnaval"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "COLORIDO",
+          "tamanho": "ÚNICO",
+          "estoque": 10,
+          "sku_variacao": "CAR0001CLU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CAR0001PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769751472926-IMG_5979.jpg",
+      "imagens": [
+        "uploads/produtos/1769751472926-IMG_5979.jpg",
+        "uploads/produtos/1769751472943-IMG_5980.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T05:37:52.919Z",
+      "atualizado_em": "2026-01-30T05:37:52.919Z"
+    },
+    {
+      "id": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
+      "nome": "Saia de Tule",
+      "colecao": "Carnaval 2026",
+      "categoria_id": "CAR",
+      "subcategoria": "",
+      "sku": "CAR0002",
+      "preco_compra": 12,
+      "preco": 24.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Carnaval"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 11,
+          "sku_variacao": "CAR0002VMU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 8,
+          "sku_variacao": "CAR0002PRU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 16,
+          "sku_variacao": "CAR0002BRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769753273177-IMG_9595.jpg",
+      "imagens": [
+        "uploads/produtos/1769753273177-IMG_9595.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T06:07:53.078Z",
+      "atualizado_em": "2026-01-30T06:07:53.078Z"
+    },
+    {
+      "id": "fcd8ca3d-60b2-4a3f-a8f8-6241decf9dc4",
+      "nome": "Saia Metalizada",
+      "colecao": "Carnaval 2026",
+      "categoria_id": "CAR",
+      "subcategoria": "",
+      "sku": "CAR0003",
+      "preco_compra": 5,
+      "preco": 9.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Carnaval"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "ROSA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CAR0003RSU"
+        },
+        {
+          "cor": "DOURADO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CAR0003DRU"
+        },
+        {
+          "cor": "PRATA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CAR0003PTU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769753390924-IMG_9609.jpg",
+      "imagens": [
+        "uploads/produtos/1769753390924-IMG_9609.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T06:09:50.905Z",
+      "atualizado_em": "2026-01-30T06:09:50.905Z"
+    },
+    {
+      "id": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
+      "nome": "Vestido Drapeado Enfeite",
+      "colecao": "Coleção 2025",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0001",
+      "preco_compra": 45,
+      "preco": 99.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "VEM0001PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769753793113-IMG_9590.jpg",
+      "imagens": [
+        "uploads/produtos/1769753793142-IMG_9589.jpg",
+        "uploads/produtos/1769753793113-IMG_9590.jpg",
+        "uploads/produtos/1769753793131-IMG_9591.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T06:16:33.043Z",
+      "atualizado_em": "2026-01-30T06:16:33.043Z"
+    },
+    {
+      "id": "35e41451-9ed7-4029-870d-9b974db10cd3",
+      "nome": "Vestido Longo Latex",
+      "colecao": "Coleção 2025",
+      "categoria_id": "VEL",
+      "subcategoria": "",
+      "sku": "VEL0001",
+      "preco_compra": 50,
+      "preco": 99.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 3,
+          "sku_variacao": "VEL0001VMU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "VEL0001BRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769754043093-IMG_9578.jpg",
+      "imagens": [
+        "uploads/produtos/1769754043093-IMG_9578.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T06:20:43.018Z",
+      "atualizado_em": "2026-01-30T06:20:43.018Z"
+    },
+    {
+      "id": "9b942737-6d29-498c-b62c-a0f609fbd7a7",
+      "nome": "Vestido Nana",
+      "colecao": "Coleção 2025",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0002",
+      "preco_compra": 35,
+      "preco": 84.9,
+      "preco_promocional": 69.9,
+      "tags": [
+        "Promoção"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "VEM0002PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769754178457-IMG_8479.jpg",
+      "imagens": [
+        "uploads/produtos/1769754178457-IMG_8479.jpg",
+        "uploads/produtos/1769754178488-IMG_8481.jpg",
+        "uploads/produtos/1769754178475-IMG_8480.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T06:22:58.408Z",
+      "atualizado_em": "2026-01-30T06:22:58.409Z"
+    },
+    {
+      "id": "51f5aab4-74a8-4bfd-818d-dfa88a52ceb7",
+      "nome": "Vestido Detalhe Dourado",
+      "colecao": "Coleção 2025",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0003",
+      "preco_compra": 35,
+      "preco": 89.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0003VMU"
+        },
+        {
+          "cor": "AZUL MARINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0003AZMU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0003PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769754528189-IMG_9582.jpg",
+      "imagens": [
+        "uploads/produtos/1769754528189-IMG_9582.jpg",
+        "uploads/produtos/1769754528195-IMG_9583.jpg",
+        "uploads/produtos/1769754528210-IMG_9581.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T06:28:48.119Z",
+      "atualizado_em": "2026-01-30T06:28:48.119Z"
+    },
+    {
+      "id": "9de56f06-a83a-4e46-ba37-76ceae2d39aa",
+      "nome": "Vestido Drapeado Dourado",
+      "colecao": "Coleção 2025",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0004",
+      "preco_compra": 35,
+      "preco": 89.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0004VMU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0004PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769754721886-IMG_9588.jpg",
+      "imagens": [
+        "uploads/produtos/1769754721886-IMG_9588.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T06:32:01.785Z",
+      "atualizado_em": "2026-01-30T06:32:01.785Z"
+    },
+    {
+      "id": "75ed30f6-591d-4d62-8d09-6fe4095f7bd1",
+      "nome": "Vestido Amarração",
+      "colecao": "Coleção 2025",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0005",
+      "preco_compra": 35,
+      "preco": 89.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0005PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769754787962-IMG_9584.jpg",
+      "imagens": [
+        "uploads/produtos/1769754787962-IMG_9584.jpg",
+        "uploads/produtos/1769754787963-IMG_9585.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T06:33:07.891Z",
+      "atualizado_em": "2026-01-30T06:33:07.891Z"
+    },
+    {
+      "id": "ea9d726d-e2a6-40bc-83f6-3ad21455c61a",
+      "nome": "Vestido Decote Dourado",
+      "colecao": "",
+      "categoria_id": "VEL",
+      "subcategoria": "",
+      "sku": "VEL0002",
+      "preco_compra": 35,
+      "preco": 89.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0002PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769754908263-IMG_9580.jpg",
+      "imagens": [
+        "uploads/produtos/1769754908263-IMG_9580.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T06:35:08.241Z",
+      "atualizado_em": "2026-01-30T06:35:08.241Z"
     }
   ]
 }
