@@ -20,6 +20,10 @@
       "nome": "CONJUNTO"
     },
     {
+      "id": "CAL",
+      "nome": "CALÇA"
+    },
+    {
       "id": "VEM",
       "nome": "VESTIDO MIDI"
     },
@@ -126,8 +130,8 @@
       "sigla": "VDM"
     },
     {
-      "nome": "VERDE BANDEIRA ESCURO",
-      "sigla": "BDE"
+      "nome": "VERDE ESCURO",
+      "sigla": "VDE"
     },
     {
       "nome": "VERDE ÁGUA",
@@ -386,21 +390,57 @@
   ],
   "produtos": [
     {
-      "id": "fdc9cccb-4e46-4e0b-8caf-ba9120175ed4",
-      "nome": "Biquíni de Fita",
+      "id": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
+      "nome": "Biquini de Fita",
       "colecao": "Verão 2026",
       "categoria_id": "MOP",
-      "subcategoria": "Biquíni",
+      "subcategoria": "BIQUINI",
       "sku": "MOP0001",
       "preco_compra": 15,
-      "preco": 40,
+      "preco": 39.9,
       "preco_promocional": 0,
       "tags": [
         "Moda Praia"
       ],
       "fornecedor": "Simples Assim",
-      "descricao": "Aquele biquíni ideal pra você pegar a marquinha de fita que a maioria das cariocas ama. Modelagem ajustável, valoriza o corpo e deixa a marquinha do jeito certo, sem erro.\n\nPerfeito pra praia, piscina e dias de sol sem miséria.\n\n📏 Tamanhos disponíveis: P, M e G",
+      "descricao": "Biquíni de fita ideal para quem ama pegar aquele bronze perfeito do verão.\nCom modelagem minimalista e ajuste confortável, ele valoriza o corpo e garante a famosa marquinha de fita que nunca sai de moda.\n\n✔️ Tecido de alta qualidade\n✔️ Amarração ajustável\n✔️ Confortável e estiloso\n✔️ Ideal para praia, piscina e dias de sol\n✔️ Disponível em várias cores\n\nTamanhos: P, M e G",
       "variacoes": [
+        {
+          "cor": "BRASIL",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "MOP0001BRSP"
+        },
+        {
+          "cor": "BRASIL",
+          "tamanho": "M",
+          "estoque": 2,
+          "sku_variacao": "MOP0001BRSM"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "G",
+          "estoque": 2,
+          "sku_variacao": "MOP0001VMG"
+        },
+        {
+          "cor": "VERDE PETRÓLEO",
+          "tamanho": "P",
+          "estoque": 2,
+          "sku_variacao": "MOP0001VDPP"
+        },
+        {
+          "cor": "VERDE PETRÓLEO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "MOP0001VDPM"
+        },
+        {
+          "cor": "VERDE PETRÓLEO",
+          "tamanho": "G",
+          "estoque": 2,
+          "sku_variacao": "MOP0001VDPG"
+        },
         {
           "cor": "VERDE BANDEIRA",
           "tamanho": "P",
@@ -418,6 +458,615 @@
           "tamanho": "G",
           "estoque": 2,
           "sku_variacao": "MOP0001VDBG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "MOP0001PRG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0.093,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769735422865-2457d1a5-c5c9-41c8-8254-216ff52e8b46.jpg",
+      "imagens": [
+        "uploads/produtos/1769735422955-IMG_9556.jpg",
+        "uploads/produtos/1769735422958-IMG_9558.jpg",
+        "uploads/produtos/1769735422865-2457d1a5-c5c9-41c8-8254-216ff52e8b46.jpg",
+        "uploads/produtos/1769735422925-10ed1d8b-b908-45eb-87fb-cf04bc4965b9.jpg",
+        "uploads/produtos/1769735422944-d33c9ec8-5c37-46c6-95c6-db167b2a758a.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "O biquíni de fita que todo mundo quer no verão ☀️🔥\nModelagem que valoriza, ajuste perfeito e a marquinha que não tem erro.\n\n⚠️ Poucas unidades disponíveis\n🎨 Outras cores pra você escolher\n📲 Chama no direct / WhatsApp antes que acabe\n\nVerão não espera. Seu biquíni também não.",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T01:10:22.753Z",
+      "atualizado_em": "2026-01-30T01:10:22.753Z"
+    },
+    {
+      "id": "c3bd01aa-1a25-4d54-be20-c7bd9807dbbb",
+      "nome": "Biquíni Asa Delta",
+      "colecao": "Verão 2026",
+      "categoria_id": "MOP",
+      "subcategoria": "BIQUINI",
+      "sku": "MOP0002",
+      "preco_compra": 15,
+      "preco": 39.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Moda Praia"
+      ],
+      "fornecedor": "Simples Assim",
+      "descricao": "O biquíni asa delta é aquele clássico poderoso que valoriza o corpo de verdade.\nCom modelagem perfeita, ele se ajusta ao corpo, alonga a silhueta e realça as curvas sem perder o conforto.\n\nIdeal pra quem ama estilo, segurança e aquele visual que chama atenção na praia ou na piscina.\n\n➡️ Modelagem asa delta\n➡️ Ajuste perfeito ao corpo\n➡️ Confortável e estiloso\n➡️ Tecido de qualidade",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "MOP0002VMG"
+        },
+        {
+          "cor": "AZUL MARINHO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "MOP0002AZMG"
+        },
+        {
+          "cor": "VERDE MENTA",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "MOP0002VDMP"
+        },
+        {
+          "cor": "VERDE MENTA",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "MOP0002VDMM"
+        },
+        {
+          "cor": "VERDE MENTA",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "MOP0002VDMG"
+        },
+        {
+          "cor": "VERDE MENTA",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "MOP0002VDMGG"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "MOP0002VDBP"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "MOP0002VDBM"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "MOP0002VDBG"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "MOP0002VDBGG"
+        },
+        {
+          "cor": "VERDE ESCURO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "MOP0002VDEM"
+        },
+        {
+          "cor": "VERDE LIMÃO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "MOP0002VDLG"
+        },
+        {
+          "cor": "VERDE LIMÃO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "MOP0002VDLGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0.101,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769736695234-IMG_9561.jpg",
+      "imagens": [
+        "uploads/produtos/1769736695331-IMG_9560.jpg",
+        "uploads/produtos/1769736695234-IMG_9561.jpg",
+        "uploads/produtos/1769737192688-IMG_9565.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "🌿✨ Estilo, conforto e aquele caimento que faz toda a diferença!\nNosso biquíni asa delta tem modelagem perfeita, se ajusta ao corpo e valoriza as curvas do jeito certo 🔥\n\n➡️ Tamanhos P, M e G\n💰 Apenas R$ 39,90\n⚠️ Estoque limitado\n\nQuem chega primeiro, garante 😍\n📲 Chama no WhatsApp ou vem buscar na loja!\n\n📍 Loja física: Rua Fonseca, s/n – Mercado Popular de Bangu, Loja 05B\n📲 WhatsApp: (21) 98720-9252",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T01:31:35.201Z",
+      "atualizado_em": "2026-01-30T01:31:35.201Z"
+    },
+    {
+      "id": "8a078a5e-1ee9-4564-929a-947d947fb717",
+      "nome": "Biquíni Hot Pants",
+      "colecao": "Verão 2026",
+      "categoria_id": "MOP",
+      "subcategoria": "BIQUINI",
+      "sku": "MOP0003",
+      "preco_compra": 40,
+      "preco": 79.9,
+      "preco_promocional": -0.01,
+      "tags": [
+        "Moda Praia"
+      ],
+      "fornecedor": "Simples Assim",
+      "descricao": "O biquíni hot pants é perfeito pra quem busca conforto, segurança e muito estilo.\nCom cintura mais alta, ele valoriza o corpo, modela a silhueta e garante firmeza sem apertar.\n\nO top com amarração permite ajuste ideal ao busto, enquanto a calcinha hot pants traz aquele equilíbrio entre sensualidade e conforto.\n\n✔️ Modelo hot pants\n✔️ Forrado (não fica transparente)\n✔️ Confortável e seguro\n✔️ Ajuste perfeito ao corpo",
+      "variacoes": [
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "MOP0003VDBM"
+        },
+        {
+          "cor": "VERDE ÁGUA",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "MOP0003VDAM"
+        },
+        {
+          "cor": "VERDE ÁGUA",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "MOP0003VDAG"
+        },
+        {
+          "cor": "VERDE ÁGUA",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "MOP0003VDAGG"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "MOP0003AZM"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "MOP0003AZG"
+        },
+        {
+          "cor": "LILÁS",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "MOP0003LIM"
+        },
+        {
+          "cor": "LILÁS",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "MOP0003LIG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0.232,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769737192524-IMG_9564.jpg",
+      "imagens": [
+        "uploads/produtos/1769737192524-IMG_9564.jpg",
+        "uploads/produtos/1769737192630-IMG_9562.jpg",
+        "uploads/produtos/1769737192664-IMG_9563.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "🔥 Conforto, segurança e estilo no mesmo biquíni\nO hot pants que valoriza o corpo de verdade e te deixa confiante do jeito que você merece.\n\n✔️ Do M ao GG\n✔️ Forrado\n🎨 Cores disponíveis sob consulta\n⚠️ Estoque limitado\n\n📲 Chama no WhatsApp e garante o seu antes que acabe!",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T01:39:52.399Z",
+      "atualizado_em": "2026-01-30T01:39:52.399Z"
+    },
+    {
+      "id": "1f42636a-fd79-4f3f-84c8-2e7028599030",
+      "nome": "Maiô Oncinha",
+      "colecao": "Verão 2026",
+      "categoria_id": "MOP",
+      "subcategoria": "Maiô",
+      "sku": "MOP0004",
+      "preco_compra": 40,
+      "preco": 79.9,
+      "preco_promocional": 59.9,
+      "tags": [
+        "Moda Praia"
+      ],
+      "fornecedor": "Simples Assim",
+      "descricao": "Maiô oncinha pink pra quem gosta de chegar chegando.\nCom estampa moderna e modelagem que valoriza o corpo, ele une estilo, conforto e personalidade em uma única peça.\n\nO detalhe frontal dá aquele charme extra e ajuda no ajuste ao corpo, trazendo segurança sem perder a sensualidade.\n\n✔️ Estampa oncinha pink\n✔️ Modelagem que valoriza o corpo\n✔️ Confortável\n✔️ Ideal para praia, piscina ou usar como body\n\n📏 Tamanho: Único",
+      "variacoes": [
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MOP0004PKU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0.151,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769738948477-IMG_9566.jpg",
+      "imagens": [
+        "uploads/produtos/1769738948477-IMG_9566.jpg",
+        "uploads/produtos/1769738948601-IMG_9568.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "🐆💖 O maiô que não passa despercebido\nOncinha pink pra quem ama ousar, valorizar o corpo e fugir do óbvio.\n\n✔️ Tamanho único\n⚠️ Peças limitadas\n\nUse na praia, na piscina ou como body no look do dia 😍\n📲 Chama no WhatsApp e garante o seu antes que acabe!",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T02:09:08.406Z",
+      "atualizado_em": "2026-01-30T02:09:08.406Z"
+    },
+    {
+      "id": "471976a6-c44a-453f-b25a-eb2ef6168ac6",
+      "nome": "Body Fivela",
+      "colecao": "Coleção 2025",
+      "categoria_id": "BOD",
+      "subcategoria": "Body",
+      "sku": "BOD0001",
+      "preco_compra": 20,
+      "preco": 59.9,
+      "preco_promocional": 39.9,
+      "tags": [
+        "Promoção"
+      ],
+      "fornecedor": "",
+      "descricao": "Body em suplex, com toque macio, elasticidade na medida certa e modelagem pensada para vestir bem corpos plus size.\nO detalhe de fivela frontal traz modernidade e valoriza o busto e a cintura, criando um visual elegante sem esforço.\n\nA cor nude é aquele curinga: alonga a silhueta, combina com tudo e nunca sai de moda.\n\n✔️ Tecido suplex (encorpado e confortável)\n✔️ Modelagem plus size\n✔️ Detalhe de fivela frontal\n✔️ Pode ser usado como body no look urbano",
+      "variacoes": [
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BOD0001NDU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "BOD0001NDGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0.114,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769740536021-IMG_9575.jpg",
+      "imagens": [
+        "uploads/produtos/1769740536021-IMG_9575.jpg",
+        "uploads/produtos/1769740536024-IMG_9574.jpg",
+        "uploads/produtos/1769740536037-IMG_9573.jpg",
+        "uploads/produtos/1769740536043-IMG_6029.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "Minimalista, elegante e poderoso 🤎\nO body nude que veste de verdade e valoriza o corpo sem apertar.\n\n✔️ Modelo plus size\n✔️ Suplex encorpado\n💰 R$ 59,90\n⚠️ Apenas na cor nude | estoque limitado\n\nPerfeito pra usar na praia, piscina ou montar aquele look chic no dia a dia ✨\n📲 Chama no WhatsApp e garante o seu antes que acabe!",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T02:35:36.008Z",
+      "atualizado_em": "2026-01-30T02:35:36.008Z"
+    },
+    {
+      "id": "7fadd002-55c9-40f9-945e-49964d67effd",
+      "nome": "Body Multiformas",
+      "colecao": "Coleção 2025",
+      "categoria_id": "BOD",
+      "subcategoria": "Body",
+      "sku": "BOD0002",
+      "preco_compra": 27,
+      "preco": 54.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "O clássico indispensável que se transforma com você. O Body Multiformas é a peça-chave para quem busca versatilidade e estilo em uma única peça. Desenvolvido em poliamida de alta tecnologia, ele oferece um toque gelado, compressão na medida certa e o ajuste ideal para valorizar a silhueta.\n\nAs alças longas permitem diversas amarrações (frente única, cruzado, decote em V, entre outros), adaptando-se do look casual ao evento sofisticado em segundos.\n\nDiferenciais do nosso modelo:\n\nTecido Poliamida: Alta durabilidade, não desbota e não marca.\n\nCom Bojo Integrado: Garante sustentação e segurança para os seios.\n\nFecho Inferior: Praticidade total para o dia a dia.\n\nModelagem Inteligente: Modela a cintura e valoriza o busto.\n\nFicha Técnica:\n\nTamanhos: ÚNICO\n\nMaterial: Poliamida com Elastano",
+      "variacoes": [
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0002AZU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0002PRU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0002AZCU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0.105,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769741881543-IMG_9570.jpg",
+      "imagens": [
+        "uploads/produtos/1769741881543-IMG_9570.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "Um body, infinitas possibilidades! ✨💖\n\nSabe aquela peça que resolve o seu look em 5 minutos? O nosso Body Multiformas chegou para ser o protagonista do seu guarda-roupa. Com ele, você cria diversos visuais apenas mudando a amarração!\n\n🔥 Por que você vai se apaixonar: ✅ Tecido em poliamida (aquele que abraça o corpo e não esquenta!) ✅ Possui bojo para sustentação perfeita. ✅ Fecho embaixo para maior conforto. ✅ Cor vibrante que é a cara da estação.\n\nDe R$ [Valor Antigo] por apenas R$ [Valor Atual] 💸\n\n⚠️ AVISO: Esse modelo é o nosso campeão de vendas e o estoque de Pink costuma esgotar em menos de 48h. Não deixa pra depois!\n\n🛒 Como garantir o seu: 👉 Comente \"EU QUERO\" que te enviamos o link. 📲 Ou chame agora no WhatsApp: (21) 98720-9252 📍 Loja física: Rua Fonseca, s/n – Mercado Popular de Bangu, Loja 05B",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T02:58:01.526Z",
+      "atualizado_em": "2026-01-30T02:58:01.526Z"
+    },
+    {
+      "id": "c7150aad-1efa-4cfb-8fba-4a1e478dde19",
+      "nome": "Body Poliamida Aro",
+      "colecao": "Coleção 2025",
+      "categoria_id": "BOD",
+      "subcategoria": "",
+      "sku": "BOD0003",
+      "preco_compra": 27,
+      "preco": 54.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0003VMU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0.12,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769742064742-IMG_9569.jpg",
+      "imagens": [
+        "uploads/produtos/1769742064742-IMG_9569.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T03:01:04.735Z",
+      "atualizado_em": "2026-01-30T03:01:04.735Z"
+    },
+    {
+      "id": "26cc3712-32fe-4abf-b54e-bcb627f5ef7e",
+      "nome": "Body Poliamida Laço",
+      "colecao": "Coleção 2025",
+      "categoria_id": "BOD",
+      "subcategoria": "",
+      "sku": "BOD0004",
+      "preco_compra": 27,
+      "preco": 54.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0004PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0.11,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769742172359-IMG_9571.jpg",
+      "imagens": [
+        "uploads/produtos/1769742172359-IMG_9571.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T03:02:52.283Z",
+      "atualizado_em": "2026-01-30T03:02:52.283Z"
+    },
+    {
+      "id": "56122e83-c2b7-47ee-89ae-bfebe1b28f40",
+      "nome": "Calça Pantalona",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CAL",
+      "subcategoria": "ALFAIATARIA",
+      "sku": "CAL0001",
+      "preco_compra": 35,
+      "preco": 84.9,
+      "preco_promocional": 69.9,
+      "tags": [
+        "Promoção"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "CAL0001PRG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "P",
+          "estoque": 2,
+          "sku_variacao": "CAL0001NDP"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "CAL0001NDGG"
+        },
+        {
+          "cor": "CINZA",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "CAL0001CNG"
+        },
+        {
+          "cor": "CINZA",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "CAL0001CNGG"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "G",
+          "estoque": 2,
+          "sku_variacao": "CAL0001VMG"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "CAL0001VMGG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G",
+          "estoque": 2,
+          "sku_variacao": "CAL0001BRG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0.3,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769742570123-IMG_7251.jpg",
+      "imagens": [
+        "uploads/produtos/1769742570123-IMG_7251.jpg",
+        "uploads/produtos/1769742570148-IMG_7250.jpg",
+        "uploads/produtos/1769742570138-IMG_7249.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T03:09:30.108Z",
+      "atualizado_em": "2026-01-30T03:09:30.108Z"
+    },
+    {
+      "id": "6c9a80f8-b174-4b24-a4f3-1a95d6cd97cc",
+      "nome": "Saia Midi Flores",
+      "colecao": "Coleção 2025",
+      "categoria_id": "SAM",
+      "subcategoria": "",
+      "sku": "SAM0001",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "SAM0001VMU"
         }
       ],
       "medidas": {
@@ -429,8 +1078,11 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1769743120601-IMG_9577.jpg",
+      "imagens": [
+        "uploads/produtos/1769743120624-IMG_9576.jpg",
+        "uploads/produtos/1769743120601-IMG_9577.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -439,8 +1091,54 @@
       },
       "status_produto": "status_ativo",
       "observacoes": "",
-      "criado_em": "2026-02-03T00:11:38.535Z",
-      "atualizado_em": "2026-02-03T00:11:38.535Z"
+      "criado_em": "2026-01-30T03:18:40.512Z",
+      "atualizado_em": "2026-01-30T03:18:40.512Z"
+    },
+    {
+      "id": "f996446b-0e3f-4875-a2ba-b3a580625064",
+      "nome": "Calça Jogger ",
+      "colecao": "Coleção 2025",
+      "categoria_id": "",
+      "subcategoria": "ALFAIATARIA",
+      "sku": "CAL0002",
+      "preco_compra": 40,
+      "preco": 99.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "NUDE",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "CAL0002NDM"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1769743337363-IMG_7257.jpg",
+      "imagens": [
+        "uploads/produtos/1769743337363-IMG_7257.jpg",
+        "uploads/produtos/1769743337372-IMG_7256.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-01-30T03:22:17.290Z",
+      "atualizado_em": "2026-01-30T03:22:17.290Z"
     }
   ]
 }
