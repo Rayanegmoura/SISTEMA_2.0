@@ -94,6 +94,14 @@
       "sigla": "RS"
     },
     {
+      "nome": "ROSA CLARO",
+      "sigla": "RSC"
+    },
+    {
+      "nome": "PINK",
+      "sigla": "PK"
+    },
+    {
       "nome": "VERMELHO",
       "sigla": "VM"
     },
@@ -104,6 +112,130 @@
     {
       "nome": "BRANCO",
       "sigla": "BR"
+    },
+    {
+      "nome": "VERDE BANDEIRA",
+      "sigla": "VDB"
+    },
+    {
+      "nome": "VERDE LIMÃO",
+      "sigla": "VDL"
+    },
+    {
+      "nome": "VERDE MENTA",
+      "sigla": "VDM"
+    },
+    {
+      "nome": "VERDE BANDEIRA ESCURO",
+      "sigla": "BDE"
+    },
+    {
+      "nome": "VERDE ÁGUA",
+      "sigla": "VDA"
+    },
+    {
+      "nome": "VERDE PETRÓLEO",
+      "sigla": "VDP"
+    },
+    {
+      "nome": "BRASIL",
+      "sigla": "BRS"
+    },
+    {
+      "nome": "AZUL MARINHO",
+      "sigla": "AZM"
+    },
+    {
+      "nome": "AZUL",
+      "sigla": "AZ"
+    },
+    {
+      "nome": "AZUL CLARO",
+      "sigla": "AZC"
+    },
+    {
+      "nome": "LILÁS",
+      "sigla": "LI"
+    },
+    {
+      "nome": "NUDE",
+      "sigla": "ND"
+    },
+    {
+      "nome": "NUDE CLARO",
+      "sigla": "NDC"
+    },
+    {
+      "nome": "NUDE ESCURO",
+      "sigla": "NDE"
+    },
+    {
+      "nome": "JEANS CLARO",
+      "sigla": "JNC"
+    },
+    {
+      "nome": "JEANS",
+      "sigla": "JE"
+    },
+    {
+      "nome": "JEANS ESCURO",
+      "sigla": "JNE"
+    },
+    {
+      "nome": "JEANS GRAFITE",
+      "sigla": "JNG"
+    },
+    {
+      "nome": "FÚCSIA",
+      "sigla": "FC"
+    },
+    {
+      "nome": "SALMÃO",
+      "sigla": "SL"
+    },
+    {
+      "nome": "ROSÊ",
+      "sigla": "RSE"
+    },
+    {
+      "nome": "AMARELO",
+      "sigla": "AR"
+    },
+    {
+      "nome": "AMARELO MANTEIRA",
+      "sigla": "ARM"
+    },
+    {
+      "nome": "CORAL",
+      "sigla": "CR"
+    },
+    {
+      "nome": "DOURADO",
+      "sigla": "DR"
+    },
+    {
+      "nome": "PRATA",
+      "sigla": "PT"
+    },
+    {
+      "nome": "CINZA",
+      "sigla": "CN"
+    },
+    {
+      "nome": "CINZA ESCURO",
+      "sigla": "CNE"
+    },
+    {
+      "nome": "OFF WHITE",
+      "sigla": "OFW"
+    },
+    {
+      "nome": "MARROM",
+      "sigla": "MR"
+    },
+    {
+      "nome": "TELHA",
+      "sigla": "TL"
     }
   ],
   "tamanhos": [
@@ -128,8 +260,56 @@
       "sigla": "GG"
     },
     {
+      "nome": "G1",
+      "sigla": "G1"
+    },
+    {
+      "nome": "G2",
+      "sigla": "G2"
+    },
+    {
+      "nome": "G3",
+      "sigla": "G3"
+    },
+    {
       "nome": "ÚNICO",
       "sigla": "U"
+    },
+    {
+      "nome": "34",
+      "sigla": "34"
+    },
+    {
+      "nome": "36",
+      "sigla": "36"
+    },
+    {
+      "nome": "38",
+      "sigla": "38"
+    },
+    {
+      "nome": "40",
+      "sigla": "40"
+    },
+    {
+      "nome": "42",
+      "sigla": "42"
+    },
+    {
+      "nome": "44",
+      "sigla": "44"
+    },
+    {
+      "nome": "46",
+      "sigla": "46"
+    },
+    {
+      "nome": "48",
+      "sigla": "48"
+    },
+    {
+      "nome": "50",
+      "sigla": "52"
     }
   ],
   "tags": [
@@ -174,22 +354,17 @@
   ],
   "fornecedores": [
     {
-      "nome": "Moda Jovem",
-      "telefone": "11857894524",
-      "instagram": "@lojanova",
-      "produto_principal": "TRICOT MODAL"
-    },
-    {
-      "nome": "Turma Teen",
-      "telefone": "11745812596",
-      "instagram": "@lojateen",
-      "produto_principal": "RIBANA"
-    },
-    {
-      "nome": "Amei Modas",
-      "telefone": "145278945",
-      "instagram": "@ameimodas",
-      "produto_principal": "SAIA MIDI"
+      "id": "",
+      "nome": "Simples Assim",
+      "telefone": "",
+      "celular": "",
+      "localização": "Feirão do Lu",
+      "instagram": "",
+      "produto_principal": "BIQUINI",
+      "total-compra": "",
+      "ultima-compra": "",
+      "avaliacao": "",
+      "status": "ATIVO"
     }
   ],
   "redes_sociais": [
