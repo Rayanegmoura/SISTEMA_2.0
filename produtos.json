@@ -2,8 +2,8 @@
   "site_em_manutencao": false,
   "modo_vip": false,
   "senha_vip": "1234",
-  "hora_inicio_vip": "19",
-  "hora_fim_vip": "22",
+  "hora_inicio_vip": "0",
+  "hora_fim_vip": "6",
   "lucro_padrao_percentual": 100,
   "mensagem_alerta": "COLEÇÃO NOVA DISPONIVEL AGORA ",
   "categorias": [
@@ -334,6 +334,14 @@
       "nome": "Novo"
     },
     {
+      "id": "moda-praia",
+      "nome": "Moda Praia"
+    },
+    {
+      "id": "carnaval",
+      "nome": "Carnaval"
+    },
+    {
       "id": "sem-tag",
       "nome": "Sem Tag"
     }
@@ -376,5 +384,63 @@
     "tik-tok",
     "facebook"
   ],
-  "produtos": []
+  "produtos": [
+    {
+      "id": "fdc9cccb-4e46-4e0b-8caf-ba9120175ed4",
+      "nome": "Biquíni de Fita",
+      "colecao": "Verão 2026",
+      "categoria_id": "MOP",
+      "subcategoria": "Biquíni",
+      "sku": "MOP0001",
+      "preco_compra": 15,
+      "preco": 40,
+      "preco_promocional": 0,
+      "tags": [
+        "Moda Praia"
+      ],
+      "fornecedor": "Simples Assim",
+      "descricao": "Aquele biquíni ideal pra você pegar a marquinha de fita que a maioria das cariocas ama. Modelagem ajustável, valoriza o corpo e deixa a marquinha do jeito certo, sem erro.\n\nPerfeito pra praia, piscina e dias de sol sem miséria.\n\n📏 Tamanhos disponíveis: P, M e G",
+      "variacoes": [
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "P",
+          "estoque": 2,
+          "sku_variacao": "MOP0001VDBP"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "M",
+          "estoque": 2,
+          "sku_variacao": "MOP0001VDBM"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "G",
+          "estoque": 2,
+          "sku_variacao": "MOP0001VDBG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-03T00:11:38.535Z",
+      "atualizado_em": "2026-02-03T00:11:38.535Z"
+    }
+  ]
 }

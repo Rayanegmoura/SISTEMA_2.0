@@ -6,419 +6,420 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel Administrativo - Cadastro Pro</title>
     <style>
-    /* =====================================================
+        /* =====================================================
    BASE
 ===================================================== */
-* {
-    box-sizing: border-box;
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-}
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
 
-body {
-    margin: 0;
-    background:
-        radial-gradient(circle at top left, #2b2f77, transparent 40%),
-        radial-gradient(circle at bottom right, #7c3aed, transparent 35%),
-        #0f1020;
-    color: #e5e7eb;
-}
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at top left, #2b2f77, transparent 40%),
+                radial-gradient(circle at bottom right, #7c3aed, transparent 35%),
+                #0f1020;
+            color: #e5e7eb;
+        }
 
-/* =====================================================
+        /* =====================================================
    CONTAINER
 ===================================================== */
-.container {
-    max-width: 1320px;
-    margin: 60px auto;
-    padding: 42px;
-    background: rgba(15,16,32,.88);
-    backdrop-filter: blur(22px);
-    border-radius: 30px;
-    border: 1px solid rgba(255,255,255,.08);
-    box-shadow: 0 50px 140px rgba(0,0,0,.65);
-}
+        .container {
+            max-width: 1320px;
+            margin: 60px auto;
+            padding: 42px;
+            background: #000;
+            backdrop-filter: blur(22px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 50px 140px rgba(0, 0, 0, .65);
+        }
 
-/* =====================================================
+        /* =====================================================
    TÍTULO
 ===================================================== */
-.container h2 {
-    text-align: center;
-    font-size: 30px;
-    font-weight: 800;
-    margin-bottom: 45px;
-    background: linear-gradient(90deg, #c084fc, #22d3ee);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
+        .container h2 {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 45px;
+            background: linear-gradient(90deg, #c084fc, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-/* =====================================================
+        /* =====================================================
    SEÇÕES
 ===================================================== */
-.section {
-    margin-bottom: 36px;
-    padding: 30px;
-    border-radius: 26px;
-    background: linear-gradient(
-        180deg,
-        rgba(255,255,255,.06),
-        rgba(255,255,255,.025)
-    );
-    border: 1px solid rgba(255,255,255,.08);
-}
+        .section {
+            margin-bottom: 36px;
+            padding: 30px;
+            border-radius: 26px;
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, .06),
+                    rgba(255, 255, 255, .025));
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
 
-.section-title {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 22px;
-    text-transform: uppercase;
-    letter-spacing: .5px;
-    color: #a5b4fc;
-}
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 22px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: #a5b4fc;
+        }
 
-/* =====================================================
+        /* =====================================================
    GRID PADRÃO
 ===================================================== */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 22px;
-}
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
 
-/* =====================================================
+        /* =====================================================
    LABELS
 ===================================================== */
-label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: #9ca3af;
-    margin-bottom: 6px;
-    letter-spacing: .3px;
-}
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #9ca3af;
+            margin-bottom: 6px;
+            letter-spacing: .3px;
+        }
 
-/* =====================================================
+        /* =====================================================
    INPUTS / SELECT / TEXTAREA
 ===================================================== */
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 14px 16px;
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,.14);
-    background: rgba(255,255,255,.06);
-    color: #f9fafb;
-    font-size: 14px;
-    font-weight: 500;
-}
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            background: rgba(255, 255, 255, .06);
+            color: #f9fafb;
+            font-size: 14px;
+            font-weight: 500;
+        }
 
-input::placeholder,
-textarea::placeholder {
-    color: #6b7280;
-}
+        input::placeholder,
+        textarea::placeholder {
+            color: #6b7280;
+        }
 
-/* SELECT LEGÍVEL */
-select {
-    color: #e5e7eb;
-}
-select option {
-    background: #111827;
-    color: #e5e7eb;
-}
-select:has(option[value=""]:checked) {
-    color: #9ca3af;
-}
+        /* SELECT LEGÍVEL */
+        select {
+            color: #e5e7eb;
+        }
 
-input:focus,
-select:focus,
-textarea:focus {
-    outline: none;
-    border-color: #7c3aed;
-    box-shadow: 0 0 0 3px rgba(124,58,237,.35);
-}
+        select option {
+            background: #111827;
+            color: #e5e7eb;
+        }
 
-textarea {
-    resize: vertical;
-    min-height: 110px;
-}
+        select:has(option[value=""]:checked) {
+            color: #9ca3af;
+        }
 
-/* =====================================================
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, .35);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        /* =====================================================
    PREÇOS
 ===================================================== */
-.variacao-preco {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
-}
+        .variacao-preco {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
 
-/* =====================================================
+        /* =====================================================
    DESCRIÇÃO EMBAIXO
 ===================================================== */
-#descricao {
-    margin-top: 16px;
-    width: 100%;
-}
+        #descricao {
+            margin-top: 16px;
+            width: 100%;
+        }
 
-/* =====================================================
+        /* =====================================================
    VARIAÇÕES
 ===================================================== */
-.variacao-card {
-    margin-top: 26px;
-    padding: 26px;
-    border-radius: 24px;
-    background: rgba(255,255,255,.045);
-    border: 1px dashed rgba(255,255,255,.18);
-}
+        .variacao-card {
+            margin-top: 26px;
+            padding: 26px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, .045);
+            border: 1px dashed rgba(255, 255, 255, .18);
+        }
 
-.variacao-header {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-}
+        .variacao-header {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
 
-.grid-tamanhos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-    gap: 12px;
-    margin-top: 16px;
-}
+        .grid-tamanhos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
 
-/* =====================================================
+        /* =====================================================
    BOTÃO REMOVER COR (PEQUENO & FINO)
 ===================================================== */
-.variacao-card button:not(.btn-add):not([onclick="salvarProduto()"]) {
-    margin-top: 18px;
-    padding: 8px 14px;
-    font-size: 12px;
-    font-weight: 600;
-    border-radius: 999px;
-    background: rgba(239,68,68,.15);
-    color: #fecaca;
-    border: 1px solid rgba(239,68,68,.35);
-    cursor: pointer;
-    width: fit-content;
-}
+        .variacao-card button:not(.btn-add):not([onclick="salvarProduto()"]) {
+            margin-top: 18px;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 999px;
+            background: rgba(239, 68, 68, .15);
+            color: #fecaca;
+            border: 1px solid rgba(239, 68, 68, .35);
+            cursor: pointer;
+            width: fit-content;
+        }
 
-.variacao-card button:not(.btn-add):hover {
-    background: rgba(239,68,68,.25);
-}
+        .variacao-card button:not(.btn-add):hover {
+            background: rgba(239, 68, 68, .25);
+        }
 
-/* =====================================================
+        /* =====================================================
    MEDIDAS E TAMANHOS — 3 POR LINHA
 ===================================================== */
-.section:has(#peso_produto) .grid {
-    grid-template-columns: repeat(3, 1fr);
-}
+        .section:has(#peso_produto) .grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
 
-@media (max-width: 900px) {
-    .section:has(#peso_produto) .grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-@media (max-width: 520px) {
-    .section:has(#peso_produto) .grid {
-        grid-template-columns: 1fr;
-    }
-}
+        @media (max-width: 900px) {
+            .section:has(#peso_produto) .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .section:has(#peso_produto) .grid {
+                grid-template-columns: 1fr;
+            }
+        }
 
 
 
-/* =====================================================
+        /* =====================================================
    RADIO & CHECKBOX — CUSTOM PREMIUM
 ===================================================== */
-input[type="radio"],
-input[type="checkbox"] {
-    appearance: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 2px solid #6b7280;
-    display: inline-grid;
-    place-content: center;
-    cursor: pointer;
-    margin-right: 6px;
-}
+        input[type="radio"],
+        input[type="checkbox"] {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid #6b7280;
+            display: inline-grid;
+            place-content: center;
+            cursor: pointer;
+            margin-right: 6px;
+        }
 
-input[type="checkbox"] {
-    border-radius: 6px;
-}
+        input[type="checkbox"] {
+            border-radius: 6px;
+        }
 
-input[type="radio"]::before,
-input[type="checkbox"]::before {
-    content: "";
-    width: 10px;
-    height: 10px;
-    transform: scale(0);
-    transition: transform .2s ease;
-    background: linear-gradient(135deg, #a78bfa, #22d3ee);
-}
+        input[type="radio"]::before,
+        input[type="checkbox"]::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            transform: scale(0);
+            transition: transform .2s ease;
+            background: linear-gradient(135deg, #a78bfa, #22d3ee);
+        }
 
-input[type="radio"]::before {
-    border-radius: 50%;
-}
-input[type="checkbox"]::before {
-    border-radius: 3px;
-}
+        input[type="radio"]::before {
+            border-radius: 50%;
+        }
 
-input[type="radio"]:checked::before,
-input[type="checkbox"]:checked::before {
-    transform: scale(1);
-}
+        input[type="checkbox"]::before {
+            border-radius: 3px;
+        }
+
+        input[type="radio"]:checked::before,
+        input[type="checkbox"]:checked::before {
+            transform: scale(1);
+        }
 
 
-/* =====================================================
+        /* =====================================================
    BOTÕES
 ===================================================== */
-.btn-add {
-    margin-top: 24px;
-    padding: 14px 26px;
-    border-radius: 999px;
-    border: none;
-    background: linear-gradient(135deg, #7c3aed, #22d3ee);
-    color: #fff;
-    font-weight: 700;
-    cursor: pointer;
-}
+        .btn-add {
+            margin-top: 24px;
+            padding: 14px 26px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #7c3aed, #22d3ee);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
 
-.btn-add:hover {
-    box-shadow: 0 18px 45px rgba(124,58,237,.6);
-    transform: translateY(-2px);
-}
+        .btn-add:hover {
+            box-shadow: 0 18px 45px rgba(124, 58, 237, .6);
+            transform: translateY(-2px);
+        }
 
-/* BOTÃO FINAL */
-button[onclick="salvarProduto()"] {
-    width: 100%;
-    margin-top: 48px;
-    padding: 18px;
-    border-radius: 20px;
-    border: none;
-    background: linear-gradient(135deg, #22c55e, #16a34a);
-    color: #fff;
-    font-size: 16px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 30px 70px rgba(34,197,94,.45);
-}
+        /* BOTÃO FINAL */
+        button[onclick="salvarProduto()"] {
+            width: 100%;
+            margin-top: 48px;
+            padding: 18px;
+            border-radius: 20px;
+            border: none;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 30px 70px rgba(34, 197, 94, .45);
+        }
 
-button[onclick="salvarProduto()"]:hover {
-    transform: translateY(-2px);
-}
+        button[onclick="salvarProduto()"]:hover {
+            transform: translateY(-2px);
+        }
 
-/* =====================================================
+        /* =====================================================
    INPUTS READONLY
 ===================================================== */
-input[readonly] {
-    opacity: .7;
-    cursor: not-allowed;
-}
+        input[readonly] {
+            opacity: .7;
+            cursor: not-allowed;
+        }
 
 
-/* =====================================================
+        /* =====================================================
    VARIAÇÕES — REMOVER COR COLADO NA LATERAL
 ===================================================== */
-.variacao-header {
-    display: grid;
-    grid-template-columns: 1.2fr 1.2fr auto;
-    gap: 16px;
-    align-items: end;
-}
+        .variacao-header {
+            display: grid;
+            grid-template-columns: 1.2fr 1.2fr auto;
+            gap: 16px;
+            align-items: end;
+        }
 
-/* Botão remover já estilizado — agora alinhado */
-.variacao-card button:not(.btn-add):not([onclick="salvarProduto()"]) {
-    justify-self: end;
-    margin-top: 0;
-}
+        /* Botão remover já estilizado — agora alinhado */
+        .variacao-card button:not(.btn-add):not([onclick="salvarProduto()"]) {
+            justify-self: end;
+            margin-top: 0;
+        }
 
-/* Evita espaço morto */
-.variacao-card {
-    position: relative;
-}
+        /* Evita espaço morto */
+        .variacao-card {
+            position: relative;
+        }
 
-/* =====================================================
+        /* =====================================================
    GRID TAMANHOS — MAIS AR, MELHOR LEITURA
 ===================================================== */
-.grid-tamanhos {
-    margin-top: 18px;
-}
+        .grid-tamanhos {
+            margin-top: 18px;
+        }
 
-/* =====================================================
+        /* =====================================================
    REDES SOCIAIS & MARKETING — LAYOUT ORGANIZADO
 ===================================================== */
 
-/* Container da seção vira grid */
-.section:has(.status-postagem) {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 26px;
-}
+        /* Container da seção vira grid */
+        .section:has(.status-postagem) {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 26px;
+        }
 
-/* Status da postagem — linha horizontal */
-.status-postagem {
-    grid-column: 1 / 2;
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    padding: 14px 18px;
-    background: rgba(255,255,255,.05);
-    border-radius: 16px;
-    border: 1px solid rgba(255,255,255,.1);
-}
+        /* Status da postagem — linha horizontal */
+        .status-postagem {
+            grid-column: 1 / 2;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, .05);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, .1);
+        }
 
-/* Texto "Status da postagem" */
-.status-postagem span {
-    font-weight: 700;
-    color: #c7d2fe;
-    margin-right: 8px;
-    white-space: nowrap;
-}
+        /* Texto "Status da postagem" */
+        .status-postagem span {
+            font-weight: 700;
+            color: #c7d2fe;
+            margin-right: 8px;
+            white-space: nowrap;
+        }
 
 
-/* Labels lado a lado */
-.status-postagem label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-    white-space: nowrap;
-    cursor: pointer;
-}
+        /* Labels lado a lado */
+        .status-postagem label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            white-space: nowrap;
+            cursor: pointer;
+        }
 
-/* Campo de data alinhado à direita */
-#data_programada {
-    height: 48px;
-    font-weight: 600;
-}
+        /* Campo de data alinhado à direita */
+        #data_programada {
+            height: 48px;
+            font-weight: 600;
+        }
 
-/* =====================================================
+        /* =====================================================
    REDES SOCIAIS — GRID HORIZONTAL
 ===================================================== */
-.redes-sociais {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 7px;
-    margin-top: 8px;
-}
+        .redes-sociais {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 7px;
+            margin-top: 8px;
+        }
 
-/* Checkbox + texto alinhados */
-.redes-sociais label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    background: rgba(255,255,255,.04);
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,.08);
-    cursor: pointer;
-}
+        /* Checkbox + texto alinhados */
+        .redes-sociais label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, .04);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            cursor: pointer;
+        }
 
-/* =====================================================
+        /* =====================================================
    OBSERVAÇÕES — FULL WIDTH (MANTÉM COMO ESTÁ)
 ===================================================== */
-.section:has(#marketing) > div:last-child {
-    grid-column: 1 / -1;
-    margin-top: 12px;
-}
-
+        .section:has(#marketing)>div:last-child {
+            grid-column: 1 / -1;
+            margin-top: 12px;
+        }
     </style>
 
 </head>
@@ -477,8 +478,10 @@ input[readonly] {
                     </div>
                     <div>
                         <label style="margin-top:10px;">Fornecedor</label>
-                        <select id="fornecedor">
+                        <select id="fornecedor" onchange="verificarAdicionarFornecedor(this)">
                             <option value="">Nenhum Fornecedor</option>
+                            <!-- As opções serão populadas pelo script -->
+                            <option value="adicionar-novo-fornecedor">+ Adicionar novo fornecedor...</option>
                         </select>
                     </div>
                 </div>
@@ -499,8 +502,10 @@ input[readonly] {
                         <div class="variacao-header">
                             <div class="field-group">
                                 <label>Cor</label>
-                                <select class="v-cor">
+                                <select class="v-cor" onchange="verificarAdicionarCor(this)">
                                     <option value="">Carregando cores...</option>
+                                    <!-- As opções serão populadas pelo script -->
+                                    <option value="adicionar-nova-cor">+ Adicionar nova cor...</option>
                                 </select>
                             </div>
                             <div class="field-group">
@@ -625,277 +630,277 @@ input[readonly] {
     </div>
 
     <script>
- let editandoID = null;
-let coresDisponiveis = [];
+        let editandoID = null;
+        let coresDisponiveis = [];
 
-// 1. Carregar dados ao iniciar a página
-window.onload = async () => {
-    try {
-        const res = await fetch('http://localhost:3000/dados-iniciais');
-        const data = await res.json();
-        
-        coresDisponiveis = data.cores || [];
+        // 1. Carregar dados ao iniciar a página
+        window.onload = async () => {
+            try {
+                const res = await fetch('http://localhost:3000/dados-iniciais');
+                const data = await res.json();
 
-        // Preencher Selects
-        preencherSelect('categoria_id', data.categorias, "Selecione a Categoria");
-        preencherSelect('fornecedor', data.fornecedores, "Selecione o Fornecedor");
-        preencherSelect('tags', data.tags, "Selecione a Tag");
-        preencherSelect('status_produto', data.status_produto, "Selecione o Status"); // Novo: Popular status
+                coresDisponiveis = data.cores || [];
 
-        // Popular cor do primeiro card
-        popularSelectCores(document.querySelector('.v-cor'));
+                // Preencher Selects
+                preencherSelect('categoria_id', data.categorias, "Selecione a Categoria");
+                preencherSelect('fornecedor', data.fornecedores, "Selecione o Fornecedor");
+                preencherSelect('tags', data.tags, "Selecione a Tag");
+                preencherSelect('status_produto', data.status_produto, "Selecione o Status"); // Novo: Popular status
 
-    } catch (e) {
-        console.error("Erro ao carregar dados:", e);
-        alert("Erro ao conectar com o servidor.");
-    }
-};
+                // Popular cor do primeiro card
+                popularSelectCores(document.querySelector('.v-cor'));
 
-// --- FUNÇÕES AUXILIARES ---
+            } catch (e) {
+                console.error("Erro ao carregar dados:", e);
+                alert("Erro ao conectar com o servidor.");
+            }
+        };
 
-function preencherSelect(id, lista, textoPadrao) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.innerHTML = `<option value="">${textoPadrao}</option>`;
-    lista.forEach(item => {
-        const valor = item.id || item.nome;
-        el.innerHTML += `<option value="${valor}">${item.nome}</option>`;
-    });
-}
+        // --- FUNÇÕES AUXILIARES ---
 
-function popularSelectCores(selectElement) {
-    if (!selectElement) return;
-    selectElement.innerHTML = '<option value="">Selecione a Cor</option>';
-    coresDisponiveis.forEach(c => {
-        selectElement.innerHTML += `<option value="${c.nome}">${c.nome}</option>`;
-    });
-}
+        function preencherSelect(id, lista, textoPadrao) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.innerHTML = `<option value="">${textoPadrao}</option>`;
+            lista.forEach(item => {
+                const valor = item.id || item.nome;
+                el.innerHTML += `<option value="${valor}">${item.nome}</option>`;
+            });
+        }
 
-function gerarGrade(selectElement) {
-    const card = selectElement.closest('.variacao-card');
-    const gridTamanhos = card.querySelector('.grid-tamanhos');
-    const grade = selectElement.value;
+        function popularSelectCores(selectElement) {
+            if (!selectElement) return;
+            selectElement.innerHTML = '<option value="">Selecione a Cor</option>';
+            coresDisponiveis.forEach(c => {
+                selectElement.innerHTML += `<option value="${c.nome}">${c.nome}</option>`;
+            });
+        }
 
-    gridTamanhos.innerHTML = '';
-    if (!grade) return; // Se desselecionar, apenas limpa
+        function gerarGrade(selectElement) {
+            const card = selectElement.closest('.variacao-card');
+            const gridTamanhos = card.querySelector('.grid-tamanhos');
+            const grade = selectElement.value;
 
-    let tamanhosParaExibir = [];
+            gridTamanhos.innerHTML = '';
+            if (!grade) return; // Se desselecionar, apenas limpa
 
-    if (grade === 'pp-g3') tamanhosParaExibir = ['PP', 'P', 'M', 'G', 'GG', 'G1', 'G2', 'G3'];
-    else if (grade === 'unico') tamanhosParaExibir = ['ÚNICO'];
-    else if (grade === 'sapatos') tamanhosParaExibir = ['34', '35', '36', '37', '38', '39', '40'];
-    else if (grade === 'numeracao') tamanhosParaExibir = ['34', '36', '38', '40', '42', '44', '46', '48', '50', '52'];
+            let tamanhosParaExibir = [];
 
-    tamanhosParaExibir.forEach(tam => {
-        const div = document.createElement('div');
-        div.className = 'tamanho-item';
-        div.innerHTML = `
+            if (grade === 'pp-g3') tamanhosParaExibir = ['PP', 'P', 'M', 'G', 'GG', 'G1', 'G2', 'G3'];
+            else if (grade === 'unico') tamanhosParaExibir = ['ÚNICO'];
+            else if (grade === 'sapatos') tamanhosParaExibir = ['34', '35', '36', '37', '38', '39', '40'];
+            else if (grade === 'numeracao') tamanhosParaExibir = ['34', '36', '38', '40', '42', '44', '46', '48', '50', '52'];
+
+            tamanhosParaExibir.forEach(tam => {
+                const div = document.createElement('div');
+                div.className = 'tamanho-item';
+                div.innerHTML = `
             <span>${tam}</span>
             <input type="number" class="v-estoque" data-tamanho="${tam}" placeholder="0">
         `;
-        gridTamanhos.appendChild(div);
-    });
-}
+                gridTamanhos.appendChild(div);
+            });
+        }
 
-function addNovaCor() {
-    const lista = document.getElementById('listaVariacoes');
-    const cards = lista.querySelectorAll('.variacao-card');
-    const primeiroCard = cards[0];
-    const novoCard = primeiroCard.cloneNode(true);
-    
-    // 1. Limpar campos do novo card
-    const selectCor = novoCard.querySelector('.v-cor');
-    popularSelectCores(selectCor);
-    selectCor.value = "";
+        function addNovaCor() {
+            const lista = document.getElementById('listaVariacoes');
+            const cards = lista.querySelectorAll('.variacao-card');
+            const primeiroCard = cards[0];
+            const novoCard = primeiroCard.cloneNode(true);
 
-    // 2. Herança da Grade (automatizando a escolha anterior)
-    const gradeDefinida = primeiroCard.querySelector('.v-grade').value;
-    const novoSelectGrade = novoCard.querySelector('.v-grade');
-    
-    if (gradeDefinida) {
-        novoSelectGrade.value = gradeDefinida;
-        gerarGrade(novoSelectGrade);
-    } else {
-        novoCard.querySelector('.grid-tamanhos').innerHTML = '';
-        novoSelectGrade.value = '';
-    }
+            // 1. Limpar campos do novo card
+            const selectCor = novoCard.querySelector('.v-cor');
+            popularSelectCores(selectCor);
+            selectCor.value = "";
 
-    // 3. Adicionar botão de remover (se não existir no clone)
-    if (!novoCard.querySelector('.btn-remove')) {
-        const btnRemover = document.createElement('button');
-        btnRemover.type = 'button';
-        btnRemover.className = 'btn-remove';
-        btnRemover.innerText = 'Remover Cor';
-        btnRemover.onclick = function() { novoCard.remove(); };
-        
-        // Adiciona o botão ao cabeçalho do card
-        novoCard.querySelector('.variacao-header').appendChild(btnRemover);
-    } else {
-        // Se clonou um card que já tinha o botão, apenas reatribui a função
-        novoCard.querySelector('.btn-remove').onclick = function() { novoCard.remove(); };
-    }
-    
-    lista.appendChild(novoCard);
-}
+            // 2. Herança da Grade (automatizando a escolha anterior)
+            const gradeDefinida = primeiroCard.querySelector('.v-grade').value;
+            const novoSelectGrade = novoCard.querySelector('.v-grade');
 
-// --- FUNÇÃO DE SALVAMENTO ---
-
-async function salvarProduto() {
-    const formData = new FormData();
-    
-    // 1. Coletar Variações
-    const variacoes = [];
-    document.querySelectorAll('.variacao-card').forEach(card => {
-        const cor = card.querySelector('.v-cor').value;
-        card.querySelectorAll('.v-estoque').forEach(input => {
-            const qtd = parseInt(input.value);
-            if (qtd > 0) {
-                variacoes.push({
-                    cor: cor,
-                    tamanho: input.dataset.tamanho,
-                    estoque: qtd
-                });
+            if (gradeDefinida) {
+                novoSelectGrade.value = gradeDefinida;
+                gerarGrade(novoSelectGrade);
+            } else {
+                novoCard.querySelector('.grid-tamanhos').innerHTML = '';
+                novoSelectGrade.value = '';
             }
-        });
-    });
 
-    if (variacoes.length === 0) {
-        alert("Adicione pelo menos um tamanho com estoque!");
-        return;
-    }
+            // 3. Adicionar botão de remover (se não existir no clone)
+            if (!novoCard.querySelector('.btn-remove')) {
+                const btnRemover = document.createElement('button');
+                btnRemover.type = 'button';
+                btnRemover.className = 'btn-remove';
+                btnRemover.innerText = 'Remover Cor';
+                btnRemover.onclick = function () { novoCard.remove(); };
 
-    // 2. Coletar Redes Sociais (checkboxes marcados)
-    const redesSociais = [];
-    document.querySelectorAll('input[name="redes_sociais"]:checked').forEach(cb => {
-        redesSociais.push(cb.value);
-    });
+                // Adiciona o botão ao cabeçalho do card
+                novoCard.querySelector('.variacao-header').appendChild(btnRemover);
+            } else {
+                // Se clonou um card que já tinha o botão, apenas reatribui a função
+                novoCard.querySelector('.btn-remove').onclick = function () { novoCard.remove(); };
+            }
 
-    // 3. Montar objeto completo (seguindo a estrutura do produtos.json)
-    const dados = {
-        id: editandoID,
-        nome: document.getElementById('nome').value,
-        colecao: document.getElementById('colecao').value,
-        categoria_id: document.getElementById('categoria_id').value,
-        subcategoria: document.getElementById('subcategoria').value,
-        sku: '', // Será gerado pelo servidor
-        preco_compra: parseFloat(document.getElementById('preco_compra').value) || 0,
-        preco: parseFloat(document.getElementById('preco').value) || 0,
-        preco_promocional: parseFloat(document.getElementById('preco_promocional').value) || 0,
-        tags: document.getElementById('tags').value ? [document.getElementById('tags').value] : [], // Array
-        fornecedor: document.getElementById('fornecedor').value,
-        descricao: document.getElementById('descricao').value,
-        variacoes: variacoes,
-        medidas: {
-            peso_produto: parseFloat(document.getElementById('peso_produto').value) || 0,
-            busto: document.getElementById('busto').value,
-            cintura: document.getElementById('cintura').value,
-            quadril: document.getElementById('quadril').value,
-            comprimento: document.getElementById('comprimento').value,
-            manga: document.getElementById('manga').value,
-            "observacoes-medidas": document.getElementById('observacoes-medidas').value
-        },
-        marketing: {
-            postado: document.querySelector('input[name="status_postagem"]:checked').value === 'sim' || document.querySelector('input[name="status_postagem"]:checked').value === 'agendado',
-            data_programada: document.getElementById('data_programada').value,
-            notas: document.getElementById('marketing').value,
-            redes_sociais: redesSociais
-        },
-        status_produto: document.getElementById('status_produto').value,
-        observacoes: document.getElementById('obs_internas').value,
-        criado_em: new Date().toISOString(),
-        atualizado_em: new Date().toISOString()
-    };
-
-    // 4. Fotos
-    const inputFotos = document.getElementById('fotos');
-    if (inputFotos.files.length > 0) {
-        for (let i = 0; i < inputFotos.files.length; i++) {
-            formData.append('fotos', inputFotos.files[i]);
-        }
-    }
-
-    formData.append('dados', JSON.stringify(dados));
-
-    try {
-        const url = editandoID ? 'http://localhost:3000/atualizar-produto' : 'http://localhost:3000/adicionar-produto';
-        const res = await fetch(url, { method: 'POST', body: formData });
-        const info = await res.json();
-
-        if (info.sucesso) {
-            alert("Produto salvo com sucesso! SKU: " + (info.sku || "Atualizado"));
-            location.reload();
-        } else {
-            alert("Erro: " + info.erro);
-        }
-    } catch (err) {
-        console.error(err);
-        alert("Erro ao enviar dados.");
-    }
-}
-
-
-// Verificar se há parâmetro de edição na URL
-const urlParams = new URLSearchParams(window.location.search);
-const editId = urlParams.get('edit');
-
-if (editId) {
-    // Carregar produto para edição
-    carregarProdutoParaEdicao(editId);
-}
-
-async function carregarProdutoParaEdicao(id) {
-    try {
-        const res = await fetch('http://localhost:3000/produtos');
-        const dados = await res.json();
-        const produto = dados.produtos.find(p => p.id === id);
-
-        if (!produto) {
-            alert("Produto não encontrado!");
-            return;
+            lista.appendChild(novoCard);
         }
 
-        // Preencher campos com dados do produto
-        document.getElementById('nome').value = produto.nome || '';
-        document.getElementById('colecao').value = produto.colecao || '';
-        document.getElementById('categoria_id').value = produto.categoria_id || '';
-        document.getElementById('subcategoria').value = produto.subcategoria || '';
-        document.getElementById('preco_compra').value = produto.preco_compra || '';
-        document.getElementById('preco').value = produto.preco || '';
-        document.getElementById('preco_promocional').value = produto.preco_promocional || '';
-        document.getElementById('tags').value = produto.tags?.[0] || '';
-        document.getElementById('fornecedor').value = produto.fornecedor || '';
-        document.getElementById('descricao').value = produto.descricao || '';
-        document.getElementById('peso_produto').value = produto.medidas?.peso_produto || '';
-        document.getElementById('busto').value = produto.medidas?.busto || '';
-        document.getElementById('cintura').value = produto.medidas?.cintura || '';
-        document.getElementById('quadril').value = produto.medidas?.quadril || '';
-        document.getElementById('comprimento').value = produto.medidas?.comprimento || '';
-        document.getElementById('manga').value = produto.medidas?.manga || '';
-        document.getElementById('observacoes-medidas').value = produto.medidas?.['observacoes-medidas'] || '';
-        document.getElementById('marketing').value = produto.marketing?.notas || '';
-        document.getElementById('obs_internas').value = produto.observacoes || '';
-        document.getElementById('status_produto').value = produto.status_produto || '';
+        // --- FUNÇÃO DE SALVAMENTO ---
 
-        // Preencher variações (se houver)
-        if (produto.variacoes && produto.variacoes.length > 0) {
-            // Para simplificar, assuma que há pelo menos um card; você pode expandir para múltiplos
-            const primeiraVariacao = produto.variacoes[0];
-            document.querySelector('.v-cor').value = primeiraVariacao.cor || '';
-            // Adicione lógica para preencher estoques se necessário
+        async function salvarProduto() {
+            const formData = new FormData();
+
+            // 1. Coletar Variações
+            const variacoes = [];
+            document.querySelectorAll('.variacao-card').forEach(card => {
+                const cor = card.querySelector('.v-cor').value;
+                card.querySelectorAll('.v-estoque').forEach(input => {
+                    const qtd = parseInt(input.value);
+                    if (qtd > 0) {
+                        variacoes.push({
+                            cor: cor,
+                            tamanho: input.dataset.tamanho,
+                            estoque: qtd
+                        });
+                    }
+                });
+            });
+
+            if (variacoes.length === 0) {
+                alert("Adicione pelo menos um tamanho com estoque!");
+                return;
+            }
+
+            // 2. Coletar Redes Sociais (checkboxes marcados)
+            const redesSociais = [];
+            document.querySelectorAll('input[name="redes_sociais"]:checked').forEach(cb => {
+                redesSociais.push(cb.value);
+            });
+
+            // 3. Montar objeto completo (seguindo a estrutura do produtos.json)
+            const dados = {
+                id: editandoID,
+                nome: document.getElementById('nome').value,
+                colecao: document.getElementById('colecao').value,
+                categoria_id: document.getElementById('categoria_id').value,
+                subcategoria: document.getElementById('subcategoria').value,
+                sku: '', // Será gerado pelo servidor
+                preco_compra: parseFloat(document.getElementById('preco_compra').value) || 0,
+                preco: parseFloat(document.getElementById('preco').value) || 0,
+                preco_promocional: parseFloat(document.getElementById('preco_promocional').value) || 0,
+                tags: document.getElementById('tags').value ? [document.getElementById('tags').value] : [], // Array
+                fornecedor: document.getElementById('fornecedor').value,
+                descricao: document.getElementById('descricao').value,
+                variacoes: variacoes,
+                medidas: {
+                    peso_produto: parseFloat(document.getElementById('peso_produto').value) || 0,
+                    busto: document.getElementById('busto').value,
+                    cintura: document.getElementById('cintura').value,
+                    quadril: document.getElementById('quadril').value,
+                    comprimento: document.getElementById('comprimento').value,
+                    manga: document.getElementById('manga').value,
+                    "observacoes-medidas": document.getElementById('observacoes-medidas').value
+                },
+                marketing: {
+                    postado: document.querySelector('input[name="status_postagem"]:checked').value === 'sim' || document.querySelector('input[name="status_postagem"]:checked').value === 'agendado',
+                    data_programada: document.getElementById('data_programada').value,
+                    notas: document.getElementById('marketing').value,
+                    redes_sociais: redesSociais
+                },
+                status_produto: document.getElementById('status_produto').value,
+                observacoes: document.getElementById('obs_internas').value,
+                criado_em: new Date().toISOString(),
+                atualizado_em: new Date().toISOString()
+            };
+
+            // 4. Fotos
+            const inputFotos = document.getElementById('fotos');
+            if (inputFotos.files.length > 0) {
+                for (let i = 0; i < inputFotos.files.length; i++) {
+                    formData.append('fotos', inputFotos.files[i]);
+                }
+            }
+
+            formData.append('dados', JSON.stringify(dados));
+
+            try {
+                const url = editandoID ? 'http://localhost:3000/atualizar-produto' : 'http://localhost:3000/adicionar-produto';
+                const res = await fetch(url, { method: 'POST', body: formData });
+                const info = await res.json();
+
+                if (info.sucesso) {
+                    alert("Produto salvo com sucesso! SKU: " + (info.sku || "Atualizado"));
+                    location.reload();
+                } else {
+                    alert("Erro: " + info.erro);
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Erro ao enviar dados.");
+            }
         }
 
-        // Atualizar título e botão
-        document.querySelector('h2').innerHTML = '🚀 Editando Produto';
-        document.querySelector('button[type="button"]').innerText = 'ATUALIZAR PRODUTO';
 
-        // Definir ID para edição
-        editandoID = id;
+        // Verificar se há parâmetro de edição na URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const editId = urlParams.get('edit');
 
-    } catch (erro) {
-        console.error("Erro ao carregar produto:", erro);
-        alert("Erro ao carregar produto para edição.");
-    }
-}
+        if (editId) {
+            // Carregar produto para edição
+            carregarProdutoParaEdicao(editId);
+        }
+
+        async function carregarProdutoParaEdicao(id) {
+            try {
+                const res = await fetch('http://localhost:3000/produtos');
+                const dados = await res.json();
+                const produto = dados.produtos.find(p => p.id === id);
+
+                if (!produto) {
+                    alert("Produto não encontrado!");
+                    return;
+                }
+
+                // Preencher campos com dados do produto
+                document.getElementById('nome').value = produto.nome || '';
+                document.getElementById('colecao').value = produto.colecao || '';
+                document.getElementById('categoria_id').value = produto.categoria_id || '';
+                document.getElementById('subcategoria').value = produto.subcategoria || '';
+                document.getElementById('preco_compra').value = produto.preco_compra || '';
+                document.getElementById('preco').value = produto.preco || '';
+                document.getElementById('preco_promocional').value = produto.preco_promocional || '';
+                document.getElementById('tags').value = produto.tags?.[0] || '';
+                document.getElementById('fornecedor').value = produto.fornecedor || '';
+                document.getElementById('descricao').value = produto.descricao || '';
+                document.getElementById('peso_produto').value = produto.medidas?.peso_produto || '';
+                document.getElementById('busto').value = produto.medidas?.busto || '';
+                document.getElementById('cintura').value = produto.medidas?.cintura || '';
+                document.getElementById('quadril').value = produto.medidas?.quadril || '';
+                document.getElementById('comprimento').value = produto.medidas?.comprimento || '';
+                document.getElementById('manga').value = produto.medidas?.manga || '';
+                document.getElementById('observacoes-medidas').value = produto.medidas?.['observacoes-medidas'] || '';
+                document.getElementById('marketing').value = produto.marketing?.notas || '';
+                document.getElementById('obs_internas').value = produto.observacoes || '';
+                document.getElementById('status_produto').value = produto.status_produto || '';
+
+                // Preencher variações (se houver)
+                if (produto.variacoes && produto.variacoes.length > 0) {
+                    // Para simplificar, assuma que há pelo menos um card; você pode expandir para múltiplos
+                    const primeiraVariacao = produto.variacoes[0];
+                    document.querySelector('.v-cor').value = primeiraVariacao.cor || '';
+                    // Adicione lógica para preencher estoques se necessário
+                }
+
+                // Atualizar título e botão
+                document.querySelector('h2').innerHTML = '🚀 Editando Produto';
+                document.querySelector('button[type="button"]').innerText = 'ATUALIZAR PRODUTO';
+
+                // Definir ID para edição
+                editandoID = id;
+
+            } catch (erro) {
+                console.error("Erro ao carregar produto:", erro);
+                alert("Erro ao carregar produto para edição.");
+            }
+        }
     </script>
 </body>
 

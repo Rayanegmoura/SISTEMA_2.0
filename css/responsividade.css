@@ -416,3 +416,13 @@
     font-size: 14px;
   }
 }
+
+/* Ajuste Mobile para não ficar muito apertado */
+@media (max-width: 320px) {
+    .selecao-variacao {
+        flex-direction: column; /* Em telas muito pequenas, volta a ser um sobre o outro */
+    }
+    .selecao-variacao select {
+        width: 100%;
+    }
+}

@@ -485,6 +485,69 @@ section.box-colecao-da-semana {
     transform: scale(1.2);
 }
 
+/* ===============================
+   SELEÇÃO DE VARIAÇÃO (LADO A LADO)
+   =============================== */
+
+.selecao-variacao {
+    display: flex;
+    flex-direction: row; /* Coloca um ao lado do outro */
+    gap: 8px;            /* Espaço entre os dois selects */
+    margin: 10px 0 15px 0;
+    width: 100%;
+}
+
+.selecao-variacao select {
+    flex: 1;             /* Faz os dois terem exatamente o mesmo tamanho */
+    width: 50%;          /* Garante que dividam o espaço */
+    background-color: #F7F2EB;
+    border: 1.5px solid rgba(214, 185, 140, 0.5);
+    border-radius: 12px;
+    padding: 8px 25px 8px 10px; /* Mais espaço na direita para a seta não cobrir o texto */
+    font-family: 'Zain', sans-serif;
+    font-size: 13px;     /* Reduzi um pouco para não cortar o texto em telas pequenas */
+    color: #202020;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+    
+    /* Seta customizada */
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23d6b98c' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+}
+
+.selecao-variacao select:hover:not(:disabled) {
+    border-color: #d6b98c;
+    background-color: #fff;
+}
+
+.selecao-variacao select:disabled {
+    background-color: #f2f2f2;
+    border-color: #e0e0e0;
+    color: #aaa;
+    cursor: not-allowed;
+    background-image: none; /* Remove a seta quando desativado */
+}
+
+
+/* ESTILO RÁPIDO PARA O DIÁLOGO DE CONFIRMAÇÃO */
+dialog {
+    border: 2px solid #d6b98c;
+    border-radius: 20px;
+    background-color: #F7F2EB;
+    font-family: 'Zain', sans-serif;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Deixa o texto do confirm mais elegante */
+::backdrop {
+    background-image: linear-gradient(45deg, rgba(246, 183, 183, 0.4), rgba(214, 185, 110, 0.4));
+    backdrop-filter: blur(3px);
+}
+
 /* BOTÃO COMPRAR AGORA */
 
 button.comprar-agora {

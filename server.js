@@ -241,6 +241,62 @@ app.delete('/deletar-produto/:id', (req, res) => {
     res.json({ sucesso: true });
 });
 
+// Função auxiliar para gerar sigla única
+function gerarSiglaUnica(novaCor) {
+    const palavras = novaCor.toUpperCase().trim().split(/\s+/); // Divide em palavras, remove espaços extras
+    const siglasExistentes = coresDisponiveis.map(c => c.sigla.toUpperCase());
+    
+    let sigla;
+    if (palavras.length === 1) {
+        // Uma palavra: primeira + terceira letra
+        const palavra = palavras[0];
+        sigla = palavra.charAt(0) + (palavra.charAt(2) || 'X'); // Se não houver terceira letra, usa 'X'
+    } else if (palavras.length >= 2) {
+        // Duas ou mais palavras: primeira letra da primeira + primeira da segunda
+        sigla = palavras[0].charAt(0) + palavras[1].charAt(0);
+    } else {
+        sigla = 'XX'; // Fallback raro
+    }
+    
+    // Verificar duplicatas e adicionar número se necessário
+    if (!siglasExistentes.includes(sigla)) {
+        return sigla;
+    }
+    
+    // Adicionar número sequencial (ex: VD1, VD2)
+    let contador = 1;
+    while (siglasExistentes.includes(`${sigla}${contador}`)) {
+        contador++;
+        if (contador > 99) break; // Limite para evitar loop infinito
+    }
+    return `${sigla}${contador}`;
+}
+
+// Endpoint POST /adicionar-fornecedor
+app.post('/adicionar-fornecedor', (req, res) => {
+    const dados = lerProdutos();
+    const { nome } = req.body;
+    
+    if (!nome) {
+        return res.json({ sucesso: false, erro: 'Nome é obrigatório.' });
+    }
+    
+    // Verificar se já existe (case-insensitive)
+    if (dados.fornecedores.some(f => f.nome.toLowerCase() === nome.toLowerCase())) {
+        return res.json({ sucesso: false, erro: 'Fornecedor já existe.' });
+    }
+    
+    // Adicionar novo fornecedor
+    dados.fornecedores.push({ nome });
+    salvarProdutos(dados);
+    res.json({ sucesso: true });
+});
+
+// Iniciar o servidor
+app.listen(PORT, () => {
+    console.log(`Servidor rodando em http://localhost:${PORT}`);
+});
+
 // Iniciar o servidor
 app.listen(PORT, () => {
     console.log(`Servidor rodando em http://localhost:${PORT}`);
