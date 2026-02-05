@@ -503,11 +503,6 @@ section.box-colecao-da-semana {
     flex-wrap: wrap;
 }
 
-/* Opcional: reduzir margin dos botões de compra se ainda parecer longe */
-button.comprar-agora {
-    margin-top: 0.5rem; /* antes podia ter 1rem */
-}
-
 .bolinha-cor {
     width: 24px;
     height: 24px;
@@ -561,26 +556,10 @@ button.comprar-agora {
     color: #ff4d4d;
 }
 
-/* BOTÃO COMPRAR AGORA */
-button.comprar-agora {
-    background: linear-gradient(90deg, #D6B96E, #F3DFA3);
-    color: #fff;
-    font-family: 'Zain', sans-serif;
-    font-weight: 700;
-    font-size: 16px;
-    border-radius: 30px;
-    padding: 12px 28px;
-    border: none;
-    cursor: pointer;
-    box-shadow: 0 6px 15px rgba(214, 185, 110, 0.6);
-    transition: all 0.3s ease;
-    margin-top: 0.5rem;
-}
-
-button.comprar-agora:hover {
-    background: linear-gradient(90deg, #F3DFA3, #D6B96E);
-    box-shadow: 0 8px 20px rgba(214, 185, 110, 0.8);
-    transform: translateY(-2px);
+.desabilitado {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none; /* Garante que não seja clicável */
 }
 
 
@@ -874,43 +853,120 @@ button.comprar-agora:hover {
 }
 
 /* ===============================
-   BOTÕES DO CARD (PRODUTOS)
+   BOTÕES DO CARD
    =============================== */
 
 .pag-produtos .botoes-container {
     display: flex;
-    gap: 5px;
-    margin-top: 12px;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(90deg, #D6B96E, #E0C485);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+    height: 50px;
+    width: 100%;
+    border: 1px solid rgba(214, 185, 110, 0.3);
+    cursor: pointer;
+    margin-top: 5px;
 }
 
-.pag-produtos .comprar-agora {
+/* Todos os botões internos */
+.pag-produtos .botoes-container button {
     flex: 1;
-    padding: 12px 0 !important;
-    font-size: 14px !important;
-    border-radius: 10%;
-}
-
-.add-carrinho {
-    width: 46px;
-    height: 46px;
-    border-radius: 10%;
-    background: #F6B7B7;
-    color: #fff;
+    height: 100%;
     border: none;
+    font-family: 'Zain', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    transition: background 0.3s, transform 0.3s;
+    gap: 8px;
+    color: #fff;
+    transition: all 0.3s ease;
 }
 
-.add-carrinho i {
-    font-size: 20px;
+/* --- BOTÃO PRINCIPAL - COMPRAR AGORA --- */
+.comprar-agora {
+    flex: 1.6; /* mais destaque */
+    background: linear-gradient(90deg, #D6B96E, #E0C485);
+    position: relative;
+}
+
+.comprar-agora::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 rgba(0,0,0,0); /* animável no hover */
+    transition: all 0.3s ease;
+}
+
+.comprar-agora:hover {
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #C4A65A, #D6B96E);
+    color: #fff;
+}
+
+.comprar-agora:hover::after {
+    box-shadow: inset 0 0 15px rgba(255,255,255,0.15);
+}
+
+/* --- BOTÃO CARRINHO --- */
+.add-carrinho {
+    background: rgba(255, 255, 255, 0.15);
+    max-width: 60px;
+    border-left: 1px solid rgba(255,255,255,0.4);
+    position: relative;
+    background: #f08894;
+}
+
+.add-carrinho::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 0 12px 12px 0;
+    box-shadow: inset 0 0 0 rgba(0,0,0,0);
+    transition: all 0.3s ease;
 }
 
 .add-carrinho:hover {
-    background: #f08894;
-    transform: scale(1.08);
+    background: #D16C7C;
+    color: #fff;
+}
+
+.add-carrinho:hover i {
+    transform: scale(1.25) rotate(-10deg);
+}
+
+.add-carrinho:hover::after {
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+.add-carrinho i {
+    font-size: 18px;
+    transition: transform 0.35s ease;
+}
+
+/* Feedback ao clicar */
+.pag-produtos .botoes-container button:active {
+    transform: scale(0.95);
+    filter: brightness(0.9);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .pag-produtos .botoes-container {
+        height: 44px;
+    }
+    .comprar-agora {
+        font-size: 13px;
+    }
 }
 
 

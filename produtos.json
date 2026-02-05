@@ -1383,13 +1383,13 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 8,
+          "estoque": 7,
           "sku_variacao": "CAR0002PRU"
         },
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 16,
+          "estoque": 15,
           "sku_variacao": "CAR0002BRU"
         }
       ],
@@ -1448,7 +1448,7 @@
         {
           "cor": "PRATA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAR0003PTU"
         }
       ],

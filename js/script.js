@@ -160,11 +160,10 @@ function renderizarNoHTML(produtos) {
         if (produto.variacoes && produto.variacoes.length > 0) {
             produto.variacoes.forEach(v => {
                 if (!variacoesPorCor[v.cor]) {
-                    variacoesPorCor[v.cor] = [];
+                    variacoesPorCor[v.cor] = { tamanhos: [], temEstoque: false };
                 }
-                if (v.estoque > 0) { // Só incluir tamanhos com estoque
-                    variacoesPorCor[v.cor].push(v.tamanho);
-                }
+                variacoesPorCor[v.cor].tamanhos.push({ tamanho: v.tamanho, estoque: v.estoque });
+                if (v.estoque > 0) variacoesPorCor[v.cor].temEstoque = true;
             });
         }
         const coresDisponiveis = Object.keys(variacoesPorCor);
@@ -172,31 +171,35 @@ function renderizarNoHTML(produtos) {
         // HTML para seleção de variação (bolinhas para cores, botões para tamanhos)
         let selecaoHTML = '';
         if (coresDisponiveis.length > 0) {
-            // Bolinhas para cores (usa hex do JSON)
+            // Bolinhas para cores (usa hex do JSON, desabilita e adiciona X se sem estoque)
             const bolinhasCores = coresDisponiveis.map(cor => {
-                // Encontra o hex no array global de cores
                 const corObj = coresDisponiveisGlobal.find(c => c.nome === cor);
                 const corHex = corObj ? corObj.hex : "#CCCCCC";  // Fallback para cinza
-                return `<button class="bolinha-cor" data-cor="${cor}" style="background-color: ${corHex};" onclick="selecionarCor(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')}, ${JSON.stringify(produto).replace(/"/g, '&quot;')})"</button>`;
+                const temEstoque = variacoesPorCor[cor].temEstoque;
+                const classeExtra = temEstoque ? '' : 'desabilitado';
+                const onclick = temEstoque ? `onclick="selecionarCor(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')}, ${JSON.stringify(produto).replace(/"/g, '&quot;')})"` : '';
+                // Adiciona X vermelho se esgotado (sobreposto na bolinha)
+                const xVermelho = temEstoque ? '' : '<span style="color: red; font-weight: bold; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 14px;">X</span>';
+                return `<button class="bolinha-cor ${classeExtra}" data-cor="${cor}" style="background-color: ${corHex}; position: relative;" ${onclick}>${xVermelho}</button>`;
             }).join('');
 
             // Botões para tamanhos (inicialmente vazio, preenchido ao selecionar cor)
             selecaoHTML = `
-                <div class="selecao-variacao">
-                    <div class="bolinhas-cores">${bolinhasCores}</div>
-                    <div class="botoes-tamanhos"></div>
-                </div>
-            `;
+        <div class="selecao-variacao">
+            <div class="bolinhas-cores">${bolinhasCores}</div>
+            <div class="botoes-tamanhos"></div>
+        </div>
+    `;
         }
 
         let botoesHTML = `<button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))"> 
-                            <i class="bi bi-whatsapp"></i> Quero esse look
+                            <i class="bi bi-whatsapp"></i> Comprar Agora
                           </button>`;
 
         if (ehPaginaTodos) {
             botoesHTML = `
                 <div class="botoes-container">
-                    <button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))">Quero esse look</button>
+                    <button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))"><i class="bi bi-whatsapp"></i> Comprar Agora</button>
                     <button class="add-carrinho" onclick="adicionarAoCarrinho(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))">
                         <i class="bi bi-cart-plus"></i>
                     </button>
@@ -255,15 +258,15 @@ function atualizarTamanhos(card, corSelecionada, variacoesPorCor, produto) {
     containerTamanhos.innerHTML = '';
 
     if (corSelecionada && variacoesPorCor[corSelecionada]) {
-        const tamanhos = variacoesPorCor[corSelecionada];
-        const botoesTamanhos = tamanhos.map(tamanho => {
-            // Verifica estoque na variação
-            const variacao = produto.variacoes.find(v => v.cor === corSelecionada && v.tamanho === tamanho);
-            const temEstoque = variacao && variacao.estoque > 0;
+        const tamanhos = variacoesPorCor[corSelecionada].tamanhos;
+        const botoesTamanhos = tamanhos.map(t => {
+            const temEstoque = t.estoque > 0;
             const classeExtra = temEstoque ? '' : 'desabilitado';
             const onclick = temEstoque ? `onclick="selecionarTamanho(this)"` : '';
             const ativo = tamanhos.length === 1 && temEstoque ? 'ativo' : '';
-            return `<button class="botao-tamanho ${ativo} ${classeExtra}" data-tamanho="${tamanho}" ${onclick}>${tamanho}</button>`;
+            // Adiciona X vermelho se esgotado (anexado ao tamanho)
+            const xVermelho = temEstoque ? '' : ' <span style="color: red; font-weight: bold;">X</span>';
+            return `<button class="botao-tamanho ${ativo} ${classeExtra}" data-tamanho="${t.tamanho}" ${onclick}>${t.tamanho}${xVermelho}</button>`;
         }).join('');
         containerTamanhos.innerHTML = botoesTamanhos;
     }
@@ -347,14 +350,18 @@ function toggleCarrinho() {
 }
 
 function adicionarAoCarrinho(produto, card) {
-    // Validação (verifica se há bolinha/botão ativo)
+    // Verifica se há opções de cor disponíveis e se nenhuma foi selecionada
+    const temCores = card.querySelector('.bolinha-cor');
     const bolinhaAtiva = card.querySelector('.bolinha-cor.ativo');
-    const botaoAtivo = card.querySelector('.botao-tamanho.ativo');
-    if (bolinhaAtiva && !bolinhaAtiva) { // Se há cores disponíveis mas nenhuma selecionada
+    if (temCores && !bolinhaAtiva) {
         mostrarToastErro("Por favor, selecione uma cor.");
         return;
     }
-    if (botaoAtivo && !botaoAtivo) { // Se há tamanhos disponíveis mas nenhum selecionado
+
+    // Verifica se há opções de tamanho disponíveis e se nenhum foi selecionado
+    const temTamanhos = card.querySelector('.botao-tamanho');
+    const botaoAtivo = card.querySelector('.botao-tamanho.ativo');
+    if (temTamanhos && !botaoAtivo) {
         mostrarToastErro("Por favor, selecione um tamanho.");
         return;
     }
@@ -470,6 +477,23 @@ function enviarCarrinho() {
 }
 
 function enviarUmProduto(produto, card) {
+    // Validação corrigida: Verifica se há opções de cor disponíveis e se nenhuma foi selecionada
+    const temCores = card.querySelector('.bolinha-cor');
+    const bolinhaAtiva = card.querySelector('.bolinha-cor.ativo');
+    if (temCores && !bolinhaAtiva) {
+        mostrarToastErro("Por favor, selecione uma cor.");
+        return;
+    }
+
+    // Verifica se há opções de tamanho disponíveis e se nenhum foi selecionado
+    const temTamanhos = card.querySelector('.botao-tamanho');
+    const botaoAtivo = card.querySelector('.botao-tamanho.ativo');
+    if (temTamanhos && !botaoAtivo) {
+        mostrarToastErro("Por favor, selecione um tamanho.");
+        return;
+    }
+
+    // Resto da função (lógica original para montar e enviar a mensagem via WhatsApp)
     const numeroWhats = "5521987209252";
     const nome = produto.nome;
     const precoEfetivo = getPrecoEfetivo(produto);
@@ -477,8 +501,6 @@ function enviarUmProduto(produto, card) {
     const img = produto.imagens[0];
 
     // Pegar cor e tamanho selecionados (usando bolinhas/botões)
-    const bolinhaAtiva = card.querySelector('.bolinha-cor.ativo');
-    const botaoAtivo = card.querySelector('.botao-tamanho.ativo');
     const corSelecionada = bolinhaAtiva ? bolinhaAtiva.getAttribute('data-cor') : '';
     const tamanhoSelecionado = botaoAtivo ? botaoAtivo.getAttribute('data-tamanho') : '';
 
@@ -486,16 +508,6 @@ function enviarUmProduto(produto, card) {
     if (corSelecionada) msg += ` | Cor: ${corSelecionada}`;
     if (tamanhoSelecionado) msg += ` | Tamanho: ${tamanhoSelecionado}`;
     msg += `\nImagem: ${img}`;
-
-    // Validação: Se houver variações, obrigar seleção
-    if (bolinhaAtiva && !bolinhaAtiva) { // Se há cores disponíveis mas nenhuma selecionada
-        mostrarToastErro("Por favor, selecione uma cor.");
-        return;
-    }
-    if (botaoAtivo && !botaoAtivo) { // Se há tamanhos disponíveis mas nenhum selecionado
-        mostrarToastErro("Por favor, selecione um tamanho.");
-        return;
-    }
 
     window.open(`https://wa.me/${numeroWhats}?text=${encodeURIComponent(msg)}`, '_blank');
 }
