@@ -632,7 +632,7 @@
       "sku": "MOP0003",
       "preco_compra": 40,
       "preco": 79.9,
-      "preco_promocional": -0.01,
+      "preco_promocional": 0,
       "tags": [
         "Moda Praia"
       ],

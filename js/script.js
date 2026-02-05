@@ -68,6 +68,11 @@ menu.querySelectorAll('a').forEach(link => {
 
 let produtosOriginais = [];
 
+// Função para obter o preço efetivo (promocional se existir, senão normal)
+function getPrecoEfetivo(produto) {
+    return produto.preco_promocional || produto.preco;
+}
+
 async function carregarProdutos() {
     const container = document.getElementById('container-produtos');
     if (!container) return;
@@ -177,6 +182,12 @@ function renderizarNoHTML(produtos) {
                 </div>`;
         }
 
+        // Lógica para exibir preço: normal riscado + promocional em vermelho, se houver
+        let precoHTML = `R$ ${produto.preco.toFixed(2).replace('.', ',')}`;
+        if (produto.preco_promocional) {
+            precoHTML = `<span style="text-decoration: line-through; color: #666; font-size: 13px">${precoHTML}</span> <span style="color: #c70404; font-weight: bold;">R$ ${produto.preco_promocional.toFixed(2).replace('.', ',')}</span>`;
+        }
+
         container.innerHTML += `
             <div class="tela-produto ${tagTexto ? 'tag ' + tagClasse : ''}" data-label="${tagTexto}">
                 <div class="slider-produto">
@@ -186,7 +197,7 @@ function renderizarNoHTML(produtos) {
                     ${produto.imagens.map((_, i) => `<span class="dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
                 </div>
                 <h3>${produto.nome}</h3>
-                <p>R$ ${produto.preco.toFixed(2).replace('.', ',')}</p>
+                <p>${precoHTML}</p>
                 ${selecaoHTML}
                 ${botoesHTML}
             </div>
@@ -321,10 +332,10 @@ function atualizarBotaoCarrinho() {
     if (carrinho.length > 0) {
         btn.style.display = 'flex';
         btn.innerHTML = `<i class="bi bi-cart-fill"></i> ${carrinho.length} itens - Ver sacola`;
-        localStorage.setItem('carrinho_erfashion', JSON.stringify(carrinho));
+        sessionStorage.setItem('carrinho_erfashion', JSON.stringify(carrinho));
     } else {
         btn.style.display = 'none';
-        localStorage.removeItem('carrinho_erfashion');
+        sessionStorage.removeItem('carrinho_erfashion');
     }
 }
 
@@ -338,14 +349,15 @@ function renderizarItensCarrinho() {
     let total = 0;
 
     carrinho.forEach((item, index) => {
-        total += item.preco;
+        const precoEfetivo = getPrecoEfetivo(item);
+        total += precoEfetivo;
         const detalhesVariacao = item.corSelecionada && item.tamanhoSelecionado ? ` (${item.corSelecionada}, ${item.tamanhoSelecionado})` : '';
         lista.innerHTML += `
             <div class="item-carrinho">
                 <img src="${item.imagens[0]}" alt="${item.nome}">
                 <div class="item-info">
                     <h4>${item.nome}${detalhesVariacao}</h4>
-                    <p>R$ ${item.preco.toFixed(2).replace('.', ',')}</p>
+                    <p>R$ ${precoEfetivo.toFixed(2).replace('.', ',')}</p>
                     <button onclick="removerItem(${index})" class="btn-remover">Remover</button>
                 </div>
             </div>
@@ -374,7 +386,8 @@ function enviarCarrinho() {
     
     let total = 0;
     carrinho.forEach((item, i) => {
-        const precoFormatado = item.preco.toFixed(2).replace('.', ',');
+        const precoEfetivo = getPrecoEfetivo(item);
+        const precoFormatado = precoEfetivo.toFixed(2).replace('.', ',');
         const detalhesVariacao = (item.corSelecionada && item.tamanhoSelecionado) 
             ? ` (${item.corSelecionada}, ${item.tamanhoSelecionado})` 
             : '';
@@ -382,7 +395,7 @@ function enviarCarrinho() {
         texto += `*${i + 1}. ${item.nome.toUpperCase()}${detalhesVariacao}*\n`;
         texto += `💰 Preço: R$ ${precoFormatado}\n`;
         texto += `------------------------------------------\n`;
-        total += item.preco;
+        total += precoEfetivo;
     });
 
     const totalFinal = total.toFixed(2).replace('.', ',');
@@ -401,7 +414,7 @@ function enviarCarrinho() {
     setTimeout(() => {
         if (confirm("Deseja esvaziar sua sacola para uma nova compra?")) {
             carrinho = [];
-            localStorage.removeItem('carrinho_erfashion');
+            sessionStorage.removeItem('carrinho_erfashion');
             atualizarBotaoCarrinho();
             renderizarItensCarrinho();
             if(typeof toggleCarrinho === "function") toggleCarrinho();
@@ -412,10 +425,11 @@ function enviarCarrinho() {
 function enviarUmProduto(produto, card) {
     const numeroWhats = "5521987209252";
     const nome = produto.nome;
-    const preco = produto.preco.toFixed(2).replace('.', ',');
+    const precoEfetivo = getPrecoEfetivo(produto);
+    const preco = precoEfetivo.toFixed(2).replace('.', ',');
     const img = produto.imagens[0];
 
-    // Pegar cor e tamanho selecionados (se existirem)
+        // Pegar cor e tamanho selecionados (se existirem)
     const selectCor = card.querySelector('.select-cor');
     const selectTamanho = card.querySelector('.select-tamanho');
     const corSelecionada = selectCor ? selectCor.value : '';
@@ -448,7 +462,7 @@ function mostrarToast(nome) {
 
     setTimeout(() => {
         carrinho = []; // Esvazia a lista
-        localStorage.removeItem('carrinho_erfashion'); // Apaga do navegador
+        sessionStorage.removeItem('carrinho_erfashion'); // Apaga do navegador (corrigido para sessionStorage)
         atualizarBotaoCarrinho(); // Some o botão de "Ver Sacola"
         renderizarItensCarrinho(); // Limpa a lista visual
         if(typeof toggleCarrinho === "function") {
