@@ -30,7 +30,7 @@ async function controlarAcesso() {
         // 2. Lógica de Redirecionamento VIP
         if (dados.modo_vip && (horaAtual >= inicio && horaAtual < fim)) {
             const jaLogouVip = sessionStorage.getItem('acesso_vip_concedido');
-            
+
             if (!jaLogouVip) {
                 // Se não está logado e não está na página VIP, redireciona para lá
                 if (!window.location.pathname.includes('vip.html')) {
@@ -139,7 +139,7 @@ function aplicarFiltros() {
 function renderizarNoHTML(produtos) {
     const container = document.getElementById('container-produtos');
     const ehPaginaTodos = container && container.getAttribute('data-page') === 'todos';
-    
+
     if (ehPaginaTodos) container.classList.add('pag-produtos');
     if (!container) return;
 
@@ -154,7 +154,7 @@ function renderizarNoHTML(produtos) {
             tagTexto = produto.tags[0]; // Usa a primeira tag do JSON se não houver promoção
         }
         const tagClasse = tagTexto.toLowerCase().replace(/\s+/g, '-');
-        
+
         // Coletar variações: mapear cores únicas e tamanhos por cor
         const variacoesPorCor = {};
         if (produto.variacoes && produto.variacoes.length > 0) {
@@ -227,7 +227,7 @@ function renderizarNoHTML(produtos) {
 
     inicializarSliders();
     // REMOVIDO: inicializarWhatsApp();  // Esta linha estava causando o bug, sobrescrevendo o onclick correto
-    
+
     // Garante que o carrinho apareça se já houver itens salvos
     if (ehPaginaTodos) {
         atualizarBotaoCarrinho();
@@ -240,11 +240,11 @@ function renderizarNoHTML(produtos) {
 function selecionarCor(bolinha, variacoesPorCor, produto) {
     const card = bolinha.closest('.tela-produto');
     const corSelecionada = bolinha.getAttribute('data-cor');
-    
+
     // Remove seleção anterior de cores
     card.querySelectorAll('.bolinha-cor').forEach(b => b.classList.remove('ativo'));
     bolinha.classList.add('ativo');
-    
+
     // Atualiza tamanhos baseado na cor
     atualizarTamanhos(card, corSelecionada, variacoesPorCor, produto);
 }
@@ -253,7 +253,7 @@ function selecionarCor(bolinha, variacoesPorCor, produto) {
 function atualizarTamanhos(card, corSelecionada, variacoesPorCor, produto) {
     const containerTamanhos = card.querySelector('.botoes-tamanhos');
     containerTamanhos.innerHTML = '';
-    
+
     if (corSelecionada && variacoesPorCor[corSelecionada]) {
         const tamanhos = variacoesPorCor[corSelecionada];
         const botoesTamanhos = tamanhos.map(tamanho => {
@@ -367,7 +367,7 @@ function adicionarAoCarrinho(produto, card) {
     const produtoComVariacao = { ...produto, corSelecionada, tamanhoSelecionado };
 
     carrinho.push(produtoComVariacao);
-    atualizarBotaoCarrinho(); 
+    atualizarBotaoCarrinho();
     renderizarItensCarrinho();
     mostrarToast(produto.nome);
 }
@@ -389,7 +389,7 @@ function atualizarBotaoCarrinho() {
 function renderizarItensCarrinho() {
     const lista = document.getElementById('itens-carrinho-lista');
     const totalElemento = document.getElementById('carrinho-total-valor');
-    
+
     if (!lista) return;
 
     lista.innerHTML = "";
@@ -422,7 +422,7 @@ function removerItem(index) {
 
 function enviarCarrinho() {
     const numeroWhats = "5521987209252";
-    
+
     if (carrinho.length === 0) {
         alert("Seu carrinho está vazio!");
         return;
@@ -430,15 +430,15 @@ function enviarCarrinho() {
 
     let texto = "✨ *NOVO PEDIDO - ER FASHION* ✨\n";
     texto += "------------------------------------------\n";
-    
+
     let total = 0;
     carrinho.forEach((item, i) => {
         const precoEfetivo = getPrecoEfetivo(item);
         const precoFormatado = precoEfetivo.toFixed(2).replace('.', ',');
-        const detalhesVariacao = (item.corSelecionada && item.tamanhoSelecionado) 
-            ? ` (${item.corSelecionada}, ${item.tamanhoSelecionado})` 
+        const detalhesVariacao = (item.corSelecionada && item.tamanhoSelecionado)
+            ? ` (${item.corSelecionada}, ${item.tamanhoSelecionado})`
             : '';
-        
+
         texto += `*${i + 1}. ${item.nome.toUpperCase()}${detalhesVariacao}*\n`;
         texto += `💰 Preço: R$ ${precoFormatado}\n`;
         texto += `------------------------------------------\n`;
@@ -464,7 +464,7 @@ function enviarCarrinho() {
             sessionStorage.removeItem('carrinho_erfashion');
             atualizarBotaoCarrinho();
             renderizarItensCarrinho();
-            if(typeof toggleCarrinho === "function") toggleCarrinho();
+            if (typeof toggleCarrinho === "function") toggleCarrinho();
         }
     }, 1000);
 }
@@ -512,9 +512,9 @@ function mostrarToast(nome) {
         sessionStorage.removeItem('carrinho_erfashion'); // Apaga do navegador (corrigido para sessionStorage)
         atualizarBotaoCarrinho(); // Some o botão de "Ver Sacola"
         renderizarItensCarrinho(); // Limpa a lista visual
-        if(typeof toggleCarrinho === "function") {
+        if (typeof toggleCarrinho === "function") {
             const lateral = document.getElementById('carrinho-lateral');
-            if(lateral.classList.contains('aberto')) toggleCarrinho(); // Fecha a lateral
+            if (lateral.classList.contains('aberto')) toggleCarrinho(); // Fecha a lateral
         }
     }, 1800000);
 }

@@ -233,6 +233,7 @@ section.box-colecao-da-semana {
 }
 
 .tela-produto {
+    position: relative;
     width: 280px;
     height: 540px; /* antes era 500px, aumentei pra dar espaço */
     padding: 20px;
@@ -262,8 +263,7 @@ section.box-colecao-da-semana {
 
 .tela-produto p {
     color: #D16C7C;
-    font-weight: 600;
-    margin-bottom: 12px;
+    font-weight: 700;
 }
 
 /* TAGS */
@@ -292,23 +292,44 @@ section.box-colecao-da-semana {
 
 .tela-produto.tag.promoção::before {
     content: "🔥 PROMO";
-    background: linear-gradient(135deg, #b80000, #ff3b3b);
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #f51b1b; /* vermelho sólido mais limpo */
     color: #fff;
-    font-weight: 900;
-    font-size: 0.85rem;
-    letter-spacing: 1.4px;
-    padding: 8px 16px;
-    border-radius: 4px 16px 4px 16px;
-    transform: rotate(-6deg);
-    box-shadow: 0 6px 14px rgba(184, 0, 0, 0.55), 0 0 12px rgba(255, 59, 59, 0.7);
-    animation: promoGlow 1.8s infinite ease-in-out;
+    font-weight: 700; /* menos pesado, mais moderno */
+    font-size: 0.9rem;
+    padding: 6px 14px; /* menor e mais elegante */
+    border-radius: 12px; /* cantos mais suaves */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* sombra mais sutil */
+    transform: rotate(-3deg); /* rotação mais leve */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito sutil de destaque ao passar o mouse sobre o card */
+.tela-produto.tag.promoção:hover::before {
+    transform: rotate(-3deg) scale(1.1);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.3);
 }
 
 .tela-produto.tag.moda-praia::before {
-    content: "MODA PRAIA";
-    background: linear-gradient(135deg, #7fd2eb, #ffe9b0);
+    content: "🏖️ MODA PRAIA";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(135deg, #4fd1e0, #ffe57f); /* azul + amarelo sol */
     color: #202020;
     font-weight: 700;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transform: rotate(-3deg);
+    animation: praiaGlow 2.5s infinite alternate;
+    z-index: 2;
 }
 
 .tela-produto.tag.destaque::before {
@@ -319,37 +340,49 @@ section.box-colecao-da-semana {
 }
 
 .tela-produto.tag.coleção-nova::before {
-    content: "COLEÇÃO NOVA";
-    background: linear-gradient(135deg, #D6B96E, #f3dfa3);
+     content: "✨ COLEÇÃO NOVA";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(135deg, #D6B96E, #F3DFA3);
+    color: #202020;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 12px 6px 12px 6px;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transform: rotate(-3deg);
+    z-index: 2;
+    animation: pulseMini 1.8s infinite alternate;
+    text-transform: uppercase;
+}
+
+@keyframes pulseMini {
+    0% { transform: rotate(-3deg) scale(1); }
+    50% { transform: rotate(-3deg) scale(1.05); }
+    100% { transform: rotate(-3deg) scale(1); }
+}
+
+.tela-produto.tag.carnaval::before {
+    content: "🎭 CARNAVAL";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(135deg, #FF00AA, #FFDD00, #00FFFF); /* cores vibrantes do Carnaval */
     color: #202020;
     font-weight: 800;
+    font-size: 0.9rem;
+    padding: 6px 16px;
+    border-radius: 16px;
+    text-transform: uppercase;
     letter-spacing: 1px;
-    animation: pulseTag 2s infinite;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    transform: rotate(-5deg);
+    animation: carnavalGlow 2s infinite alternate;
+    z-index: 2;
 }
 
-@keyframes promoGlow {
-
-    0%,
-    100% {
-        transform: rotate(-6deg) scale(1);
-    }
-
-    50% {
-        transform: rotate(-6deg) scale(1.1);
-    }
-}
-
-@keyframes pulseTag {
-
-    0%,
-    100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.06);
-    }
-}
 
 /* SLIDER DE IMAGENS */
 .slider-produto {
