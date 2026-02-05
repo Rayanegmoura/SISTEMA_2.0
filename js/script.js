@@ -199,7 +199,7 @@ function renderizarNoHTML(produtos) {
         if (ehPaginaTodos) {
             botoesHTML = `
                 <div class="botoes-container">
-                    <button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))"><i class="bi bi-whatsapp"></i> Comprar Agora</button>
+                    <button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))">Comprar Agora</button>
                     <button class="add-carrinho" onclick="adicionarAoCarrinho(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))">
                         <i class="bi bi-cart-plus"></i>
                     </button>
@@ -209,7 +209,10 @@ function renderizarNoHTML(produtos) {
         // Lógica para exibir preço: normal riscado + promocional em vermelho, se houver
         let precoHTML = `R$ ${produto.preco.toFixed(2).replace('.', ',')}`;
         if (produto.preco_promocional) {
-            precoHTML = `<span style="text-decoration: line-through; color: #666; font-size: 13px">${precoHTML}</span> <span style="color: #c70404; font-weight: bold;">R$ ${produto.preco_promocional.toFixed(2).replace('.', ',')}</span>`;
+            precoHTML = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.2;">
+        <span style="text-decoration: line-through; color: #666; font-size: 13px;">${precoHTML}</span>
+    <span style="color: #c70404; font-weight: bold; font-size: 22px;">R$ ${produto.preco_promocional.toFixed(2).replace('.', ',')}</span>
+    </div>`;
         }
 
         container.innerHTML += `

@@ -869,7 +869,6 @@ section.box-colecao-da-semana {
     width: 100%;
     border: 1px solid rgba(214, 185, 110, 0.3);
     cursor: pointer;
-    margin-top: 5px;
 }
 
 /* Todos os botões internos */
@@ -923,7 +922,7 @@ section.box-colecao-da-semana {
     max-width: 60px;
     border-left: 1px solid rgba(255,255,255,0.4);
     position: relative;
-    background: #f08894;
+    background: #D16C7C;
 }
 
 .add-carrinho::after {
