@@ -67,6 +67,7 @@ menu.querySelectorAll('a').forEach(link => {
 // ==========================================
 
 let produtosOriginais = [];
+let coresDisponiveisGlobal = [];  // Para armazenar as cores do JSON
 
 // Função para obter o preço efetivo (promocional se existir, senão normal)
 function getPrecoEfetivo(produto) {
@@ -82,6 +83,7 @@ async function carregarProdutos() {
         const dados = await resposta.json();
 
         produtosOriginais = dados.produtos;
+        coresDisponiveisGlobal = dados.cores || [];  // Carrega as cores do JSON
         aplicarFiltros();
     } catch (erro) {
         console.error("Erro ao carregar JSON:", erro);
@@ -143,81 +145,85 @@ function renderizarNoHTML(produtos) {
 
     container.innerHTML = "";
 
-   produtos.forEach((produto, index) => {
-    // Lógica para determinar a tag: Prioriza "Promoção" se preco_promocional existir
-    let tagTexto = "";
-    if (produto.preco_promocional) {
-        tagTexto = "Promoção"; // Sempre mostra "Promoção" automaticamente se houver preço promocional
-    } else if (produto.tags && produto.tags.length > 0) {
-        tagTexto = produto.tags[0]; // Usa a primeira tag do JSON se não houver promoção
-    }
-    const tagClasse = tagTexto.toLowerCase().replace(/\s+/g, '-');
-    
-    // Coletar variações: mapear cores únicas e tamanhos por cor
-    const variacoesPorCor = {};
-    if (produto.variacoes && produto.variacoes.length > 0) {
-        produto.variacoes.forEach(v => {
-            if (!variacoesPorCor[v.cor]) {
-                variacoesPorCor[v.cor] = [];
-            }
-            if (v.estoque > 0) { // Só incluir tamanhos com estoque
-                variacoesPorCor[v.cor].push(v.tamanho);
-            }
-        });
-    }
-    const coresDisponiveis = Object.keys(variacoesPorCor);
+    produtos.forEach((produto, index) => {
+        // Lógica para determinar a tag: Prioriza "Promoção" se preco_promocional existir
+        let tagTexto = "";
+        if (produto.preco_promocional) {
+            tagTexto = "Promoção"; // Sempre mostra "Promoção" automaticamente se houver preço promocional
+        } else if (produto.tags && produto.tags.length > 0) {
+            tagTexto = produto.tags[0]; // Usa a primeira tag do JSON se não houver promoção
+        }
+        const tagClasse = tagTexto.toLowerCase().replace(/\s+/g, '-');
+        
+        // Coletar variações: mapear cores únicas e tamanhos por cor
+        const variacoesPorCor = {};
+        if (produto.variacoes && produto.variacoes.length > 0) {
+            produto.variacoes.forEach(v => {
+                if (!variacoesPorCor[v.cor]) {
+                    variacoesPorCor[v.cor] = [];
+                }
+                if (v.estoque > 0) { // Só incluir tamanhos com estoque
+                    variacoesPorCor[v.cor].push(v.tamanho);
+                }
+            });
+        }
+        const coresDisponiveis = Object.keys(variacoesPorCor);
 
-    // HTML para seleção de variação (só se houver variações)
-    let selecaoHTML = '';
-    if (coresDisponiveis.length > 0) {
-        selecaoHTML = `
-            <div class="selecao-variacao">
-                <select class="select-cor" onchange="atualizarTamanhos(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')})">
-                    <option value="">Selecione a Cor</option>
-                    ${coresDisponiveis.map(cor => `<option value="${cor}">${cor}</option>`).join('')}
-                </select>
-                <select class="select-tamanho" disabled>
-                    <option value="">Selecione o Tamanho</option>
-                </select>
+        // HTML para seleção de variação (bolinhas para cores, botões para tamanhos)
+        let selecaoHTML = '';
+        if (coresDisponiveis.length > 0) {
+            // Bolinhas para cores (usa hex do JSON)
+            const bolinhasCores = coresDisponiveis.map(cor => {
+                // Encontra o hex no array global de cores
+                const corObj = coresDisponiveisGlobal.find(c => c.nome === cor);
+                const corHex = corObj ? corObj.hex : "#CCCCCC";  // Fallback para cinza
+                return `<button class="bolinha-cor" data-cor="${cor}" style="background-color: ${corHex};" onclick="selecionarCor(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')}, ${JSON.stringify(produto).replace(/"/g, '&quot;')})"</button>`;
+            }).join('');
+
+            // Botões para tamanhos (inicialmente vazio, preenchido ao selecionar cor)
+            selecaoHTML = `
+                <div class="selecao-variacao">
+                    <div class="bolinhas-cores">${bolinhasCores}</div>
+                    <div class="botoes-tamanhos"></div>
+                </div>
+            `;
+        }
+
+        let botoesHTML = `<button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))"> 
+                            <i class="bi bi-whatsapp"></i> Quero esse look
+                          </button>`;
+
+        if (ehPaginaTodos) {
+            botoesHTML = `
+                <div class="botoes-container">
+                    <button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))">Quero esse look</button>
+                    <button class="add-carrinho" onclick="adicionarAoCarrinho(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))">
+                        <i class="bi bi-cart-plus"></i>
+                    </button>
+                </div>`;
+        }
+
+        // Lógica para exibir preço: normal riscado + promocional em vermelho, se houver
+        let precoHTML = `R$ ${produto.preco.toFixed(2).replace('.', ',')}`;
+        if (produto.preco_promocional) {
+            precoHTML = `<span style="text-decoration: line-through; color: #666; font-size: 13px">${precoHTML}</span> <span style="color: #c70404; font-weight: bold;">R$ ${produto.preco_promocional.toFixed(2).replace('.', ',')}</span>`;
+        }
+
+        container.innerHTML += `
+            <div class="tela-produto ${tagTexto ? 'tag ' + tagClasse : ''}" data-label="${tagTexto}">
+                <div class="slider-produto">
+                    ${produto.imagens.map((img, i) => `<img src="${img}" class="${i === 0 ? 'active' : ''}">`).join('')}
+                </div>
+                <div class="slider-dots">
+                    ${produto.imagens.map((_, i) => `<span class="dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
+                </div>
+                <h3>${produto.nome}</h3>
+                <p>${precoHTML}</p>
+                ${selecaoHTML}
+                ${botoesHTML}
             </div>
         `;
-    }
-
-    let botoesHTML = `<button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))"> 
-                        <i class="bi bi-whatsapp"></i> Quero esse look
-                      </button>`;
-
-    if (ehPaginaTodos) {
-        botoesHTML = `
-            <div class="botoes-container">
-                <button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))">Quero esse look</button>
-                <button class="add-carrinho" onclick="adicionarAoCarrinho(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))">
-                    <i class="bi bi-cart-plus"></i>
-                </button>
-            </div>`;
-    }
-
-    // Lógica para exibir preço: normal riscado + promocional em vermelho, se houver
-    let precoHTML = `R$ ${produto.preco.toFixed(2).replace('.', ',')}`;
-    if (produto.preco_promocional) {
-        precoHTML = `<span style="text-decoration: line-through; color: #666; font-size: 13px">${precoHTML}</span> <span style="color: #c70404; font-weight: bold;">R$ ${produto.preco_promocional.toFixed(2).replace('.', ',')}</span>`;
-    }
-
-    container.innerHTML += `
-        <div class="tela-produto ${tagTexto ? 'tag ' + tagClasse : ''}" data-label="${tagTexto}">
-            <div class="slider-produto">
-                ${produto.imagens.map((img, i) => `<img src="${img}" class="${i === 0 ? 'active' : ''}">`).join('')}
-            </div>
-            <div class="slider-dots">
-                ${produto.imagens.map((_, i) => `<span class="dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
-            </div>
-            <h3>${produto.nome}</h3>
-            <p>${precoHTML}</p>
-            ${selecaoHTML}
-            ${botoesHTML}
-        </div>
-    `;
-});
+    });
 
     inicializarSliders();
     // REMOVIDO: inicializarWhatsApp();  // Esta linha estava causando o bug, sobrescrevendo o onclick correto
@@ -229,21 +235,46 @@ function renderizarNoHTML(produtos) {
     }
 }
 
-// Nova função: Atualiza o select de tamanhos baseado na cor selecionada
-function atualizarTamanhos(selectCor, variacoesPorCor) {
-    const card = selectCor.closest('.tela-produto');
-    const selectTamanho = card.querySelector('.select-tamanho');
-    const corSelecionada = selectCor.value;
+// Função para selecionar cor (bolinha clicada)
+// Função para selecionar cor (bolinha clicada) - Atualizada para passar produto
+function selecionarCor(bolinha, variacoesPorCor, produto) {
+    const card = bolinha.closest('.tela-produto');
+    const corSelecionada = bolinha.getAttribute('data-cor');
+    
+    // Remove seleção anterior de cores
+    card.querySelectorAll('.bolinha-cor').forEach(b => b.classList.remove('ativo'));
+    bolinha.classList.add('ativo');
+    
+    // Atualiza tamanhos baseado na cor
+    atualizarTamanhos(card, corSelecionada, variacoesPorCor, produto);
+}
 
-    selectTamanho.innerHTML = '<option value="">Selecione o Tamanho</option>';
+// Função para atualizar botões de tamanhos - Atualizada para desabilitar sem estoque
+function atualizarTamanhos(card, corSelecionada, variacoesPorCor, produto) {
+    const containerTamanhos = card.querySelector('.botoes-tamanhos');
+    containerTamanhos.innerHTML = '';
+    
     if (corSelecionada && variacoesPorCor[corSelecionada]) {
-        selectTamanho.disabled = false;
-        variacoesPorCor[corSelecionada].forEach(tamanho => {
-            selectTamanho.innerHTML += `<option value="${tamanho}">${tamanho}</option>`;
-        });
-    } else {
-        selectTamanho.disabled = true;
+        const tamanhos = variacoesPorCor[corSelecionada];
+        const botoesTamanhos = tamanhos.map(tamanho => {
+            // Verifica estoque na variação
+            const variacao = produto.variacoes.find(v => v.cor === corSelecionada && v.tamanho === tamanho);
+            const temEstoque = variacao && variacao.estoque > 0;
+            const classeExtra = temEstoque ? '' : 'desabilitado';
+            const onclick = temEstoque ? `onclick="selecionarTamanho(this)"` : '';
+            const ativo = tamanhos.length === 1 && temEstoque ? 'ativo' : '';
+            return `<button class="botao-tamanho ${ativo} ${classeExtra}" data-tamanho="${tamanho}" ${onclick}>${tamanho}</button>`;
+        }).join('');
+        containerTamanhos.innerHTML = botoesTamanhos;
     }
+}
+
+// Função para selecionar tamanho (botão clicado)
+function selecionarTamanho(botao) {
+    const card = botao.closest('.tela-produto');
+    // Remove seleção anterior de tamanhos
+    card.querySelectorAll('.botao-tamanho').forEach(b => b.classList.remove('ativo'));
+    botao.classList.add('ativo'); // Marca o botão como ativo
 }
 
 // FILTROS
@@ -316,20 +347,21 @@ function toggleCarrinho() {
 }
 
 function adicionarAoCarrinho(produto, card) {
-    const selectCor = card.querySelector('.select-cor');
-    const selectTamanho = card.querySelector('.select-tamanho');
-    const corSelecionada = selectCor ? selectCor.value : '';
-    const tamanhoSelecionado = selectTamanho ? selectTamanho.value : '';
+    // Validação (verifica se há bolinha/botão ativo)
+    const bolinhaAtiva = card.querySelector('.bolinha-cor.ativo');
+    const botaoAtivo = card.querySelector('.botao-tamanho.ativo');
+    if (bolinhaAtiva && !bolinhaAtiva) { // Se há cores disponíveis mas nenhuma selecionada
+        mostrarToastErro("Por favor, selecione uma cor.");
+        return;
+    }
+    if (botaoAtivo && !botaoAtivo) { // Se há tamanhos disponíveis mas nenhum selecionado
+        mostrarToastErro("Por favor, selecione um tamanho.");
+        return;
+    }
 
-   // Validação
-if (selectCor && !corSelecionada) {
-    mostrarToastErro("Por favor, selecione uma cor.");
-    return;
-}
-if (selectTamanho && !tamanhoSelecionado) {
-    mostrarToastErro("Por favor, selecione um tamanho.");
-    return;
-}
+    // Pegar valores selecionados
+    const corSelecionada = bolinhaAtiva ? bolinhaAtiva.getAttribute('data-cor') : '';
+    const tamanhoSelecionado = botaoAtivo ? botaoAtivo.getAttribute('data-tamanho') : '';
 
     // Adicionar variação ao produto (para exibir no carrinho)
     const produtoComVariacao = { ...produto, corSelecionada, tamanhoSelecionado };
@@ -369,7 +401,7 @@ function renderizarItensCarrinho() {
         const detalhesVariacao = item.corSelecionada && item.tamanhoSelecionado ? ` (${item.corSelecionada}, ${item.tamanhoSelecionado})` : '';
         lista.innerHTML += `
             <div class="item-carrinho">
-                <img src="${item.imagens[0]}" alt="${item.nome}">
+                                <img src="${item.imagens[0]}" alt="${item.nome}">
                 <div class="item-info">
                     <h4>${item.nome}${detalhesVariacao}</h4>
                     <p>R$ ${precoEfetivo.toFixed(2).replace('.', ',')}</p>
@@ -444,11 +476,11 @@ function enviarUmProduto(produto, card) {
     const preco = precoEfetivo.toFixed(2).replace('.', ',');
     const img = produto.imagens[0];
 
-        // Pegar cor e tamanho selecionados (se existirem)
-    const selectCor = card.querySelector('.select-cor');
-    const selectTamanho = card.querySelector('.select-tamanho');
-    const corSelecionada = selectCor ? selectCor.value : '';
-    const tamanhoSelecionado = selectTamanho ? selectTamanho.value : '';
+    // Pegar cor e tamanho selecionados (usando bolinhas/botões)
+    const bolinhaAtiva = card.querySelector('.bolinha-cor.ativo');
+    const botaoAtivo = card.querySelector('.botao-tamanho.ativo');
+    const corSelecionada = bolinhaAtiva ? bolinhaAtiva.getAttribute('data-cor') : '';
+    const tamanhoSelecionado = botaoAtivo ? botaoAtivo.getAttribute('data-tamanho') : '';
 
     let msg = `Oi! Quero comprar: ${nome} - R$ ${preco}`;
     if (corSelecionada) msg += ` | Cor: ${corSelecionada}`;
@@ -456,12 +488,12 @@ function enviarUmProduto(produto, card) {
     msg += `\nImagem: ${img}`;
 
     // Validação: Se houver variações, obrigar seleção
-    if (selectCor && !corSelecionada) {
-        alert("Por favor, selecione uma cor.");
+    if (bolinhaAtiva && !bolinhaAtiva) { // Se há cores disponíveis mas nenhuma selecionada
+        mostrarToastErro("Por favor, selecione uma cor.");
         return;
     }
-    if (selectTamanho && !tamanhoSelecionado) {
-        alert("Por favor, selecione um tamanho.");
+    if (botaoAtivo && !botaoAtivo) { // Se há tamanhos disponíveis mas nenhum selecionado
+        mostrarToastErro("Por favor, selecione um tamanho.");
         return;
     }
 

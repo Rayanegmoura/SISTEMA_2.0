@@ -95,159 +95,198 @@
   "cores": [
     {
       "nome": "COLORIDO",
-      "sigla": "CL"
+      "sigla": "CL",
+      "hex": "#FF0000" 
     },
     {
       "nome": "ROSA",
-      "sigla": "RS"
+      "sigla": "RS",
+      "hex": "#FFC0CB"
     },
     {
       "nome": "ROSA CLARO",
-      "sigla": "RSC"
+      "sigla": "RSC",
+      "hex": "#FFB6C1"
     },
     {
       "nome": "PINK",
-      "sigla": "PK"
+      "sigla": "PK",
+      "hex": "#FF69B4"
     },
     {
       "nome": "VERMELHO",
-      "sigla": "VM"
+      "sigla": "VM",
+      "hex": "#FF0000"
     },
     {
       "nome": "PRETO",
-      "sigla": "PR"
+      "sigla": "PR",
+      "hex": "#000000"
     },
     {
       "nome": "BRANCO",
-      "sigla": "BR"
+      "sigla": "BR",
+      "hex": "#FFFFFF"
     },
     {
       "nome": "VERDE CLARO",
-      "sigla": "VDC"
+      "sigla": "VDC",
+      "hex": "#90EE90"
     },
     {
       "nome": "VERDE BANDEIRA",
-      "sigla": "VDB"
+      "sigla": "VDB",
+      "hex": "#009A44"
     },
     {
       "nome": "VERDE LIMÃO",
-      "sigla": "VDL"
+      "sigla": "VDL",
+      "hex": "#32CD32"
     },
     {
       "nome": "VERDE MENTA",
-      "sigla": "VDM"
+      "sigla": "VDM",
+      "hex": "#98FB98"
     },
     {
       "nome": "VERDE ESCURO",
-      "sigla": "VDE"
+      "sigla": "VDE",
+      "hex": "#006400"
     },
     {
       "nome": "VERDE ÁGUA",
-      "sigla": "VDA"
+      "sigla": "VDA",
+      "hex": "#00FFFF"
     },
     {
       "nome": "VERDE PETRÓLEO",
-      "sigla": "VDP"
+      "sigla": "VDP",
+      "hex": "#008080"
     },
     {
       "nome": "BRASIL",
-      "sigla": "BRS"
+      "sigla": "BRS",
+      "hex": "#009739"  
     },
     {
       "nome": "AZUL MARINHO",
-      "sigla": "AZM"
+      "sigla": "AZM",
+      "hex": "#000080"
     },
     {
       "nome": "AZUL",
-      "sigla": "AZ"
+      "sigla": "AZ",
+      "hex": "#0000FF"
     },
     {
       "nome": "AZUL CLARO",
-      "sigla": "AZC"
+      "sigla": "AZC",
+      "hex": "#ADD8E6"
     },
     {
       "nome": "LILÁS",
-      "sigla": "LI"
+      "sigla": "LI",
+      "hex": "#C8A2C8"
     },
     {
       "nome": "NUDE",
-      "sigla": "ND"
+      "sigla": "ND",
+      "hex": "#F5F5DC"
     },
     {
       "nome": "NUDE CLARO",
-      "sigla": "NDC"
+      "sigla": "NDC",
+      "hex": "#FAF0E6"
     },
     {
       "nome": "NUDE ESCURO",
-      "sigla": "NDE"
+      "sigla": "NDE",
+      "hex": "#D2B48C"
     },
     {
       "nome": "JEANS CLARO",
-      "sigla": "JNC"
+      "sigla": "JNC",
+      "hex": "#87CEEB"
     },
     {
       "nome": "JEANS",
-      "sigla": "JE"
+      "sigla": "JE",
+      "hex": "#4169E1"
     },
     {
       "nome": "JEANS ESCURO",
-      "sigla": "JNE"
+      "sigla": "JNE",
+      "hex": "#00008B"
     },
     {
       "nome": "JEANS GRAFITE",
-      "sigla": "JNG"
+      "sigla": "JNG",
+      "hex": "#708090"
     },
     {
       "nome": "FÚCSIA",
-      "sigla": "FC"
+      "sigla": "FC",
+      "hex": "#FF00FF"
     },
     {
       "nome": "SALMÃO",
-      "sigla": "SL"
+      "sigla": "SL",
+      "hex": "#FA8072"
     },
     {
       "nome": "ROSÊ",
-      "sigla": "RSE"
+      "sigla": "RSE",
+      "hex": "#FFB6C1"
     },
     {
       "nome": "AMARELO",
-      "sigla": "AR"
+      "sigla": "AR",
+      "hex": "#FFFF00"
     },
     {
       "nome": "AMARELO MANTEIRA",
-      "sigla": "ARM"
+      "sigla": "ARM",
+      "hex": "#FFD700"
     },
     {
       "nome": "CORAL",
-      "sigla": "CR"
+      "sigla": "CR",
+      "hex": "#FF7F50"
     },
     {
       "nome": "DOURADO",
-      "sigla": "DR"
+      "sigla": "DR",
+      "hex": "#FFD700"
     },
     {
       "nome": "PRATA",
-      "sigla": "PT"
+      "sigla": "PT",
+      "hex": "#C0C0C0"
     },
     {
       "nome": "CINZA",
-      "sigla": "CN"
+      "sigla": "CN",
+      "hex": "#808080"
     },
     {
       "nome": "CINZA ESCURO",
-      "sigla": "CNE"
+      "sigla": "CNE",
+      "hex": "#A9A9A9"
     },
     {
       "nome": "OFF WHITE",
-      "sigla": "OFW"
+      "sigla": "OFW",
+      "hex": "#FAF9F6"
     },
     {
       "nome": "MARROM",
-      "sigla": "MR"
+      "sigla": "MR",
+      "hex": "#8B4513"
     },
     {
       "nome": "TELHA",
-      "sigla": "TL"
+      "sigla": "TL",
+      "hex": "#CD853F"
     }
   ],
   "tamanhos": [
@@ -843,6 +882,12 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "BOD0002AZCU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "BOD0002PRU"
         }
       ],
       "medidas": {

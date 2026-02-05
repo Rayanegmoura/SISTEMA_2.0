@@ -219,11 +219,8 @@ header nav.menu-desktop ul li a {
    =============================== */
 
 /* BOX DE PRODUTOS */
-
 section.box-colecao-da-semana {
     padding: 50px 4%;
-    justify-content: center;
-    align-items: center;
     text-align: center;
 }
 
@@ -232,46 +229,174 @@ section.box-colecao-da-semana {
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 25px;
     justify-items: center;
-    align-items: start;
     margin-top: 30px;
 }
 
-.produtos-destaque .tela-produto {
+.tela-produto {
+    width: 280px;
+    height: 540px; /* antes era 500px, aumentei pra dar espaço */
     padding: 20px;
     background-color: #fff;
     border-radius: 20px;
     border: 1.5px solid #d6b98c;
-    box-shadow: 0px 5px 12px #a8844249;
-    width: 280px; 
-    height: 500px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
     display: flex;
     flex-direction: column;
-    box-sizing: border-box; 
     overflow: hidden;
+    box-sizing: border-box;
 }
 
 .tela-produto img {
     width: 100%;
-    height: 71%;
+    height: 80%; /* antes 71% */
     object-fit: cover;
-    object-position: center;
     border-radius: 10px;
-    flex-shrink: 0; /* Impede que o navegador diminua a imagem */
+    flex-shrink: 0;
 }
 
-.produtos-destaque .tela-produto h3 {
-    font-size: 16.5px;
+.tela-produto h3 {
+    font-size: 18px;
+    color: #202020;
+    margin: 12px 0 5px;
+}
+
+.tela-produto p {
+    color: #D16C7C;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+/* TAGS */
+.tela-produto.tag::before {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    z-index: 1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.tela-produto.tag.sem-tag::before {
+    display: none;
+}
+
+.tela-produto.tag.novo::before {
+    content: "NOVO";
+    background: #f2d9c3;
     color: #202020;
 }
 
-.produtos-destaque .tela-produto p {
-    font-size: 20px;
-    color: #D16C7C;
-    font-weight: 600;
+.tela-produto.tag.promoção::before {
+    content: "🔥 PROMO";
+    background: linear-gradient(135deg, #b80000, #ff3b3b);
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.85rem;
+    letter-spacing: 1.4px;
+    padding: 8px 16px;
+    border-radius: 4px 16px 4px 16px;
+    transform: rotate(-6deg);
+    box-shadow: 0 6px 14px rgba(184, 0, 0, 0.55), 0 0 12px rgba(255, 59, 59, 0.7);
+    animation: promoGlow 1.8s infinite ease-in-out;
+}
+
+.tela-produto.tag.moda-praia::before {
+    content: "MODA PRAIA";
+    background: linear-gradient(135deg, #7fd2eb, #ffe9b0);
+    color: #202020;
+    font-weight: 700;
+}
+
+.tela-produto.tag.destaque::before {
+    content: "DESTAQUE";
+    background: #E89AA3;
+    color: #202020;
+    font-weight: 800;
+}
+
+.tela-produto.tag.coleção-nova::before {
+    content: "COLEÇÃO NOVA";
+    background: linear-gradient(135deg, #D6B96E, #f3dfa3);
+    color: #202020;
+    font-weight: 800;
+    letter-spacing: 1px;
+    animation: pulseTag 2s infinite;
+}
+
+@keyframes promoGlow {
+
+    0%,
+    100% {
+        transform: rotate(-6deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(-6deg) scale(1.1);
+    }
+}
+
+@keyframes pulseTag {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+/* SLIDER DE IMAGENS */
+.slider-produto {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+}
+
+.slider-produto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    border-radius: 12px;
+    transition: opacity 0.4s ease;
+}
+
+.slider-produto img.active {
+    display: block;
+    opacity: 1;
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0 5px;
+    gap: 6px;
+}
+
+.slider-dots .dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(214, 185, 110, 0.4);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider-dots .dot.active {
+    background: #D6B96E;
+    transform: scale(1.2);
 }
 
 /* CONTROLES DE FILTRO */
-
 .shop-controls {
     display: flex;
     justify-content: center;
@@ -285,11 +410,11 @@ section.box-colecao-da-semana {
     position: relative;
     display: flex;
     align-items: center;
-    background: rgba(255, 255, 255, 0.05); /* Efeito vidro sutil */
-    border: 1px solid rgba(214, 185, 140, 0.3); /* Dourado suave */
-    border-radius: 50px; /* Bordas arredondadas (estilo pílula) */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(214, 185, 140, 0.3);
+    border-radius: 50px;
     padding: 8px 15px;
-    transition: all 0.3s ease;
+    transition: 0.3s;
 }
 
 .filter-wrapper:hover {
@@ -319,237 +444,91 @@ section.box-colecao-da-semana {
 
 .filter-wrapper select option {
     background-color: #F7F2EB;
-    color: #000; 
+    color: #000;
     padding: 10px;
 }
 
-/* ===  VARIAS FOTOS NA MESMA IMAGEM === */
-
-.tela-produto {
-    position: relative;
-    max-width: 400px; /* ALTEREI O TAMANHO DA BOX AQUI */
-    background: #fff;
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1.5px solid #d6b98c;
-    box-shadow: 0px 5px 12px #9c9c9c;
-    padding: 20px;
-    margin: 0 auto;
-}
-
-.slider-produto {
-    width: 100%;
-    height: 280px;
-    overflow: hidden;
-    border-radius: 12px;
-    cursor: pointer;
-    position: relative;
-}
-
-.slider-produto img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: none;
-    border-radius: 12px;
-    transition: opacity 0.4s ease;
-}
-
-.slider-produto img.active {
-    display: block;
-    opacity: 1;
-}
-
-.tela-produto h3 {
-    font-size: 18px;
-    color: #202020;
-    margin: 12px 0 5px;
-}
-
-.tela-produto p {
-    color: #D16C7C;
-    font-weight: 600;
-    margin-bottom: 12px;
-}
-
-/* BASE DA TAG */
-.tela-produto.tag::before {
-    content: attr(data-label);
-    /* pega o texto do HTML */
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    font-size: 0.8rem;
-    letter-spacing: 1px;
-    padding: 4px 8px;
-    border-radius: 12px;
-    font-weight: 600;
-    z-index: 1;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-}
-
-/* CORES POR TIPO */
-
-.tela-produto.tag.sem-tag::before {
-    display: none;
-}
-
-.tela-produto.tag.novo::before {
-    content: "NOVO";
-    background: #f2d9c3;
-    color: #202020;
-}
-
-.tela-produto.tag.promoção::before {
-    content: "🔥 PROMO";
-    background: linear-gradient(135deg, #b80000, #ff3b3b);
-    color: #fff;
-    font-weight: 900;
-    font-size: 0.85rem;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    padding: 8px 16px;
-    border-radius: 4px 16px 4px 16px;
-    transform: rotate(-6deg);
-    box-shadow:
-        0 6px 14px rgba(184, 0, 0, 0.55),
-        0 0 12px rgba(255, 59, 59, 0.7);
-    animation: promoGlow 1.8s infinite ease-in-out;
-}
-
-@keyframes promoGlow {
-    0% {
-        transform: rotate(-6deg) scale(1);
-    }
-    50% {
-        transform: rotate(-6deg) scale(1.1);
-    }
-    100% {
-        transform: rotate(-6deg) scale(1);
-    }
-}
-
-.tela-produto.tag.moda-praia::before {
-    content: "MODA PRAIA";
-    background: linear-gradient(135deg, #7fd2eb, #ffe9b0);
-    color: #202020;
-    font-weight: 700;
-}
-
-.tela-produto.tag.destaque::before {
-    content: "DESTAQUE";
-    background: #E89AA3;
-    color: #202020;
-    font-weight: 800;
-}
-
-
-.tela-produto.tag.coleção-nova::before {
-    content: "COLEÇÃO NOVA";
-    background: linear-gradient(135deg, #D6B96E, #f3dfa3);
-    width: 100%;
-    color: #202020;
-    font-weight: 800;
-    letter-spacing: 1px;
-    animation: pulseTag 2s infinite;
-}
-
-@keyframes pulseTag {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.06); }
-    100% { transform: scale(1); }
-}
-
-
-/* BOLINHAS DAS IMAGENS */
-
-.slider-dots {
-    display: flex;
-    justify-content: center;
-    margin: 10px 0 5px;
-    gap: 6px;
-}
-
-.slider-dots .dot {
-    width: 10px;
-    height: 10px;
-    background: rgba(214, 185, 110, 0.4);
-    border-radius: 50%;
-    display: inline-block;
-    cursor: pointer;
-    transition: all 0.3s;
-}
-
-.slider-dots .dot.active {
-    background: #D6B96E;
-    transform: scale(1.2);
-}
-
-/* ===============================
-   SELEÇÃO DE VARIAÇÃO (LADO A LADO)
-   =============================== */
-
+/* SELEÇÃO DE VARIAÇÃO */
+/* SELEÇÃO DE VARIAÇÃO COMPACTA */
 .selecao-variacao {
     display: flex;
-    flex-direction: row; /* Coloca um ao lado do outro */
-    gap: 8px;            /* Espaço entre os dois selects */
-    margin: 10px 0 15px 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem; /* antes 0.5rem, diminuiu */
+    margin: 0.25rem 0; /* antes 0.5rem */
+    padding: 0.25rem; /* antes 0.5rem */
     width: 100%;
+    border-radius: 0.5rem;
 }
 
-.selecao-variacao select {
-    flex: 1;             /* Faz os dois terem exatamente o mesmo tamanho */
-    width: 50%;          /* Garante que dividam o espaço */
-    background-color: #F7F2EB;
-    border: 1.5px solid rgba(214, 185, 140, 0.5);
-    border-radius: 12px;
-    padding: 8px 25px 8px 10px; /* Mais espaço na direita para a seta não cobrir o texto */
-    font-family: 'Zain', sans-serif;
-    font-size: 13px;     /* Reduzi um pouco para não cortar o texto em telas pequenas */
-    color: #202020;
+/* Bolinhas e botões de tamanhos juntos, espaçamento menor */
+.bolinhas-cores,
+.botoes-tamanhos {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem; /* antes 0.5rem */
+    flex-wrap: wrap;
+}
+
+/* Opcional: reduzir margin dos botões de compra se ainda parecer longe */
+button.comprar-agora {
+    margin-top: 0.5rem; /* antes podia ter 1rem */
+}
+
+.bolinha-cor {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid transparent;
     cursor: pointer;
-    outline: none;
-    transition: all 0.3s ease;
-    
-    /* Seta customizada */
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23d6b98c' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 8px center;
+    transition: 0.25s;
+    border-color: #f8e1bf;
 }
 
-.selecao-variacao select:hover:not(:disabled) {
-    border-color: #d6b98c;
-    background-color: #fff;
+.bolinha-cor:hover {
+    transform: scale(1.1);
 }
 
-.selecao-variacao select:disabled {
-    background-color: #f2f2f2;
-    border-color: #e0e0e0;
+.bolinha-cor.ativo {
+    border-color: #d6ae72;
+}
+
+.botao-tamanho {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    border-radius: 12px;
+    border: 1px solid rgba(214, 185, 140, 0.5);
+    background: #fff;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.botao-tamanho:hover:not(.desabilitado) {
+    background: #d6b98c33;
+}
+
+.botao-tamanho.ativo {
+    background: #d6b98c;
+    color: #fff;
+}
+
+.botao-tamanho.desabilitado {
+    background: #eee;
     color: #aaa;
     cursor: not-allowed;
-    background-image: none; /* Remove a seta quando desativado */
+    text-decoration: line-through;
 }
 
-
-/* ESTILO RÁPIDO PARA O DIÁLOGO DE CONFIRMAÇÃO */
-dialog {
-    border: 2px solid #d6b98c;
-    border-radius: 20px;
-    background-color: #F7F2EB;
-    font-family: 'Zain', sans-serif;
-    padding: 20px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-}
-
-/* Deixa o texto do confirm mais elegante */
-::backdrop {
-    background-image: linear-gradient(45deg, rgba(246, 183, 183, 0.4), rgba(214, 185, 110, 0.4));
-    backdrop-filter: blur(3px);
+.botao-tamanho.desabilitado::after {
+    content: "❌";
+    position: absolute;
+    top: -0.3rem;
+    right: -0.3rem;
+    font-size: 0.75rem;
+    color: #ff4d4d;
 }
 
 /* BOTÃO COMPRAR AGORA */
-
 button.comprar-agora {
     background: linear-gradient(90deg, #D6B96E, #F3DFA3);
     color: #fff;
@@ -562,35 +541,11 @@ button.comprar-agora {
     cursor: pointer;
     box-shadow: 0 6px 15px rgba(214, 185, 110, 0.6);
     transition: all 0.3s ease;
+    margin-top: 0.5rem;
 }
 
 button.comprar-agora:hover {
     background: linear-gradient(90deg, #F3DFA3, #D6B96E);
-    box-shadow: 0 8px 20px rgba(214, 185, 110, 0.8);
-    transform: translateY(-2px);
-}
-
-/* BOTÃO VER MAIS */
-
-.btn-mais button {
-    margin-top: 30px;
-    background: #D6B96E;
-    color: #fff;
-    font-family: 'Zain', sans-serif;
-    font-weight: 700;
-    font-size: 16px;
-    border-radius: 30px;
-    padding: 12px 28px;
-    border: none;
-    cursor: pointer;
-    box-shadow: 0 6px 15px rgba(214, 185, 110, 0.6);
-    transition: all 0.3s ease;
-    width: 100%;
-    margin-top: 40px;
-}
-
-.btn-mais button:hover {
-    background: #a88542;
     box-shadow: 0 8px 20px rgba(214, 185, 110, 0.8);
     transform: translateY(-2px);
 }
@@ -719,7 +674,7 @@ button.comprar-agora:hover {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
 .carrinho-header h3 {
@@ -854,7 +809,7 @@ button.comprar-agora:hover {
 #overlay-carrinho {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.55);
+    background: rgba(0, 0, 0, 0.55);
     display: none;
     z-index: 1999;
 }
@@ -935,26 +890,36 @@ button.comprar-agora:hover {
     top: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background: linear-gradient(135deg, #F3DFA3, #D6B96E); /* Gradiente rosa para combinar com o tema */
+    background: linear-gradient(135deg, #F3DFA3, #D6B96E);
+    /* Gradiente rosa para combinar com o tema */
     color: #fff;
-    padding: 14px 24px; /* Um pouco mais de padding para melhor leitura */
-    border-radius: 25px; /* Mais arredondado para modernidade */
+    padding: 14px 24px;
+    /* Um pouco mais de padding para melhor leitura */
+    border-radius: 25px;
+    /* Mais arredondado para modernidade */
     z-index: 3000;
     font-family: 'Zain', 'Segoe UI', sans-serif;
-    font-size: 16px; /* Levemente maior para acessibilidade */
-    font-weight: 600; /* Negrito para destaque */
-    box-shadow: 0 10px 25px rgba(232, 154, 163, 0.5); /* Sombra com cor do tema */
-    border: 2px solid #D6B96E; /* Borda dourada para destaque */
+    font-size: 16px;
+    /* Levemente maior para acessibilidade */
+    font-weight: 600;
+    /* Negrito para destaque */
+    box-shadow: 0 10px 25px rgba(232, 154, 163, 0.5);
+    /* Sombra com cor do tema */
+    border: 2px solid #D6B96E;
+    /* Borda dourada para destaque */
 
     display: flex;
     align-items: center;
-    gap: 12px; /* Mais espaço entre ícone e texto */
+    gap: 12px;
+    /* Mais espaço entre ícone e texto */
 
     opacity: 0;
     pointer-events: none;
 
-    animation: toastEntrada 0.5s ease forwards, /* Animação mais suave */
-               toastSaida 0.5s ease 3s forwards; /* Duração maior para leitura */
+    animation: toastEntrada 0.5s ease forwards,
+        /* Animação mais suave */
+        toastSaida 0.5s ease 3s forwards;
+    /* Duração maior para leitura */
 }
 
 /* Animações ajustadas */
@@ -963,6 +928,7 @@ button.comprar-agora:hover {
         opacity: 0;
         transform: translateX(-50%) translateY(-20px);
     }
+
     100% {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
@@ -974,6 +940,7 @@ button.comprar-agora:hover {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
     }
+
     100% {
         opacity: 0;
         transform: translateX(-50%) translateY(-20px);
@@ -983,9 +950,11 @@ button.comprar-agora:hover {
 /* Responsividade para mobile */
 @media (max-width: 768px) {
     .toast-sucesso {
-        font-size: 14px; /* Menor em telas pequenas */
+        font-size: 14px;
+        /* Menor em telas pequenas */
         padding: 12px 20px;
-        top: 10px; /* Mais próximo do topo */
+        top: 10px;
+        /* Mais próximo do topo */
     }
 }
 
@@ -994,20 +963,25 @@ button.comprar-agora:hover {
     top: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background: linear-gradient(135deg, #ff4d4d, #cc0000); /* Vermelho para indicar erro */
+    background: linear-gradient(135deg, #ff4d4d, #cc0000);
+    /* Vermelho para indicar erro */
     color: #fff;
     padding: 14px 24px;
-    border-radius: 25px; /* Arredondado para modernidade */
+    border-radius: 25px;
+    /* Arredondado para modernidade */
     z-index: 3000;
     font-family: 'Zain', 'Segoe UI', sans-serif;
     font-size: 16px;
     font-weight: 600;
-    box-shadow: 0 10px 25px rgba(255, 77, 77, 0.5); /* Sombra vermelha */
-    border: 2px solid #ff6666; /* Borda vermelha clara */
+    box-shadow: 0 10px 25px rgba(255, 77, 77, 0.5);
+    /* Sombra vermelha */
+    border: 2px solid #ff6666;
+    /* Borda vermelha clara */
     display: flex;
     align-items: center;
     gap: 12px;
-    animation: toastEntrada 0.5s ease forwards; /* Animação de entrada */
+    animation: toastEntrada 0.5s ease forwards;
+    /* Animação de entrada */
 }
 
 @keyframes toastEntrada {
@@ -1015,6 +989,7 @@ button.comprar-agora:hover {
         opacity: 0;
         transform: translateX(-50%) translateY(-20px);
     }
+
     100% {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
