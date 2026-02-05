@@ -96,12 +96,21 @@ function aplicarFiltros() {
 
     let resultado = [...produtosOriginais];
 
-    // 1. Filtro de categoria
+    // 1. Filtro de categoria (ajustado para considerar tag dinâmica)
     if (filtroTag !== "todos") {
-        resultado = resultado.filter(p => p.tags && p.tags.includes(filtroTag));
+        resultado = resultado.filter(p => {
+            // Calcula a tag dinâmica (mesma lógica do renderizarNoHTML)
+            let tagDinamica = "";
+            if (p.preco_promocional) {
+                tagDinamica = "Promoção";
+            } else if (p.tags && p.tags.length > 0) {
+                tagDinamica = p.tags[0];
+            }
+            return tagDinamica === filtroTag; // Compara com o filtro selecionado
+        });
     }
 
-    // 2. Ordenação Inteligente
+    // 2. Ordenação Inteligente (permanece igual)
     resultado.sort((a, b) => {
         if (filtroPreco === "menor") return a.preco - b.preco;
         if (filtroPreco === "maior") return b.preco - a.preco;
@@ -115,7 +124,7 @@ function aplicarFiltros() {
         return getPeso(a) - getPeso(b);
     });
 
-    // 3. Regra da Home (Mantém 12 produtos de Coleção Nova)
+    // 3. Regra da Home (permanece igual)
     if (ehPaginaHome && filtroTag === "todos" && filtroPreco === "padrao") {
         resultado = resultado
             .filter(p => p.tags && p.tags.includes("Coleção Nova"))
@@ -134,75 +143,81 @@ function renderizarNoHTML(produtos) {
 
     container.innerHTML = "";
 
-    produtos.forEach((produto, index) => {
-        const tagTexto = produto.tags?.[0] || "";
-        const tagClasse = tagTexto.toLowerCase().replace(/\s+/g, '-');
-        
-        // Coletar variações: mapear cores únicas e tamanhos por cor
-        const variacoesPorCor = {};
-        if (produto.variacoes && produto.variacoes.length > 0) {
-            produto.variacoes.forEach(v => {
-                if (!variacoesPorCor[v.cor]) {
-                    variacoesPorCor[v.cor] = [];
-                }
-                if (v.estoque > 0) { // Só incluir tamanhos com estoque
-                    variacoesPorCor[v.cor].push(v.tamanho);
-                }
-            });
-        }
-        const coresDisponiveis = Object.keys(variacoesPorCor);
+   produtos.forEach((produto, index) => {
+    // Lógica para determinar a tag: Prioriza "Promoção" se preco_promocional existir
+    let tagTexto = "";
+    if (produto.preco_promocional) {
+        tagTexto = "Promoção"; // Sempre mostra "Promoção" automaticamente se houver preço promocional
+    } else if (produto.tags && produto.tags.length > 0) {
+        tagTexto = produto.tags[0]; // Usa a primeira tag do JSON se não houver promoção
+    }
+    const tagClasse = tagTexto.toLowerCase().replace(/\s+/g, '-');
+    
+    // Coletar variações: mapear cores únicas e tamanhos por cor
+    const variacoesPorCor = {};
+    if (produto.variacoes && produto.variacoes.length > 0) {
+        produto.variacoes.forEach(v => {
+            if (!variacoesPorCor[v.cor]) {
+                variacoesPorCor[v.cor] = [];
+            }
+            if (v.estoque > 0) { // Só incluir tamanhos com estoque
+                variacoesPorCor[v.cor].push(v.tamanho);
+            }
+        });
+    }
+    const coresDisponiveis = Object.keys(variacoesPorCor);
 
-        // HTML para seleção de variação (só se houver variações)
-        let selecaoHTML = '';
-        if (coresDisponiveis.length > 0) {
-            selecaoHTML = `
-                <div class="selecao-variacao">
-                    <select class="select-cor" onchange="atualizarTamanhos(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')})">
-                        <option value="">Selecione a Cor</option>
-                        ${coresDisponiveis.map(cor => `<option value="${cor}">${cor}</option>`).join('')}
-                    </select>
-                    <select class="select-tamanho" disabled>
-                        <option value="">Selecione o Tamanho</option>
-                    </select>
-                </div>
-            `;
-        }
-
-        let botoesHTML = `<button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))"> 
-                            <i class="bi bi-whatsapp"></i> Quero esse look
-                          </button>`;
-
-        if (ehPaginaTodos) {
-            botoesHTML = `
-                <div class="botoes-container">
-                    <button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))">Quero esse look</button>
-                    <button class="add-carrinho" onclick="adicionarAoCarrinho(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))">
-                        <i class="bi bi-cart-plus"></i>
-                    </button>
-                </div>`;
-        }
-
-        // Lógica para exibir preço: normal riscado + promocional em vermelho, se houver
-        let precoHTML = `R$ ${produto.preco.toFixed(2).replace('.', ',')}`;
-        if (produto.preco_promocional) {
-            precoHTML = `<span style="text-decoration: line-through; color: #666; font-size: 13px">${precoHTML}</span> <span style="color: #c70404; font-weight: bold;">R$ ${produto.preco_promocional.toFixed(2).replace('.', ',')}</span>`;
-        }
-
-        container.innerHTML += `
-            <div class="tela-produto ${tagTexto ? 'tag ' + tagClasse : ''}" data-label="${tagTexto}">
-                <div class="slider-produto">
-                    ${produto.imagens.map((img, i) => `<img src="${img}" class="${i === 0 ? 'active' : ''}">`).join('')}
-                </div>
-                <div class="slider-dots">
-                    ${produto.imagens.map((_, i) => `<span class="dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
-                </div>
-                <h3>${produto.nome}</h3>
-                <p>${precoHTML}</p>
-                ${selecaoHTML}
-                ${botoesHTML}
+    // HTML para seleção de variação (só se houver variações)
+    let selecaoHTML = '';
+    if (coresDisponiveis.length > 0) {
+        selecaoHTML = `
+            <div class="selecao-variacao">
+                <select class="select-cor" onchange="atualizarTamanhos(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')})">
+                    <option value="">Selecione a Cor</option>
+                    ${coresDisponiveis.map(cor => `<option value="${cor}">${cor}</option>`).join('')}
+                </select>
+                <select class="select-tamanho" disabled>
+                    <option value="">Selecione o Tamanho</option>
+                </select>
             </div>
         `;
-    });
+    }
+
+    let botoesHTML = `<button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))"> 
+                        <i class="bi bi-whatsapp"></i> Quero esse look
+                      </button>`;
+
+    if (ehPaginaTodos) {
+        botoesHTML = `
+            <div class="botoes-container">
+                <button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))">Quero esse look</button>
+                <button class="add-carrinho" onclick="adicionarAoCarrinho(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))">
+                    <i class="bi bi-cart-plus"></i>
+                </button>
+            </div>`;
+    }
+
+    // Lógica para exibir preço: normal riscado + promocional em vermelho, se houver
+    let precoHTML = `R$ ${produto.preco.toFixed(2).replace('.', ',')}`;
+    if (produto.preco_promocional) {
+        precoHTML = `<span style="text-decoration: line-through; color: #666; font-size: 13px">${precoHTML}</span> <span style="color: #c70404; font-weight: bold;">R$ ${produto.preco_promocional.toFixed(2).replace('.', ',')}</span>`;
+    }
+
+    container.innerHTML += `
+        <div class="tela-produto ${tagTexto ? 'tag ' + tagClasse : ''}" data-label="${tagTexto}">
+            <div class="slider-produto">
+                ${produto.imagens.map((img, i) => `<img src="${img}" class="${i === 0 ? 'active' : ''}">`).join('')}
+            </div>
+            <div class="slider-dots">
+                ${produto.imagens.map((_, i) => `<span class="dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
+            </div>
+            <h3>${produto.nome}</h3>
+            <p>${precoHTML}</p>
+            ${selecaoHTML}
+            ${botoesHTML}
+        </div>
+    `;
+});
 
     inicializarSliders();
     // REMOVIDO: inicializarWhatsApp();  // Esta linha estava causando o bug, sobrescrevendo o onclick correto
@@ -306,15 +321,15 @@ function adicionarAoCarrinho(produto, card) {
     const corSelecionada = selectCor ? selectCor.value : '';
     const tamanhoSelecionado = selectTamanho ? selectTamanho.value : '';
 
-    // Validação
-    if (selectCor && !corSelecionada) {
-        alert("Por favor, selecione uma cor.");
-        return;
-    }
-    if (selectTamanho && !tamanhoSelecionado) {
-        alert("Por favor, selecione um tamanho.");
-        return;
-    }
+   // Validação
+if (selectCor && !corSelecionada) {
+    mostrarToastErro("Por favor, selecione uma cor.");
+    return;
+}
+if (selectTamanho && !tamanhoSelecionado) {
+    mostrarToastErro("Por favor, selecione um tamanho.");
+    return;
+}
 
     // Adicionar variação ao produto (para exibir no carrinho)
     const produtoComVariacao = { ...produto, corSelecionada, tamanhoSelecionado };
@@ -470,6 +485,16 @@ function mostrarToast(nome) {
             if(lateral.classList.contains('aberto')) toggleCarrinho(); // Fecha a lateral
         }
     }, 1800000);
+}
+
+function mostrarToastErro(mensagem) {
+    const toast = document.createElement('div');
+    toast.className = 'toast-erro';
+    toast.innerHTML = `❌ ${mensagem}`;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toast.remove(); // Remove automaticamente após 3 segundos
+    }, 3000);
 }
 
 // ==========================================

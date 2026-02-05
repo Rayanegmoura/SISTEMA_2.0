@@ -327,7 +327,7 @@ section.box-colecao-da-semana {
 
 .tela-produto {
     position: relative;
-    max-width: 400px;
+    max-width: 400px; /* ALTEREI O TAMANHO DA BOX AQUI */
     background: #fff;
     border-radius: 20px;
     overflow: hidden;
@@ -935,65 +935,97 @@ button.comprar-agora:hover {
     top: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background: #f08894;
+    background: linear-gradient(135deg, #F3DFA3, #D6B96E); /* Gradiente rosa para combinar com o tema */
     color: #fff;
-    padding: 12px 22px;
-    border-radius: 18px; /* menos redondo, mais moderno */
+    padding: 14px 24px; /* Um pouco mais de padding para melhor leitura */
+    border-radius: 25px; /* Mais arredondado para modernidade */
     z-index: 3000;
     font-family: 'Zain', 'Segoe UI', sans-serif;
-    font-size: 15px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
-    border: 1px solid #E89AA3;
+    font-size: 16px; /* Levemente maior para acessibilidade */
+    font-weight: 600; /* Negrito para destaque */
+    box-shadow: 0 10px 25px rgba(232, 154, 163, 0.5); /* Sombra com cor do tema */
+    border: 2px solid #D6B96E; /* Borda dourada para destaque */
 
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px; /* Mais espaço entre ícone e texto */
 
     opacity: 0;
     pointer-events: none;
 
-    animation: toastEntrada 0.4s ease forwards,
-               toastSaida 0.4s ease 2.2s forwards;
+    animation: toastEntrada 0.5s ease forwards, /* Animação mais suave */
+               toastSaida 0.5s ease 3s forwards; /* Duração maior para leitura */
 }
 
-/* MOBILE: mais compacto */
-@media (max-width: 768px) {
-    .toast-sucesso {
-        width: calc(100% - 32px);
-        text-align: center;
-        justify-content: center;
-        font-size: 14px;
-        padding: 10px 16px;
-    }
-}
-
-/* ===============================
-   ANIMAÇÕES
-   =============================== */
-
+/* Animações ajustadas */
 @keyframes toastEntrada {
-    from {
-        top: -40px;
+    0% {
         opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
     }
-    to {
-        top: 20px;
+    100% {
         opacity: 1;
+        transform: translateX(-50%) translateY(0);
     }
 }
 
 @keyframes toastSaida {
-    from {
-        top: 20px;
+    0% {
         opacity: 1;
+        transform: translateX(-50%) translateY(0);
     }
-    to {
-        top: -40px;
+    100% {
         opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
     }
 }
 
+/* Responsividade para mobile */
+@media (max-width: 768px) {
+    .toast-sucesso {
+        font-size: 14px; /* Menor em telas pequenas */
+        padding: 12px 20px;
+        top: 10px; /* Mais próximo do topo */
+    }
+}
 
+.toast-erro {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #ff4d4d, #cc0000); /* Vermelho para indicar erro */
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 25px; /* Arredondado para modernidade */
+    z-index: 3000;
+    font-family: 'Zain', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(255, 77, 77, 0.5); /* Sombra vermelha */
+    border: 2px solid #ff6666; /* Borda vermelha clara */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: toastEntrada 0.5s ease forwards; /* Animação de entrada */
+}
 
+@keyframes toastEntrada {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
 
-
+/* Responsividade para mobile */
+@media (max-width: 768px) {
+    .toast-erro {
+        font-size: 14px;
+        padding: 12px 20px;
+        top: 10px;
+    }
+}
