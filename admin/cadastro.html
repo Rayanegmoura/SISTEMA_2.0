@@ -600,26 +600,17 @@
 
             <div class="section">
                 <div class="section-title">Status e Registro</div>
-                <!-- Status do Produto dinâmico -->
-                <div>
-                    <label for="status_produto">Status do Produto</label>
-                    <select id="status_produto">
-                        <option value="">Selecione o status do produto</option>
-                    </select>
-                </div>
+                <!-- Status do Produto removido - será definido automaticamente como "ativo" para novos produtos -->
                 <div class="grid">
-
                     <div>
                         <label style="margin-top:10px;" for="criado_em">Data de Criação</label>
                         <input type="text" id="criado_em" readonly placeholder="Gerado automaticamente">
                     </div>
-
                     <div>
                         <label style="margin-top:10px;" for="atualizado_em">Última Atualização</label>
                         <input type="text" id="atualizado_em" readonly placeholder="Gerado automaticamente">
                     </div>
                 </div>
-
                 <label style="margin-top:10px;" for="obs_internas">Observações Internas (Final)</label>
                 <textarea id="obs_internas" placeholder="Notas sobre estoque ou defeitos..."></textarea>
             </div>
@@ -645,7 +636,6 @@
                 preencherSelect('categoria_id', data.categorias, "Selecione a Categoria");
                 preencherSelect('fornecedor', data.fornecedores, "Selecione o Fornecedor");
                 preencherSelect('tags', data.tags, "Selecione a Tag");
-                preencherSelect('status_produto', data.status_produto, "Selecione o Status"); // Novo: Popular status
 
                 // Popular cor do primeiro card
                 popularSelectCores(document.querySelector('.v-cor'));
@@ -805,7 +795,7 @@
                     notas: document.getElementById('marketing').value,
                     redes_sociais: redesSociais
                 },
-                status_produto: document.getElementById('status_produto').value,
+                status_produto: editandoID ? (produtoCarregado ? produtoCarregado.status_produto : "ativo") : "ativo",
                 observacoes: document.getElementById('obs_internas').value,
                 criado_em: new Date().toISOString(),
                 atualizado_em: new Date().toISOString()
@@ -859,6 +849,8 @@
                     return;
                 }
 
+                produtoCarregado = produto;
+
                 // Preencher campos com dados do produto
                 document.getElementById('nome').value = produto.nome || '';
                 document.getElementById('colecao').value = produto.colecao || '';
@@ -879,7 +871,6 @@
                 document.getElementById('observacoes-medidas').value = produto.medidas?.['observacoes-medidas'] || '';
                 document.getElementById('marketing').value = produto.marketing?.notas || '';
                 document.getElementById('obs_internas').value = produto.observacoes || '';
-                document.getElementById('status_produto').value = produto.status_produto || '';
 
                 // Preencher variações (se houver)
                 if (produto.variacoes && produto.variacoes.length > 0) {

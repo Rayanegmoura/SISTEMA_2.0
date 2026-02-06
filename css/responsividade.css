@@ -237,6 +237,7 @@
     margin-top: 5px;
     gap: 4px;
   }
+  
 
   /* TEXTO DO PRODUTO */
   .produtos-destaque .tela-produto h3 {
@@ -387,5 +388,45 @@
     }
     .selecao-variacao select {
         width: 100%;
+    }
+}
+
+
+/* ===============================
+   AJUSTE RESPONSIVO OTIMIZADO
+   =============================== */
+@media (max-width: 480px) {
+    .pag-produtos .botoes-container {
+        height: 42px; /* Redução sutil de altura para telas pequenas */
+        border-radius: 10px;
+    }
+
+    .pag-produtos .botoes-container button {
+        gap: 4px; /* Diminui o espaço entre ícone e texto */
+    }
+
+    .comprar-agora {
+        font-size: 12px !important; /* Nunca use 7px, 12px é o limite da legibilidade */
+        letter-spacing: 0; /* Remove o espaçamento para o texto caber */
+    }
+
+    .add-carrinho {
+        min-width: 40px;
+        max-width: 50px; /* Encolhe o botão de ícone para priorizar o texto */
+    }
+
+    .add-carrinho i {
+        font-size: 16px; /* Ícone levemente menor */
+    }
+}
+
+/* Ajuste para celulares muito estreitos (ex: iPhone SE antigo) */
+@media (max-width: 360px) {
+    .comprar-agora {
+        font-size: 11px !important;
+    }
+    
+    .comprar-agora i {
+        display: none; /* Esconde o ícone (se houver) para o texto não quebrar */
     }
 }

@@ -891,6 +891,13 @@ section.box-colecao-da-semana {
 }
 
 /* --- BOTÃO PRINCIPAL - COMPRAR AGORA --- */
+.pag-produtos .botoes-container {
+    margin-top: auto; /* EMPURRA O BOTÃO PARA O FUNDO DA BOX */
+    width: 100%;
+    flex-shrink: 0; /* Impede que o botão seja esmagado se o conteúdo crescer */
+    z-index: 2;
+}
+
 .comprar-agora {
     flex: 1.6; /* mais destaque */
     background: linear-gradient(90deg, #D6B96E, #E0C485);
@@ -956,16 +963,6 @@ section.box-colecao-da-semana {
 .pag-produtos .botoes-container button:active {
     transform: scale(0.95);
     filter: brightness(0.9);
-}
-
-/* Mobile */
-@media (max-width: 480px) {
-    .pag-produtos .botoes-container {
-        height: 44px;
-    }
-    .comprar-agora {
-        font-size: 13px;
-    }
 }
 
 
