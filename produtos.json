@@ -1,8 +1,8 @@
 {
   "site_em_manutencao": false,
-  "modo_vip": true,
+  "modo_vip": false,
   "senha_vip": "123",
-  "hora_inicio_vip": 1p,
+  "hora_inicio_vip": 1,
   "hora_fim_vip": 6,
   "lucro_padrao_percentual": 100,
   "mensagem_alerta": "COLEÇÃO NOVA DISPONIVEL AGORA ",
