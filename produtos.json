@@ -129,6 +129,11 @@
       "hex": "#FFFFFF"
     },
     {
+      "nome": "VERDE",
+      "sigla": "VD",
+      "hex": "#00FF00"
+    },
+    {
       "nome": "VERDE CLARO",
       "sigla": "VDC",
       "hex": "#90EE90"
@@ -152,6 +157,11 @@
       "nome": "VERDE ESCURO",
       "sigla": "VDE",
       "hex": "#006400"
+    },
+    {
+      "nome": "VERDE MILITAR",
+      "sigla": "VDT",
+      "hex": "#5D6532"
     },
     {
       "nome": "VERDE ÁGUA",
@@ -191,7 +201,7 @@
     {
       "nome": "NUDE",
       "sigla": "ND",
-      "hex": "#F5F5DC"
+      "hex": "#E3BC9A "
     },
     {
       "nome": "NUDE CLARO",
@@ -201,7 +211,7 @@
     {
       "nome": "NUDE ESCURO",
       "sigla": "NDE",
-      "hex": "#D2B48C"
+      "hex": "#bc9e82"
     },
     {
       "nome": "JEANS CLARO",
@@ -246,7 +256,7 @@
     {
       "nome": "AMARELO MANTEIRA",
       "sigla": "ARM",
-      "hex": "#FFD700"
+      "hex": "#FDFD96 "
     },
     {
       "nome": "CORAL",
@@ -428,6 +438,7 @@
   ],
   "redes_sociais": [
     "instagram",
+    "canal-instagram",
     "status-whatsapp",
     "lista-transmicao",
     "canal-whatsapp",
@@ -563,13 +574,13 @@
       "marketing": {
         "postado": false,
         "data_programada": "",
-        "notas": "O biquíni de fita que todo mundo quer no verão ☀️🔥\nModelagem que valoriza, ajuste perfeito e a marquinha que não tem erro.\n\n⚠️ Poucas unidades disponíveis\n🎨 Outras cores pra você escolher\n📲 Chama no direct / WhatsApp antes que acabe\n\nVerão não espera. Seu biquíni também não.",
+        "notas": "",
         "redes_sociais": []
       },
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:10:22.753Z",
-      "atualizado_em": "2026-02-07T17:42:45.627Z"
+      "atualizado_em": "2026-02-07T19:22:45.267Z"
     },
     {
       "id": "c3bd01aa-1a25-4d54-be20-c7bd9807dbbb",
@@ -582,7 +593,7 @@
       "preco": 39.9,
       "preco_promocional": 0,
       "tags": [
-        "Moda Praia"
+        ""
       ],
       "fornecedor": "Simples Assim",
       "descricao": "O biquíni asa delta é aquele clássico poderoso que valoriza o corpo de verdade.\nCom modelagem perfeita, ele se ajusta ao corpo, alonga a silhueta e realça as curvas sem perder o conforto.\n\nIdeal pra quem ama estilo, segurança e aquele visual que chama atenção na praia ou na piscina.\n\n➡️ Modelagem asa delta\n➡️ Ajuste perfeito ao corpo\n➡️ Confortável e estiloso\n➡️ Tecido de qualidade",
@@ -664,6 +675,30 @@
           "tamanho": "GG",
           "estoque": 1,
           "sku_variacao": "MOP0002VDLGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "MOP0002PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "MOP0002PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "MOP0002PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "MOP0002PRGG"
         }
       ],
       "medidas": {
@@ -675,7 +710,7 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1769736695234-IMG_9561.jpg",
+      "imagem_principal": "uploads/produtos/1769736695331-IMG_9560.jpg",
       "imagens": [
         "uploads/produtos/1769736695331-IMG_9560.jpg",
         "uploads/produtos/1769736695234-IMG_9561.jpg",
@@ -690,7 +725,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:31:35.201Z",
-      "atualizado_em": "2026-01-30T01:31:35.201Z"
+      "atualizado_em": "2026-02-07T18:34:29.329Z"
     },
     {
       "id": "8a078a5e-1ee9-4564-929a-947d947fb717",
@@ -703,7 +738,7 @@
       "preco": 79.9,
       "preco_promocional": 0,
       "tags": [
-        "Moda Praia"
+        ""
       ],
       "fornecedor": "Simples Assim",
       "descricao": "O biquíni hot pants é perfeito pra quem busca conforto, segurança e muito estilo.\nCom cintura mais alta, ele valoriza o corpo, modela a silhueta e garante firmeza sem apertar.\n\nO top com amarração permite ajuste ideal ao busto, enquanto a calcinha hot pants traz aquele equilíbrio entre sensualidade e conforto.\n\n✔️ Modelo hot pants\n✔️ Forrado (não fica transparente)\n✔️ Confortável e seguro\n✔️ Ajuste perfeito ao corpo",
@@ -755,6 +790,42 @@
           "tamanho": "G",
           "estoque": 1,
           "sku_variacao": "MOP0003LIG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "MOP0003PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "MOP0003PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "MOP0003PRGG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "MOP0003MRM"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "MOP0003MRG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "MOP0003MRGG"
         }
       ],
       "medidas": {
@@ -781,7 +852,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:39:52.399Z",
-      "atualizado_em": "2026-01-30T01:39:52.399Z"
+      "atualizado_em": "2026-02-07T18:00:26.985Z"
     },
     {
       "id": "1f42636a-fd79-4f3f-84c8-2e7028599030",
@@ -794,7 +865,7 @@
       "preco": 79.9,
       "preco_promocional": 59.9,
       "tags": [
-        "Moda Praia"
+        ""
       ],
       "fornecedor": "Simples Assim",
       "descricao": "Maiô oncinha pink pra quem gosta de chegar chegando.\nCom estampa moderna e modelagem que valoriza o corpo, ele une estilo, conforto e personalidade em uma única peça.\n\nO detalhe frontal dá aquele charme extra e ajuda no ajuste ao corpo, trazendo segurança sem perder a sensualidade.\n\n✔️ Estampa oncinha pink\n✔️ Modelagem que valoriza o corpo\n✔️ Confortável\n✔️ Ideal para praia, piscina ou usar como body\n\n📏 Tamanho: Único",
@@ -804,6 +875,18 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "MOP0004PKU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "MOP0004NDU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "MOP0004AZU"
         }
       ],
       "medidas": {
@@ -829,7 +912,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T02:09:08.406Z",
-      "atualizado_em": "2026-01-30T02:09:08.406Z"
+      "atualizado_em": "2026-02-07T18:33:49.635Z"
     },
     {
       "id": "471976a6-c44a-453f-b25a-eb2ef6168ac6",
@@ -842,7 +925,7 @@
       "preco": 59.9,
       "preco_promocional": 39.9,
       "tags": [
-        "Promoção"
+        ""
       ],
       "fornecedor": "",
       "descricao": "Body em suplex, com toque macio, elasticidade na medida certa e modelagem pensada para vestir bem corpos plus size.\nO detalhe de fivela frontal traz modernidade e valoriza o busto e a cintura, criando um visual elegante sem esforço.\n\nA cor nude é aquele curinga: alonga a silhueta, combina com tudo e nunca sai de moda.\n\n✔️ Tecido suplex (encorpado e confortável)\n✔️ Modelagem plus size\n✔️ Detalhe de fivela frontal\n✔️ Pode ser usado como body no look urbano",
@@ -858,6 +941,18 @@
           "tamanho": "GG",
           "estoque": 1,
           "sku_variacao": "BOD0001NDGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "BOD0001PRU"
+        },
+        {
+          "cor": "TELHA",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "BOD0001TLU"
         }
       ],
       "medidas": {
@@ -885,7 +980,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T02:35:36.008Z",
-      "atualizado_em": "2026-01-30T02:35:36.008Z"
+      "atualizado_em": "2026-02-07T18:06:42.051Z"
     },
     {
       "id": "7fadd002-55c9-40f9-945e-49964d67effd",
@@ -954,7 +1049,9 @@
       "preco_compra": 27,
       "preco": 54.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -963,6 +1060,18 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "BOD0003VMU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "BOD0003PRU"
+        },
+        {
+          "cor": "AMARELO MANTEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "BOD0003ARMU"
         }
       ],
       "medidas": {
@@ -987,7 +1096,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T03:01:04.735Z",
-      "atualizado_em": "2026-01-30T03:01:04.735Z"
+      "atualizado_em": "2026-02-07T18:09:53.371Z"
     },
     {
       "id": "26cc3712-32fe-4abf-b54e-bcb627f5ef7e",
@@ -999,7 +1108,9 @@
       "preco_compra": 27,
       "preco": 54.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -1008,6 +1119,18 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "BOD0004PRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "BOD0004VMU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "BOD0004AZCU"
         }
       ],
       "medidas": {
@@ -1032,7 +1155,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T03:02:52.283Z",
-      "atualizado_em": "2026-01-30T03:02:52.283Z"
+      "atualizado_em": "2026-02-07T18:12:05.358Z"
     },
     {
       "id": "56122e83-c2b7-47ee-89ae-bfebe1b28f40",
@@ -1135,7 +1258,9 @@
       "preco_compra": 25,
       "preco": 59.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -1144,6 +1269,12 @@
           "tamanho": "ÚNICO",
           "estoque": 2,
           "sku_variacao": "SAM0001VMU"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "SAM0001VDTU"
         }
       ],
       "medidas": {
@@ -1155,7 +1286,7 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1769743120601-IMG_9577.jpg",
+      "imagem_principal": "uploads/produtos/1769743120624-IMG_9576.jpg",
       "imagens": [
         "uploads/produtos/1769743120624-IMG_9576.jpg",
         "uploads/produtos/1769743120601-IMG_9577.jpg"
@@ -1169,7 +1300,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T03:18:40.512Z",
-      "atualizado_em": "2026-01-30T03:18:40.512Z"
+      "atualizado_em": "2026-02-07T18:36:11.529Z"
     },
     {
       "id": "f996446b-0e3f-4875-a2ba-b3a580625064",
@@ -1181,15 +1312,59 @@
       "preco_compra": 40,
       "preco": 99.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
         {
           "cor": "NUDE",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "CAL0002NDP"
+        },
+        {
+          "cor": "NUDE",
           "tamanho": "M",
           "estoque": 1,
           "sku_variacao": "CAL0002NDM"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "CAL0002NDG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "CAL0002NDGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "CAL0002PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "CAL0002PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "CAL0002PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "CAL0002PRGG"
         }
       ],
       "medidas": {
@@ -1215,7 +1390,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T03:22:17.290Z",
-      "atualizado_em": "2026-01-30T03:22:17.290Z"
+      "atualizado_em": "2026-02-07T18:12:54.908Z"
     },
     {
       "id": "fb458cb6-3565-460a-aabc-97c8d3ac467a",
@@ -1227,7 +1402,9 @@
       "preco_compra": 45,
       "preco": 89.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -1254,6 +1431,30 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEC0001NDEU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEC0001RSCU"
+        },
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEC0001OFWU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEC0001AZCU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEC0001PRU"
         }
       ],
       "medidas": {
@@ -1279,7 +1480,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T04:55:32.878Z",
-      "atualizado_em": "2026-01-30T04:55:32.878Z"
+      "atualizado_em": "2026-02-07T18:14:15.905Z"
     },
     {
       "id": "1eed4db3-e5fc-48be-a336-6d5e87eaa3a5",
@@ -1516,7 +1717,9 @@
       "preco_compra": 45,
       "preco": 99.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -1531,6 +1734,24 @@
           "tamanho": "ÚNICO",
           "estoque": 0,
           "sku_variacao": "VEM0001PKU"
+        },
+        {
+          "cor": "AMARELO MANTEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0001ARMU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0001VMU"
+        },
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0001OFWU"
         }
       ],
       "medidas": {
@@ -1542,7 +1763,7 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1769753793113-IMG_9590.jpg",
+      "imagem_principal": "uploads/produtos/1769753793142-IMG_9589.jpg",
       "imagens": [
         "uploads/produtos/1769753793142-IMG_9589.jpg",
         "uploads/produtos/1769753793113-IMG_9590.jpg",
@@ -1557,7 +1778,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:16:33.043Z",
-      "atualizado_em": "2026-01-30T06:16:33.043Z"
+      "atualizado_em": "2026-02-07T18:15:24.991Z"
     },
     {
       "id": "35e41451-9ed7-4029-870d-9b974db10cd3",
@@ -1569,7 +1790,9 @@
       "preco_compra": 50,
       "preco": 99.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -1584,6 +1807,12 @@
           "tamanho": "ÚNICO",
           "estoque": 2,
           "sku_variacao": "VEL0001BRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEL0001PRU"
         }
       ],
       "medidas": {
@@ -1608,7 +1837,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:20:43.018Z",
-      "atualizado_em": "2026-01-30T06:20:43.018Z"
+      "atualizado_em": "2026-02-07T18:35:23.821Z"
     },
     {
       "id": "9b942737-6d29-498c-b62c-a0f609fbd7a7",
@@ -1621,7 +1850,7 @@
       "preco": 84.9,
       "preco_promocional": 69.9,
       "tags": [
-        "Promoção"
+        ""
       ],
       "fornecedor": "",
       "descricao": "",
@@ -1631,6 +1860,18 @@
           "tamanho": "ÚNICO",
           "estoque": 2,
           "sku_variacao": "VEM0002PRU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0002BRU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0002CRU"
         }
       ],
       "medidas": {
@@ -1657,7 +1898,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:22:58.408Z",
-      "atualizado_em": "2026-01-30T06:22:58.409Z"
+      "atualizado_em": "2026-02-07T18:35:48.071Z"
     },
     {
       "id": "51f5aab4-74a8-4bfd-818d-dfa88a52ceb7",
@@ -1669,7 +1910,9 @@
       "preco_compra": 35,
       "preco": 89.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -1690,6 +1933,18 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEM0003PRU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0003AZCU"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0003VDBU"
         }
       ],
       "medidas": {
@@ -1716,7 +1971,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:28:48.119Z",
-      "atualizado_em": "2026-01-30T06:28:48.119Z"
+      "atualizado_em": "2026-02-07T18:37:55.324Z"
     },
     {
       "id": "9de56f06-a83a-4e46-ba37-76ceae2d39aa",
@@ -1728,7 +1983,9 @@
       "preco_compra": 35,
       "preco": 89.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -1743,6 +2000,12 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEM0004PRU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0004BRU"
         }
       ],
       "medidas": {
@@ -1767,7 +2030,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:32:01.785Z",
-      "atualizado_em": "2026-01-30T06:32:01.785Z"
+      "atualizado_em": "2026-02-07T18:38:35.324Z"
     },
     {
       "id": "75ed30f6-591d-4d62-8d09-6fe4095f7bd1",
@@ -1779,7 +2042,9 @@
       "preco_compra": 35,
       "preco": 89.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -1788,6 +2053,18 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEM0005PRU"
+        },
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0005OFWU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0005VMU"
         }
       ],
       "medidas": {
@@ -1813,7 +2090,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:33:07.891Z",
-      "atualizado_em": "2026-01-30T06:33:07.891Z"
+      "atualizado_em": "2026-02-07T18:39:00.145Z"
     },
     {
       "id": "ea9d726d-e2a6-40bc-83f6-3ad21455c61a",
@@ -1876,7 +2153,9 @@
       "preco_compra": 15,
       "preco": 39.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -1885,6 +2164,42 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "CRO0001PKU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0001CRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0001PRU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0001AZCU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0001BRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0001VMU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0001NDU"
         }
       ],
       "medidas": {
@@ -1896,7 +2211,7 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1770398257821-IMG_6425.jpg",
+      "imagem_principal": "uploads/produtos/1770398257919-IMG_6426.jpg",
       "imagens": [
         "uploads/produtos/1770398257919-IMG_6426.jpg",
         "uploads/produtos/1770398257821-IMG_6425.jpg"
@@ -1910,7 +2225,7 @@
       "status_produto": "ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:17:37.700Z",
-      "atualizado_em": "2026-02-06T17:17:37.700Z"
+      "atualizado_em": "2026-02-07T18:40:56.508Z"
     },
     {
       "id": "d77639b6-3ccd-4880-abba-8d184ea31f66",
@@ -2004,7 +2319,9 @@
       "preco_compra": 25,
       "preco": 59.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -2025,6 +2342,24 @@
           "tamanho": "ÚNICO",
           "estoque": 0,
           "sku_variacao": "CRO0003RSCU"
+        },
+        {
+          "cor": "NUDE CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0003NDCU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0003PRU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0003AZCU"
         }
       ],
       "medidas": {
@@ -2051,7 +2386,7 @@
       "status_produto": "ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:33:29.857Z",
-      "atualizado_em": "2026-02-06T17:33:29.857Z"
+      "atualizado_em": "2026-02-07T18:44:01.590Z"
     },
     {
       "id": "7a68da96-f770-4d63-803e-5c3045e2f6d1",
@@ -2063,7 +2398,9 @@
       "preco_compra": 25,
       "preco": 59.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -2072,6 +2409,24 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "CRO0004PKU"
+        },
+        {
+          "cor": "NUDE CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0004NDCU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0004RSCU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0004AZCU"
         }
       ],
       "medidas": {
@@ -2083,7 +2438,7 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1770399338114-IMG_6014.jpg",
+      "imagem_principal": "uploads/produtos/1770399338126-IMG_6015.jpg",
       "imagens": [
         "uploads/produtos/1770399338126-IMG_6015.jpg",
         "uploads/produtos/1770399338114-IMG_6014.jpg"
@@ -2097,7 +2452,7 @@
       "status_produto": "ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:35:38.054Z",
-      "atualizado_em": "2026-02-06T17:35:38.054Z"
+      "atualizado_em": "2026-02-07T18:43:36.835Z"
     },
     {
       "id": "3a084525-c204-4006-b919-2cf32df3e0ac",
@@ -2109,7 +2464,9 @@
       "preco_compra": 15,
       "preco": 39.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -2130,6 +2487,30 @@
           "tamanho": "ÚNICO",
           "estoque": 2,
           "sku_variacao": "CRO0005PRU"
+        },
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0005OFWU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0005VMU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0005CRU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0005AZCU"
         }
       ],
       "medidas": {
@@ -2141,10 +2522,11 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1770403936075-IMG_9625.jpg",
+      "imagem_principal": "uploads/produtos/1770492134261-f76f3184-1b93-4157-b7fe-794ad4416f02.jpg",
       "imagens": [
-        "uploads/produtos/1770403936192-IMG_9626.jpg",
-        "uploads/produtos/1770403936075-IMG_9625.jpg"
+        "uploads/produtos/1770492134261-f76f3184-1b93-4157-b7fe-794ad4416f02.jpg",
+        "uploads/produtos/1770491523847-0c22a6dd-5730-409f-8b82-1caa162a0f26.jpg",
+        "uploads/produtos/1770492134246-a0a94034-8613-4140-bf47-31e49f30f551.jpg"
       ],
       "marketing": {
         "postado": false,
@@ -2155,7 +2537,7 @@
       "status_produto": "ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T18:52:16.013Z",
-      "atualizado_em": "2026-02-06T18:52:16.014Z"
+      "atualizado_em": "2026-02-07T20:00:59.333Z"
     },
     {
       "id": "f704b43a-31f5-43f0-a111-a8304ae31189",

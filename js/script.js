@@ -199,11 +199,16 @@ if (coresDisponiveis.length > 0) {
         const classeExtra = temEstoque ? '' : 'desabilitado';
         const onclick = temEstoque ? `onclick="selecionarCor(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')}, ${JSON.stringify(produto).replace(/"/g, '&quot;')})"` : '';
         
-        // Adiciona X vermelho se esgotado
-        const xVermelho = temEstoque ? '' : '<span style="color: red; font-weight: bold; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 14px;">X</span>';
-        
-        // --- ALTERAÇÃO AQUI: Mudamos de background-color para background ---
-        return `<button class="bolinha-cor ${classeExtra}" data-cor="${cor}" style="background: ${corHex}; position: relative;" ${onclick}>${xVermelho}</button>`;
+        // Adiciona o X exatamente como você tinha
+const xVermelho = temEstoque ? '' : '<span style="color: #bd0202; font-weight: bold; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 14px; z-index: 2;">X</span>';
+
+// Criamos o fundo "pálido" sem usar opacidade no botão
+const fundoEstilo = temEstoque 
+    ? corHex 
+    : `linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), ${corHex}`;
+
+// O segredo: adicionamos 'opacity: 1 !important' para o botão não desbotar o X
+return `<button class="bolinha-cor ${classeExtra}" data-cor="${cor}" style="background: ${fundoEstilo}; position: relative; opacity: 1 !important; filter: none !important;" ${onclick}>${xVermelho}</button>`;
     }).join('');
 
     // Botões para tamanhos
