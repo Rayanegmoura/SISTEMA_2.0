@@ -258,7 +258,42 @@
             color: var(--primary);
         }
 
-        :root {
+        /* Estilo para esconder as categorias em um seletor elegante */
+    .filter-controls {
+        display: flex;
+        justify-content: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .category-select {
+        padding: 8px 15px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        background-color: #fff;
+        color: var(--text-main);
+        font-size: 14px;
+        cursor: pointer;
+        outline: none;
+        min-width: 200px;
+        transition: border-color 0.2s;
+    }
+
+    .category-select:focus {
+        border-color: var(--primary-color);
+    }
+
+    /* Garantir que os ícones apareçam centralizados */
+    .stat-icon {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .stat-icon i {
+        font-size: 1.2rem;
+        line-height: 1;
+    }
+    :root {
             --sidebar-bg: #ffffff;
             --sidebar-text: #64748b;
             --sidebar-active-bg: #eff6ff;
@@ -382,8 +417,8 @@
             <a href="fiscal-contabil.html" class="nav-item"><i class="bi bi-journal-text"></i> Fiscal & Contábil</a>
             <a href="fluxo-caixa.html" class="nav-item"><i class="bi bi-graph-up-arrow"></i></i>Fluxo de Caixa</a>
             <a href="relatorio-financeiro.html" class="nav-item">
-                <i class="bi bi-file-earmark-bar-graph"></i> Relatório Financeiro
-            </a>
+    <i class="bi bi-file-earmark-bar-graph"></i> Relatório Financeiro
+</a>
         </div>
 
         <div class="nav-section">
@@ -398,17 +433,17 @@
             <div class="section-title">Operacional</div>
             <a href="lista-produtos.html" class="nav-item"><i class="bi bi-box-seam"></i> Catálogo de Produtos</a>
             <a href="nota-fiscal.html" class="nav-item">
-                <i class="bi bi-receipt-cutoff"></i> Notas Fiscais
-            </a>
+    <i class="bi bi-receipt-cutoff"></i> Notas Fiscais
+</a>
 
-
+            
             <!--<a href="auditoria-estoque.html" class="nav-item"><i class="bi bi-clipboard-check"></i> Auditoria de Estoque</a>-->
             <a href="movimentacao-estoque.html" class="nav-item"><i class="bi bi-arrow-left-right"></i> Movimentação</a>
             <a href="fornecedores.html" class="nav-item"><i class="bi bi-truck"></i> Fornecedores</a>
             <a href="registrar-compra.html" class="nav-item">
-                <i class="bi bi-bag-plus-fill"></i> Registrar Nova Compra
-            </a>
-
+    <i class="bi bi-bag-plus-fill"></i> Registrar Nova Compra
+</a>
+            
         </div>
 
         <div class="nav-section">
@@ -419,30 +454,30 @@
         </div>
 
         <div class="nav-section">
-            <div class="section-title">Mídias Sociais</div>
-            <a href="marketing.html" class="nav-item">
-                <i class="bi bi-megaphone"></i> Planejamento Social
-            </a>
-            <a href="analytics-social.html" class="nav-item">
-                <i class="bi bi-graph-up"></i> Performance Social
-            </a>
-        </div>
+    <div class="section-title">Mídias Sociais</div>
+    <a href="marketing.html" class="nav-item">
+        <i class="bi bi-megaphone"></i> Planejamento Social
+    </a>
+    <a href="analytics-social.html" class="nav-item">
+        <i class="bi bi-graph-up"></i> Performance Social
+    </a>
+</div>
 
-        <div class="nav-section">
-            <div class="section-title">Promoções & Ofertas</div>
-            <a href="promocoes.html" class="nav-item">
-                <i class="bi bi-percent"></i> Campanhas Ativas
-            </a>
-            <a href="cupom.html" class="nav-item">
-                <i class="bi bi-ticket-perforated"></i> Cupons de Desconto
-            </a>
-            <a href="combos.html" class="nav-item">
-                <i class="bi bi-tags-fill"></i> Gestão de Combos
-            </a>
-            <a href="presentes.html" class="nav-item">
-                <i class="bi bi-gift"></i> Gestão de Presentes
-            </a>
-        </div>
+<div class="nav-section">
+    <div class="section-title">Promoções & Ofertas</div>
+    <a href="promocoes.html" class="nav-item">
+        <i class="bi bi-percent"></i> Campanhas Ativas
+    </a>
+    <a href="cupom.html" class="nav-item">
+        <i class="bi bi-ticket-perforated"></i> Cupons de Desconto
+    </a>
+    <a href="combos.html" class="nav-item">
+        <i class="bi bi-tags-fill"></i> Gestão de Combos
+    </a>
+    <a href="presentes.html" class="nav-item">
+        <i class="bi bi-gift"></i> Gestão de Presentes
+    </a>
+</div>
 
         <div class="nav-section">
             <div class="section-title">Equipe & Suporte</div>
@@ -457,80 +492,83 @@
         </div>
     </aside>
 
-    <main class="main-content">
-
-        <div class="header-section">
-            <div>
-                <h1>Produtos</h1>
-                <p>Gerencie seu catálogo de produtos</p>
-            </div>
-            <button class="btn-new" onclick="location.href='cadastro.html'"><i class="bi bi-plus-lg"></i> Novo
-                Produto</button>
+<main class="main-content">
+    <div class="header-section">
+        <div>
+            <h1>Produtos</h1>
+            <p>Gerencie seu catálogo de produtos</p>
         </div>
+        <button class="btn-new" onclick="location.href='/admin/cadastro.html'">
+            <i class="bi bi-plus-lg"></i> Novo Produto
+        </button>
+    </div>
 
-        <div class="stats-container">
-            <div class="stat-card">
-                <div class="stat-info">
-                    <span>Total de Produtos</span>
-                    <strong>8</strong>
-                </div>
-                <div class="stat-icon bg-blue"><i class="bi bi-box-seam"></i></div>
+    <div class="stats-container" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="stat-card">
+            <div class="stat-info">
+                <span>Total de Produtos</span>
+                <strong id="card-total-produtos">-</strong>
             </div>
-            <div class="stat-card">
-                <div class="stat-info">
-                    <span>Estoque Baixo</span>
-                    <strong style="color: var(--warning);">3</strong>
-                </div>
-                <div class="stat-icon bg-yellow"><i class="bi bi-exclamation-triangle"></i></div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-info">
-                    <span>Valor em Estoque</span>
-                    <strong class="price-text">R$ 71.110</strong>
-                </div>
-                <div class="stat-icon bg-green"><i class="bi bi-graph-up-arrow"></i></div>
-            </div>
+            <div class="stat-icon bg-blue"><i class="bi bi-box-seam"></i></div>
         </div>
-
-        <div class="table-container">
-            <div class="table-header">
-                <div class="search-wrapper">
-                    <i class="bi bi-search"></i>
-                    <input type="text" placeholder="Buscar por nome, SKU ou código...">
-                </div>
-                <button class="tab-btn" style="display:flex; align-items:center; gap:8px;">
-                    <i class="bi bi-funnel"></i> Filtros
-                </button>
+        <div class="stat-card">
+            <div class="stat-info">
+                <span>Estoque Crítico</span>
+                <strong id="card-estoque-baixo" style="color: var(--danger);">-</strong>
             </div>
-
-            <div class="filter-tabs">
-                <button class="tab-btn active">Todas</button>
-                <button class="tab-btn">Eletrônicos</button>
-                <button class="tab-btn">Vestuário</button>
-                <button class="tab-btn">Alimentos</button>
-            </div>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>SKU</th>
-                        <th>Código</th>
-                        <th>Produto</th>
-                        <th>Categoria</th>
-                        <th>Preço Venda</th>
-                        <th>Custo</th>
-                        <th>Estoque</th>
-                        <th>Status</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-                <tbody id="lista-produtos-corpo">
-                </tbody>
-            </table>
+            <div class="stat-icon bg-yellow"><i class="bi bi-exclamation-triangle"></i></div>
         </div>
+        <div class="stat-card">
+            <div class="stat-info">
+                <span>Valor em Estoque (Custo)</span>
+                <strong id="card-valor-custo" style="font-size: 18px;">-</strong>
+            </div>
+            <div class="stat-icon bg-green"><i class="bi-cash-stack"></i></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-info">
+                <span>Valor Estimado (Venda)</span>
+                <strong id="card-valor-venda" class="price-text" style="font-size: 18px;">-</strong>
+            </div>
+            <div class="stat-icon bg-blue" style="background:#e0f2fe; color:#0369a1;"><i
+                    class="bi bi-graph-up-arrow"></i></div>
+        </div>
+    </div>
 
-    </main>
-    <script>
+    <div class="filter-controls">
+    <div class="search-wrapper" style="margin-right: 15px; flex: 1;">
+        <i class="bi bi-search"></i>
+        <input type="text" id="inputBusca" placeholder="Buscar por nome, SKU ou código...">
+    </div>
+    <select class="category-select" id="selectCategorias" onchange="filtrarPorSelect()">
+        <option value="todas">Todas as Categorias</option>
+    </select>
+</div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>SKU</th>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th>Preço Venda</th>
+                    <th>Custo</th>
+                    <th>Estoque</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="lista-produtos-corpo">
+                <tr>
+                    <td colspan="9" style="text-align:center; padding:40px;">Carregando produtos...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<script>
     let todosOsProdutos = [];
 
     async function carregarDados() {
@@ -538,78 +576,86 @@
             const response = await fetch('http://localhost:3000/produtos');
             const dados = await response.json();
             todosOsProdutos = dados.produtos;
-            
+
             renderizarCategorias(dados.categorias);
             renderizarTabela(todosOsProdutos);
             atualizarCards(todosOsProdutos);
         } catch (erro) {
             console.error('Erro ao carregar dados:', erro);
+            document.getElementById('lista-produtos-corpo').innerHTML = '<tr><td colspan="9">Erro ao conectar com o servidor.</td></tr>';
         }
     }
 
     function renderizarCategorias(categorias) {
-        const container = document.querySelector('.filter-tabs');
-        container.innerHTML = '<button class="tab-btn active" onclick="filtrarCategoria(\'todas\', this)">Todas</button>';
-        
-        categorias.forEach(cat => {
-            const btn = document.createElement('button');
-            btn.className = 'tab-btn';
-            btn.innerText = cat.nome;
-            btn.onclick = () => filtrarCategoria(cat.id, btn);
-            container.appendChild(btn);
-        });
-    }
+    const select = document.getElementById('selectCategorias');
+    // Limpa mantendo apenas a opção "Todas"
+    select.innerHTML = '<option value="todas">Todas as Categorias</option>';
+    
+    categorias.forEach(cat => {
+        const option = document.createElement('option');
+        option.value = cat.id;
+        option.innerText = cat.nome.toUpperCase();
+        select.appendChild(option);
+    });
+}
 
-    // Função auxiliar para formatar números como R$ 0,00
+function filtrarPorSelect() {
+    const select = document.getElementById('selectCategorias');
+    const valorSelecionado = select.value;
+    
+    const filtrados = (valorSelecionado === 'todas') 
+        ? todosOsProdutos 
+        : todosOsProdutos.filter(p => p.categoria_id === valorSelecionado);
+    
+    renderizarTabela(filtrados);
+}
+
     function formatarMoeda(valor) {
-        return parseFloat(valor).toLocaleString('pt-BR', {
+        return new Intl.NumberFormat('pt-BR', {
             style: 'currency',
             currency: 'BRL',
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
+            minimumFractionDigits: 2
+        }).format(valor || 0);
     }
 
     function renderizarTabela(produtos) {
         const tbody = document.getElementById('lista-produtos-corpo');
         tbody.innerHTML = '';
 
-        produtos.forEach(produto => {
-            const estoqueTotal = produto.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
-            
-            // Lógica de Status solicitada:
-            // Crítico: 2 ou menos | Baixo: menor que 5 | Normal: restante
+        if (produtos.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">Nenhum produto encontrado.</td></tr>';
+            return;
+        }
+
+        produtos.forEach(p => {
+            const estoqueTotal = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
+
+            // Lógica de Status: Crítico <= 2 | Baixo < 5
             let statusClass = 'status-normal';
             let statusTexto = 'Normal';
-            
-            if (estoqueTotal <= 2) {
-                statusClass = 'status-critical';
-                statusTexto = 'Crítico';
-            } else if (estoqueTotal < 5) {
-                statusClass = 'status-low';
-                statusTexto = 'Estoque Baixo';
-            }
+            if (estoqueTotal <= 2) { statusClass = 'status-critical'; statusTexto = 'Crítico'; }
+            else if (estoqueTotal < 5) { statusClass = 'status-low'; statusTexto = 'Baixo'; }
 
             const tr = document.createElement('tr');
             tr.innerHTML = `
-            <td style="color:var(--text-sub)"><strong>${produto.sku}</strong></td>
-                <td>${produto.id.substring(0, 8)}</td>
+                <td>${p.id.substring(0, 8)}</td>
+                <td style="color:var(--text-sub)"><strong>${p.sku}</strong></td>
                 <td>
                     <div style="display:flex; align-items:center; gap:10px;">
-                        <img src="http://localhost:3000/${produto.imagem_principal}" 
+                        <img src="http://localhost:3000/${p.imagem_principal}" 
                              onerror="this.src='https://placehold.co/40x40?text=S/F'" 
-                             width="35" height="35" style="border-radius:5px; object-fit:cover;">
-                        <strong>${produto.nome}</strong>
+                             width="35" height="35" style="border-radius:6px; object-fit:cover;">
+                        <strong>${p.nome}</strong>
                     </div>
                 </td>
-                <td>${produto.categoria_id}</td>
-                <td class="price-text">${formatarMoeda(produto.preco)}</td>
-                <td>${formatarMoeda(produto.preco_compra)}</td>
-                <td class="stock-info">${estoqueTotal} un</td>
+                <td>${p.categoria_id}</td>
+                <td class="price-text">${formatarMoeda(p.preco)}</td>
+                <td style="color:var(--text-sub)">${formatarMoeda(p.preco_compra)}</td>
+                <td class="stock-info">${estoqueTotal} <small>un</small></td>
                 <td><span class="status-badge ${statusClass}">${statusTexto}</span></td>
                 <td>
-                    <button class="btn-icon" onclick="editarProduto('${produto.id}')"><i class="bi bi-pencil-square"></i></button>
-                    <button class="btn-icon" style="color:var(--danger)" onclick="deletarProduto('${produto.id}')"><i class="bi bi-trash"></i></button>
+                    <button class="btn-icon" onclick="editarProduto('${p.id}')"><i class="bi bi-pencil-square"></i></button>
+                    <button class="btn-icon" style="color:var(--danger)" onclick="deletarProduto('${p.id}')"><i class="bi bi-trash"></i></button>
                 </td>
             `;
             tbody.appendChild(tr);
@@ -618,35 +664,40 @@
 
     function atualizarCards(produtos) {
         const totalProdutos = produtos.length;
-        
-        // Conta baixo estoque/crítico conforme as novas regras
-        const baixoEstoqueCount = produtos.filter(p => {
+
+        const criticoCount = produtos.filter(p => {
             const total = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
             return total < 5;
         }).length;
 
-        // VALOR EM ESTOQUE: Soma de (Unidades de cada produto * Preço de Compra)
-        const valorPatrimonial = produtos.reduce((acc, p) => {
-            const unidades = p.variacoes.reduce((vAcc, v) => vAcc + parseInt(v.estoque || 0), 0);
-            return acc + (unidades * parseFloat(p.preco_compra || 0));
-        }, 0);
+        // CÁLCULOS DE VALORES
+        let somaCusto = 0;
+        let somaVenda = 0;
 
-        document.querySelector('.stat-card:nth-child(1) strong').innerText = totalProdutos;
-        document.querySelector('.stat-card:nth-child(2) strong').innerText = baixoEstoqueCount;
-        document.querySelector('.stat-card:nth-child(3) strong').innerText = formatarMoeda(valorPatrimonial);
+        produtos.forEach(p => {
+            const qtd = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
+            somaCusto += (qtd * parseFloat(p.preco_compra || 0));
+            somaVenda += (qtd * parseFloat(p.preco || 0));
+        });
+
+        document.getElementById('card-total-produtos').innerText = totalProdutos;
+        document.getElementById('card-estoque-baixo').innerText = criticoCount;
+        document.getElementById('card-valor-custo').innerText = formatarMoeda(somaCusto);
+        document.getElementById('card-valor-venda').innerText = formatarMoeda(somaVenda);
     }
 
-    // Pesquisa e Filtros
-    document.querySelector('.search-wrapper input').addEventListener('input', (e) => {
+    // Busca
+    document.getElementById('inputBusca').addEventListener('input', (e) => {
         const termo = e.target.value.toLowerCase();
-        const filtrados = todosOsProdutos.filter(p => 
-            p.nome.toLowerCase().includes(termo) || 
+        const filtrados = todosOsProdutos.filter(p =>
+            p.nome.toLowerCase().includes(termo) ||
             p.sku.toLowerCase().includes(termo) ||
             p.id.toLowerCase().includes(termo)
         );
         renderizarTabela(filtrados);
     });
 
+    // Filtro Categorias
     function filtrarCategoria(catId, btn) {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
@@ -655,15 +706,18 @@
     }
 
     async function deletarProduto(id) {
-        if(confirm('Deseja excluir este produto permanentemente?')) {
-            const response = await fetch(`http://localhost:3000/deletar-produto/${id}`, { method: 'DELETE' });
-            if(response.ok) carregarDados();
+        if (confirm('Excluir este produto?')) {
+            const res = await fetch(`http://localhost:3000/deletar-produto/${id}`, { method: 'DELETE' });
+            if (res.ok) carregarDados();
         }
+    }
+
+    function editarProduto(id) {
+        location.href = `cadastro.html?id=${id}`;
     }
 
     window.onload = carregarDados;
 </script>
-
 </body>
 
 </html>
