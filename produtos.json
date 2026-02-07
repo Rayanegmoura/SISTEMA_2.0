@@ -96,7 +96,7 @@
     {
       "nome": "COLORIDO",
       "sigla": "CL",
-      "hex": "#FF0000" 
+      "hex": "#FF0000"
     },
     {
       "nome": "ROSA",
@@ -166,7 +166,7 @@
     {
       "nome": "BRASIL",
       "sigla": "BRS",
-      "hex": "#009739"  
+      "hex": "#009739"
     },
     {
       "nome": "AZUL MARINHO",
@@ -1823,6 +1823,789 @@
       "observacoes": "",
       "criado_em": "2026-01-30T06:35:08.241Z",
       "atualizado_em": "2026-01-30T06:35:08.241Z"
+    },
+    {
+      "id": "e6f3dc99-2462-4602-8bf5-46abde7db348",
+      "nome": "Cropped Tricot Modal",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "Tricot Modal",
+      "sku": "CRO0001",
+      "preco_compra": 15,
+      "preco": 39.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0001PKU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770398257821-IMG_6425.jpg",
+      "imagens": [
+        "uploads/produtos/1770398257919-IMG_6426.jpg",
+        "uploads/produtos/1770398257821-IMG_6425.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T17:17:37.700Z",
+      "atualizado_em": "2026-02-06T17:17:37.700Z"
+    },
+    {
+      "id": "d77639b6-3ccd-4880-abba-8d184ea31f66",
+      "nome": "Cropped Tricot Modal",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "Tricot Modal",
+      "sku": "CRO0002",
+      "preco_compra": 15,
+      "preco": 39.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0002PRU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0002AZCU"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 3,
+          "sku_variacao": "CRO0002PKU"
+        },
+        {
+          "cor": "ROSÊ",
+          "tamanho": "ÚNICO",
+          "estoque": 3,
+          "sku_variacao": "CRO0002RSEU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0002CRU"
+        },
+        {
+          "cor": "AMARELO MANTEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0002ARMU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0002BRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770398609839-IMG_6427.jpg",
+      "imagens": [
+        "uploads/produtos/1770398609839-IMG_6427.jpg",
+        "uploads/produtos/1770398609846-IMG_6429.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T17:23:29.685Z",
+      "atualizado_em": "2026-02-06T17:23:29.685Z"
+    },
+    {
+      "id": "a7457f8e-b793-43ad-8395-cf847a9a3583",
+      "nome": "Cropped Crochê",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0003",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "SALMÃO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0003SLU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0003AZU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770399209941-IMG_6016.jpg",
+      "imagens": [
+        "uploads/produtos/1770399209941-IMG_6016.jpg",
+        "uploads/produtos/1770399209958-IMG_6064.jpg",
+        "uploads/produtos/1770399210004-IMG_6231.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T17:33:29.857Z",
+      "atualizado_em": "2026-02-06T17:33:29.857Z"
+    },
+    {
+      "id": "7a68da96-f770-4d63-803e-5c3045e2f6d1",
+      "nome": "Cropped Crochê",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0004",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0004PKU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770399338114-IMG_6014.jpg",
+      "imagens": [
+        "uploads/produtos/1770399338126-IMG_6015.jpg",
+        "uploads/produtos/1770399338114-IMG_6014.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T17:35:38.054Z",
+      "atualizado_em": "2026-02-06T17:35:38.054Z"
+    },
+    {
+      "id": "3a084525-c204-4006-b919-2cf32df3e0ac",
+      "nome": "Cropped Tricot Modal",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0005",
+      "preco_compra": 15,
+      "preco": 39.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERDE LIMÃO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0005VDLU"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0005PKU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0005PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770403936075-IMG_9625.jpg",
+      "imagens": [
+        "uploads/produtos/1770403936192-IMG_9626.jpg",
+        "uploads/produtos/1770403936075-IMG_9625.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T18:52:16.013Z",
+      "atualizado_em": "2026-02-06T18:52:16.014Z"
+    },
+    {
+      "id": "f704b43a-31f5-43f0-a111-a8304ae31189",
+      "nome": "Cropped Tricot Modal",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "Tricot Modal",
+      "sku": "CRO0006",
+      "preco_compra": 15,
+      "preco": 39.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0006PRU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0006NDU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770404345441-IMG_9628.jpg",
+      "imagens": [
+        "uploads/produtos/1770404345516-IMG_9629.jpg",
+        "uploads/produtos/1770404345441-IMG_9628.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": [
+          "facebook"
+        ]
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T18:59:05.406Z",
+      "atualizado_em": "2026-02-06T18:59:05.406Z"
+    },
+    {
+      "id": "9c9cb3d5-8e84-46ae-9b19-68ecc6abaf87",
+      "nome": "Cropped Tricot Modal",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "Tricot Modal",
+      "sku": "CRO0007",
+      "preco_compra": 15,
+      "preco": 39.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERDE LIMÃO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0007VDLU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770404657421-IMG_9622.jpg",
+      "imagens": [
+        "uploads/produtos/1770404657421-IMG_9622.jpg",
+        "uploads/produtos/1770404657469-IMG_9627.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T19:04:17.385Z",
+      "atualizado_em": "2026-02-06T19:04:17.386Z"
+    },
+    {
+      "id": "c53c92d7-3a6e-4cd0-a6bc-97adf765a979",
+      "nome": "Cropped Tricot Modal",
+      "colecao": "Coleção 2025",
+      "categoria_id": "",
+      "subcategoria": "Tricot Modal",
+      "sku": "CRO0008",
+      "preco_compra": 15,
+      "preco": 39.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERDE LIMÃO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0008VDLU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770404714868-IMG_9620.jpg",
+      "imagens": [
+        "uploads/produtos/1770404714868-IMG_9620.jpg",
+        "uploads/produtos/1770404714877-IMG_9619.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T19:05:14.847Z",
+      "atualizado_em": "2026-02-06T19:05:14.847Z"
+    },
+    {
+      "id": "1a06e375-3da6-4efc-bdb3-eed5bcf9e085",
+      "nome": "Cropped Tricot Modal",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "Tricot Modal",
+      "sku": "CRO0009",
+      "preco_compra": 0,
+      "preco": 0,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0009VDBU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770404925827-IMG_9616.jpg",
+      "imagens": [
+        "uploads/produtos/1770404925827-IMG_9616.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T19:08:45.747Z",
+      "atualizado_em": "2026-02-06T19:08:45.747Z"
+    },
+    {
+      "id": "4542fcce-0bc2-4e4b-89ec-72772275790e",
+      "nome": "Cropped Aro Acetinado",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "Acetinado",
+      "sku": "CRO0010",
+      "preco_compra": 18,
+      "preco": 34.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0010PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770405400418-IMG_9630.jpg",
+      "imagens": [
+        "uploads/produtos/1770405400418-IMG_9630.jpg",
+        "uploads/produtos/1770405400454-IMG_9631.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T19:16:40.323Z",
+      "atualizado_em": "2026-02-06T19:16:40.323Z"
+    },
+    {
+      "id": "3951b500-1847-4312-8324-137591547f8d",
+      "nome": "Cropped Acetinado",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "Acetinado",
+      "sku": "CRO0011",
+      "preco_compra": 22,
+      "preco": 44.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0011PKU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770405496960-IMG_9633.jpg",
+      "imagens": [
+        "uploads/produtos/1770405496960-IMG_9633.jpg",
+        "uploads/produtos/1770405496998-IMG_9634.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T19:18:16.939Z",
+      "atualizado_em": "2026-02-06T19:18:16.939Z"
+    },
+    {
+      "id": "29a17d10-c160-4681-a90b-30478f95a17e",
+      "nome": "Cropped Basic",
+      "colecao": "Coleção Basic",
+      "categoria_id": "CRO",
+      "subcategoria": "Linha Basic",
+      "sku": "CRO0012",
+      "preco_compra": 10,
+      "preco": 19.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0012RSCU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0012PRU"
+        },
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0012VDCU"
+        },
+        {
+          "cor": "ROSÊ",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0012RSEU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0012NDU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770406310477-IMG_7138.jpg",
+      "imagens": [
+        "uploads/produtos/1770406310477-IMG_7138.jpg",
+        "uploads/produtos/1770406310515-IMG_7139.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T19:31:50.451Z",
+      "atualizado_em": "2026-02-06T19:31:50.451Z"
+    },
+    {
+      "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
+      "nome": "Cropped Anarruga",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0013",
+      "preco_compra": 12,
+      "preco": 24.9,
+      "preco_promocional": 0,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0013BRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770406587596-IMG_9635.jpg",
+      "imagens": [
+        "uploads/produtos/1770406587596-IMG_9635.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T19:36:27.573Z",
+      "atualizado_em": "2026-02-06T19:36:27.573Z"
+    },
+    {
+      "id": "27437d30-8865-4d56-bc6f-69759a0f8cae",
+      "nome": "Vestido Detalhes",
+      "colecao": "Coleção 2025",
+      "categoria_id": "VEC",
+      "subcategoria": "",
+      "sku": "VEC0002",
+      "preco_compra": 35,
+      "preco": 79.9,
+      "preco_promocional": 49.9,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "VEC0002VMU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770407609128-IMG_9586 (1).jpg",
+      "imagens": [
+        "uploads/produtos/1770407609128-IMG_9586 (1).jpg",
+        "uploads/produtos/1770407609156-IMG_9587 (1).jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T19:53:29.088Z",
+      "atualizado_em": "2026-02-06T19:53:29.089Z"
+    },
+    {
+      "id": "8d892bad-f9e0-4b1c-8663-a0338d6ab6a5",
+      "nome": "Vestido Midi Tule",
+      "colecao": "Coleção 2025",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0006",
+      "preco_compra": 40,
+      "preco": 99.9,
+      "preco_promocional": 59.9,
+      "tags": [],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0006PRU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0006MRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770408548444-IMG_7261.jpg",
+      "imagens": [
+        "uploads/produtos/1770408548444-IMG_7261.jpg",
+        "uploads/produtos/1770408548457-IMG_7262.jpg",
+        "uploads/produtos/1770408548477-IMG_8204.jpg",
+        "uploads/produtos/1770408548503-IMG_8206.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-06T20:09:08.276Z",
+      "atualizado_em": "2026-02-06T20:09:08.276Z"
     }
   ]
 }

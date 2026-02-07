@@ -562,6 +562,28 @@ section.box-colecao-da-semana {
     pointer-events: none; /* Garante que não seja clicável */
 }
 
+.btn-mais button {
+    margin-top: 30px;
+    background: #D6B96E;
+    color: #fff;
+    font-family: 'Zain', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 30px;
+    padding: 12px 28px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(214, 185, 110, 0.6);
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 40px;
+}
+
+.btn-mais button:hover {
+    background: #a88542;
+    box-shadow: 0 8px 20px rgba(214, 185, 110, 0.8);
+    transform: translateY(-2px);
+}
 
 /* ===============================
    FOOTER ER FASHION
