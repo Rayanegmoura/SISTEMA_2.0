@@ -647,7 +647,6 @@
 
             <div class="section">
                 <div class="section-title">Status e Registro</div>
-                <!-- Status do Produto removido - será definido automaticamente como "ativo" para novos produtos -->
                 <div class="grid">
                     <div>
                         <label style="margin-top:10px;" for="criado_em">Data de Criação</label>
@@ -971,7 +970,7 @@
                     notas: document.getElementById('marketing').value,
                     redes_sociais: redesSociais
                 },
-                status_produto: produtoCarregado ? produtoCarregado.status_produto : "ativo",
+                status_produto: "status_ativo",
                 observacoes: document.getElementById('obs_internas').value,
                 criado_em: produtoCarregado ? produtoCarregado.criado_em : new Date().toISOString(),
                 atualizado_em: new Date().toISOString()

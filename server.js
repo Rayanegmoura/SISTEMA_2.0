@@ -148,7 +148,7 @@ app.post('/adicionar-produto', upload.array('fotos', 10), (req, res) => {
         imagem_principal: imagemPrincipal,
         imagens: imagens,
         marketing: produtoData.marketing || { postado: false, data_programada: '', notas: '', redes_sociais: [] },
-        status_produto: produtoData.status_produto || 'ativo',
+        status_produto: produtoData.status_produto || 'status_ativo',
         observacoes: produtoData.observacoes || '',
         criado_em: produtoData.criado_em || new Date().toISOString(),
         atualizado_em: produtoData.atualizado_em || new Date().toISOString()
@@ -202,7 +202,7 @@ app.post('/atualizar-produto', upload.array('fotos', 10), (req, res) => {
         imagens: todasImagens,
         imagem_principal: todasImagens.length > 0 ? todasImagens[0] : '',
         marketing: produtoData.marketing || { postado: false, data_programada: '', notas: '', redes_sociais: [] },
-        status_produto: produtoData.status_produto || 'ativo',
+        status_produto: produtoData.status_produto || 'status_ativo',
         observacoes: produtoData.observacoes || '',
         atualizado_em: produtoData.atualizado_em || new Date().toISOString()
     };

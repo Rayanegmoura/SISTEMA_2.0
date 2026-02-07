@@ -1173,16 +1173,34 @@
       "preco": 84.9,
       "preco_promocional": 69.9,
       "tags": [
-        "Promoção"
+        ""
       ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
         {
           "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "CAL0001PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "CAL0001PRM"
+        },
+        {
+          "cor": "PRETO",
           "tamanho": "G",
           "estoque": 1,
           "sku_variacao": "CAL0001PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "CAL0001PRGG"
         },
         {
           "cor": "NUDE",
@@ -1192,9 +1210,33 @@
         },
         {
           "cor": "NUDE",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "CAL0001NDM"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "CAL0001NDG"
+        },
+        {
+          "cor": "NUDE",
           "tamanho": "GG",
           "estoque": 1,
           "sku_variacao": "CAL0001NDGG"
+        },
+        {
+          "cor": "CINZA",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "CAL0001CNP"
+        },
+        {
+          "cor": "CINZA",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "CAL0001CNM"
         },
         {
           "cor": "CINZA",
@@ -1210,6 +1252,18 @@
         },
         {
           "cor": "VERMELHO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "CAL0001VMP"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "CAL0001VMM"
+        },
+        {
+          "cor": "VERMELHO",
           "tamanho": "G",
           "estoque": 2,
           "sku_variacao": "CAL0001VMG"
@@ -1222,9 +1276,27 @@
         },
         {
           "cor": "BRANCO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "CAL0001BRP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "CAL0001BRM"
+        },
+        {
+          "cor": "BRANCO",
           "tamanho": "G",
           "estoque": 2,
           "sku_variacao": "CAL0001BRG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "CAL0001BRGG"
         }
       ],
       "medidas": {
@@ -1251,7 +1323,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T03:09:30.108Z",
-      "atualizado_em": "2026-01-30T03:09:30.108Z"
+      "atualizado_em": "2026-02-07T22:46:51.422Z"
     },
     {
       "id": "6c9a80f8-b174-4b24-a4f3-1a95d6cd97cc",
@@ -2249,7 +2321,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:17:37.700Z",
       "atualizado_em": "2026-02-07T18:40:56.508Z"
@@ -2331,7 +2403,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:23:29.685Z",
       "atualizado_em": "2026-02-06T17:23:29.685Z"
@@ -2410,7 +2482,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:33:29.857Z",
       "atualizado_em": "2026-02-07T18:44:01.590Z"
@@ -2476,7 +2548,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:35:38.054Z",
       "atualizado_em": "2026-02-07T18:43:36.835Z"
@@ -2561,7 +2633,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T18:52:16.013Z",
       "atualizado_em": "2026-02-07T20:00:59.333Z"
@@ -2638,7 +2710,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T18:59:05.406Z",
       "atualizado_em": "2026-02-07T21:08:57.235Z"
@@ -2727,7 +2799,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:04:17.385Z",
       "atualizado_em": "2026-02-07T21:23:42.939Z"
@@ -2805,7 +2877,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:05:14.847Z",
       "atualizado_em": "2026-02-07T21:24:43.685Z"
@@ -2894,7 +2966,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:08:45.747Z",
       "atualizado_em": "2026-02-07T21:26:02.264Z"
@@ -2972,7 +3044,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:16:40.323Z",
       "atualizado_em": "2026-02-07T21:27:08.202Z"
@@ -3050,7 +3122,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:18:16.939Z",
       "atualizado_em": "2026-02-07T21:27:57.370Z"
@@ -3134,7 +3206,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
       "atualizado_em": "2026-02-07T21:28:34.488Z"
@@ -3193,7 +3265,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:36:27.573Z",
       "atualizado_em": "2026-02-07T21:29:06.261Z"
@@ -3253,7 +3325,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:53:29.088Z",
       "atualizado_em": "2026-02-07T21:29:26.429Z"
@@ -3327,7 +3399,7 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "ativo",
+      "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T20:09:08.276Z",
       "atualizado_em": "2026-02-07T21:32:35.577Z"

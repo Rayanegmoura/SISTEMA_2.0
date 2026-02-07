@@ -102,8 +102,9 @@ async function carregarProdutos() {
         const resposta = await fetch('produtos.json');
         const dados = await resposta.json();
 
-        produtosOriginais = dados.produtos;
-        coresDisponiveisGlobal = dados.cores || [];  // Carrega as cores do JSON
+      produtosOriginais = dados.produtos.filter(p => p.status_produto === 'status_ativo');
+        
+        coresDisponiveisGlobal = dados.cores || [];
         aplicarFiltros();
     } catch (erro) {
         console.error("Erro ao carregar JSON:", erro);
