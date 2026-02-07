@@ -66,6 +66,16 @@
             padding-bottom: 10px;
         }
 
+        /* Realça campos obrigatórios vazios quando o navegador valida */
+input:invalid, select:invalid {
+    border-color: #fda4af; /* um vermelho suave */
+}
+
+/* Estilo para o asterisco */
+label span {
+    margin-left: 2px;
+}
+
         /* FORMULÁRIOS */
         label {
             display: block;
@@ -373,7 +383,7 @@
                     </div>
                     <div>
                         <label>Coleção</label>
-                        <input type="text" id="colecao" placeholder="Qual coleção ele pertence?">
+                        <input type="text" id="colecao" required placeholder="Qual coleção ele pertence?">
                     </div>
                     <div>
                         <label>Categoria</label>
@@ -673,7 +683,26 @@ if (!novoCard.querySelector('.btn-remove')) {
         // --- FUNÇÃO DE SALVAMENTO ---
 
         async function salvarProduto() {
-            const formData = new FormData();
+    // --- NOVA VALIDAÇÃO DE CAMPOS OBRIGATÓRIOS ---
+    const camposObrigatorios = [
+        { id: 'nome', nome: 'Nome do Produto' },
+        { id: 'colecao', nome: 'Coleção' },
+        { id: 'categoria_id', nome: 'Categoria' },
+        { id: 'preco_compra', nome: 'Preço de Compra' },
+        { id: 'preco', nome: 'Preço de Venda' }
+    ];
+
+    for (const campo of camposObrigatorios) {
+        const valor = document.getElementById(campo.id).value;
+        if (!valor || valor === "" || valor <= 0) {
+            alert(`O campo "${campo.nome}" é obrigatório e deve ter um valor válido!`);
+            document.getElementById(campo.id).focus();
+            return; // Interrompe a função aqui
+        }
+    }
+    // ----------------------------------------------
+
+    const formData = new FormData();
 
             // 1. Coletar Variações
             const variacoes = [];
