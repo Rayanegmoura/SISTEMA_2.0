@@ -227,7 +227,7 @@ app.post('/salvar-configuracoes', (req, res) => {
     res.json({ sucesso: true, mensagem: 'Configurações salvas com sucesso!' });
 });
 
-// Endpoint DELETE /deletar-produto/:id: Remove um produto
+// Endpoint DELETE /deletar-produto/:id: Remove um produto e suas fotos
 app.delete('/deletar-produto/:id', (req, res) => {
     const dados = lerProdutos();
     const id = req.params.id;
@@ -237,9 +237,30 @@ app.delete('/deletar-produto/:id', (req, res) => {
         return res.json({ sucesso: false, erro: 'Produto não encontrado.' });
     }
 
-    dados.produtos.splice(index, 1); // Remove o produto
+    // --- NOVO: Lógica para apagar os arquivos de imagem do PC ---
+    const produto = dados.produtos[index];
+    if (produto.imagens && Array.isArray(produto.imagens)) {
+        produto.imagens.forEach(caminhoRelativo => {
+            // Converte o caminho do JSON (uploads/produtos/...) em caminho real no Windows/Linux
+            const caminhoAbsoluto = path.join(__dirname, caminhoRelativo);
+            
+            if (fs.existsSync(caminhoAbsoluto)) {
+                try {
+                    fs.unlinkSync(caminhoAbsoluto); // Apaga o arquivo físico
+                } catch (err) {
+                    console.error(`Erro ao apagar arquivo: ${caminhoAbsoluto}`, err);
+                }
+            }
+        });
+    }
+
+    // Remove o produto do Array
+    dados.produtos.splice(index, 1); 
+    
+    // Salva o JSON atualizado
     salvarProdutos(dados);
-    res.json({ sucesso: true });
+    
+    res.json({ sucesso: true, mensagem: "Produto e imagens removidos com sucesso!" });
 });
 
 // Função auxiliar para gerar sigla única

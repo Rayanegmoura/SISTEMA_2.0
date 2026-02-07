@@ -189,28 +189,31 @@ function renderizarNoHTML(produtos) {
         const coresDisponiveis = Object.keys(variacoesPorCor);
 
         // HTML para seleção de variação (bolinhas para cores, botões para tamanhos)
-        let selecaoHTML = '';
-        if (coresDisponiveis.length > 0) {
-            // Bolinhas para cores (usa hex do JSON, desabilita e adiciona X se sem estoque)
-            const bolinhasCores = coresDisponiveis.map(cor => {
-                const corObj = coresDisponiveisGlobal.find(c => c.nome === cor);
-                const corHex = corObj ? corObj.hex : "#CCCCCC";  // Fallback para cinza
-                const temEstoque = variacoesPorCor[cor].temEstoque;
-                const classeExtra = temEstoque ? '' : 'desabilitado';
-                const onclick = temEstoque ? `onclick="selecionarCor(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')}, ${JSON.stringify(produto).replace(/"/g, '&quot;')})"` : '';
-                // Adiciona X vermelho se esgotado (sobreposto na bolinha)
-                const xVermelho = temEstoque ? '' : '<span style="color: red; font-weight: bold; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 14px;">X</span>';
-                return `<button class="bolinha-cor ${classeExtra}" data-cor="${cor}" style="background-color: ${corHex}; position: relative;" ${onclick}>${xVermelho}</button>`;
-            }).join('');
+let selecaoHTML = '';
+if (coresDisponiveis.length > 0) {
+    // Bolinhas para cores (usa hex do JSON, desabilita e adiciona X se sem estoque)
+    const bolinhasCores = coresDisponiveis.map(cor => {
+        const corObj = coresDisponiveisGlobal.find(c => c.nome === cor);
+        const corHex = corObj ? corObj.hex : "#CCCCCC";  // Fallback para cinza
+        const temEstoque = variacoesPorCor[cor].temEstoque;
+        const classeExtra = temEstoque ? '' : 'desabilitado';
+        const onclick = temEstoque ? `onclick="selecionarCor(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')}, ${JSON.stringify(produto).replace(/"/g, '&quot;')})"` : '';
+        
+        // Adiciona X vermelho se esgotado
+        const xVermelho = temEstoque ? '' : '<span style="color: red; font-weight: bold; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 14px;">X</span>';
+        
+        // --- ALTERAÇÃO AQUI: Mudamos de background-color para background ---
+        return `<button class="bolinha-cor ${classeExtra}" data-cor="${cor}" style="background: ${corHex}; position: relative;" ${onclick}>${xVermelho}</button>`;
+    }).join('');
 
-            // Botões para tamanhos (inicialmente vazio, preenchido ao selecionar cor)
-            selecaoHTML = `
+    // Botões para tamanhos
+    selecaoHTML = `
         <div class="selecao-variacao">
             <div class="bolinhas-cores">${bolinhasCores}</div>
             <div class="botoes-tamanhos"></div>
         </div>
     `;
-        }
+}
 
         let botoesHTML = `<button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))"> 
                             <i class="bi bi-whatsapp"></i> Comprar Agora

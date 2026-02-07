@@ -96,7 +96,7 @@
     {
       "nome": "COLORIDO",
       "sigla": "CL",
-      "hex": "#FF0000"
+      "hex": "linear-gradient(45deg, #FF0000, #00FF00, #0000FF, #FFFF00)"
     },
     {
       "nome": "ROSA",
@@ -166,7 +166,7 @@
     {
       "nome": "BRASIL",
       "sigla": "BRS",
-      "hex": "#009739"
+      "hex": "linear-gradient(to right, #009739 33%, #FFDF00 33% 66%, #012169 66%)"
     },
     {
       "nome": "AZUL MARINHO",
@@ -447,7 +447,7 @@
       "preco": 39.9,
       "preco_promocional": 0,
       "tags": [
-        "Moda Praia"
+        ""
       ],
       "fornecedor": "Simples Assim",
       "descricao": "Biquíni de fita ideal para quem ama pegar aquele bronze perfeito do verão.\nCom modelagem minimalista e ajuste confortável, ele valoriza o corpo e garante a famosa marquinha de fita que nunca sai de moda.\n\n✔️ Tecido de alta qualidade\n✔️ Amarração ajustável\n✔️ Confortável e estiloso\n✔️ Ideal para praia, piscina e dias de sol\n✔️ Disponível em várias cores\n\nTamanhos: P, M e G",
@@ -508,9 +508,39 @@
         },
         {
           "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "MOP0001PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "MOP0001PRM"
+        },
+        {
+          "cor": "PRETO",
           "tamanho": "G",
           "estoque": 1,
           "sku_variacao": "MOP0001PRG"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "MOP0001CRP"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "MOP0001CRM"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "MOP0001CRG"
         }
       ],
       "medidas": {
@@ -522,7 +552,7 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1769735422865-2457d1a5-c5c9-41c8-8254-216ff52e8b46.jpg",
+      "imagem_principal": "uploads/produtos/1769735422955-IMG_9556.jpg",
       "imagens": [
         "uploads/produtos/1769735422955-IMG_9556.jpg",
         "uploads/produtos/1769735422958-IMG_9558.jpg",
@@ -539,7 +569,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:10:22.753Z",
-      "atualizado_em": "2026-01-30T01:10:22.753Z"
+      "atualizado_em": "2026-02-07T17:42:45.627Z"
     },
     {
       "id": "c3bd01aa-1a25-4d54-be20-c7bd9807dbbb",
@@ -1805,7 +1835,7 @@
           "estoque": 1,
           "sku_variacao": "VEL0002PRU"
         },
-         {
+        {
           "cor": "VERDE BANDEIRA",
           "tamanho": "ÚNICO",
           "estoque": 0,

@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <title>Painel Administrativo - Cadastro Pro</title>
     <style>
         :root {
@@ -67,14 +68,16 @@
         }
 
         /* Realça campos obrigatórios vazios quando o navegador valida */
-input:invalid, select:invalid {
-    border-color: #fda4af; /* um vermelho suave */
-}
+        input:invalid,
+        select:invalid {
+            border-color: #fda4af;
+            /* um vermelho suave */
+        }
 
-/* Estilo para o asterisco */
-label span {
-    margin-left: 2px;
-}
+        /* Estilo para o asterisco */
+        label span {
+            margin-left: 2px;
+        }
 
         /* FORMULÁRIOS */
         label {
@@ -329,35 +332,91 @@ label span {
         }
 
         .btn-voltar {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: transparent;
-    color: var(--text-sub);
-    border: 1px solid var(--border);
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.2s;
-    margin-bottom: 20px;
-}
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--text-sub);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            margin-bottom: 20px;
+        }
 
-.btn-voltar:hover {
-    background: #f1f5f9;
-    color: var(--text-main);
-    border-color: #cbd5e1;
-}
+        .btn-voltar:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+            border-color: #cbd5e1;
+        }
 
-/* Container para alinhar título e botão se quiser na mesma linha */
-.header-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
-}
+        /* Container para alinhar título e botão se quiser na mesma linha */
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        /* Esconde o input feio do navegador */
+        input[type="file"] {
+            display: none;
+        }
+
+        /* Estilização do Novo Botão */
+        .upload-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #4F46E5;
+            /* Roxo moderno */
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .upload-button:hover {
+            background-color: #4338CA;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .upload-container small {
+            display: block;
+            margin-top: 8px;
+            color: #6B7280;
+        }
+
+        /* Container de Preview */
+        .preview-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Estilo das Miniaturas */
+        .preview-container img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #E5E7EB;
+            transition: transform 0.2s;
+        }
+
+        .preview-container img:hover {
+            transform: scale(1.05);
+            border-color: #4F46E5;
+        }
     </style>
 
 </head>
@@ -365,13 +424,17 @@ label span {
 <body>
 
     <div class="container">
-       <div class="header-actions">
-    <h2 style="margin: 0;">Cadastro de Produto</h2>
-    <a href="lista-produtos.html" class="btn-voltar" style="margin: 0;">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-        Voltar
-    </a>
-</div>
+        <div class="header-actions">
+            <h2 style="margin: 0;">Cadastro de Produto</h2>
+            <a href="lista-produtos.html" class="btn-voltar" style="margin: 0;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Voltar
+            </a>
+        </div>
 
         <form id="formProduto">
             <div class="section">
@@ -435,8 +498,22 @@ label span {
 
             <div class="section">
                 <div class="section-title">Fotos do Produto</div>
-                <input type="file" id="fotos" multiple accept="image/*">
-                <small>Selecione as fotos direto do seu PC</small>
+
+                <div class="upload-container">
+                    <label for="fotos" class="upload-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        Selecionar Fotos
+                    </label>
+                    <input type="file" id="fotos" multiple accept="image/*">
+                    <small>Arraste ou selecione arquivos do seu PC</small>
+                </div>
+
+                <div id="preview-fotos-atuais" class="preview-container"></div>
             </div>
 
             <div class="section">
@@ -448,7 +525,6 @@ label span {
                                 <label>Cor</label>
                                 <select class="v-cor" onchange="verificarAdicionarCor(this)">
                                     <option value="">Carregando cores...</option>
-                                    <!-- As opções serão populadas pelo script -->
                                     <option value="adicionar-nova-cor">+ Adicionar nova cor...</option>
                                 </select>
                             </div>
@@ -456,16 +532,14 @@ label span {
                                 <label>Tipo de Grade</label>
                                 <select class="v-grade" onchange="gerarGrade(this)">
                                     <option value="">Selecione a Grade...</option>
-                                    <option value="pp-g3">Vestuário (PP ao G3)</option>
-                                    <option value="unico">Tamanho Único</option>
+                                    <option value="pp-g3">Vestuário (Único + PP ao G3)</option>
                                     <option value="sapatos">Sapatos (34 ao 40)</option>
                                     <option value="numeracao">Numeração (34 ao 52)</option>
                                 </select>
                             </div>
                         </div>
 
-                        <div class="grid-tamanhos">
-                        </div>
+                        <div class="grid-tamanhos"></div>
                     </div>
                 </div>
                 <button type="button" class="btn-add" onclick="addNovaCor()">+ Adicionar Outra Cor</button>
@@ -570,239 +644,32 @@ label span {
     <script>
         let editandoID = null;
         let coresDisponiveis = [];
+        let produtoCarregado = null;
 
-        // 1. Carregar dados ao iniciar a página
         window.onload = async () => {
             try {
-                const res = await fetch('http://localhost:3000/dados-iniciais');
-                const data = await res.json();
+                const resIniciais = await fetch('http://localhost:3000/dados-iniciais');
+                const dataIniciais = await resIniciais.json();
+                coresDisponiveis = dataIniciais.cores || [];
 
-                coresDisponiveis = data.cores || [];
+                preencherSelect('categoria_id', dataIniciais.categorias, "Selecione a Categoria");
+                preencherSelect('fornecedor', dataIniciais.fornecedores, "Selecione o Fornecedor");
+                preencherSelect('tags', dataIniciais.tags, "Selecione a Tag");
 
-                // Preencher Selects
-                preencherSelect('categoria_id', data.categorias, "Selecione a Categoria");
-                preencherSelect('fornecedor', data.fornecedores, "Selecione o Fornecedor");
-                preencherSelect('tags', data.tags, "Selecione a Tag");
+                const urlParams = new URLSearchParams(window.location.search);
+                const idParaEditar = urlParams.get('id');
 
-                // Popular cor do primeiro card
-                popularSelectCores(document.querySelector('.v-cor'));
-
+                if (idParaEditar) {
+                    editandoID = idParaEditar;
+                    await carregarProdutoParaEdicao(idParaEditar);
+                } else {
+                    popularSelectCores(document.querySelector('.v-cor'));
+                }
             } catch (e) {
-                console.error("Erro ao carregar dados:", e);
+                console.error("Erro ao iniciar página:", e);
                 alert("Erro ao conectar com o servidor.");
             }
         };
-
-        // --- FUNÇÕES AUXILIARES ---
-
-        function preencherSelect(id, lista, textoPadrao) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.innerHTML = `<option value="">${textoPadrao}</option>`;
-            lista.forEach(item => {
-                const valor = item.id || item.nome;
-                el.innerHTML += `<option value="${valor}">${item.nome}</option>`;
-            });
-        }
-
-        function popularSelectCores(selectElement) {
-            if (!selectElement) return;
-            selectElement.innerHTML = '<option value="">Selecione a Cor</option>';
-            coresDisponiveis.forEach(c => {
-                selectElement.innerHTML += `<option value="${c.nome}">${c.nome}</option>`;
-            });
-        }
-
-        function gerarGrade(selectElement) {
-            const card = selectElement.closest('.variacao-card');
-            const gridTamanhos = card.querySelector('.grid-tamanhos');
-            const grade = selectElement.value;
-
-            gridTamanhos.innerHTML = '';
-            if (!grade) return; // Se desselecionar, apenas limpa
-
-            let tamanhosParaExibir = [];
-
-            if (grade === 'pp-g3') tamanhosParaExibir = ['PP', 'P', 'M', 'G', 'GG', 'G1', 'G2', 'G3'];
-            else if (grade === 'unico') tamanhosParaExibir = ['ÚNICO'];
-            else if (grade === 'sapatos') tamanhosParaExibir = ['34', '35', '36', '37', '38', '39', '40'];
-            else if (grade === 'numeracao') tamanhosParaExibir = ['34', '36', '38', '40', '42', '44', '46', '48', '50', '52'];
-
-            tamanhosParaExibir.forEach(tam => {
-                const div = document.createElement('div');
-                div.className = 'tamanho-item';
-                div.innerHTML = `
-            <span>${tam}</span>
-            <input type="number" class="v-estoque" data-tamanho="${tam}" placeholder="0">
-        `;
-                gridTamanhos.appendChild(div);
-            });
-        }
-
-        function addNovaCor() {
-            const lista = document.getElementById('listaVariacoes');
-            const cards = lista.querySelectorAll('.variacao-card');
-            const primeiroCard = cards[0];
-            const novoCard = primeiroCard.cloneNode(true);
-
-            // 1. Limpar campos do novo card
-            const selectCor = novoCard.querySelector('.v-cor');
-            popularSelectCores(selectCor);
-            selectCor.value = "";
-
-            // 2. Herança da Grade (automatizando a escolha anterior)
-            const gradeDefinida = primeiroCard.querySelector('.v-grade').value;
-            const novoSelectGrade = novoCard.querySelector('.v-grade');
-
-            if (gradeDefinida) {
-                novoSelectGrade.value = gradeDefinida;
-                gerarGrade(novoSelectGrade);
-            } else {
-                novoCard.querySelector('.grid-tamanhos').innerHTML = '';
-                novoSelectGrade.value = '';
-            }
-
-            /// 3. Adicionar botão de remover (se não existir no clone)
-if (!novoCard.querySelector('.btn-remove')) {
-    const btnRemover = document.createElement('button');
-    btnRemover.type = 'button';
-    btnRemover.className = 'btn-remove';
-    // Usando ícone do Bootstrap Icons (Lixeira)
-    btnRemover.innerHTML = '<i class="bi bi-trash3"></i>';
-    btnRemover.onclick = function () { novoCard.remove(); };
-
-    // Adiciona o botão ao cabeçalho do card
-    novoCard.querySelector('.variacao-header').appendChild(btnRemover);
-} else {
-    novoCard.querySelector('.btn-remove').onclick = function () { novoCard.remove(); };
-}
-
-            lista.appendChild(novoCard);
-        }
-
-        // --- FUNÇÃO DE SALVAMENTO ---
-
-        async function salvarProduto() {
-    // --- NOVA VALIDAÇÃO DE CAMPOS OBRIGATÓRIOS ---
-    const camposObrigatorios = [
-        { id: 'nome', nome: 'Nome do Produto' },
-        { id: 'colecao', nome: 'Coleção' },
-        { id: 'categoria_id', nome: 'Categoria' },
-        { id: 'preco_compra', nome: 'Preço de Compra' },
-        { id: 'preco', nome: 'Preço de Venda' }
-    ];
-
-    for (const campo of camposObrigatorios) {
-        const valor = document.getElementById(campo.id).value;
-        if (!valor || valor === "" || valor <= 0) {
-            alert(`O campo "${campo.nome}" é obrigatório e deve ter um valor válido!`);
-            document.getElementById(campo.id).focus();
-            return; // Interrompe a função aqui
-        }
-    }
-    // ----------------------------------------------
-
-    const formData = new FormData();
-
-            // 1. Coletar Variações
-            const variacoes = [];
-            document.querySelectorAll('.variacao-card').forEach(card => {
-                const cor = card.querySelector('.v-cor').value;
-                card.querySelectorAll('.v-estoque').forEach(input => {
-                    const qtd = parseInt(input.value);
-                    if (qtd > 0) {
-                        variacoes.push({
-                            cor: cor,
-                            tamanho: input.dataset.tamanho,
-                            estoque: qtd
-                        });
-                    }
-                });
-            });
-
-            if (variacoes.length === 0) {
-                alert("Adicione pelo menos um tamanho com estoque!");
-                return;
-            }
-
-            // 2. Coletar Redes Sociais (checkboxes marcados)
-            const redesSociais = [];
-            document.querySelectorAll('input[name="redes_sociais"]:checked').forEach(cb => {
-                redesSociais.push(cb.value);
-            });
-
-            // 3. Montar objeto completo (seguindo a estrutura do produtos.json)
-            const dados = {
-                id: editandoID,
-                nome: document.getElementById('nome').value,
-                colecao: document.getElementById('colecao').value,
-                categoria_id: document.getElementById('categoria_id').value,
-                subcategoria: document.getElementById('subcategoria').value,
-                sku: '', // Será gerado pelo servidor
-                preco_compra: parseFloat(document.getElementById('preco_compra').value) || 0,
-                preco: parseFloat(document.getElementById('preco').value) || 0,
-                preco_promocional: parseFloat(document.getElementById('preco_promocional').value) || 0,
-                tags: document.getElementById('tags').value ? [document.getElementById('tags').value] : [], // Array
-                fornecedor: document.getElementById('fornecedor').value,
-                descricao: document.getElementById('descricao').value,
-                variacoes: variacoes,
-                medidas: {
-                    peso_produto: parseFloat(document.getElementById('peso_produto').value) || 0,
-                    busto: document.getElementById('busto').value,
-                    cintura: document.getElementById('cintura').value,
-                    quadril: document.getElementById('quadril').value,
-                    comprimento: document.getElementById('comprimento').value,
-                    manga: document.getElementById('manga').value,
-                    "observacoes-medidas": document.getElementById('observacoes-medidas').value
-                },
-                marketing: {
-                    postado: document.querySelector('input[name="status_postagem"]:checked').value === 'sim' || document.querySelector('input[name="status_postagem"]:checked').value === 'agendado',
-                    data_programada: document.getElementById('data_programada').value,
-                    notas: document.getElementById('marketing').value,
-                    redes_sociais: redesSociais
-                },
-                status_produto: editandoID ? (produtoCarregado ? produtoCarregado.status_produto : "ativo") : "ativo",
-                observacoes: document.getElementById('obs_internas').value,
-                criado_em: new Date().toISOString(),
-                atualizado_em: new Date().toISOString()
-            };
-
-            // 4. Fotos
-            const inputFotos = document.getElementById('fotos');
-            if (inputFotos.files.length > 0) {
-                for (let i = 0; i < inputFotos.files.length; i++) {
-                    formData.append('fotos', inputFotos.files[i]);
-                }
-            }
-
-            formData.append('dados', JSON.stringify(dados));
-
-            try {
-                const url = editandoID ? 'http://localhost:3000/atualizar-produto' : 'http://localhost:3000/adicionar-produto';
-                const res = await fetch(url, { method: 'POST', body: formData });
-                const info = await res.json();
-
-                if (info.sucesso) {
-                    alert("Produto salvo com sucesso! SKU: " + (info.sku || "Atualizado"));
-                    location.reload();
-                } else {
-                    alert("Erro: " + info.erro);
-                }
-            } catch (err) {
-                console.error(err);
-                alert("Erro ao enviar dados.");
-            }
-        }
-
-
-        // Verificar se há parâmetro de edição na URL
-        const urlParams = new URLSearchParams(window.location.search);
-        const editId = urlParams.get('edit');
-
-        if (editId) {
-            // Carregar produto para edição
-            carregarProdutoParaEdicao(editId);
-        }
 
         async function carregarProdutoParaEdicao(id) {
             try {
@@ -817,7 +684,7 @@ if (!novoCard.querySelector('.btn-remove')) {
 
                 produtoCarregado = produto;
 
-                // Preencher campos com dados do produto
+                // Preencher Campos Básicos
                 document.getElementById('nome').value = produto.nome || '';
                 document.getElementById('colecao').value = produto.colecao || '';
                 document.getElementById('categoria_id').value = produto.categoria_id || '';
@@ -828,6 +695,8 @@ if (!novoCard.querySelector('.btn-remove')) {
                 document.getElementById('tags').value = produto.tags?.[0] || '';
                 document.getElementById('fornecedor').value = produto.fornecedor || '';
                 document.getElementById('descricao').value = produto.descricao || '';
+
+                // Medidas
                 document.getElementById('peso_produto').value = produto.medidas?.peso_produto || '';
                 document.getElementById('busto').value = produto.medidas?.busto || '';
                 document.getElementById('cintura').value = produto.medidas?.cintura || '';
@@ -835,27 +704,316 @@ if (!novoCard.querySelector('.btn-remove')) {
                 document.getElementById('comprimento').value = produto.medidas?.comprimento || '';
                 document.getElementById('manga').value = produto.medidas?.manga || '';
                 document.getElementById('observacoes-medidas').value = produto.medidas?.['observacoes-medidas'] || '';
-                document.getElementById('marketing').value = produto.marketing?.notas || '';
-                document.getElementById('obs_internas').value = produto.observacoes || '';
 
-                // Preencher variações (se houver)
-                if (produto.variacoes && produto.variacoes.length > 0) {
-                    // Para simplificar, assuma que há pelo menos um card; você pode expandir para múltiplos
-                    const primeiraVariacao = produto.variacoes[0];
-                    document.querySelector('.v-cor').value = primeiraVariacao.cor || '';
-                    // Adicione lógica para preencher estoques se necessário
+                // Marketing & Redes Sociais
+                document.getElementById('marketing').value = produto.marketing?.notas || '';
+                document.getElementById('data_programada').value = produto.marketing?.data_programada || '';
+
+                if (produto.marketing?.redes_sociais) {
+                    produto.marketing.redes_sociais.forEach(rede => {
+                        const cb = document.querySelector(`input[name="redes_sociais"][value="${rede}"]`);
+                        if (cb) cb.checked = true;
+                    });
                 }
 
-                // Atualizar título e botão
-                document.querySelector('h2').innerHTML = '🚀 Editando Produto';
-                document.querySelector('button[type="button"]').innerText = 'ATUALIZAR PRODUTO';
+                // --- CORREÇÃO DAS IMAGENS ATUAIS ---
+                const previewContainer = document.getElementById('preview-fotos-atuais');
+                if (previewContainer && produto.imagens) {
+                    previewContainer.innerHTML = '<h4>Imagens Atuais:</h4>';
+                    produto.imagens.forEach(imgUrl => {
+                        const img = document.createElement('img');
+                        img.src = `http://localhost:3000/${imgUrl}`;
+                        img.style.width = "80px";
+                        img.style.height = "80px";
+                        img.style.objectFit = "cover";
+                        img.style.borderRadius = "8px";
+                        img.style.marginRight = "10px";
+                        previewContainer.appendChild(img);
+                    });
+                }
 
-                // Definir ID para edição
-                editandoID = id;
+                // --- CORREÇÃO DAS VARIAÇÕES ---
+                await renderizarVariacoesEdicao(produto.variacoes);
+
+                document.querySelector('h2').innerHTML = '🚀 Editando Produto: <small>' + (produto.sku || '') + '</small>';
+                document.querySelector('button[onclick="salvarProduto()"]').innerText = 'SALVAR ALTERAÇÕES';
+
+                if (produto.criado_em) document.getElementById('criado_em').value = new Date(produto.criado_em).toLocaleDateString();
+                if (produto.atualizado_em) document.getElementById('atualizado_em').value = new Date(produto.atualizado_em).toLocaleDateString();
 
             } catch (erro) {
                 console.error("Erro ao carregar produto:", erro);
-                alert("Erro ao carregar produto para edição.");
+            }
+        }
+
+        async function renderizarVariacoesEdicao(variacoes) {
+            if (!variacoes || variacoes.length === 0) return;
+
+            const lista = document.getElementById('listaVariacoes');
+            lista.innerHTML = '';
+
+            const coresAgrupadas = {};
+            variacoes.forEach(v => {
+                if (!coresAgrupadas[v.cor]) coresAgrupadas[v.cor] = [];
+                coresAgrupadas[v.cor].push(v);
+            });
+
+            for (const cor of Object.keys(coresAgrupadas)) {
+                addNovaCor();
+                const cards = document.querySelectorAll('.variacao-card');
+                const cardAtual = cards[cards.length - 1];
+
+                const selectCor = cardAtual.querySelector('.v-cor');
+                const selectGrade = cardAtual.querySelector('.v-grade');
+
+                selectCor.value = cor;
+
+                const tamanhos = coresAgrupadas[cor].map(v => v.tamanho);
+
+                // Se tiver ÚNICO ou qualquer letra de tamanho, usa a grade unificada
+                if (tamanhos.some(t => ['ÚNICO', 'PP', 'P', 'M', 'G', 'GG', 'G1', 'G2', 'G3'].includes(t))) {
+                    selectGrade.value = 'pp-g3';
+                }
+                else {
+                    selectGrade.value = 'numeracao';
+                }
+
+                gerarGrade(selectGrade);
+
+                coresAgrupadas[cor].forEach(v => {
+                    const inputEstoque = cardAtual.querySelector(`.v-estoque[data-tamanho="${v.tamanho}"]`);
+                    if (inputEstoque) {
+                        inputEstoque.value = v.estoque;
+                    }
+                });
+            }
+        }
+
+        function preencherSelect(id, lista, textoPadrao) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.innerHTML = `<option value="">${textoPadrao}</option>`;
+            lista.forEach(item => {
+                const valor = item.id || item.nome;
+                el.innerHTML += `<option value="${valor}">${item.nome}</option>`;
+            });
+        }
+
+        function popularSelectCores(selectElement) {
+            if (!selectElement) return;
+            const valorAtual = selectElement.value;
+            selectElement.innerHTML = '<option value="">Selecione a Cor</option>';
+            coresDisponiveis.forEach(c => {
+                selectElement.innerHTML += `<option value="${c.nome}">${c.nome}</option>`;
+            });
+            selectElement.value = valorAtual;
+        }
+
+        function gerarGrade(selectElement) {
+            const card = selectElement.closest('.variacao-card');
+            const gridTamanhos = card.querySelector('.grid-tamanhos');
+            const grade = selectElement.value;
+
+            gridTamanhos.innerHTML = '';
+            if (!grade) return;
+
+            let tamanhosParaExibir = [];
+
+            // Agora o ÚNICO faz parte oficialmente da grade de vestuário
+            if (grade === 'pp-g3') {
+                tamanhosParaExibir = ['ÚNICO', 'PP', 'P', 'M', 'G', 'GG', 'G1', 'G2', 'G3'];
+            } else if (grade === 'sapatos') {
+                tamanhosParaExibir = ['34', '35', '36', '37', '38', '39', '40'];
+            } else if (grade === 'numeracao') {
+                tamanhosParaExibir = ['34', '36', '38', '40', '42', '44', '46', '48', '50', '52', '54'];
+            }
+
+            tamanhosParaExibir.forEach(tam => {
+                const div = document.createElement('div');
+                div.className = 'tamanho-item';
+                div.innerHTML = `
+            <span>${tam}</span>
+            <input type="number" class="v-estoque" data-tamanho="${tam}" placeholder="0">
+        `;
+                gridTamanhos.appendChild(div);
+            });
+        }
+
+       function addNovaCor() {
+        const lista = document.getElementById('listaVariacoes');
+        
+        // 1. Identifica qual grade estava selecionada no card anterior
+        const cardsExistentes = document.querySelectorAll('.variacao-card');
+        let ultimaGradeSelecionada = "";
+        if (cardsExistentes.length > 0) {
+            ultimaGradeSelecionada = cardsExistentes[cardsExistentes.length - 1].querySelector('.v-grade').value;
+        }
+
+        const template = `
+            <div class="variacao-card">
+                <div class="variacao-header">
+                    <div class="field-group">
+                        <label>Cor</label>
+                        <select class="v-cor"></select>
+                    </div>
+                    <div class="field-group">
+                        <label>Tipo de Grade</label>
+                        <select class="v-grade" onchange="gerarGrade(this)">
+                            <option value="">Selecione a Grade...</option>
+                            <option value="pp-g3">Vestuário (Único, P ao G3)</option>
+                            <option value="sapatos">Sapatos (34 ao 40)</option>
+                            <option value="numeracao">Numeração (34 ao 52)</option>
+                        </select>
+                    </div>
+                   ${lista.children.length > 0 ? '<button type="button" class="btn-remove" onclick="this.closest(\'.variacao-card\').remove()"><i class="bi bi-trash3"></i></button>' : ''}
+                </div>
+                <div class="grid-tamanhos"></div>
+            </div>`;
+
+        lista.insertAdjacentHTML('beforeend', template);
+        
+        // 2. Localiza o novo card criado para configurar os selects
+        const todosCards = lista.querySelectorAll('.variacao-card');
+        const cardRecemCriado = todosCards[todosCards.length - 1];
+        
+        // 3. Popula o select de cores
+        const selectCor = cardRecemCriado.querySelector('.v-cor');
+        popularSelectCores(selectCor);
+
+        // 4. Aplica a grade automaticamente se o card anterior tiver uma
+        if (ultimaGradeSelecionada) {
+            const selectGrade = cardRecemCriado.querySelector('.v-grade');
+            selectGrade.value = ultimaGradeSelecionada;
+            gerarGrade(selectGrade); // Renderiza os campos de estoque (PP, P, M...)
+        }
+    }
+
+        // --- LÓGICA DE PREVIEW ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputFotos = document.getElementById('fotos');
+            const previewContainer = document.getElementById('preview-fotos-atuais');
+
+            if (inputFotos) {
+                inputFotos.addEventListener('change', function () {
+                    // Ao selecionar novas fotos, limpamos o preview das antigas para mostrar as novas
+                    previewContainer.innerHTML = '<h4>Novas fotos selecionadas:</h4>';
+
+                    if (this.files) {
+                        Array.from(this.files).forEach(file => {
+                            const reader = new FileReader();
+                            reader.onload = function (e) {
+                                const img = document.createElement('img');
+                                img.src = e.target.result;
+                                img.style.width = "80px"; img.style.height = "80px";
+                                img.style.objectFit = "cover"; img.style.borderRadius = "8px";
+                                img.style.marginRight = "10px";
+                                previewContainer.appendChild(img);
+                            }
+                            reader.readAsDataURL(file);
+                        });
+                    }
+                });
+            }
+        });
+
+        async function removerProduto(id, nome) {
+            if (confirm(`Deseja realmente excluir "${nome}"? As fotos também serão apagadas.`)) {
+                try {
+                    const res = await fetch(`http://localhost:3000/deletar-produto/${id}`, {
+                        method: 'DELETE'
+                    });
+                    const data = await res.json();
+
+                    if (data.sucesso) {
+                        alert("Produto excluído!");
+                        location.reload(); // Atualiza a lista na tela
+                    } else {
+                        alert("Erro: " + data.erro);
+                    }
+                } catch (err) {
+                    alert("Erro ao conectar com o servidor.");
+                }
+            }
+        }
+
+        async function salvarProduto() {
+            if (!document.getElementById('nome').value) { alert("Nome é obrigatório"); return; }
+
+            const formData = new FormData();
+            const variacoes = [];
+
+            document.querySelectorAll('.variacao-card').forEach(card => {
+                const cor = card.querySelector('.v-cor').value;
+                card.querySelectorAll('.v-estoque').forEach(input => {
+                    // Se o campo estiver vazio, ignoramos. Se tiver 0 ou mais, salvamos.
+                    if (input.value !== "" && cor) {
+                        const qtd = parseInt(input.value);
+                        variacoes.push({
+                            cor: cor,
+                            tamanho: input.dataset.tamanho,
+                            estoque: qtd
+                        });
+                    }
+                });
+            });
+
+            const redesSociais = Array.from(document.querySelectorAll('input[name="redes_sociais"]:checked')).map(cb => cb.value);
+
+            const dados = {
+                id: editandoID || null,
+                nome: document.getElementById('nome').value,
+                colecao: document.getElementById('colecao').value,
+                categoria_id: document.getElementById('categoria_id').value,
+                subcategoria: document.getElementById('subcategoria').value,
+                sku: produtoCarregado ? produtoCarregado.sku : '',
+                preco_compra: parseFloat(document.getElementById('preco_compra').value) || 0,
+                preco: parseFloat(document.getElementById('preco').value) || 0,
+                preco_promocional: parseFloat(document.getElementById('preco_promocional').value) || 0,
+                tags: [document.getElementById('tags').value],
+                fornecedor: document.getElementById('fornecedor').value,
+                descricao: document.getElementById('descricao').value,
+                variacoes: variacoes,
+                medidas: {
+                    peso_produto: parseFloat(document.getElementById('peso_produto').value) || 0,
+                    busto: document.getElementById('busto').value,
+                    cintura: document.getElementById('cintura').value,
+                    quadril: document.getElementById('quadril').value,
+                    comprimento: document.getElementById('comprimento').value,
+                    manga: document.getElementById('manga').value,
+                    "observacoes-medidas": document.getElementById('observacoes-medidas').value
+                },
+                marketing: {
+                    postado: document.querySelector('input[name="status_postagem"]:checked').value === 'sim',
+                    data_programada: document.getElementById('data_programada').value,
+                    notas: document.getElementById('marketing').value,
+                    redes_sociais: redesSociais
+                },
+                status_produto: produtoCarregado ? produtoCarregado.status_produto : "ativo",
+                observacoes: document.getElementById('obs_internas').value,
+                criado_em: produtoCarregado ? produtoCarregado.criado_em : new Date().toISOString(),
+                atualizado_em: new Date().toISOString()
+            };
+
+            const inputFotos = document.getElementById('fotos');
+            for (let i = 0; i < inputFotos.files.length; i++) {
+                formData.append('fotos', inputFotos.files[i]);
+            }
+
+            formData.append('dados', JSON.stringify(dados));
+
+            try {
+                const url = editandoID ? 'http://localhost:3000/atualizar-produto' : 'http://localhost:3000/adicionar-produto';
+                const res = await fetch(url, { method: 'POST', body: formData });
+                const info = await res.json();
+
+                if (info.sucesso) {
+                    alert(editandoID ? "Produto atualizado!" : "Produto cadastrado!");
+                    window.location.href = 'lista-produtos.html';
+                } else {
+                    alert("Erro: " + info.erro);
+                }
+            } catch (err) {
+                alert("Erro ao salvar.");
             }
         }
     </script>
