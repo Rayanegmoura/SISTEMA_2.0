@@ -12,60 +12,68 @@
     <script>
         async function monitorarStatusVip() {
             try {
-                const resposta = await fetch('produtos.json');
+                const resposta = await fetch('produtos.json', { cache: "no-store" });
                 const dados = await resposta.json();
 
-                const agora = new Date();
-                const horaAtual = agora.getHours();
-                const minAtual = agora.getMinutes();
-                const segAtual = agora.getSeconds();
-
-                // 1. Bloqueio de Manutenção
-                if (dados.site_em_manutencao === true) {
+                if (dados.site_em_manutencao) {
                     window.location.href = 'manutencao.html';
                     return;
                 }
 
-                // 2. Se o Modo VIP for desligado manual no JSON, vai pra loja
-                if (dados.modo_vip === false) {
+                if (!dados.modo_vip) {
                     window.location.href = 'index.html';
                     return;
                 }
 
-                // 3. Lógica do Cronômetro vs Campo de Senha
-                const horaAlvo = dados.hora_inicio_vip; // Ex: 21
+                const agora = new Date();
+                const agoraBr = new Date(agora.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
 
-                if (horaAtual < horaAlvo) {
-                    // AINDA NÃO É HORA: Calcula tempo restante
-                    const h = (horaAlvo - 1) - horaAtual;
-                    const m = 59 - minAtual;
-                    const s = 59 - segAtual;
+                const horaAtual = agoraBr.getHours();
+                const inicio = parseInt(dados.hora_inicio_vip);
+                const fim = parseInt(dados.hora_fim_vip);
+
+                if (horaAtual >= fim) {
+                    sessionStorage.removeItem('acesso_vip_concedido');
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                if (horaAtual >= inicio && horaAtual < fim) {
+                    document.getElementById('timer-container').style.display = 'none';
+                    document.getElementById('senha-container').style.display = 'block';
+                    document.getElementById('vip-titulo').innerText = "Área VIP Liberada";
+                    document.getElementById('status-tag').innerText = "ACESSO LIBERADO";
+                    document.getElementById('main-icon').className = "bi bi-shield-lock icon-lock";
+                }
+                else if (horaAtual < inicio) {
+                    let dataAlvo = new Date(agoraBr);
+                    dataAlvo.setHours(inicio, 0, 0, 0);
+
+                    const diferenca = dataAlvo - agoraBr;
+                    const totalSegundos = Math.floor(diferenca / 1000);
+                    const h = Math.floor(totalSegundos / 3600);
+                    const m = Math.floor((totalSegundos % 3600) / 60);
+                    const s = totalSegundos % 60;
 
                     document.getElementById('countdown').innerText =
                         `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 
                     document.getElementById('timer-container').style.display = 'block';
                     document.getElementById('senha-container').style.display = 'none';
-                } else {
-                    // CHEGOU A HORA: Libera o campo de senha
-                    document.getElementById('timer-container').style.display = 'none';
-                    document.getElementById('senha-container').style.display = 'block';
-                    document.getElementById('vip-titulo').innerText = "Área VIP";
-                    document.getElementById('status-tag').innerText = "ACESSO LIBERADO";
-                    document.getElementById('main-icon').className = "bi bi-shield-lock icon-lock";
+                    document.getElementById('status-tag').innerText = "LANÇAMENTO EM BREVE";
                 }
 
             } catch (e) {
-                console.error("Erro ao monitorar status");
+                console.error("Erro:", e);
             }
         }
 
-        // Roda a cada 1 segundo para o relógio ser fluido
         monitorarStatusVip();
         setInterval(monitorarStatusVip, 1000);
     </script>
 
     <style>
+        /* SEU CSS ORIGINAL MANTIDO 100% */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -247,12 +255,11 @@
             <span style="font-size:0.65rem; color:#999;">
                 Acesso antecipado • Quantidades limitadas
             </span>
-
         </div>
 
         <div id="senha-container" style="display: none;">
             <p>Digite sua chave exclusiva para acessar a nova coleção.</p>
-            <input type="password" id="senha" placeholder="Digite sua chave VIP" inputmode="text">
+            <input type="password" id="senha" placeholder="Digite sua chave VIP">
             <button onclick="entrar()">LIBERAR ACESSO</button>
         </div>
 
@@ -270,21 +277,23 @@
 
     <script>
         async function entrar() {
+            // 1. Definimos as variáveis pegando os elementos do seu HTML
             const senhaInput = document.getElementById('senha');
             const erroDiv = document.getElementById('erro');
             const box = document.querySelector('.box');
 
             try {
+                // 2. Buscamos o JSON para saber a senha atual
                 const resposta = await fetch('produtos.json', { cache: "no-store" });
-                if (!resposta.ok) throw new Error("JSON não carregou");
-
                 const dados = await resposta.json();
 
+                // 3. Verificamos se a senha está correta
                 if (senhaInput.value === dados.senha_vip) {
                     sessionStorage.setItem('acesso_vip_concedido', 'true');
-                    sessionStorage.setItem('senha_utilizada', dados.senha_vip);
+                    sessionStorage.setItem('chave_utilizada', dados.senha_vip);
                     window.location.href = 'index.html';
                 } else {
+                    // Senha errada: mostra erro e treme a caixa
                     erroDiv.style.display = 'block';
                     senhaInput.value = '';
                     box.style.animation = 'shake 0.4s ease';
@@ -297,11 +306,11 @@
             }
         }
 
+        // Permite apertar Enter para entrar
         document.getElementById('senha').addEventListener('keydown', function (e) {
             if (e.key === 'Enter') entrar();
         });
     </script>
-
 </body>
 
 </html>

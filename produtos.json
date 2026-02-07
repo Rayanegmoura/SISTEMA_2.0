@@ -1,9 +1,9 @@
 {
   "site_em_manutencao": false,
-  "modo_vip": false,
-  "senha_vip": "1234",
-  "hora_inicio_vip": "0",
-  "hora_fim_vip": "6",
+  "modo_vip": true,
+  "senha_vip": "123",
+  "hora_inicio_vip": 1p,
+  "hora_fim_vip": 6,
   "lucro_padrao_percentual": 100,
   "mensagem_alerta": "COLEÇÃO NOVA DISPONIVEL AGORA ",
   "categorias": [
@@ -176,7 +176,7 @@
     {
       "nome": "AZUL",
       "sigla": "AZ",
-      "hex": "#0000FF"
+      "hex": "#029bd8"
     },
     {
       "nome": "AZUL CLARO",
@@ -1495,6 +1495,12 @@
           "tamanho": "ÚNICO",
           "estoque": 2,
           "sku_variacao": "VEM0001PRU"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0001PKU"
         }
       ],
       "medidas": {
@@ -1798,6 +1804,12 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEL0002PRU"
+        },
+         {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEL0002VDBU"
         }
       ],
       "medidas": {
@@ -1977,6 +1989,12 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "CRO0003AZU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0003RSCU"
         }
       ],
       "medidas": {
@@ -2576,7 +2594,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0006MRU"
         }
       ],

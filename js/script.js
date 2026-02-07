@@ -1,48 +1,68 @@
 // ==========================================
 // 0. CONTROLE DE ACESSO GLOBAL (MANUTENÇÃO E VIP)
 // ==========================================
-
 async function controlarAcesso() {
     try {
-        // Busca o JSON sempre do servidor, nunca do cache
+        // 1. Busca os dados atualizados do servidor
         const resposta = await fetch('produtos.json', { cache: "no-store" });
         const dados = await resposta.json();
 
+        // 2. Pega o horário de Brasília
         const agora = new Date();
         const horaBrasilia = new Date(agora.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
         const horaAtual = horaBrasilia.getHours();
 
-        // 1. Verificação de Manutenção
-        if (dados.site_em_manutencao) {
+        const inicio = parseInt(dados.hora_inicio_vip);
+        const fim = parseInt(dados.hora_fim_vip);
+        const paginaAtual = window.location.pathname;
+
+        // 3. Verificação de Manutenção
+        if (dados.site_em_manutencao && !paginaAtual.includes('manutencao.html')) {
             window.location.href = 'manutencao.html';
             return;
         }
 
-        const inicio = dados.hora_inicio_vip;
-        const fim = dados.hora_fim_vip;
-
-        // Se o modo VIP for desligado MANUALMENTE ou o HORÁRIO acabar, limpa o acesso
-        if (!dados.modo_vip || (horaAtual < inicio || horaAtual >= fim)) {
-            sessionStorage.removeItem('acesso_vip_concedido');
-            // (Opcional: redirecionar se estiver em páginas VIP, mas removido para evitar bugs)
-        }
-
-        // 2. Lógica de Redirecionamento VIP
-        if (dados.modo_vip && (horaAtual >= inicio && horaAtual < fim)) {
-            const jaLogouVip = sessionStorage.getItem('acesso_vip_concedido');
-
-            if (!jaLogouVip) {
-                // Se não está logado e não está na página VIP, redireciona para lá
-                if (!window.location.pathname.includes('vip.html')) {
-                    window.location.href = 'vip.html';
-                }
+        // 4. LÓGICA DE EXPULSÃO (Onde estava o erro)
+        if (dados.modo_vip) {
+            
+            // SE O HORÁRIO VIP ACABOU (Ex: passou das 06:00)
+            if (horaAtual >= fim) {
+                // Remove o acesso para que, se você ativar o VIP de novo depois, ele tenha que logar
+                sessionStorage.removeItem('acesso_vip_concedido');
+                sessionStorage.removeItem('chave_utilizada');
+                return; // Deixa acessar o site normal agora que o VIP acabou
             }
+
+            // SE ESTÁ NO HORÁRIO VIP
+            const jaLogouVip = sessionStorage.getItem('acesso_vip_concedido');
+            const senhaQueOUsuarioUsou = sessionStorage.getItem('chave_utilizada');
+
+            // VERIFICAÇÃO DE SENHA ALTERADA:
+            // Se ele está logado, mas a senha no JSON é diferente da que ele usou... EXPULSA!
+            if (jaLogouVip && senhaQueOUsuarioUsou !== dados.senha_vip.toString()) {
+                sessionStorage.removeItem('acesso_vip_concedido');
+                sessionStorage.removeItem('chave_utilizada');
+                window.location.href = 'vip.html';
+                return;
+            }
+
+            // SE NÃO ESTÁ LOGADO: Manda para a página VIP
+            if (!jaLogouVip && !paginaAtual.includes('vip.html')) {
+                window.location.href = 'vip.html';
+                return;
+            }
+        } else {
+            // Se o modo VIP for desligado manualmente no JSON, limpa os dados de sessão
+            sessionStorage.removeItem('acesso_vip_concedido');
+            sessionStorage.removeItem('chave_utilizada');
         }
+
     } catch (erro) {
-        console.error("Erro na validação:", erro);
+        console.error("Erro na vigilância de acesso:", erro);
     }
 }
 
+// Executa a verificação assim que a página carrega
 controlarAcesso();
 
 // ==========================================
