@@ -429,16 +429,16 @@
   "fornecedores": [
     {
       "id": "",
-      "nome": "Simples Assim",
+      "nome": "Fornecedor",
       "telefone": "",
       "celular": "",
-      "localização": "Feirão do Lu",
+      "localização": "Rio de Janeiro",
       "instagram": "",
-      "produto_principal": "BIQUINI",
+      "produto_principal": "ROUPA",
       "total-compra": "",
       "ultima-compra": "",
       "avaliacao": "",
-      "status": "ATIVO"
+      "status": "status_ativo"
     }
   ],
   "redes_sociais": [

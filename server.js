@@ -294,32 +294,48 @@ function gerarSiglaUnica(novaCor) {
     return `${sigla}${contador}`;
 }
 
-// Endpoint POST /adicionar-fornecedor
+// Endpoint POST /adicionar-fornecedor (CORRIGIDO)
 app.post('/adicionar-fornecedor', (req, res) => {
     const dados = lerProdutos();
-    const { nome } = req.body;
+    const novoFornecedor = req.body; // Alinhado com o nome usado abaixo
     
-    if (!nome) {
-        return res.json({ sucesso: false, erro: 'Nome é obrigatório.' });
+    if (!novoFornecedor.nome) {
+        return res.status(400).json({ sucesso: false, erro: 'Nome é obrigatório.' });
     }
     
-    // Verificar se já existe (case-insensitive)
-    if (dados.fornecedores.some(f => f.nome.toLowerCase() === nome.toLowerCase())) {
-        return res.json({ sucesso: false, erro: 'Fornecedor já existe.' });
+    // Verifica se já existe (evita duplicados)
+    const existe = dados.fornecedores.some(f => 
+        f.nome && f.nome.toLowerCase() === novoFornecedor.nome.toLowerCase()
+    );
+
+    if (existe) {
+        return res.status(400).json({ sucesso: false, erro: 'Fornecedor já existe.' });
     }
     
-    // Adicionar novo fornecedor
-    dados.fornecedores.push({ nome });
+    // Monta o objeto final
+    const fornecedorFinal = {
+        id: uuidv4(),
+        nome: novoFornecedor.nome,
+        telefone: novoFornecedor.telefone || "",
+        celular: novoFornecedor.celular || "",
+        "localização": novoFornecedor["localização"] || "",
+        instagram: novoFornecedor.instagram || "",
+        produto_principal: novoFornecedor.produto_principal || "",
+        "total-compra": novoFornecedor["total-compra"] || "R$ 0,00",
+        "ultima-compra": novoFornecedor["ultima-compra"] || "---",
+        avaliacao: novoFornecedor.avaliacao || "5.0",
+        status: novoFornecedor.status || "status_ativo",
+        criado_em: new Date().toISOString()
+    };
+
+    // Adiciona ao array e salva
+    dados.fornecedores.push(fornecedorFinal);
     salvarProdutos(dados);
-    res.json({ sucesso: true });
+    
+    res.json({ sucesso: true, fornecedor: fornecedorFinal });
 });
 
-// Iniciar o servidor
+// REMOVA o segundo bloco de app.listen e mantenha apenas um no final do arquivo:
 app.listen(PORT, () => {
-    console.log(`Servidor rodando em http://localhost:${PORT}`);
-});
-
-// Iniciar o servidor
-app.listen(PORT, () => {
-    console.log(`Servidor rodando em http://localhost:${PORT}`);
+    console.log(`🚀 Servidor rodando em http://localhost:${PORT}`);
 });
