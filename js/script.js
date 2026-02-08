@@ -24,7 +24,7 @@ async function controlarAcesso() {
 
         // 4. LÓGICA DE EXPULSÃO (Onde estava o erro)
         if (dados.modo_vip) {
-            
+
             // SE O HORÁRIO VIP ACABOU (Ex: passou das 06:00)
             if (horaAtual >= fim) {
                 // Remove o acesso para que, se você ativar o VIP de novo depois, ele tenha que logar
@@ -102,8 +102,8 @@ async function carregarProdutos() {
         const resposta = await fetch('produtos.json');
         const dados = await resposta.json();
 
-      produtosOriginais = dados.produtos.filter(p => p.status_produto === 'status_ativo');
-        
+        produtosOriginais = dados.produtos.filter(p => p.status_produto === 'status_ativo');
+
         coresDisponiveisGlobal = dados.cores || [];
         aplicarFiltros();
     } catch (erro) {
@@ -190,36 +190,36 @@ function renderizarNoHTML(produtos) {
         const coresDisponiveis = Object.keys(variacoesPorCor);
 
         // HTML para seleção de variação (bolinhas para cores, botões para tamanhos)
-let selecaoHTML = '';
-if (coresDisponiveis.length > 0) {
-    // Bolinhas para cores (usa hex do JSON, desabilita e adiciona X se sem estoque)
-    const bolinhasCores = coresDisponiveis.map(cor => {
-        const corObj = coresDisponiveisGlobal.find(c => c.nome === cor);
-        const corHex = corObj ? corObj.hex : "#CCCCCC";  // Fallback para cinza
-        const temEstoque = variacoesPorCor[cor].temEstoque;
-        const classeExtra = temEstoque ? '' : 'desabilitado';
-        const onclick = temEstoque ? `onclick="selecionarCor(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')}, ${JSON.stringify(produto).replace(/"/g, '&quot;')})"` : '';
-        
-        // Adiciona o X exatamente como você tinha
-const xVermelho = temEstoque ? '' : '<span style="color: #bd0202; font-weight: bold; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 14px; z-index: 2;">X</span>';
+        let selecaoHTML = '';
+        if (coresDisponiveis.length > 0) {
+            // Bolinhas para cores (usa hex do JSON, desabilita e adiciona X se sem estoque)
+            const bolinhasCores = coresDisponiveis.map(cor => {
+                const corObj = coresDisponiveisGlobal.find(c => c.nome === cor);
+                const corHex = corObj ? corObj.hex : "#CCCCCC";  // Fallback para cinza
+                const temEstoque = variacoesPorCor[cor].temEstoque;
+                const classeExtra = temEstoque ? '' : 'desabilitado';
+                const onclick = temEstoque ? `onclick="selecionarCor(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')}, ${JSON.stringify(produto).replace(/"/g, '&quot;')})"` : '';
 
-// Criamos o fundo "pálido" sem usar opacidade no botão
-const fundoEstilo = temEstoque 
-    ? corHex 
-    : `linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), ${corHex}`;
+                // Adiciona o X exatamente como você tinha
+                const xVermelho = temEstoque ? '' : '<span style="color: #bd0202; font-weight: bold; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 14px; z-index: 2;">X</span>';
 
-// O segredo: adicionamos 'opacity: 1 !important' para o botão não desbotar o X
-return `<button class="bolinha-cor ${classeExtra}" data-cor="${cor}" style="background: ${fundoEstilo}; position: relative; opacity: 1 !important; filter: none !important;" ${onclick}>${xVermelho}</button>`;
-    }).join('');
+                // Criamos o fundo "pálido" sem usar opacidade no botão
+                const fundoEstilo = temEstoque
+                    ? corHex
+                    : `linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), ${corHex}`;
 
-    // Botões para tamanhos
-    selecaoHTML = `
+                // O segredo: adicionamos 'opacity: 1 !important' para o botão não desbotar o X
+                return `<button class="bolinha-cor ${classeExtra}" data-cor="${cor}" style="background: ${fundoEstilo}; position: relative; opacity: 1 !important; filter: none !important;" ${onclick}>${xVermelho}</button>`;
+            }).join('');
+
+            // Botões para tamanhos
+            selecaoHTML = `
         <div class="selecao-variacao">
             <div class="bolinhas-cores">${bolinhasCores}</div>
             <div class="botoes-tamanhos"></div>
         </div>
     `;
-}
+        }
 
         let botoesHTML = `<button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))"> 
                             <i class="bi bi-whatsapp"></i> Comprar Agora
@@ -474,11 +474,16 @@ function enviarCarrinho() {
     carrinho.forEach((item, i) => {
         const precoEfetivo = getPrecoEfetivo(item);
         const precoFormatado = precoEfetivo.toFixed(2).replace('.', ',');
+
+        // Detalhes de variação
         const detalhesVariacao = (item.corSelecionada && item.tamanhoSelecionado)
-            ? ` (${item.corSelecionada}, ${item.tamanhoSelecionado})`
+            ? `\n🎨 Cor: ${item.corSelecionada} | 📏 Tam: ${item.tamanhoSelecionado}`
             : '';
 
-        texto += `*${i + 1}. ${item.nome.toUpperCase()}${detalhesVariacao}*\n`;
+        // Adicionando o SKU (caso exista no seu objeto item)
+        const skuFormatado = item.sku ? `\n🆔 SKU: ${item.sku}` : '';
+
+        texto += `*${i + 1}. ${item.nome.toUpperCase()}*${skuFormatado}${detalhesVariacao}\n`;
         texto += `💰 Preço: R$ ${precoFormatado}\n`;
         texto += `------------------------------------------\n`;
         total += precoEfetivo;
