@@ -3403,6 +3403,78 @@
       "observacoes": "",
       "criado_em": "2026-02-06T20:09:08.276Z",
       "atualizado_em": "2026-02-07T21:32:35.577Z"
+    },
+    {
+      "id": "f1f26c34-a8a5-4f3f-80a4-52f5b20dd3b4",
+      "nome": "Macaquinho Alfaiataria",
+      "colecao": "Coleção 2025",
+      "categoria_id": "MAC",
+      "subcategoria": "ALFAIATARIA",
+      "sku": "MAC0001",
+      "preco_compra": 40,
+      "preco": 99.9,
+      "preco_promocional": 69.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0001PRU"
+        },
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "MAC0001VDCU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "MAC0001AZCU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "MAC0001NDU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "MAC0001VMU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770519376257-IMG_6225.jpg",
+      "imagens": [
+        "uploads/produtos/1770519376257-IMG_6225.jpg",
+        "uploads/produtos/1770519376307-IMG_6224.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T02:56:16.155Z",
+      "atualizado_em": "2026-02-08T02:56:16.158Z"
     }
   ]
 }
