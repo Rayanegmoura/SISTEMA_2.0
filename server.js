@@ -294,48 +294,43 @@ function gerarSiglaUnica(novaCor) {
     return `${sigla}${contador}`;
 }
 
-// Endpoint POST /adicionar-fornecedor (CORRIGIDO)
+// Endpoint POST /adicionar-fornecedor 
 app.post('/adicionar-fornecedor', (req, res) => {
+    // 1. Lê o arquivo produtos.json atual
     const dados = lerProdutos();
-    const novoFornecedor = req.body; // Alinhado com o nome usado abaixo
+    const f = req.body; 
     
-    if (!novoFornecedor.nome) {
-        return res.status(400).json({ sucesso: false, erro: 'Nome é obrigatório.' });
+    // Validação básica
+    if (!f.nome) {
+        return res.status(400).json({ sucesso: false, erro: 'Nome do fornecedor é obrigatório.' });
     }
-    
-    // Verifica se já existe (evita duplicados)
-    const existe = dados.fornecedores.some(f => 
-        f.nome && f.nome.toLowerCase() === novoFornecedor.nome.toLowerCase()
-    );
 
-    if (existe) {
-        return res.status(400).json({ sucesso: false, erro: 'Fornecedor já existe.' });
-    }
-    
-    // Monta o objeto final
+    // 2. Monta o objeto seguindo exatamente a estrutura do seu JSON
     const fornecedorFinal = {
-        id: uuidv4(),
-        nome: novoFornecedor.nome,
-        telefone: novoFornecedor.telefone || "",
-        celular: novoFornecedor.celular || "",
-        "localização": novoFornecedor["localização"] || "",
-        instagram: novoFornecedor.instagram || "",
-        produto_principal: novoFornecedor.produto_principal || "",
-        "total-compra": novoFornecedor["total-compra"] || "R$ 0,00",
-        "ultima-compra": novoFornecedor["ultima-compra"] || "---",
-        avaliacao: novoFornecedor.avaliacao || "5.0",
-        status: novoFornecedor.status || "status_ativo",
-        criado_em: new Date().toISOString()
+        id: uuidv4(), // Usa o uuid que você já importou no topo do arquivo
+        nome: f.nome,
+        telefone: f.telefone || "",
+        celular: f.celular || "",
+        localizacao: f.localizacao || "",
+        instagram: f.instagram || "",
+        produto_principal: f.produto_principal || "",
+        "total-compra": f["total-compra"] || "R$ 0,00", // Chave com hífen conforme seu JSON
+        "ultima-compra": f["ultima-compra"] || new Date().toLocaleDateString('pt-BR'),
+        avaliacao: f.avaliacao || "0.0",
+        status: f.status || "status_ativo"
     };
 
-    // Adiciona ao array e salva
-    dados.fornecedores.push(fornecedorFinal);
-    salvarProdutos(dados);
+    // 3. Adiciona ao array de fornecedores
+    if (!dados.fornecedores) {
+        dados.fornecedores = []; // Garante que o array existe
+    }
     
-    res.json({ sucesso: true, fornecedor: fornecedorFinal });
-});
+    dados.fornecedores.push(fornecedorFinal);
 
-// REMOVA o segundo bloco de app.listen e mantenha apenas um no final do arquivo:
-app.listen(PORT, () => {
-    console.log(`🚀 Servidor rodando em http://localhost:${PORT}`);
+    // 4. Salva no arquivo produtos.json
+    salvarProdutos(dados);
+
+    // 5. Retorna sucesso para o Front-end
+    console.log(`✅ Fornecedor ${f.nome} adicionado com sucesso!`);
+    res.json({ sucesso: true, fornecedor: fornecedorFinal });
 });

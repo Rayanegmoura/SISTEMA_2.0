@@ -281,7 +281,26 @@
             gap: 10px;
         }
 
-          </style>
+        /* Ajuste para evitar quebras na tabela */
+.rating-cell {
+    border-bottom: none !important; /* Remove bordas internas se houver */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+}
+
+td {
+    white-space: nowrap; /* Evita que o texto quebre linha e empurre a tabela */
+}
+
+/* Garante que o ícone e o texto de localização fiquem na mesma linha */
+.location-cell {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+    </style>
 </head>
 
 <body>
@@ -300,21 +319,21 @@
             <div class="stat-card">
                 <div class="stat-info">
                     <span>Total de Fornecedores</span>
-                    <strong>6</strong>
+                    <strong>0</strong> <!-- Valor inicial, será atualizado dinamicamente -->
                 </div>
                 <div class="stat-icon bg-blue"><i class="bi bi-truck"></i></div>
             </div>
             <div class="stat-card">
                 <div class="stat-info">
                     <span>Fornecedores Ativos</span>
-                    <strong style="color: var(--success);">5</strong>
+                    <strong style="color: var(--success);">0</strong> <!-- Valor inicial, será atualizado dinamicamente -->
                 </div>
                 <div class="stat-icon bg-green"><i class="bi bi-patch-check"></i></div>
             </div>
             <div class="stat-card">
                 <div class="stat-info">
                     <span>Total em Compras</span>
-                    <strong style="color: var(--info);">R$ 2.214.700</strong>
+                    <strong style="color: var(--info);">R$ 0,00</strong> <!-- Valor inicial, será atualizado dinamicamente -->
                 </div>
                 <div class="stat-icon bg-purple"><i class="bi bi-cart-check"></i></div>
             </div>
@@ -350,45 +369,173 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td><strong>FORN-001</strong></td>
-                        <td class="provider-info">
-                            <div>Fornecedor Tech Ltda</div>
-                            <span>Eletrônicos</span>
-                        </td>
-                        <td class="contact-cell">
-                            <div><i class="bi bi-envelope"></i> roberto@fornecedortech.com</div>
-                            <div><i class="bi bi-telephone"></i> (11) 3456-7890</div>
-                        </td>
-                        <td class="location-cell"><i class="bi bi-geo-alt"></i> São Paulo - SP</td>
-                        <td style="font-weight: 700; color: #3b82f6;">R$ 456.800</td>
-                        <td>20/01/2026</td>
-                        <td class="rating-cell"><i class="bi bi-star-fill"></i> 4.8</td>
-                        <td><span class="status-badge status-ativo">Ativo</span></td>
-                        <td><button class="btn-action">Ver Detalhes</button></td>
-                    </tr>
-
-                    <tr>
-                        <td><strong>FORN-005</strong></td>
-                        <td class="provider-info">
-                            <div>Têxtil Brasil</div>
-                            <span>Vestuário</span>
-                        </td>
-                        <td class="contact-cell">
-                            <div><i class="bi bi-envelope"></i> pedro@textilbrasil.com</div>
-                            <div><i class="bi bi-telephone"></i> (85) 3012-3456</div>
-                        </td>
-                        <td class="location-cell"><i class="bi bi-geo-alt"></i> Fortaleza - CE</td>
-                        <td style="font-weight: 700; color: #3b82f6;">R$ 178.400</td>
-                        <td>10/01/2026</td>
-                        <td class="rating-cell"><i class="bi bi-star-fill"></i> 4.2</td>
-                        <td><span class="status-badge status-inativo">Inativo</span></td>
-                        <td><button class="btn-action">Ver Detalhes</button></td>
-                    </tr>
+                    <!-- A tabela será populada dinamicamente via JavaScript -->
                 </tbody>
             </table>
         </div>
     </main>
-</body>
 
+    <div id="modalFornecedor"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center;">
+        <div
+            style="background:white; padding:30px; border-radius:15px; width:450px; max-height: 90vh; overflow-y: auto;">
+            <h3 style="margin-top:0">Novo Fornecedor</h3>
+            <form id="formFornecedor">
+                <input type="text" id="nome" placeholder="Nome do Fornecedor" required
+                    style="width:100%; margin-bottom:10px; padding:8px;">
+
+                <div style="display:flex; gap:10px; margin-bottom:10px;">
+                    <input type="text" id="telefone" placeholder="Telefone" style="flex:1; padding:8px;">
+                    <input type="text" id="celular" placeholder="Celular" style="flex:1; padding:8px;">
+                </div>
+
+                <input type="text" id="localizacao" placeholder="Localizacao (Ex: Rio de Janeiro)"
+                    style="width:100%; margin-bottom:10px; padding:8px;">
+                <input type="text" id="instagram" placeholder="Instagram (Ex: @loja)"
+                    style="width:100%; margin-bottom:10px; padding:8px;">
+                <input type="text" id="produto_principal" placeholder="Produto Principal (Ex: ROUPA)"
+                    style="width:100%; margin-bottom:10px; padding:8px;">
+
+                <div style="display:flex; gap:10px; margin-bottom:10px;">
+                    <input type="text" id="total_compra" placeholder="Total em Compras (R$)"
+                        style="flex:1; padding:8px;">
+                    <input type="number" id="avaliacao" placeholder="Avaliação (1-5)" step="0.1" min="0" max="5"
+                        style="flex:1; padding:8px;">
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:15px;">
+                    <button type="button" onclick="document.getElementById('modalFornecedor').style.display='none'"
+                        class="btn-action">Cancelar</button>
+                    <button type="submit" class="btn-new" style="padding:10px 20px">Cadastrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    const API_URL = 'http://localhost:3000';
+
+    // Função auxiliar para parsear valores monetários (ex: "R$ 456.800" -> 456800)
+    function parseValorMonetario(valor) {
+        if (!valor || typeof valor !== 'string') return 0;
+        return parseFloat(valor.replace(/R\$\s?/g, '').replace(/\./g, '').replace(',', '.')) || 0;
+    }
+
+    // Função auxiliar para formatar valores monetários (ex: 456800 -> "R$ 456.800")
+    function formatarValorMonetario(valor) {
+        return 'R$ ' + valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // 1. CARREGAR E EXIBIR TUDO
+    async function carregarFornecedores() {
+        try {
+            const response = await fetch(`${API_URL}/produtos`);
+            const dados = await response.json();
+            const fornecedores = dados.fornecedores || [];
+
+            // Calcular métricas dinamicamente
+            const totalFornecedores = fornecedores.length;
+            const ativos = fornecedores.filter(f => f.status === 'status_ativo').length;
+            const totalCompras = fornecedores.reduce((soma, f) => soma + parseValorMonetario(f['total-compra']), 0);
+
+            // Atualizar métricas no HTML
+            document.querySelector('.stats-grid .stat-card:nth-child(1) strong').innerText = totalFornecedores;
+            document.querySelector('.stats-grid .stat-card:nth-child(2) strong').innerText = ativos;
+            document.querySelector('.stats-grid .stat-card:nth-child(3) strong').innerText = formatarValorMonetario(totalCompras);
+
+            // Tabela (limpar e popular dinamicamente)
+            const tbody = document.querySelector('table tbody');
+            tbody.innerHTML = ''; // Remove qualquer conteúdo estático
+
+            fornecedores.forEach((f, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>FORN-${String(index + 1).padStart(3, '0')}</strong></td>
+                    <td class="provider-info">
+                        <div>${f.nome}</div>
+                        <span>${f.produto_principal || '---'}</span>
+                    </td>
+                    <td class="contact-cell">
+                        <div><i class="bi bi-telephone"></i> ${f.celular || f.telefone || '---'}</div>
+                        <div style="font-size: 11px; color: var(--info)"><i class="bi bi-instagram"></i> ${f.instagram || '---'}</div>
+                    </td>
+                    <td class="location-cell"><i class="bi bi-geo-alt"></i> ${f.localizacao || '---'}</td>
+                    <td style="font-weight: 700; color: #3b82f6;">${f["total-compra"] || 'R$ 0,00'}</td>
+                    <td>${f["ultima-compra"] || '---'}</td>
+                    <td class="rating-cell"><i class="bi bi-star-fill"></i> ${f.avaliacao || '0.0'}</td>
+                    <td><span class="status-badge ${f.status === 'status_ativo' ? 'status-ativo' : 'status-inativo'}">
+                        ${f.status === 'status_ativo' ? 'Ativo' : 'Inativo'}
+                    </span></td>
+                    <td><button class="btn-action">Ver Detalhes</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        } catch (error) {
+            console.error('Erro ao carregar fornecedores:', error);
+        }
+    }
+
+    // 2. ENVIAR PARA O SERVER
+    document.getElementById('formFornecedor').onsubmit = async (e) => {
+        e.preventDefault();
+
+        // Logs individuais para cada campo (adicione isso temporariamente)
+        console.log('Campo nome:', document.getElementById('nome')?.value || 'ELEMENTO NÃO ENCONTRADO');
+        console.log('Campo telefone:', document.getElementById('telefone')?.value || 'ELEMENTO NÃO ENCONTRADO');
+        console.log('Campo celular:', document.getElementById('celular')?.value || 'ELEMENTO NÃO ENCONTRADO');
+        console.log('Campo localizacao:', document.getElementById('localizacao')?.value || 'ELEMENTO NÃO ENCONTRADO');
+        console.log('Campo instagram:', document.getElementById('instagram')?.value || 'ELEMENTO NÃO ENCONTRADO');
+        console.log('Campo produto_principal:', document.getElementById('produto_principal')?.value || 'ELEMENTO NÃO ENCONTRADO');
+        console.log('Campo total_compra:', document.getElementById('total_compra')?.value || 'ELEMENTO NÃO ENCONTRADO');
+        console.log('Campo avaliacao:', document.getElementById('avaliacao')?.value || 'ELEMENTO NÃO ENCONTRADO');
+
+        // Construa o objeto garantindo que todos os campos sejam incluídos (mesmo se vazios)
+        const dadosParaEnviar = {
+            nome: document.getElementById('nome')?.value || '',
+            telefone: document.getElementById('telefone')?.value || '',
+            celular: document.getElementById('celular')?.value || '',
+            localizacao: document.getElementById('localizacao')?.value || '',
+            instagram: document.getElementById('instagram')?.value || '',
+            produto_principal: document.getElementById('produto_principal')?.value || '',
+            "total-compra": document.getElementById('total_compra')?.value || "R$ 0,00",
+            "ultima-compra": new Date().toLocaleDateString('pt-BR'),
+            avaliacao: document.getElementById('avaliacao')?.value || "0.0",
+            status: "status_ativo"
+        };
+
+        console.log("Objeto completo dadosParaEnviar:", dadosParaEnviar);  // Deve mostrar todos os campos
+
+        try {
+            const response = await fetch(`${API_URL}/adicionar-fornecedor`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dadosParaEnviar)
+            });
+
+            console.log("Status da resposta:", response.status);
+            const result = await response.json();
+            console.log("Resposta do servidor:", result);
+
+            if (result.sucesso) {
+                document.getElementById('modalFornecedor').style.display = 'none';
+                document.getElementById('formFornecedor').reset();
+                await carregarFornecedores();
+            } else {
+                alert('Erro: ' + result.erro);
+            }
+        } catch (error) {
+            console.error('Erro no fetch:', error);
+            alert('Erro ao conectar: ' + error.message);
+        }
+    };
+
+    // Botão Novo
+    document.querySelector('.btn-new').onclick = () => {
+        document.getElementById('modalFornecedor').style.display = 'flex';
+    };
+
+    window.onload = carregarFornecedores;
+    </script>
+
+</body>
 </html>

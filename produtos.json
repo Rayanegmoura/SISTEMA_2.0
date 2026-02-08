@@ -430,14 +430,14 @@
     {
       "id": "",
       "nome": "Fornecedor",
-      "telefone": "",
-      "celular": "",
-      "localização": "Rio de Janeiro",
-      "instagram": "",
+      "telefone": "23455",
+      "celular": "22344",
+      "localizacao": "Rio de Janeiro",
+      "instagram": "3r4343",
       "produto_principal": "ROUPA",
-      "total-compra": "",
-      "ultima-compra": "",
-      "avaliacao": "",
+      "total-compra": "20",
+      "ultima-compra": "10",
+      "avaliacao": "2",
       "status": "status_ativo"
     }
   ],
