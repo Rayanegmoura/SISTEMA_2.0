@@ -3475,6 +3475,1132 @@
       "observacoes": "",
       "criado_em": "2026-02-08T02:56:16.155Z",
       "atualizado_em": "2026-02-08T02:56:16.158Z"
+    },
+    {
+      "id": "5d52e78d-e86d-48ce-8773-df5984633875",
+      "nome": "Vestido Canelado Premium",
+      "colecao": "Coleção 2025",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0007",
+      "preco_compra": 60,
+      "preco": 119.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0007PRU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0007CRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0007VMU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770519808036-IMG_6630.jpg",
+      "imagens": [
+        "uploads/produtos/1770519808036-IMG_6630.jpg",
+        "uploads/produtos/1770519808167-IMG_6626.jpg",
+        "uploads/produtos/1770519808335-IMG_6628.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T03:03:27.984Z",
+      "atualizado_em": "2026-02-08T03:03:27.984Z"
+    },
+    {
+      "id": "f44b63d8-9e55-4f8e-b40d-14ef5c6d34f0",
+      "nome": "Vestido Midi Canelado",
+      "colecao": "Coleção 2025",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0008",
+      "preco_compra": 35,
+      "preco": 84.99,
+      "preco_promocional": 69.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "NUDE ESCURO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0008NDEU"
+        },
+        {
+          "cor": "TELHA",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0008TLU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0008PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770519936710-IMG_7176.jpg",
+      "imagens": [
+        "uploads/produtos/1770519936710-IMG_7176.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T03:05:36.664Z",
+      "atualizado_em": "2026-02-08T03:05:36.664Z"
+    },
+    {
+      "id": "cf5f38a3-c374-458a-9b37-c625e80e34ad",
+      "nome": "Short Alfaiataria Coração",
+      "colecao": "Coleção 2025",
+      "categoria_id": "SHO",
+      "subcategoria": "ALFAIATARIA",
+      "sku": "SHO0001",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 29.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0001VMP"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0001VMM"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0001VMG"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0001VMGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0001PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0001PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0001PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0001PRGG"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0001PKP"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0001PKM"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0001PKG"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0001PKGG"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0001AZM"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0001AZG"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0001AZGG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0001BRP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0001BRM"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0001BRG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0001BRGG"
+        },
+        {
+          "cor": "FÚCSIA",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0001FCP"
+        },
+        {
+          "cor": "FÚCSIA",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0001FCM"
+        },
+        {
+          "cor": "FÚCSIA",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0001FCG"
+        },
+        {
+          "cor": "FÚCSIA",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0001FCGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770520155056-7C851ED2-64C2-4F10-B4F5-A16EA1946000.jpg",
+      "imagens": [
+        "uploads/produtos/1770520155056-7C851ED2-64C2-4F10-B4F5-A16EA1946000.jpg",
+        "uploads/produtos/1770520155140-IMG_6715.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T03:09:15.042Z",
+      "atualizado_em": "2026-02-08T03:09:15.042Z"
+    },
+    {
+      "id": "a1985ec2-9f26-4b58-85bd-9bc49ee3b8f0",
+      "nome": "Saia Jeans",
+      "colecao": "Coleção 2025",
+      "categoria_id": "SAI",
+      "subcategoria": "JEANS",
+      "sku": "SAI0001",
+      "preco_compra": 42,
+      "preco": 99.9,
+      "preco_promocional": 79.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "JEANS CLARO",
+          "tamanho": "34",
+          "estoque": 0,
+          "sku_variacao": "SAI0001JNC34"
+        },
+        {
+          "cor": "JEANS CLARO",
+          "tamanho": "36",
+          "estoque": 1,
+          "sku_variacao": "SAI0001JNC36"
+        },
+        {
+          "cor": "JEANS CLARO",
+          "tamanho": "38",
+          "estoque": 0,
+          "sku_variacao": "SAI0001JNC38"
+        },
+        {
+          "cor": "JEANS CLARO",
+          "tamanho": "40",
+          "estoque": 0,
+          "sku_variacao": "SAI0001JNC40"
+        },
+        {
+          "cor": "JEANS CLARO",
+          "tamanho": "42",
+          "estoque": 0,
+          "sku_variacao": "SAI0001JNC42"
+        },
+        {
+          "cor": "JEANS CLARO",
+          "tamanho": "44",
+          "estoque": 0,
+          "sku_variacao": "SAI0001JNC44"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "34",
+          "estoque": 1,
+          "sku_variacao": "SAI0001JNG34"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "36",
+          "estoque": 1,
+          "sku_variacao": "SAI0001JNG36"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "38",
+          "estoque": 0,
+          "sku_variacao": "SAI0001JNG38"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "40",
+          "estoque": 0,
+          "sku_variacao": "SAI0001JNG40"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "42",
+          "estoque": 1,
+          "sku_variacao": "SAI0001JNG42"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "44",
+          "estoque": 1,
+          "sku_variacao": "SAI0001JNG44"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770520297833-IMG_8176.jpg",
+      "imagens": [
+        "uploads/produtos/1770520297833-IMG_8176.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T03:11:37.775Z",
+      "atualizado_em": "2026-02-08T03:11:37.775Z"
+    },
+    {
+      "id": "45bb69f2-e981-47a3-a54e-e2735c68f866",
+      "nome": "Short Saia Jeans",
+      "colecao": "",
+      "categoria_id": "SHS",
+      "subcategoria": "JEANS",
+      "sku": "SHS0001",
+      "preco_compra": 50,
+      "preco": 120,
+      "preco_promocional": 79.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "JEANS",
+          "tamanho": "36",
+          "estoque": 0,
+          "sku_variacao": "SHS0001JE36"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "38",
+          "estoque": 1,
+          "sku_variacao": "SHS0001JE38"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "40",
+          "estoque": 0,
+          "sku_variacao": "SHS0001JE40"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "42",
+          "estoque": 0,
+          "sku_variacao": "SHS0001JE42"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "44",
+          "estoque": 1,
+          "sku_variacao": "SHS0001JE44"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770520657708-1dcc4eb8-c9d0-4cb1-b7eb-05535629dcb9.jpg",
+      "imagens": [
+        "uploads/produtos/1770520657708-1dcc4eb8-c9d0-4cb1-b7eb-05535629dcb9.jpg",
+        "uploads/produtos/1770520657734-25cdb19b-ce5f-4e23-b9ee-e78e17145434.jpg",
+        "uploads/produtos/1770520657740-0cf8833d-bdce-4e1f-a5de-5a118eb3496f.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T03:17:37.660Z",
+      "atualizado_em": "2026-02-08T03:17:37.660Z"
+    },
+    {
+      "id": "e4ec81bc-2b8e-4987-aa8e-32d9b721a23a",
+      "nome": "Short Saia",
+      "colecao": "Coleção 2025",
+      "categoria_id": "SHS",
+      "subcategoria": "JEANS",
+      "sku": "SHS0002",
+      "preco_compra": 45,
+      "preco": 110,
+      "preco_promocional": 79.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "34",
+          "estoque": 1,
+          "sku_variacao": "SHS0002PR34"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "36",
+          "estoque": 0,
+          "sku_variacao": "SHS0002PR36"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "38",
+          "estoque": 0,
+          "sku_variacao": "SHS0002PR38"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "40",
+          "estoque": 1,
+          "sku_variacao": "SHS0002PR40"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "42",
+          "estoque": 0,
+          "sku_variacao": "SHS0002PR42"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "44",
+          "estoque": 0,
+          "sku_variacao": "SHS0002PR44"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770520744044-56729421-7624-4844-afb5-b5d43534c34a.jpg",
+      "imagens": [
+        "uploads/produtos/1770520744044-56729421-7624-4844-afb5-b5d43534c34a.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T03:19:04.029Z",
+      "atualizado_em": "2026-02-08T03:19:04.029Z"
+    },
+    {
+      "id": "2e361383-bc33-46e4-a39f-e8ef3625ef23",
+      "nome": "Short Saia",
+      "colecao": "Coleção 2025",
+      "categoria_id": "SHS",
+      "subcategoria": "JEANS",
+      "sku": "SHS0003",
+      "preco_compra": 50,
+      "preco": 119.9,
+      "preco_promocional": 79.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "JEANS",
+          "tamanho": "36",
+          "estoque": 1,
+          "sku_variacao": "SHS0003JE36"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "38",
+          "estoque": 1,
+          "sku_variacao": "SHS0003JE38"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "40",
+          "estoque": 1,
+          "sku_variacao": "SHS0003JE40"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "42",
+          "estoque": 0,
+          "sku_variacao": "SHS0003JE42"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "44",
+          "estoque": 0,
+          "sku_variacao": "SHS0003JE44"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770520851122-5ccb9c6d-b9f0-4100-bf3d-15e0a315a6b1.jpg",
+      "imagens": [
+        "uploads/produtos/1770520851122-5ccb9c6d-b9f0-4100-bf3d-15e0a315a6b1.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T03:20:51.083Z",
+      "atualizado_em": "2026-02-08T03:20:51.083Z"
+    },
+    {
+      "id": "884e6046-1e8d-4cc1-803b-e40b070a3ce4",
+      "nome": "Short Jeans",
+      "colecao": "Coleção 2025",
+      "categoria_id": "SHO",
+      "subcategoria": "JEANS",
+      "sku": "SHO0002",
+      "preco_compra": 45,
+      "preco": 89.9,
+      "preco_promocional": 79.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "JEANS",
+          "tamanho": "34",
+          "estoque": 0,
+          "sku_variacao": "SHO0002JE34"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "36",
+          "estoque": 1,
+          "sku_variacao": "SHO0002JE36"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "38",
+          "estoque": 0,
+          "sku_variacao": "SHO0002JE38"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "40",
+          "estoque": 1,
+          "sku_variacao": "SHO0002JE40"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "42",
+          "estoque": 0,
+          "sku_variacao": "SHO0002JE42"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "44",
+          "estoque": 1,
+          "sku_variacao": "SHO0002JE44"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770520944628-b9341c45-b793-4a7c-b2bf-3db6e3541326.jpg",
+      "imagens": [
+        "uploads/produtos/1770520944628-b9341c45-b793-4a7c-b2bf-3db6e3541326.jpg",
+        "uploads/produtos/1770520944653-0533a844-9f9c-48e8-aa0a-dde92a5bc4f5.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T03:22:24.593Z",
+      "atualizado_em": "2026-02-08T03:22:24.593Z"
+    },
+    {
+      "id": "fcf590a8-c433-4be4-96ab-b82b7b4f930e",
+      "nome": "Short Jeans",
+      "colecao": "Coleção 2025",
+      "categoria_id": "SHO",
+      "subcategoria": "JEANS",
+      "sku": "SHO0003",
+      "preco_compra": 40,
+      "preco": 89.9,
+      "preco_promocional": 79.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "JEANS",
+          "tamanho": "34",
+          "estoque": 0,
+          "sku_variacao": "SHO0003JE34"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "36",
+          "estoque": 1,
+          "sku_variacao": "SHO0003JE36"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "38",
+          "estoque": 1,
+          "sku_variacao": "SHO0003JE38"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "40",
+          "estoque": 1,
+          "sku_variacao": "SHO0003JE40"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "42",
+          "estoque": 0,
+          "sku_variacao": "SHO0003JE42"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "44",
+          "estoque": 0,
+          "sku_variacao": "SHO0003JE44"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770521014715-ce89ecb3-7068-4fe6-be2c-2000bf3f8eb3.jpg",
+      "imagens": [
+        "uploads/produtos/1770521014715-ce89ecb3-7068-4fe6-be2c-2000bf3f8eb3.jpg",
+        "uploads/produtos/1770521014732-e782a891-2e30-482d-a356-5b44cd51e55a.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T03:23:34.676Z",
+      "atualizado_em": "2026-02-08T03:23:34.676Z"
+    },
+    {
+      "id": "a947afaa-b017-491e-844e-1e9ba424a3a2",
+      "nome": "Saia Cargo",
+      "colecao": "Coleção 2025",
+      "categoria_id": "SAI",
+      "subcategoria": "JEANS",
+      "sku": "SAI0002",
+      "preco_compra": 42,
+      "preco": 99.9,
+      "preco_promocional": 79.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "NUDE",
+          "tamanho": "34",
+          "estoque": 1,
+          "sku_variacao": "SAI0002ND34"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "36",
+          "estoque": 1,
+          "sku_variacao": "SAI0002ND36"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "38",
+          "estoque": 0,
+          "sku_variacao": "SAI0002ND38"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "40",
+          "estoque": 0,
+          "sku_variacao": "SAI0002ND40"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "42",
+          "estoque": 0,
+          "sku_variacao": "SAI0002ND42"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "44",
+          "estoque": 0,
+          "sku_variacao": "SAI0002ND44"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "34",
+          "estoque": 1,
+          "sku_variacao": "SAI0002JNG34"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "36",
+          "estoque": 0,
+          "sku_variacao": "SAI0002JNG36"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "38",
+          "estoque": 0,
+          "sku_variacao": "SAI0002JNG38"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "40",
+          "estoque": 0,
+          "sku_variacao": "SAI0002JNG40"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "42",
+          "estoque": 0,
+          "sku_variacao": "SAI0002JNG42"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "44",
+          "estoque": 0,
+          "sku_variacao": "SAI0002JNG44"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "34",
+          "estoque": 1,
+          "sku_variacao": "SAI0002JE34"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "36",
+          "estoque": 0,
+          "sku_variacao": "SAI0002JE36"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "38",
+          "estoque": 1,
+          "sku_variacao": "SAI0002JE38"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "40",
+          "estoque": 0,
+          "sku_variacao": "SAI0002JE40"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "42",
+          "estoque": 0,
+          "sku_variacao": "SAI0002JE42"
+        },
+        {
+          "cor": "JEANS",
+          "tamanho": "44",
+          "estoque": 0,
+          "sku_variacao": "SAI0002JE44"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T03:27:27.855Z",
+      "atualizado_em": "2026-02-08T03:27:27.855Z"
+    },
+    {
+      "id": "d91b8428-2490-4cc5-9b22-64de6aaacbcd",
+      "nome": "Short Jeans",
+      "colecao": "Coleção 2025",
+      "categoria_id": "SHO",
+      "subcategoria": "JEANS",
+      "sku": "SHO0004",
+      "preco_compra": 35,
+      "preco": 89.9,
+      "preco_promocional": 79.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "34",
+          "estoque": 0,
+          "sku_variacao": "SHO0004JNG34"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "36",
+          "estoque": 1,
+          "sku_variacao": "SHO0004JNG36"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "38",
+          "estoque": 0,
+          "sku_variacao": "SHO0004JNG38"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "40",
+          "estoque": 0,
+          "sku_variacao": "SHO0004JNG40"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "42",
+          "estoque": 0,
+          "sku_variacao": "SHO0004JNG42"
+        },
+        {
+          "cor": "JEANS GRAFITE",
+          "tamanho": "44",
+          "estoque": 0,
+          "sku_variacao": "SHO0004JNG44"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T03:28:24.423Z",
+      "atualizado_em": "2026-02-08T03:28:24.423Z"
+    },
+    {
+      "id": "b8000e25-a4aa-44c1-b4ea-3e107ed4d5cc",
+      "nome": "Vestido Poliamida",
+      "colecao": "Coleção 2025",
+      "categoria_id": "VEC",
+      "subcategoria": "POLIAMIDA",
+      "sku": "VEC0003",
+      "preco_compra": 40,
+      "preco": 89.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "VEC0003PRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEC0003VMU"
+        },
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEC0003OFWU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770522015186-IMG_9579 (1).jpg",
+      "imagens": [
+        "uploads/produtos/1770522015186-IMG_9579 (1).jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T03:40:15.149Z",
+      "atualizado_em": "2026-02-08T03:40:15.149Z"
+    },
+    {
+      "id": "dff96ce7-1c7b-4ee3-9baf-491845a37667",
+      "nome": "Cropped Morcego",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "MORCEGO",
+      "sku": "CRO0014",
+      "preco_compra": 33,
+      "preco": 79.9,
+      "preco_promocional": 49.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0014AZCU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0014NDU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770522117089-IMG_6197.jpg",
+      "imagens": [
+        "uploads/produtos/1770522117089-IMG_6197.jpg",
+        "uploads/produtos/1770522117114-IMG_6198.jpg",
+        "uploads/produtos/1770522117118-IMG_6199.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-08T03:41:57.048Z",
+      "atualizado_em": "2026-02-08T03:41:57.048Z"
     }
   ]
 }
