@@ -259,110 +259,152 @@
         }
 
         /* Estilo para esconder as categorias em um seletor elegante */
-    .filter-controls {
-        display: flex;
-        justify-content: flex-start;
-        margin-bottom: 20px;
-    }
+        .filter-controls {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 20px;
+        }
 
-    .category-select {
-        padding: 8px 15px;
-        border-radius: 8px;
-        border: 1px solid var(--border-color);
-        background-color: #fff;
-        color: var(--text-main);
-        font-size: 14px;
-        cursor: pointer;
-        outline: none;
-        min-width: 200px;
-        transition: border-color 0.2s;
-    }
+        .category-select {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: #fff;
+            color: var(--text-main);
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+            min-width: 200px;
+            transition: border-color 0.2s;
+        }
 
-    .category-select:focus {
-        border-color: var(--primary-color);
-    }
+        .category-select:focus {
+            border-color: var(--primary-color);
+        }
 
-    /* Garantir que os ícones apareçam centralizados */
-    .stat-icon {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-    }
-    
-    .stat-icon i {
-        font-size: 1.2rem;
-        line-height: 1;
-    }
+        /* Garantir que os ícones apareçam centralizados */
+        .stat-icon {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+        }
 
-    .price-old {
-    color: var(--text-sub); /* Cinza mais escuro/subtil */
-    text-decoration: line-through; /* Risco no meio */
-    font-size: 12px; /* Menor que o normal */
-    margin-right: 5px;
-    font-weight: 400;
-}
+        .stat-icon i {
+            font-size: 1.2rem;
+            line-height: 1;
+        }
 
-.price-promo {
-    color: var(--danger); /* Vermelho conforme solicitado */
-    font-weight: 700;
-}
-      </style>
+        .price-old {
+            color: var(--text-sub);
+            /* Cinza mais escuro/subtil */
+            text-decoration: line-through;
+            /* Risco no meio */
+            font-size: 12px;
+            /* Menor que o normal */
+            margin-right: 5px;
+            font-weight: 400;
+        }
+
+        .price-promo {
+            color: var(--danger);
+            /* Vermelho conforme solicitado */
+            font-weight: 700;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f5f9;
+            /* Realça a linha que o usuário está olhando */
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-icon:hover {
+            transform: scale(1.1);
+            /* Um leve zoom nos botões de ação */
+        }
+
+        /* Para destacar quando o produto está desativado (opcional) */
+        .row-inactive {
+            opacity: 0.6;
+            filter: grayscale(1);
+        }
+
+        /* Tooltip simples para os botões */
+        .btn-icon {
+            position: relative;
+        }
+
+        /* Efeito para produtos pausados ou arquivados */
+        .linha-pausada {
+            opacity: 0.6;
+            /* Deixa a linha semitransparente */
+        }
+
+        .linha-pausada img {
+            filter: grayscale(1);
+            /* Foto em preto e branco */
+        }
+
+        .linha-pausada .price-text {
+            color: var(--text-sub) !important;
+            /* Remove o verde do preço */
+        }
+    </style>
 </head>
 
 <body>
 
-<main class="main-content">
-    <div class="header-section">
-        <div>
-            <h1>Produtos</h1>
-            <p>Gerencie seu catálogo de produtos</p>
+    <main class="main-content">
+        <div class="header-section">
+            <div>
+                <h1>Produtos</h1>
+                <p>Gerencie seu catálogo de produtos</p>
+            </div>
+            <button class="btn-new" onclick="location.href='/admin/cadastro.html'">
+                <i class="bi bi-plus-lg"></i> Novo Produto
+            </button>
         </div>
-        <button class="btn-new" onclick="location.href='/admin/cadastro.html'">
-            <i class="bi bi-plus-lg"></i> Novo Produto
-        </button>
-    </div>
 
-    <div class="stats-container" style="grid-template-columns: repeat(4, 1fr);">
-        <div class="stat-card">
-            <div class="stat-info">
-                <span>Total de Produtos</span>
-                <strong id="card-total-produtos">-</strong>
+        <div class="stats-container" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Total de Produtos</span>
+                    <strong id="card-total-produtos">-</strong>
+                </div>
+                <div class="stat-icon bg-blue"><i class="bi bi-box-seam"></i></div>
             </div>
-            <div class="stat-icon bg-blue"><i class="bi bi-box-seam"></i></div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-info">
-                <span>Estoque Crítico</span>
-                <strong id="card-estoque-baixo" style="color: var(--danger);">-</strong>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Estoque Crítico</span>
+                    <strong id="card-estoque-baixo" style="color: var(--danger);">-</strong>
+                </div>
+                <div class="stat-icon bg-yellow"><i class="bi bi-exclamation-triangle"></i></div>
             </div>
-            <div class="stat-icon bg-yellow"><i class="bi bi-exclamation-triangle"></i></div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-info">
-                <span>Valor em Estoque (Custo)</span>
-                <strong id="card-valor-custo" style="font-size: 18px;">-</strong>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Valor em Estoque (Custo)</span>
+                    <strong id="card-valor-custo" style="font-size: 18px;">-</strong>
+                </div>
+                <div class="stat-icon bg-green"><i class="bi-cash-stack"></i></div>
             </div>
-            <div class="stat-icon bg-green"><i class="bi-cash-stack"></i></div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-info">
-                <span>Valor Estimado (Venda)</span>
-                <strong id="card-valor-venda" class="price-text" style="font-size: 18px;">-</strong>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Valor Estimado (Venda)</span>
+                    <strong id="card-valor-venda" class="price-text" style="font-size: 18px;">-</strong>
+                </div>
+                <div class="stat-icon bg-blue" style="background:#e0f2fe; color:#0369a1;"><i
+                        class="bi bi-graph-up-arrow"></i></div>
             </div>
-            <div class="stat-icon bg-blue" style="background:#e0f2fe; color:#0369a1;"><i
-                    class="bi bi-graph-up-arrow"></i></div>
         </div>
-    </div>
 
-    <div class="filter-controls">
-    <div class="search-wrapper" style="margin-right: 15px; flex: 1;">
-        <i class="bi bi-search"></i>
-        <input type="text" id="inputBusca" placeholder="Buscar por nome, SKU ou código...">
-    </div>
-    <select class="category-select" id="selectCategorias" onchange="filtrarPorSelect()">
-        <option value="todas">Todas as Categorias</option>
-    </select>
-</div>
+        <div class="filter-controls">
+            <div class="search-wrapper" style="margin-right: 15px; flex: 1;">
+                <i class="bi bi-search"></i>
+                <input type="text" id="inputBusca" placeholder="Buscar por nome, SKU ou código...">
+            </div>
+            <select class="category-select" id="selectCategorias" onchange="filtrarPorSelect()">
+                <option value="todas">Todas as Categorias</option>
+            </select>
+        </div>
 
         <table>
             <thead>
@@ -384,90 +426,110 @@
                 </tr>
             </tbody>
         </table>
-    </div>
-</main>
+        </div>
+    </main>
 
-<script>
-    let todosOsProdutos = [];
+    <script>
+        let todosOsProdutos = [];
 
-    async function carregarDados() {
-        try {
-            const response = await fetch('http://localhost:3000/produtos');
-            const dados = await response.json();
-            todosOsProdutos = dados.produtos;
+        async function carregarDados() {
+            try {
+                const response = await fetch('http://localhost:3000/produtos');
+                const dados = await response.json();
+                todosOsProdutos = dados.produtos;
 
-            renderizarCategorias(dados.categorias);
-            renderizarTabela(todosOsProdutos);
-            atualizarCards(todosOsProdutos);
-        } catch (erro) {
-            console.error('Erro ao carregar dados:', erro);
-            document.getElementById('lista-produtos-corpo').innerHTML = '<tr><td colspan="9">Erro ao conectar com o servidor.</td></tr>';
-        }
-    }
-
-    function renderizarCategorias(categorias) {
-    const select = document.getElementById('selectCategorias');
-    // Limpa mantendo apenas a opção "Todas"
-    select.innerHTML = '<option value="todas">Todas as Categorias</option>';
-    
-    categorias.forEach(cat => {
-        const option = document.createElement('option');
-        option.value = cat.id;
-        option.innerText = cat.nome.toUpperCase();
-        select.appendChild(option);
-    });
-}
-
-function filtrarPorSelect() {
-    const select = document.getElementById('selectCategorias');
-    const valorSelecionado = select.value;
-    
-    const filtrados = (valorSelecionado === 'todas') 
-        ? todosOsProdutos 
-        : todosOsProdutos.filter(p => p.categoria_id === valorSelecionado);
-    
-    renderizarTabela(filtrados);
-}
-
-    function formatarMoeda(valor) {
-        return new Intl.NumberFormat('pt-BR', {
-            style: 'currency',
-            currency: 'BRL',
-            minimumFractionDigits: 2
-        }).format(valor || 0);
-    }
-
-    function renderizarTabela(produtos) {
-    const tbody = document.getElementById('lista-produtos-corpo');
-    tbody.innerHTML = '';
-
-    if (produtos.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">Nenhum produto encontrado.</td></tr>';
-        return;
-    }
-
-    produtos.forEach(p => {
-        const estoqueTotal = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
-
-        // Lógica de Status
-        let statusClass = 'status-normal';
-        let statusTexto = 'Normal';
-        if (estoqueTotal <= 2) { statusClass = 'status-critical'; statusTexto = 'Crítico'; }
-        else if (estoqueTotal < 5) { statusClass = 'status-low'; statusTexto = 'Baixo'; }
-
-        // NOVA LÓGICA DE PREÇO
-        let htmlPreco = `<span class="price-text">${formatarMoeda(p.preco)}</span>`;
-        if (p.preco_promocional && parseFloat(p.preco_promocional) > 0) {
-            htmlPreco = `
-                <div style="display: flex; flex-direction: column;">
-                    <span class="price-old">${formatarMoeda(p.preco)}</span>
-                    <span class="price-promo">${formatarMoeda(p.preco_promocional)}</span>
-                </div>
-            `;
+                renderizarCategorias(dados.categorias);
+                renderizarTabela(todosOsProdutos);
+                atualizarCards(todosOsProdutos);
+            } catch (erro) {
+                console.error('Erro ao carregar dados:', erro);
+                document.getElementById('lista-produtos-corpo').innerHTML = '<tr><td colspan="9">Erro ao conectar com o servidor.</td></tr>';
+            }
         }
 
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
+        function renderizarCategorias(categorias) {
+            const select = document.getElementById('selectCategorias');
+            // Limpa mantendo apenas a opção "Todas"
+            select.innerHTML = '<option value="todas">Todas as Categorias</option>';
+
+            categorias.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat.id;
+                option.innerText = cat.nome.toUpperCase();
+                select.appendChild(option);
+            });
+        }
+
+        function filtrarPorSelect() {
+            const select = document.getElementById('selectCategorias');
+            const valorSelecionado = select.value;
+
+            const filtrados = (valorSelecionado === 'todas')
+                ? todosOsProdutos
+                : todosOsProdutos.filter(p => p.categoria_id === valorSelecionado);
+
+            renderizarTabela(filtrados);
+        }
+
+        function formatarMoeda(valor) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+                minimumFractionDigits: 2
+            }).format(valor || 0);
+        }
+
+        function renderizarTabela(produtos) {
+            const tbody = document.getElementById('lista-produtos-corpo');
+            tbody.innerHTML = '';
+
+            if (produtos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">Nenhum produto encontrado.</td></tr>';
+                return;
+            }
+
+            produtos.forEach(p => {
+                const estoqueTotal = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
+
+                // 1. Lógica de Status
+                let statusClass = 'status-normal';
+                let statusTexto = 'Normal';
+                if (estoqueTotal <= 2) { statusClass = 'status-critical'; statusTexto = 'Crítico'; }
+                else if (estoqueTotal < 5) { statusClass = 'status-low'; statusTexto = 'Baixo'; }
+
+                // 2. Lógica de Preço (Promoção)
+                let htmlPreco = `<span class="price-text">${formatarMoeda(p.preco)}</span>`;
+                const isPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
+
+                // Verifica se o status atual do produto é 'status_pausado' ou 'status_arquivado'
+                // Assumindo que seu objeto produto tem uma propriedade p.status_id ou similar
+                const isPausado = p.status_id === 'status_pausado' || p.status_id === 'status_arquivado';
+
+                const tr = document.createElement('tr');
+
+                // Aplica as cores de fundo
+                if (isPausado) {
+                    tr.classList.add('linha-pausada');
+                } else if (isPromo) {
+                    tr.style.backgroundColor = '#fffafb'; // Rosado para promoção
+                }
+
+                // Lógica do ícone do Olho (Dinâmico conforme o JSON)
+                let iconeOlho = 'bi-eye'; // Padrão ativo
+                let corOlho = '';
+
+                if (p.status_id === 'status_pausado') {
+                    iconeOlho = 'bi-eye-slash'; // Olho cortado
+                    corOlho = 'color: var(--text-sub);';
+                } else if (p.status_id === 'status_arquivado') {
+                    iconeOlho = 'bi-archive'; // Ícone de arquivo
+                    corOlho = 'color: var(--danger);';
+                }
+
+                // 4. Detalhes das variações para o botão de estoque rápido
+                const detalhesEstoque = p.variacoes.map(v => `${v.nome}: ${v.estoque}`).join('\n');
+
+                tr.innerHTML = `
             <td>${p.id.substring(0, 8)}</td>
             <td style="color:var(--text-sub)"><strong>${p.sku}</strong></td>
             <td>
@@ -481,72 +543,95 @@ function filtrarPorSelect() {
             <td>${p.categoria_id}</td>
             <td>${htmlPreco}</td>
             <td style="color:var(--text-sub)">${formatarMoeda(p.preco_compra)}</td>
-            <td class="stock-info">${estoqueTotal} <small>un</small></td>
+            <td class="stock-info">
+                <strong>${estoqueTotal}</strong> <small>un</small>
+            </td>
             <td><span class="status-badge ${statusClass}">${statusTexto}</span></td>
             <td>
-                <button class="btn-icon" onclick="editarProduto('${p.id}')"><i class="bi bi-pencil-square"></i></button>
-                <button class="btn-icon" style="color:var(--danger)" onclick="deletarProduto('${p.id}')"><i class="bi bi-trash"></i></button>
+                <div style="display:flex; gap:5px;">
+                    <button class="btn-icon" title="Ver Estoque Detalhado" onclick="alert('Estoque por Variação:\\n${detalhesEstoque}')">
+                        <i class="bi bi-box-seam"></i>
+                    </button>
+                    <button class="btn-icon" title="Configurar Promoção" onclick="abrirPromocao('${p.id}')">
+                        <i class="bi bi-tag" style="${isPromo ? 'color: var(--warning)' : ''}"></i>
+                    </button>
+                    <button class="btn-icon" onclick="editarProduto('${p.id}')">
+                        <i class="bi bi-pencil-square"></i>
+                    </button>
+<button class="btn-icon" title="Status: ${p.status_id}" onclick="alterarStatus('${p.id}')">
+    <i class="bi ${iconeOlho}" style="${corOlho}"></i>
+</button>
+                    <button class="btn-icon" style="color:var(--danger)" onclick="deletarProduto('${p.id}')">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
             </td>
         `;
-        tbody.appendChild(tr);
-    });
-}
-    function atualizarCards(produtos) {
-        const totalProdutos = produtos.length;
+                tbody.appendChild(tr);
+            });
+        }
 
-        const criticoCount = produtos.filter(p => {
-            const total = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
-            return total < 5;
-        }).length;
+        function atualizarCards(produtos) {
+            const totalProdutos = produtos.length;
 
-        // CÁLCULOS DE VALORES
-        let somaCusto = 0;
-        let somaVenda = 0;
+            const criticoCount = produtos.filter(p => {
+                const total = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
+                return total < 5;
+            }).length;
 
-        produtos.forEach(p => {
-            const qtd = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
-            somaCusto += (qtd * parseFloat(p.preco_compra || 0));
-            somaVenda += (qtd * parseFloat(p.preco || 0));
+            // CÁLCULOS DE VALORES
+            let somaCusto = 0;
+            let somaVenda = 0;
+
+            produtos.forEach(p => {
+                const qtd = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
+                somaCusto += (qtd * parseFloat(p.preco_compra || 0));
+
+                const precoEfetivo = (p.preco_promocional && parseFloat(p.preco_promocional) > 0)
+                    ? parseFloat(p.preco_promocional)
+                    : parseFloat(p.preco || 0);
+
+                somaVenda += (qtd * precoEfetivo);
+            });
+
+            document.getElementById('card-total-produtos').innerText = totalProdutos;
+            document.getElementById('card-estoque-baixo').innerText = criticoCount;
+            document.getElementById('card-valor-custo').innerText = formatarMoeda(somaCusto);
+            document.getElementById('card-valor-venda').innerText = formatarMoeda(somaVenda);
+        }
+
+        // Busca
+        document.getElementById('inputBusca').addEventListener('input', (e) => {
+            const termo = e.target.value.toLowerCase();
+            const filtrados = todosOsProdutos.filter(p =>
+                p.nome.toLowerCase().includes(termo) ||
+                p.sku.toLowerCase().includes(termo) ||
+                p.id.toLowerCase().includes(termo)
+            );
+            renderizarTabela(filtrados);
         });
 
-        document.getElementById('card-total-produtos').innerText = totalProdutos;
-        document.getElementById('card-estoque-baixo').innerText = criticoCount;
-        document.getElementById('card-valor-custo').innerText = formatarMoeda(somaCusto);
-        document.getElementById('card-valor-venda').innerText = formatarMoeda(somaVenda);
-    }
-
-    // Busca
-    document.getElementById('inputBusca').addEventListener('input', (e) => {
-        const termo = e.target.value.toLowerCase();
-        const filtrados = todosOsProdutos.filter(p =>
-            p.nome.toLowerCase().includes(termo) ||
-            p.sku.toLowerCase().includes(termo) ||
-            p.id.toLowerCase().includes(termo)
-        );
-        renderizarTabela(filtrados);
-    });
-
-    // Filtro Categorias
-    function filtrarCategoria(catId, btn) {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filtrados = (catId === 'todas') ? todosOsProdutos : todosOsProdutos.filter(p => p.categoria_id === catId);
-        renderizarTabela(filtrados);
-    }
-
-    async function deletarProduto(id) {
-        if (confirm('Excluir este produto?')) {
-            const res = await fetch(`http://localhost:3000/deletar-produto/${id}`, { method: 'DELETE' });
-            if (res.ok) carregarDados();
+        // Filtro Categorias
+        function filtrarCategoria(catId, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filtrados = (catId === 'todas') ? todosOsProdutos : todosOsProdutos.filter(p => p.categoria_id === catId);
+            renderizarTabela(filtrados);
         }
-    }
 
-    function editarProduto(id) {
-    location.href = `cadastro.html?id=${id}`;
-}
+        async function deletarProduto(id) {
+            if (confirm('Excluir este produto?')) {
+                const res = await fetch(`http://localhost:3000/deletar-produto/${id}`, { method: 'DELETE' });
+                if (res.ok) carregarDados();
+            }
+        }
 
-    window.onload = carregarDados;
-</script>
+        function editarProduto(id) {
+            location.href = `cadastro.html?id=${id}`;
+        }
+
+        window.onload = carregarDados;
+    </script>
 </body>
 
 </html>
