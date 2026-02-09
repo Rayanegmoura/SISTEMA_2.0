@@ -488,61 +488,60 @@
                 return;
             }
 
-           produtos.forEach(p => {
+            produtos.forEach(p => {
             const estoqueTotal = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
 
-            // 1. Lógica de Status (Mantém igual)
+            // 1. Lógica de Status (Adicionado Esgotado)
             let statusClass = 'status-normal';
             let statusTexto = 'Normal';
-            if (estoqueTotal <= 2) { statusClass = 'status-critical'; statusTexto = 'Crítico'; }
+            if (estoqueTotal <= 0) { statusClass = 'status-critical'; statusTexto = 'Esgotado'; }
+            else if (estoqueTotal <= 2) { statusClass = 'status-critical'; statusTexto = 'Crítico'; }
             else if (estoqueTotal < 5) { statusClass = 'status-low'; statusTexto = 'Baixo'; }
 
-            // 2. Lógica de Preço (AQUI ESTÁ A MUDANÇA)
+            // 2. Lógica de Preço (Promoção com visual De/Por)
             const isPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
-            let htmlPreco = "";
-
+            let htmlPreco = `<span class="price-text">${formatarMoeda(p.preco)}</span>`;
+            
             if (isPromo) {
                 htmlPreco = `
                     <div style="display: flex; flex-direction: column; line-height: 1.1;">
-                        <small style="text-decoration: line-through; color: #999; font-size: 0.85em;">
+                        <small style="text-decoration: line-through; color: var(--text-sub); font-size: 0.85em;">
                             ${formatarMoeda(p.preco)}
                         </small>
-                        <strong style="color: #e74c3c; font-size: 1.05em;">
+                        <strong style="color: #e74c3c;">
                             ${formatarMoeda(p.preco_promocional)}
                         </strong>
                     </div>`;
-            } else {
-                htmlPreco = `<span class="price-text"><strong>${formatarMoeda(p.preco)}</strong></span>`;
             }
 
-            // 3. Lógica de Status/Fundo (Mantém igual)
             const isPausado = p.status_id === 'status_pausado' || p.status_id === 'status_arquivado';
             const tr = document.createElement('tr');
 
+            // Aplica as cores de fundo e opacidade para esgotado
             if (isPausado) {
                 tr.classList.add('linha-pausada');
+            } else if (estoqueTotal <= 0) {
+                tr.style.opacity = '0.5'; // Deixa a linha do produto esgotado mais clara
+                tr.style.backgroundColor = '#f9f9f9';
             } else if (isPromo) {
-                tr.style.backgroundColor = '#fffafb'; 
+                tr.style.backgroundColor = '#fffafb'; // Rosado para promoção
             }
 
-            // ... o resto do seu código (ícones do olho, innerHTML, etc) continua igual
+            // Lógica do ícone do Olho (Dinâmico conforme o JSON)
+            let iconeOlho = 'bi-eye'; 
+            let corOlho = '';
 
-                // Lógica do ícone do Olho (Dinâmico conforme o JSON)
-                let iconeOlho = 'bi-eye'; // Padrão ativo
-                let corOlho = '';
+            if (p.status_id === 'status_pausado') {
+                iconeOlho = 'bi-eye-slash'; 
+                corOlho = 'color: var(--text-sub);';
+            } else if (p.status_id === 'status_arquivado') {
+                iconeOlho = 'bi-archive'; 
+                corOlho = 'color: var(--danger);';
+            }
 
-                if (p.status_id === 'status_pausado') {
-                    iconeOlho = 'bi-eye-slash'; // Olho cortado
-                    corOlho = 'color: var(--text-sub);';
-                } else if (p.status_id === 'status_arquivado') {
-                    iconeOlho = 'bi-archive'; // Ícone de arquivo
-                    corOlho = 'color: var(--danger);';
-                }
+            const detalhesEstoque = p.variacoes.map(v => `${v.nome}: ${v.estoque}`).join('\n');
 
-                // 4. Detalhes das variações para o botão de estoque rápido
-                const detalhesEstoque = p.variacoes.map(v => `${v.nome}: ${v.estoque}`).join('\n');
-
-                tr.innerHTML = `
+            tr.innerHTML = `
             <td>${p.id.substring(0, 8)}</td>
             <td style="color:var(--text-sub)"><strong>${p.sku}</strong></td>
             <td>

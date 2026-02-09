@@ -383,6 +383,13 @@ section.box-colecao-da-semana {
     z-index: 2;
 }
 
+.tela-produto.tag.esgotado::before {
+    content: "ESGOTADO";
+    background: #000000;
+    color: #fff;
+    font-weight: 800;
+}
+
 
 /* SLIDER DE IMAGENS */
 .slider-produto {

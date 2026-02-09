@@ -408,6 +408,10 @@
       "nome": "Carnaval"
     },
     {
+      "id": "esgotado",
+      "nome": "Esgotado"
+    },
+    {
       "id": "sem-tag",
       "nome": "Sem Tag"
     }
@@ -4611,6 +4615,96 @@
       "observacoes": "",
       "criado_em": "2026-02-08T03:41:57.048Z",
       "atualizado_em": "2026-02-08T03:41:57.048Z"
+    },
+    {
+      "id": "53c17afb-1a3e-4fe3-a181-a0a779ac2c82",
+      "nome": "Cropped Tricot Modal",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "Tricot Modal",
+      "sku": "CRO0015",
+      "preco_compra": 15,
+      "preco": 39.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0015BRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0015PRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0015VMU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0015AZCU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0015RSCU"
+        },
+        {
+          "cor": "AMARELO MANTEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0015ARMU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0015CRU"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0015VDBU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770670056355-IMG_9621.jpg",
+      "imagens": [
+        "uploads/produtos/1770670056355-IMG_9621.jpg",
+        "uploads/produtos/1770670056359-IMG_9615.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-09T20:47:36.348Z",
+      "atualizado_em": "2026-02-09T20:48:07.502Z"
     }
   ]
 }

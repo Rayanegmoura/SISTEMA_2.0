@@ -167,16 +167,21 @@ function renderizarNoHTML(produtos) {
     container.innerHTML = "";
 
     produtos.forEach((produto, index) => {
-        // Lógica para determinar a tag: Prioriza "Promoção" se preco_promocional existir
+        // --- 1. LÓGICA DE ESTOQUE ---
+        const estoqueTotalGeral = produto.variacoes ? produto.variacoes.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) : 0;
+        const isEsgotado = estoqueTotalGeral <= 0;
+
         let tagTexto = "";
-        if (produto.preco_promocional) {
-            tagTexto = "Promoção"; // Sempre mostra "Promoção" automaticamente se houver preço promocional
+        if (isEsgotado) {
+            tagTexto = "Esgotado"; 
+        } else if (produto.preco_promocional) {
+            tagTexto = "Promoção"; 
         } else if (produto.tags && produto.tags.length > 0) {
-            tagTexto = produto.tags[0]; // Usa a primeira tag do JSON se não houver promoção
+            tagTexto = produto.tags[0]; 
         }
         const tagClasse = tagTexto.toLowerCase().replace(/\s+/g, '-');
 
-        // Coletar variações: mapear cores únicas e tamanhos por cor
+        // --- 2. VARIAÇÕES E CORES (MANTIDO ORIGINAL) ---
         const variacoesPorCor = {};
         if (produto.variacoes && produto.variacoes.length > 0) {
             produto.variacoes.forEach(v => {
@@ -189,43 +194,34 @@ function renderizarNoHTML(produtos) {
         }
         const coresDisponiveis = Object.keys(variacoesPorCor);
 
-        // HTML para seleção de variação (bolinhas para cores, botões para tamanhos)
         let selecaoHTML = '';
         if (coresDisponiveis.length > 0) {
-            // Bolinhas para cores (usa hex do JSON, desabilita e adiciona X se sem estoque)
             const bolinhasCores = coresDisponiveis.map(cor => {
                 const corObj = coresDisponiveisGlobal.find(c => c.nome === cor);
-                const corHex = corObj ? corObj.hex : "#CCCCCC";  // Fallback para cinza
+                const corHex = corObj ? corObj.hex : "#CCCCCC";
                 const temEstoque = variacoesPorCor[cor].temEstoque;
                 const classeExtra = temEstoque ? '' : 'desabilitado';
                 const onclick = temEstoque ? `onclick="selecionarCor(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')}, ${JSON.stringify(produto).replace(/"/g, '&quot;')})"` : '';
-
-                // Adiciona o X exatamente como você tinha
                 const xVermelho = temEstoque ? '' : '<span style="color: #bd0202; font-weight: bold; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 14px; z-index: 2;">X</span>';
-
-                // Criamos o fundo "pálido" sem usar opacidade no botão
-                const fundoEstilo = temEstoque
-                    ? corHex
-                    : `linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), ${corHex}`;
-
-                // O segredo: adicionamos 'opacity: 1 !important' para o botão não desbotar o X
+                const fundoEstilo = temEstoque ? corHex : `linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), ${corHex}`;
                 return `<button class="bolinha-cor ${classeExtra}" data-cor="${cor}" style="background: ${fundoEstilo}; position: relative; opacity: 1 !important; filter: none !important;" ${onclick}>${xVermelho}</button>`;
             }).join('');
-
-            // Botões para tamanhos
-            selecaoHTML = `
-        <div class="selecao-variacao">
-            <div class="bolinhas-cores">${bolinhasCores}</div>
-            <div class="botoes-tamanhos"></div>
-        </div>
-    `;
+            selecaoHTML = `<div class="selecao-variacao"><div class="bolinhas-cores">${bolinhasCores}</div><div class="botoes-tamanhos"></div></div>`;
         }
 
-        let botoesHTML = `<button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))"> 
-                            <i class="bi bi-whatsapp"></i> Comprar Agora
-                          </button>`;
+        // --- 4. LÓGICA DE BOTÕES (PRESERVANDO SUA ESTRUTURA DE CLASSES) ---
+        let botoesHTML = "";
 
-        if (ehPaginaTodos) {
+        if (isEsgotado) {
+            // Mantém a estrutura de container e botões, mas aplica o estilo "Esgotado"
+            botoesHTML = ehPaginaTodos ? `
+                <div class="botoes-container">
+                    <button class="comprar-agora" style="background: #333 !important; color: #666 !important; cursor: not-allowed; width: 100% !important; border-radius: 8px !important;" disabled>Esgotado</button>
+                </div>` : `
+                <button class="comprar-agora" style="background: #333 !important; color: #666 !important; cursor: not-allowed;" disabled> 
+                    <i class="bi bi-whatsapp"></i> Esgotado
+                </button>`;
+        } else if (ehPaginaTodos) {
             botoesHTML = `
                 <div class="botoes-container">
                     <button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))">Quero esse</button>
@@ -233,19 +229,25 @@ function renderizarNoHTML(produtos) {
                         <i class="bi bi-cart-plus"></i>
                     </button>
                 </div>`;
+        } else {
+            botoesHTML = `<button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))"> 
+                            <i class="bi bi-whatsapp"></i> Comprar Agora
+                          </button>`;
         }
 
-        // Lógica para exibir preço: normal riscado + promocional em vermelho, se houver
+        // --- 5. PREÇO E RENDERIZAÇÃO ---
         let precoHTML = `R$ ${produto.preco.toFixed(2).replace('.', ',')}`;
         if (produto.preco_promocional) {
             precoHTML = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.2;">
-        <span style="text-decoration: line-through; color: #666; font-size: 14px;">${precoHTML}</span>
-    <span style="color: #c70404; font-weight: bold; font-size: 22px;">R$ ${produto.preco_promocional.toFixed(2).replace('.', ',')}</span>
-    </div>`;
+                <span style="text-decoration: line-through; color: #666; font-size: 14px;">${precoHTML}</span>
+                <span style="color: #c70404; font-weight: bold; font-size: 22px;">R$ ${produto.preco_promocional.toFixed(2).replace('.', ',')}</span>
+            </div>`;
         }
 
+        const estiloEsgotado = isEsgotado ? 'style="opacity: 0.6; filter: grayscale(0.5);"' : '';
+
         container.innerHTML += `
-            <div class="tela-produto ${tagTexto ? 'tag ' + tagClasse : ''}" data-label="${tagTexto}">
+            <div class="tela-produto ${tagTexto ? 'tag ' + tagClasse : ''}" data-label="${tagTexto}" ${estiloEsgotado}>
                 <div class="slider-produto">
                     ${produto.imagens.map((img, i) => `<img src="${img}" class="${i === 0 ? 'active' : ''}">`).join('')}
                 </div>
@@ -261,9 +263,6 @@ function renderizarNoHTML(produtos) {
     });
 
     inicializarSliders();
-    // REMOVIDO: inicializarWhatsApp();  // Esta linha estava causando o bug, sobrescrevendo o onclick correto
-
-    // Garante que o carrinho apareça se já houver itens salvos
     if (ehPaginaTodos) {
         atualizarBotaoCarrinho();
         renderizarItensCarrinho();
@@ -271,7 +270,6 @@ function renderizarNoHTML(produtos) {
 }
 
 // Função para selecionar cor (bolinha clicada)
-// Função para selecionar cor (bolinha clicada) - Atualizada para passar produto
 function selecionarCor(bolinha, variacoesPorCor, produto) {
     const card = bolinha.closest('.tela-produto');
     const corSelecionada = bolinha.getAttribute('data-cor');
