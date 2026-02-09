@@ -1,0 +1,39 @@
+{
+  "status_fornecedor": [
+    {
+      "id": "status_confiavel",
+      "nome": "Confiável",
+      "cor": "#10b981"
+    },
+    {
+      "id": "status_atraso",
+      "nome": "Atrasa Entrega",
+      "cor": "#f59e0b"
+    },
+    {
+      "id": "status_nao_entrega",
+      "nome": "Não Entrega",
+      "cor": "#ef4444"
+    },
+    {
+      "id": "status_analise",
+      "nome": "Em Análise",
+      "cor": "#64748b"
+    }
+  ],
+  "fornecedores": [
+    {
+      "id": "8a0cd595-f769-4b3c-8963-8e1ae2671bd1",
+      "nome": "Simples Assim",
+      "telefone": "21971804789",
+      "celular": "",
+      "localizacao": "Feirão do Lu",
+      "instagram": "loja.simplesassim",
+      "produto_principal": "Biquíni de Fita",
+      "total-compra": "780",
+      "ultima-compra": "09/02/2026",
+      "avaliacao": "3.5",
+      "status": "status_confiavel"
+    }
+  ]
+}

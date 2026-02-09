@@ -430,21 +430,6 @@
       "nome": "Arquivado"
     }
   ],
-  "fornecedores": [
-    {
-      "id": "",
-      "nome": "Fornecedor",
-      "telefone": "23455",
-      "celular": "22344",
-      "localizacao": "Rio de Janeiro",
-      "instagram": "3r4343",
-      "produto_principal": "ROUPA",
-      "total-compra": "20",
-      "ultima-compra": "10",
-      "avaliacao": "2",
-      "status": "status_ativo"
-    }
-  ],
   "redes_sociais": [
     "instagram",
     "canal-instagram",

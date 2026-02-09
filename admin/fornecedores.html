@@ -242,14 +242,31 @@
             font-weight: 700;
         }
 
-        .status-ativo {
+        /* Novos Badges de Status */
+        .status-status_confiavel {
             background: #ecfdf5;
             color: #065f46;
         }
 
-        .status-inativo {
+        .status-status_atraso {
+            background: #fffbeb;
+            color: #92400e;
+        }
+
+        .status-status_nao_entrega {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .status-status_analise {
             background: #f1f5f9;
             color: #475569;
+        }
+
+        /* Fallback para o antigo se houver */
+        .status-status_ativo {
+            background: #ecfdf5;
+            color: #065f46;
         }
 
         .btn-action {
@@ -282,24 +299,26 @@
         }
 
         /* Ajuste para evitar quebras na tabela */
-.rating-cell {
-    border-bottom: none !important; /* Remove bordas internas se houver */
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    height: 100%;
-}
+        .rating-cell {
+            border-bottom: none !important;
+            /* Remove bordas internas se houver */
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            height: 100%;
+        }
 
-td {
-    white-space: nowrap; /* Evita que o texto quebre linha e empurre a tabela */
-}
+        td {
+            white-space: nowrap;
+            /* Evita que o texto quebre linha e empurre a tabela */
+        }
 
-/* Garante que o ícone e o texto de localização fiquem na mesma linha */
-.location-cell {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
+        /* Garante que o ícone e o texto de localização fiquem na mesma linha */
+        .location-cell {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
     </style>
 </head>
 
@@ -312,7 +331,7 @@ td {
                 <h1>Fornecedores</h1>
                 <p>Gerencie sua rede de fornecedores</p>
             </div>
-            <button class="btn-new"><i class="bi bi-plus-lg"></i> Novo Fornecedor</button>
+            <button id="btnNovoFornecedor" class="btn-new"><i class="bi bi-plus-lg"></i> Novo Fornecedor</button>
         </div>
 
         <div class="stats-grid">
@@ -326,14 +345,16 @@ td {
             <div class="stat-card">
                 <div class="stat-info">
                     <span>Fornecedores Ativos</span>
-                    <strong style="color: var(--success);">0</strong> <!-- Valor inicial, será atualizado dinamicamente -->
+                    <strong style="color: var(--success);">0</strong>
+                    <!-- Valor inicial, será atualizado dinamicamente -->
                 </div>
                 <div class="stat-icon bg-green"><i class="bi bi-patch-check"></i></div>
             </div>
             <div class="stat-card">
                 <div class="stat-info">
                     <span>Total em Compras</span>
-                    <strong style="color: var(--info);">R$ 0,00</strong> <!-- Valor inicial, será atualizado dinamicamente -->
+                    <strong style="color: var(--info);">R$ 0,00</strong>
+                    <!-- Valor inicial, será atualizado dinamicamente -->
                 </div>
                 <div class="stat-icon bg-purple"><i class="bi bi-cart-check"></i></div>
             </div>
@@ -403,6 +424,14 @@ td {
                         style="flex:1; padding:8px;">
                 </div>
 
+                <select id="status"
+                    style="width:100%; margin-bottom:10px; padding:8px; border: 1px solid var(--border); border-radius: 5px;">
+                    <option value="status_confiavel">✅ Confiável</option>
+                    <option value="status_atraso">⚠️ Atrasa Entrega</option>
+                    <option value="status_nao_entrega">❌ Não Entrega</option>
+                    <option value="status_analise">🔍 Em Análise</option>
+                </select>
+
                 <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:15px;">
                     <button type="button" onclick="document.getElementById('modalFornecedor').style.display='none'"
                         class="btn-action">Cancelar</button>
@@ -414,6 +443,7 @@ td {
 
     <script>
     const API_URL = 'http://localhost:3000';
+    let todosFornecedores = []; // Armazena a lista bruta para os filtros funcionarem
 
     // Função auxiliar para parsear valores monetários (ex: "R$ 456.800" -> 456800)
     function parseValorMonetario(valor) {
@@ -426,28 +456,38 @@ td {
         return 'R$ ' + valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    // 1. CARREGAR E EXIBIR TUDO
-    async function carregarFornecedores() {
+    // 1. CARREGAR E EXIBIR COM FILTROS
+    async function carregarFornecedores(filtroManual = 'Todos') {
         try {
-            const response = await fetch(`${API_URL}/produtos`);
+            const response = await fetch(`${API_URL}/fornecedores`);
             const dados = await response.json();
-            const fornecedores = dados.fornecedores || [];
 
-            // Calcular métricas dinamicamente
-            const totalFornecedores = fornecedores.length;
-            const ativos = fornecedores.filter(f => f.status === 'status_ativo').length;
-            const totalCompras = fornecedores.reduce((soma, f) => soma + parseValorMonetario(f['total-compra']), 0);
+            todosFornecedores = dados.fornecedores || [];
+            const listaStatus = dados.status_fornecedor || [];
 
-            // Atualizar métricas no HTML
+            // Atualizar métricas globais (sempre baseadas na lista total)
+            const totalFornecedores = todosFornecedores.length;
+            const confiaveis = todosFornecedores.filter(f => f.status === 'status_confiavel').length;
+            const totalCompras = todosFornecedores.reduce((soma, f) => soma + parseValorMonetario(f['total-compra']), 0);
+
             document.querySelector('.stats-grid .stat-card:nth-child(1) strong').innerText = totalFornecedores;
-            document.querySelector('.stats-grid .stat-card:nth-child(2) strong').innerText = ativos;
+            document.querySelector('.stats-grid .stat-card:nth-child(2) strong').innerText = confiaveis;
             document.querySelector('.stats-grid .stat-card:nth-child(3) strong').innerText = formatarValorMonetario(totalCompras);
 
-            // Tabela (limpar e popular dinamicamente)
-            const tbody = document.querySelector('table tbody');
-            tbody.innerHTML = ''; // Remove qualquer conteúdo estático
+            // Aplicar Lógica de Filtro das Abas
+            let listaExibicao = todosFornecedores;
+            if (filtroManual === 'Ativos') {
+                listaExibicao = todosFornecedores.filter(f => f.status === 'status_confiavel' || f.status === 'status_analise');
+            } else if (filtroManual === 'Inativos') {
+                listaExibicao = todosFornecedores.filter(f => f.status === 'status_atraso' || f.status === 'status_nao_entrega');
+            }
 
-            fornecedores.forEach((f, index) => {
+            const tbody = document.querySelector('table tbody');
+            tbody.innerHTML = '';
+
+            listaExibicao.forEach((f, index) => {
+                const statusInfo = listaStatus.find(s => s.id === f.status) || { nome: 'Desconhecido' };
+
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td><strong>FORN-${String(index + 1).padStart(3, '0')}</strong></td>
@@ -463,34 +503,82 @@ td {
                     <td style="font-weight: 700; color: #3b82f6;">${f["total-compra"] || 'R$ 0,00'}</td>
                     <td>${f["ultima-compra"] || '---'}</td>
                     <td class="rating-cell"><i class="bi bi-star-fill"></i> ${f.avaliacao || '0.0'}</td>
-                    <td><span class="status-badge ${f.status === 'status_ativo' ? 'status-ativo' : 'status-inativo'}">
-                        ${f.status === 'status_ativo' ? 'Ativo' : 'Inativo'}
-                    </span></td>
-                    <td><button class="btn-action">Ver Detalhes</button></td>
+                    <td><span class="status-badge status-${f.status}">${statusInfo.nome}</span></td>
+                    <td>
+                        <div style="display:flex; gap:8px;">
+                            <button class="btn-action" onclick="prepararEdicao('${f.id || index}')" title="Editar">
+                                <i class="bi bi-pencil-square" style="color: var(--info)"></i>
+                            </button>
+                            <button class="btn-action" onclick="excluirFornecedor('${f.id || index}')" title="Excluir">
+                                <i class="bi bi-trash" style="color: #ef4444"></i>
+                            </button>
+                        </div>
+                    </td>
                 `;
                 tbody.appendChild(tr);
             });
         } catch (error) {
-            console.error('Erro ao carregar fornecedores:', error);
+            console.error('Erro ao carregar:', error);
         }
     }
 
-    // 2. ENVIAR PARA O SERVER
+    // Lógica para as abas de filtro clicáveis
+    document.querySelectorAll('.filters .tab-btn').forEach(botao => {
+        botao.onclick = function() {
+            document.querySelector('.filters .tab-btn.active').classList.remove('active');
+            this.classList.add('active');
+            carregarFornecedores(this.innerText.trim());
+        };
+    });
+
+    // 2. EXCLUIR FORNECEDOR
+    async function excluirFornecedor(id) {
+        if (confirm('Deseja realmente excluir este fornecedor?')) {
+            try {
+                const response = await fetch(`${API_URL}/excluir-fornecedor/${id}`, { method: 'DELETE' });
+                const result = await response.json();
+                if (result.sucesso) {
+                    await carregarFornecedores();
+                } else {
+                    alert('Erro ao excluir: ' + result.erro);
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+            }
+        }
+    }
+
+    // 3. EDITAR (PREPARAR MODAL)
+    function prepararEdicao(id) {
+        const f = todosFornecedores.find(item => (item.id || todosFornecedores.indexOf(item).toString()) == id);
+        if (!f) return;
+
+        // Preenche o formulário com os dados existentes
+        document.getElementById('nome').value = f.nome || '';
+        document.getElementById('telefone').value = f.telefone || '';
+        document.getElementById('celular').value = f.celular || '';
+        document.getElementById('localizacao').value = f.localizacao || '';
+        document.getElementById('instagram').value = f.instagram || '';
+        document.getElementById('produto_principal').value = f.produto_principal || '';
+        document.getElementById('total_compra').value = f["total-compra"] || '';
+        document.getElementById('avaliacao').value = f.avaliacao || '';
+        document.getElementById('status').value = f.status || 'status_confiavel';
+
+        // Muda o título e abre o modal
+        document.querySelector('#modalFornecedor h3').innerText = "Editar Fornecedor";
+        document.getElementById('modalFornecedor').style.display = 'flex';
+        
+        // Armazena o ID no form para o submit saber que é edição
+        document.getElementById('formFornecedor').dataset.editId = id;
+    }
+
+    // 4. ENVIAR PARA O SERVER (CADASTRO OU EDIÇÃO)
     document.getElementById('formFornecedor').onsubmit = async (e) => {
         e.preventDefault();
+        const editId = e.target.dataset.editId;
 
-        // Logs individuais para cada campo (adicione isso temporariamente)
-        console.log('Campo nome:', document.getElementById('nome')?.value || 'ELEMENTO NÃO ENCONTRADO');
-        console.log('Campo telefone:', document.getElementById('telefone')?.value || 'ELEMENTO NÃO ENCONTRADO');
-        console.log('Campo celular:', document.getElementById('celular')?.value || 'ELEMENTO NÃO ENCONTRADO');
-        console.log('Campo localizacao:', document.getElementById('localizacao')?.value || 'ELEMENTO NÃO ENCONTRADO');
-        console.log('Campo instagram:', document.getElementById('instagram')?.value || 'ELEMENTO NÃO ENCONTRADO');
-        console.log('Campo produto_principal:', document.getElementById('produto_principal')?.value || 'ELEMENTO NÃO ENCONTRADO');
-        console.log('Campo total_compra:', document.getElementById('total_compra')?.value || 'ELEMENTO NÃO ENCONTRADO');
-        console.log('Campo avaliacao:', document.getElementById('avaliacao')?.value || 'ELEMENTO NÃO ENCONTRADO');
-
-        // Construa o objeto garantindo que todos os campos sejam incluídos (mesmo se vazios)
         const dadosParaEnviar = {
+            id: editId || Date.now().toString(), // Mantém o ID se for edição, gera um novo se for cadastro
             nome: document.getElementById('nome')?.value || '',
             telefone: document.getElementById('telefone')?.value || '',
             celular: document.getElementById('celular')?.value || '',
@@ -500,42 +588,46 @@ td {
             "total-compra": document.getElementById('total_compra')?.value || "R$ 0,00",
             "ultima-compra": new Date().toLocaleDateString('pt-BR'),
             avaliacao: document.getElementById('avaliacao')?.value || "0.0",
-            status: "status_ativo"
+            status: document.getElementById('status').value
         };
 
-        console.log("Objeto completo dadosParaEnviar:", dadosParaEnviar);  // Deve mostrar todos os campos
+        const rota = editId ? `/editar-fornecedor/${editId}` : `/adicionar-fornecedor`;
+        const metodo = editId ? 'PUT' : 'POST';
 
         try {
-            const response = await fetch(`${API_URL}/adicionar-fornecedor`, {
-                method: 'POST',
+            const response = await fetch(`${API_URL}${rota}`, {
+                method: metodo,
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(dadosParaEnviar)
             });
 
-            console.log("Status da resposta:", response.status);
             const result = await response.json();
-            console.log("Resposta do servidor:", result);
 
             if (result.sucesso) {
                 document.getElementById('modalFornecedor').style.display = 'none';
                 document.getElementById('formFornecedor').reset();
+                delete e.target.dataset.editId; // Limpa o ID de edição
+                document.querySelector('#modalFornecedor h3').innerText = "Novo Fornecedor";
                 await carregarFornecedores();
             } else {
                 alert('Erro: ' + result.erro);
             }
         } catch (error) {
             console.error('Erro no fetch:', error);
-            alert('Erro ao conectar: ' + error.message);
         }
     };
 
-    // Botão Novo
-    document.querySelector('.btn-new').onclick = () => {
+    // Botão Novo (Reseta o estado de edição)
+    document.getElementById('btnNovoFornecedor').onclick = () => {
+        document.getElementById('formFornecedor').reset();
+        delete document.getElementById('formFornecedor').dataset.editId;
+        document.querySelector('#modalFornecedor h3').innerText = "Novo Fornecedor";
         document.getElementById('modalFornecedor').style.display = 'flex';
     };
 
     window.onload = carregarFornecedores;
-    </script>
+</script>
 
 </body>
+
 </html>

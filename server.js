@@ -11,7 +11,7 @@ const PORT = 3000;
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname)));
+app.use('/admin', express.static(path.join(__dirname, 'admin')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Configuração do Multer
@@ -63,6 +63,43 @@ function salvarProdutos(dados) {
     }
 }
 
+// Novos caminhos
+const fornecedoresPath = path.join(__dirname, 'fornecedores.json');
+
+// Nova função para ler Fornecedores
+function lerFornecedores() {
+    try {
+        if (!fs.existsSync(fornecedoresPath)) {
+            const estruturaInicial = { 
+                status_fornecedor: [
+                    { "id": "status_confiavel", "nome": "Confiável", "cor": "#10b981" },
+                    { "id": "status_atraso", "nome": "Atrasa Entrega", "cor": "#f59e0b" },
+                    { "id": "status_nao_entrega", "nome": "Não Entrega", "cor": "#ef4444" },
+                    { "id": "status_analise", "nome": "Em Análise", "cor": "#64748b" }
+                ],
+                fornecedores: [] 
+            };
+            // CRIAR O ARQUIVO FÍSICO NA HORA
+            fs.writeFileSync(fornecedoresPath, JSON.stringify(estruturaInicial, null, 2));
+            return estruturaInicial;
+        }
+        const data = fs.readFileSync(fornecedoresPath, 'utf8');
+        return JSON.parse(data);
+    } catch (err) {
+        console.error('Erro ao ler fornecedores:', err);
+        return { status_fornecedor: [], fornecedores: [] };
+    }
+}
+
+// Nova função para salvar Fornecedores
+function salvarFornecedores(dados) {
+    try {
+        fs.writeFileSync(fornecedoresPath, JSON.stringify(dados, null, 2));
+    } catch (err) {
+        console.error('Erro ao salvar fornecedores.json:', err);
+    }
+}
+
 // Função auxiliar para gerar o próximo SKU sequencial por categoria
 function gerarProximoSku(categoriaId, dados) {
     const prefixo = categoriaId || 'GEN';
@@ -105,6 +142,12 @@ app.get('/dados-iniciais', (req, res) => {
 // Endpoint GET /produtos
 app.get('/produtos', (req, res) => {
     const dados = lerProdutos();
+    res.json(dados);
+});
+
+// Novo endpoint para listar fornecedores e status
+app.get('/fornecedores', (req, res) => {
+    const dados = lerFornecedores();
     res.json(dados);
 });
 
@@ -296,44 +339,47 @@ function gerarSiglaUnica(novaCor) {
 
 // Endpoint POST /adicionar-fornecedor 
 app.post('/adicionar-fornecedor', (req, res) => {
-    // 1. Lê o arquivo produtos.json atual
-    const dados = lerProdutos();
+    const dados = lerFornecedores(); // Agora lê do fornecedores.json
     const f = req.body; 
     
-    // Validação básica
     if (!f.nome) {
         return res.status(400).json({ sucesso: false, erro: 'Nome do fornecedor é obrigatório.' });
     }
 
-    // 2. Monta o objeto seguindo exatamente a estrutura do seu JSON
     const fornecedorFinal = {
-        id: uuidv4(), // Usa o uuid que você já importou no topo do arquivo
+        id: uuidv4(),
         nome: f.nome,
         telefone: f.telefone || "",
         celular: f.celular || "",
         localizacao: f.localizacao || "",
         instagram: f.instagram || "",
         produto_principal: f.produto_principal || "",
-        "total-compra": f["total-compra"] || "R$ 0,00", // Chave com hífen conforme seu JSON
+        "total-compra": f["total-compra"] || "R$ 0,00",
         "ultima-compra": f["ultima-compra"] || new Date().toLocaleDateString('pt-BR'),
         avaliacao: f.avaliacao || "0.0",
-        status: f.status || "status_ativo"
+        status: f.status || "status_confiavel" // Status padrão inicial
     };
 
-    // 3. Adiciona ao array de fornecedores
-    if (!dados.fornecedores) {
-        dados.fornecedores = []; // Garante que o array existe
-    }
-    
     dados.fornecedores.push(fornecedorFinal);
+    salvarFornecedores(dados); // Agora salva no fornecedores.json
 
-    // 4. Salva no arquivo produtos.json
-    salvarProdutos(dados);
-
-    // 5. Retorna sucesso para o Front-end
-    console.log(`✅ Fornecedor ${f.nome} adicionado com sucesso!`);
+    console.log(`✅ Fornecedor ${f.nome} adicionado ao arquivo exclusivo!`);
     res.json({ sucesso: true, fornecedor: fornecedorFinal });
 });
+
+app.delete('/excluir-fornecedor/:id', (req, res) => {
+    const id = req.params.id;
+    let dados = lerFornecedores();
+    
+    // Filtra para remover o fornecedor com aquele ID
+    const novaLista = dados.fornecedores.filter(f => f.id != id);
+    dados.fornecedores = novaLista;
+    
+    salvarFornecedores(dados);
+    res.json({ sucesso: true });
+});
+
+
 
 // Inicia o servidor
 app.listen(PORT, () => {
