@@ -334,3 +334,11 @@ app.post('/adicionar-fornecedor', (req, res) => {
     console.log(`✅ Fornecedor ${f.nome} adicionado com sucesso!`);
     res.json({ sucesso: true, fornecedor: fornecedorFinal });
 });
+
+// Inicia o servidor
+app.listen(PORT, () => {
+    console.log(`=========================================`);
+    console.log(`🚀 SERVIDOR RODANDO COM SUCESSO!`);
+    console.log(` 📍 Link: http://localhost:${PORT}`);
+    console.log(`=========================================`);
+});
