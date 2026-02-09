@@ -488,31 +488,44 @@
                 return;
             }
 
-            produtos.forEach(p => {
-                const estoqueTotal = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
+           produtos.forEach(p => {
+            const estoqueTotal = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
 
-                // 1. Lógica de Status
-                let statusClass = 'status-normal';
-                let statusTexto = 'Normal';
-                if (estoqueTotal <= 2) { statusClass = 'status-critical'; statusTexto = 'Crítico'; }
-                else if (estoqueTotal < 5) { statusClass = 'status-low'; statusTexto = 'Baixo'; }
+            // 1. Lógica de Status (Mantém igual)
+            let statusClass = 'status-normal';
+            let statusTexto = 'Normal';
+            if (estoqueTotal <= 2) { statusClass = 'status-critical'; statusTexto = 'Crítico'; }
+            else if (estoqueTotal < 5) { statusClass = 'status-low'; statusTexto = 'Baixo'; }
 
-                // 2. Lógica de Preço (Promoção)
-                let htmlPreco = `<span class="price-text">${formatarMoeda(p.preco)}</span>`;
-                const isPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
+            // 2. Lógica de Preço (AQUI ESTÁ A MUDANÇA)
+            const isPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
+            let htmlPreco = "";
 
-                // Verifica se o status atual do produto é 'status_pausado' ou 'status_arquivado'
-                // Assumindo que seu objeto produto tem uma propriedade p.status_id ou similar
-                const isPausado = p.status_id === 'status_pausado' || p.status_id === 'status_arquivado';
+            if (isPromo) {
+                htmlPreco = `
+                    <div style="display: flex; flex-direction: column; line-height: 1.1;">
+                        <small style="text-decoration: line-through; color: #999; font-size: 0.85em;">
+                            ${formatarMoeda(p.preco)}
+                        </small>
+                        <strong style="color: #e74c3c; font-size: 1.05em;">
+                            ${formatarMoeda(p.preco_promocional)}
+                        </strong>
+                    </div>`;
+            } else {
+                htmlPreco = `<span class="price-text"><strong>${formatarMoeda(p.preco)}</strong></span>`;
+            }
 
-                const tr = document.createElement('tr');
+            // 3. Lógica de Status/Fundo (Mantém igual)
+            const isPausado = p.status_id === 'status_pausado' || p.status_id === 'status_arquivado';
+            const tr = document.createElement('tr');
 
-                // Aplica as cores de fundo
-                if (isPausado) {
-                    tr.classList.add('linha-pausada');
-                } else if (isPromo) {
-                    tr.style.backgroundColor = '#fffafb'; // Rosado para promoção
-                }
+            if (isPausado) {
+                tr.classList.add('linha-pausada');
+            } else if (isPromo) {
+                tr.style.backgroundColor = '#fffafb'; 
+            }
+
+            // ... o resto do seu código (ícones do olho, innerHTML, etc) continua igual
 
                 // Lógica do ícone do Olho (Dinâmico conforme o JSON)
                 let iconeOlho = 'bi-eye'; // Padrão ativo

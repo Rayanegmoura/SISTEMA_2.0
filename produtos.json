@@ -3897,7 +3897,7 @@
       "subcategoria": "JEANS",
       "sku": "SHS0001",
       "preco_compra": 50,
-      "preco": 120,
+      "preco": 119.9,
       "preco_promocional": 79.9,
       "tags": [
         ""
@@ -3960,7 +3960,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:17:37.660Z",
-      "atualizado_em": "2026-02-08T03:17:37.660Z"
+      "atualizado_em": "2026-02-09T20:29:34.159Z"
     },
     {
       "id": "e4ec81bc-2b8e-4987-aa8e-32d9b721a23a",
@@ -3970,7 +3970,7 @@
       "subcategoria": "JEANS",
       "sku": "SHS0002",
       "preco_compra": 45,
-      "preco": 110,
+      "preco": 109.9,
       "preco_promocional": 79.9,
       "tags": [
         ""
@@ -4037,7 +4037,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:19:04.029Z",
-      "atualizado_em": "2026-02-08T03:19:04.029Z"
+      "atualizado_em": "2026-02-09T20:13:29.904Z"
     },
     {
       "id": "2e361383-bc33-46e4-a39f-e8ef3625ef23",
@@ -4400,8 +4400,12 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1770668214340-IMG_8181 (1).jpg",
+      "imagens": [
+        "uploads/produtos/1770668214340-IMG_8181 (1).jpg",
+        "uploads/produtos/1770668214343-IMG_8182 (1).jpg",
+        "uploads/produtos/1770668214346-IMG_8183.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -4411,7 +4415,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:27:27.855Z",
-      "atualizado_em": "2026-02-08T03:27:27.855Z"
+      "atualizado_em": "2026-02-09T20:16:54.237Z"
     },
     {
       "id": "d91b8428-2490-4cc5-9b22-64de6aaacbcd",
