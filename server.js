@@ -337,49 +337,84 @@ function gerarSiglaUnica(novaCor) {
     return `${sigla}${contador}`;
 }
 
-// Endpoint POST /adicionar-fornecedor 
+// ==========================================
+// ROTAS DE FORNECEDORES (ATUALIZADAS)
+// ==========================================
+
+// 1. ADICIONAR FORNECEDOR
 app.post('/adicionar-fornecedor', (req, res) => {
-    const dados = lerFornecedores(); // Agora lê do fornecedores.json
-    const f = req.body; 
-    
-    if (!f.nome) {
-        return res.status(400).json({ sucesso: false, erro: 'Nome do fornecedor é obrigatório.' });
+    try {
+        const dados = lerFornecedores();
+        const f = req.body;
+
+        const novoFornecedor = {
+            id: uuidv4(), // Gera um ID único e seguro
+            nome: f.nome || "Sem Nome",
+            telefone: f.telefone || "",
+            celular: f.celular || "",
+            localizacao: f.localizacao || "",
+            instagram: f.instagram || "",
+            produto_principal: f.produto_principal || "",
+            "total-compra": f["total-compra"] || "R$ 0,00",
+            "ultima-compra": f["ultima-compra"] || new Date().toLocaleDateString('pt-BR'),
+            avaliacao: f.avaliacao || "0.0",
+            status: f.status || "status_confiavel"
+        };
+
+        dados.fornecedores.push(novoFornecedor);
+        salvarFornecedores(dados);
+        res.json({ sucesso: true, fornecedor: novoFornecedor });
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao salvar fornecedor" });
     }
-
-    const fornecedorFinal = {
-        id: uuidv4(),
-        nome: f.nome,
-        telefone: f.telefone || "",
-        celular: f.celular || "",
-        localizacao: f.localizacao || "",
-        instagram: f.instagram || "",
-        produto_principal: f.produto_principal || "",
-        "total-compra": f["total-compra"] || "R$ 0,00",
-        "ultima-compra": f["ultima-compra"] || new Date().toLocaleDateString('pt-BR'),
-        avaliacao: f.avaliacao || "0.0",
-        status: f.status || "status_confiavel" // Status padrão inicial
-    };
-
-    dados.fornecedores.push(fornecedorFinal);
-    salvarFornecedores(dados); // Agora salva no fornecedores.json
-
-    console.log(`✅ Fornecedor ${f.nome} adicionado ao arquivo exclusivo!`);
-    res.json({ sucesso: true, fornecedor: fornecedorFinal });
 });
 
+// 2. EXCLUIR FORNECEDOR
 app.delete('/excluir-fornecedor/:id', (req, res) => {
-    const id = req.params.id;
-    let dados = lerFornecedores();
-    
-    // Filtra para remover o fornecedor com aquele ID
-    const novaLista = dados.fornecedores.filter(f => f.id != id);
-    dados.fornecedores = novaLista;
-    
-    salvarFornecedores(dados);
-    res.json({ sucesso: true });
+    try {
+        const idParaRemover = req.params.id;
+        let dados = lerFornecedores();
+
+        const totalOriginal = dados.fornecedores.length;
+        // Filtra comparando como String para evitar erro de tipo
+        dados.fornecedores = dados.fornecedores.filter(f => String(f.id) !== String(idParaRemover));
+
+        if (dados.fornecedores.length === totalOriginal) {
+            return res.status(404).json({ sucesso: false, erro: "Fornecedor não encontrado" });
+        }
+
+        salvarFornecedores(dados);
+        res.json({ sucesso: true });
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao excluir" });
+    }
 });
 
+// 3. EDITAR FORNECEDOR
+app.put('/editar-fornecedor/:id', (req, res) => {
+    try {
+        const idParaEditar = req.params.id;
+        const novosDados = req.body;
+        let dados = lerFornecedores();
 
+        const index = dados.fornecedores.findIndex(f => String(f.id) === String(idParaEditar));
+
+        if (index !== -1) {
+            // Mescla dados mantendo o ID original
+            dados.fornecedores[index] = { 
+                ...dados.fornecedores[index], 
+                ...novosDados, 
+                id: idParaEditar 
+            };
+            salvarFornecedores(dados);
+            res.json({ sucesso: true });
+        } else {
+            res.status(404).json({ sucesso: false, erro: "Fornecedor não encontrado para edição" });
+        }
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao editar" });
+    }
+});
 
 // Inicia o servidor
 app.listen(PORT, () => {
