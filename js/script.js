@@ -466,7 +466,7 @@ function enviarCarrinho() {
     }
 
     let texto = "✨ *NOVO PEDIDO - ER FASHION* ✨\n";
-    texto += "------------------------------------------\n";
+    texto += "-----------------------------------\n";
 
     let total = 0;
     carrinho.forEach((item, i) => {
