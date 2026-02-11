@@ -2325,14 +2325,16 @@
       "preco_compra": 15,
       "preco": 39.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0002PRU"
         },
         {
@@ -2395,7 +2397,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:23:29.685Z",
-      "atualizado_em": "2026-02-06T17:23:29.685Z"
+      "atualizado_em": "2026-02-11T16:36:32.060Z"
     },
     {
       "id": "a7457f8e-b793-43ad-8395-cf847a9a3583",
@@ -4690,6 +4692,1177 @@
       "observacoes": "",
       "criado_em": "2026-02-09T20:47:36.348Z",
       "atualizado_em": "2026-02-09T20:48:07.502Z"
+    },
+    {
+      "id": "29db9cc8-b09c-4ad0-93a6-0dd25ae0a8f3",
+      "nome": "Short de Napa Premium",
+      "colecao": "Coleção 2025",
+      "categoria_id": "SHO",
+      "subcategoria": "",
+      "sku": "SHO0005",
+      "preco_compra": 30,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "G2",
+          "estoque": 1,
+          "sku_variacao": "SHO0005PRG2"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G2",
+          "estoque": 1,
+          "sku_variacao": "SHO0005BRG2"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0005NDP"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770829084958-IMG_8133.jpg",
+      "imagens": [
+        "uploads/produtos/1770829084958-IMG_8133.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T16:58:04.899Z",
+      "atualizado_em": "2026-02-11T16:58:04.900Z"
+    },
+    {
+      "id": "c46da469-f5d2-4087-be52-ee412e32897c",
+      "nome": "Short Saia de Napa Premium",
+      "colecao": "Coleção 2025",
+      "categoria_id": "SHS",
+      "subcategoria": "Napa",
+      "sku": "SHS0004",
+      "preco_compra": 30,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHS0004BRP"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHS0004MRM"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHS0004MRG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T16:59:19.117Z",
+      "atualizado_em": "2026-02-11T16:59:19.117Z"
+    },
+    {
+      "id": "1aad6701-18eb-4f5b-add7-82d6df4cc010",
+      "nome": "Saia de Napa",
+      "colecao": "",
+      "categoria_id": "SAI",
+      "subcategoria": "Napa",
+      "sku": "SAI0003",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SAI0003PRG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1770829345456-IMG_7288.jpg",
+      "imagens": [
+        "uploads/produtos/1770829345456-IMG_7288.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T17:02:25.419Z",
+      "atualizado_em": "2026-02-11T17:02:25.419Z"
+    },
+    {
+      "id": "c157d17d-f96c-46b0-a2ac-24254175c0ec",
+      "nome": "Saia de Napa",
+      "colecao": "",
+      "categoria_id": "",
+      "subcategoria": "",
+      "sku": "GEN0001",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "GEN0001PRP"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T17:02:56.389Z",
+      "atualizado_em": "2026-02-11T17:02:56.389Z"
+    },
+    {
+      "id": "3004b74b-dae7-471b-b69a-20f6031183c9",
+      "nome": "Vestido Acetinado",
+      "colecao": "",
+      "categoria_id": "VEC",
+      "subcategoria": "",
+      "sku": "VEC0004",
+      "preco_compra": 30,
+      "preco": 99.9,
+      "preco_promocional": 39.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "PP",
+          "estoque": 1,
+          "sku_variacao": "VEC0004BRPP"
+        },
+        {
+          "cor": "DOURADO",
+          "tamanho": "PP",
+          "estoque": 1,
+          "sku_variacao": "VEC0004DRPP"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T17:04:17.560Z",
+      "atualizado_em": "2026-02-11T17:04:17.560Z"
+    },
+    {
+      "id": "cef1b901-128f-4a6a-98d8-3fcd676b5a7a",
+      "nome": "Vestido Poliamida",
+      "colecao": "",
+      "categoria_id": "VEC",
+      "subcategoria": "",
+      "sku": "VEC0005",
+      "preco_compra": 30,
+      "preco": 69.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0005BRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T17:09:38.733Z",
+      "atualizado_em": "2026-02-11T17:09:38.734Z"
+    },
+    {
+      "id": "9bcccde8-1a9f-4dea-b618-79f365010042",
+      "nome": "Vestido Poliamida",
+      "colecao": "",
+      "categoria_id": "VEC",
+      "subcategoria": "",
+      "sku": "VEC0006",
+      "preco_compra": 30,
+      "preco": 69.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0006PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T17:10:42.630Z",
+      "atualizado_em": "2026-02-11T17:10:42.630Z"
+    },
+    {
+      "id": "a3081bdb-132e-48d8-b045-9a31462b9929",
+      "nome": "Short Saia Neopreme",
+      "colecao": "",
+      "categoria_id": "SHS",
+      "subcategoria": "",
+      "sku": "SHS0005",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHS0005BRGG"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHS0005VMP"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T17:26:07.023Z",
+      "atualizado_em": "2026-02-11T17:26:07.023Z"
+    },
+    {
+      "id": "e8c3d5ad-d623-4b7d-ad93-3ceda71fa660",
+      "nome": "Short Saia Alfaiataria",
+      "colecao": "Coleção 2025",
+      "categoria_id": "SHS",
+      "subcategoria": "",
+      "sku": "SHS0006",
+      "preco_compra": 30,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "SALMÃO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHS0006SLP"
+        },
+        {
+          "cor": "SALMÃO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHS0006SLM"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHS0006RSP"
+        },
+        {
+          "cor": "VERDE ÁGUA",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHS0006VDAM"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHS0006VDTP"
+        },
+        {
+          "cor": "LILÁS",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHS0006LIP"
+        },
+        {
+          "cor": "LILÁS",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHS0006LIM"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:08:32.743Z",
+      "atualizado_em": "2026-02-11T18:08:32.743Z"
+    },
+    {
+      "id": "6f798394-573f-42e8-978d-eb3d4eb0e145",
+      "nome": "Short Social Cinto",
+      "colecao": "ALFAIATARIA",
+      "categoria_id": "SHO",
+      "subcategoria": "",
+      "sku": "SHO0006",
+      "preco_compra": 25,
+      "preco": 49.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0006VMP"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0006PKM"
+        },
+        {
+          "cor": "FÚCSIA",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0006FCP"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:10:09.475Z",
+      "atualizado_em": "2026-02-11T18:10:09.475Z"
+    },
+    {
+      "id": "8f19597c-ba29-4a95-9ebb-244f9251e2cd",
+      "nome": "Short Social",
+      "colecao": "",
+      "categoria_id": "SHO",
+      "subcategoria": "",
+      "sku": "SHO0007",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0007BRP"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:10:43.010Z",
+      "atualizado_em": "2026-02-11T18:10:43.010Z"
+    },
+    {
+      "id": "c7bb3b9d-a90b-4d96-a7d6-5c099ed29597",
+      "nome": "Short Social 2 Cintos",
+      "colecao": "",
+      "categoria_id": "SHO",
+      "subcategoria": "",
+      "sku": "SHO0008",
+      "preco_compra": 35,
+      "preco": 79.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0008PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0008PRG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:11:19.550Z",
+      "atualizado_em": "2026-02-11T18:13:24.831Z"
+    },
+    {
+      "id": "074abc33-f679-4941-aa6f-5e5fbc4369de",
+      "nome": "Short Social Coração",
+      "colecao": "",
+      "categoria_id": "SHO",
+      "subcategoria": "",
+      "sku": "SHO0009",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0009VMM"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:14:00.763Z",
+      "atualizado_em": "2026-02-11T18:14:00.763Z"
+    },
+    {
+      "id": "4bbb2934-719a-4a8e-be0b-0f879f4cf71f",
+      "nome": "Short 2 cintinho",
+      "colecao": "",
+      "categoria_id": "SHO",
+      "subcategoria": "",
+      "sku": "SHO0010",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERDE ÁGUA",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0010VDAP"
+        },
+        {
+          "cor": "VERDE ÁGUA",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0010VDAG"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0010RSCM"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:19:56.600Z",
+      "atualizado_em": "2026-02-11T18:19:56.600Z"
+    },
+    {
+      "id": "b02df9d9-eb48-48c4-9c53-526c2c5451f7",
+      "nome": "Short Saia ",
+      "colecao": "Coleção 2025",
+      "categoria_id": "SHS",
+      "subcategoria": "",
+      "sku": "SHS0007",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "AMARELO MANTEIRA",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHS0007ARMM"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHS0007AZCP"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHS0007VMP"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHS0007VMG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:27:52.405Z",
+      "atualizado_em": "2026-02-11T18:27:52.405Z"
+    },
+    {
+      "id": "1ec66c94-9313-42d6-87bc-a730e2fca53b",
+      "nome": "Vestido Longo Flores",
+      "colecao": "",
+      "categoria_id": "VEL",
+      "subcategoria": "",
+      "sku": "VEL0003",
+      "preco_compra": 60,
+      "preco": 119.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0003AZU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:28:32.339Z",
+      "atualizado_em": "2026-02-11T18:28:32.340Z"
+    },
+    {
+      "id": "0fd59ec9-50fa-4243-a7c1-b47a947c3d27",
+      "nome": "Vestido Longo Tiras",
+      "colecao": "",
+      "categoria_id": "VEL",
+      "subcategoria": "",
+      "sku": "VEL0004",
+      "preco_compra": 60,
+      "preco": 119.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0004CRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:29:04.872Z",
+      "atualizado_em": "2026-02-11T18:29:04.872Z"
+    },
+    {
+      "id": "413620d1-cbd2-4f72-b288-5a647038fee4",
+      "nome": "Vestido Decote",
+      "colecao": "",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0009",
+      "preco_compra": 35,
+      "preco": 79.9,
+      "preco_promocional": 49.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "SALMÃO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0009SLU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:29:49.480Z",
+      "atualizado_em": "2026-02-11T18:29:49.480Z"
+    },
+    {
+      "id": "e34663d9-fe89-452e-90d7-108328d7b885",
+      "nome": "Vestido Bengaline",
+      "colecao": "",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0010",
+      "preco_compra": 35,
+      "preco": 84.99,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0010PKU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:30:17.117Z",
+      "atualizado_em": "2026-02-11T18:30:17.118Z"
+    },
+    {
+      "id": "82228107-9d70-4c81-8348-74621df44009",
+      "nome": "Vestido Poliamida",
+      "colecao": "",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0011",
+      "preco_compra": 45,
+      "preco": 99.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0011VMU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:31:19.605Z",
+      "atualizado_em": "2026-02-11T18:31:19.605Z"
+    },
+    {
+      "id": "d862d111-8256-4ebc-a97f-12866f38f4eb",
+      "nome": "Conjunto Anarruga",
+      "colecao": "",
+      "categoria_id": "CON",
+      "subcategoria": "",
+      "sku": "CON0001",
+      "preco_compra": 35,
+      "preco": 84.9,
+      "preco_promocional": 49.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0001PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:31:59.482Z",
+      "atualizado_em": "2026-02-11T18:31:59.482Z"
+    },
+    {
+      "id": "1336e28e-cbec-4bc3-b2e4-1aa0d48adbda",
+      "nome": "Conjunto Linho",
+      "colecao": "",
+      "categoria_id": "CON",
+      "subcategoria": "",
+      "sku": "CON0002",
+      "preco_compra": 55,
+      "preco": 119.9,
+      "preco_promocional": 59.9,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "ROSÊ",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0002RSEU"
+        },
+        {
+          "cor": "ROSÊ",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "CON0002RSEM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0002PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:32:50.188Z",
+      "atualizado_em": "2026-02-11T18:32:50.188Z"
+    },
+    {
+      "id": "1670aded-1996-41b2-ac08-c88139b0327b",
+      "nome": "Macaquinho",
+      "colecao": "",
+      "categoria_id": "MAC",
+      "subcategoria": "",
+      "sku": "MAC0002",
+      "preco_compra": 35,
+      "preco": 79.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0002VMU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-11T18:33:32.040Z",
+      "atualizado_em": "2026-02-11T18:33:32.040Z"
     }
   ]
 }
