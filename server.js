@@ -416,6 +416,128 @@ app.put('/editar-fornecedor/:id', (req, res) => {
     }
 });
 
+// Caminho do arquivo clientes.json
+const clientesPath = path.join(__dirname, 'clientes.json');
+
+// Função auxiliar para ler Clientes
+function lerClientes() {
+    try {
+        if (!fs.existsSync(clientesPath)) {
+            const estruturaInicial = { 
+                clientes: [], 
+                vip: [
+                    { "id": 0, "nome": "Não VIP" },
+                    { "id": 1, "nome": "VIP Bronze" },
+                    { "id": 2, "nome": "VIP Prata" },
+                    { "id": 3, "nome": "VIP Ouro" }
+                ],
+                status: [
+                    { "id": 1, "nome": "Ativo" },
+                    { "id": 2, "nome": "Inativo" },
+                    { "id": 3, "nome": "Bloqueado" }
+                ]
+            };
+            fs.writeFileSync(clientesPath, JSON.stringify(estruturaInicial, null, 2));
+            return estruturaInicial;
+        }
+        const data = fs.readFileSync(clientesPath, 'utf8');
+        return JSON.parse(data);
+    } catch (err) {
+        console.error('Erro ao ler clientes:', err);
+        return { clientes: [], vip: [], status: [] };
+    }
+}
+
+// Função auxiliar para salvar Clientes
+function salvarClientes(dados) {
+    try {
+        fs.writeFileSync(clientesPath, JSON.stringify(dados, null, 2));
+    } catch (err) {
+        console.error('Erro ao salvar clientes.json:', err);
+    }
+}
+
+// Endpoint GET /clientes (retorna clientes, vip e status)
+app.get('/clientes', (req, res) => {
+    const dados = lerClientes();
+    res.json(dados);
+});
+
+// POST /adicionar-cliente
+app.post('/adicionar-cliente', (req, res) => {
+    try {
+        const dados = lerClientes();
+        const c = req.body;
+
+        const novoCliente = {
+            id: uuidv4(),
+            nome: c.nome || "Sem Nome",
+            cpf: c.cpf || "",
+            email: c.email || "",
+            telefone: c.telefone || "",
+            endereco: c.endereco || "",
+            dataNascimento: c.dataNascimento || "",
+            vip: c.vip || 0,
+            totalComprado: c.totalComprado || 0,
+            ultimaCompra: c.ultimaCompra || "",
+            statusId: c.statusId || 1
+        };
+
+        dados.clientes.push(novoCliente);
+        salvarClientes(dados);
+        res.json({ sucesso: true, cliente: novoCliente });
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao salvar cliente" });
+    }
+});
+
+// DELETE /excluir-cliente/:id
+app.delete('/excluir-cliente/:id', (req, res) => {
+    try {
+        const idParaRemover = req.params.id;
+        let dados = lerClientes();
+
+        const totalOriginal = dados.clientes.length;
+        dados.clientes = dados.clientes.filter(c => String(c.id) !== String(idParaRemover));
+
+        if (dados.clientes.length === totalOriginal) {
+            return res.status(404).json({ sucesso: false, erro: "Cliente não encontrado" });
+        }
+
+        salvarClientes(dados);
+        res.json({ sucesso: true });
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao excluir" });
+    }
+});
+
+// PUT /editar-cliente/:id
+app.put('/editar-cliente/:id', (req, res) => {
+    try {
+        const idParaEditar = req.params.id;
+        const novosDados = req.body;
+        let dados = lerClientes();
+
+        const index = dados.clientes.findIndex(c => String(c.id) === String(idParaEditar));
+
+        if (index !== -1) {
+            dados.clientes[index] = { 
+                ...dados.clientes[index], 
+                ...novosDados, 
+                id: idParaEditar 
+            };
+            salvarClientes(dados);
+            res.json({ sucesso: true });
+        } else {
+            res.status(404).json({ sucesso: false, erro: "Cliente não encontrado para edição" });
+        }
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao editar" });
+    }
+});
+
+
+
 // Inicia o servidor
 app.listen(PORT, () => {
     console.log(`=========================================`);

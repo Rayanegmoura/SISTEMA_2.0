@@ -1,0 +1,49 @@
+{
+  "vip": [
+    {
+      "id": 0,
+      "nome": "Não VIP"
+    },
+    {
+      "id": 1,
+      "nome": "VIP Bronze"
+    },
+    {
+      "id": 2,
+      "nome": "VIP Prata"
+    },
+    {
+      "id": 3,
+      "nome": "VIP Ouro"
+    }
+  ],
+  "status": [
+    {
+      "id": 1,
+      "nome": "Ativo"
+    },
+    {
+      "id": 2,
+      "nome": "Inativo"
+    },
+    {
+      "id": 3,
+      "nome": "Bloqueado"
+    }
+  ],
+  "clientes": [
+    {
+      "id": "c5e9a574-121a-4090-b519-3c2f388e6fde",
+      "nome": "cliente teste",
+      "cpf": "1233411234",
+      "email": "rvhajix1716@gmail.com",
+      "telefone": "12344123",
+      "endereco": "sdsxcxdsadsds",
+      "dataNascimento": "1998-12-12",
+      "vip": 0,
+      "totalComprado": 1,
+      "ultimaCompra": "1998-12-12",
+      "statusId": 1
+    }
+  ]
+}
