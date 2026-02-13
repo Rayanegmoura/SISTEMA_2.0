@@ -1,0 +1,91 @@
+{
+  "status_pagamento": [
+    {
+      "id": "Pendente",
+      "nome": "Aguardando Pagamento"
+    },
+    {
+      "id": "Pago",
+      "nome": "Pagamento Confirmado"
+    },
+    {
+      "id": "Cancelado",
+      "nome": "Pagamento Cancelado"
+    }
+  ],
+  "status_pedido": [
+    {
+      "id": "confirmado",
+      "nome": "Confirmado"
+    },
+    {
+      "id": "pendente",
+      "nome": "Pendente"
+    },
+    {
+      "id": "transito",
+      "nome": "Em Trânsito"
+    },
+    {
+      "id": "cancelado",
+      "nome": "Cancelado"
+    },
+    {
+      "id": "aguardando",
+      "nome": "Aguardadndo Envio"
+    }
+  ],
+  "tipo_envio": [
+    {
+      "id": "uber_flash",
+      "nome": "Uber Flash"
+    },
+    {
+      "id": "retirada_loja",
+      "nome": "Retirada em Loja"
+    },
+    {
+      "id": "sedex",
+      "nome": "Correios (Sedex)"
+    }
+  ],
+  "forma_pagamento": [
+    {
+      "id": "pix",
+      "nome": "Pix"
+    },
+    {
+      "id": "cartao_credito",
+      "nome": "Cartão de Crédito"
+    },
+    {
+      "id": "dinheiro",
+      "nome": "Dinheiro"
+    }
+  ],
+  "pedidos": [
+    {
+      "id": "07dd6cc8-96c7-4b04-85d6-5b3405be21d0",
+      "clienteId": "c5e9a574-121a-4090-b519-3c2f388e6fde",
+      "data": "2026-02-13",
+      "vendedor": "ER Fashion - Matriz",
+      "itens": [
+        {
+          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
+          "skuVariacao": "CAR0002VMU",
+          "precoUnitario": 24.9,
+          "quantidade": 4
+        }
+      ],
+      "subtotal": 99.6,
+      "frete": 10,
+      "cupom": "",
+      "desconto": 10,
+      "total": 99.6,
+      "tipoEnvio": "uber_flash",
+      "formaPagamento": "pix",
+      "statusPagamento": "Pendente",
+      "status": "pendente"
+    }
+  ]
+}

@@ -536,6 +536,95 @@ app.put('/editar-cliente/:id', (req, res) => {
     }
 });
 
+// Caminho do arquivo pedidos.json
+const pedidosPath = path.join(__dirname, 'pedidos.json');
+
+// Função auxiliar para ler Pedidos (Mantida original)
+function lerPedidos() {
+    try {
+        if (!fs.existsSync(pedidosPath)) {
+            const estruturaInicial = {
+                status_pedido: [
+                    { "id": "confirmado", "nome": "Confirmado" },
+                    { "id": "pendente", "nome": "Pendente" },
+                    { "id": "transito", "nome": "Em Trânsito" },
+                    { "id": "cancelado", "nome": "Cancelado" }
+                ],
+                tipo_envio: [
+                    { "id": "uber_flash", "nome": "Uber Flash" },
+                    { "id": "retirada_loja", "nome": "Retirada em Loja" },
+                    { "id": "sedex", "nome": "Correios (Sedex)" }
+                ],
+                forma_pagamento: [
+                    { "id": "pix", "nome": "Pix" },
+                    { "id": "cartao_credito", "nome": "Cartão de Crédito" },
+                    { "id": "dinheiro", "nome": "Dinheiro" }
+                ],
+                pedidos: []
+            };
+            fs.writeFileSync(pedidosPath, JSON.stringify(estruturaInicial, null, 2));
+            return estruturaInicial;
+        }
+        const data = fs.readFileSync(pedidosPath, 'utf8');
+        return JSON.parse(data);
+    } catch (err) {
+        console.error('Erro ao ler pedidos:', err);
+        return { status_pedido: [], tipo_envio: [], forma_pagamento: [], pedidos: [] };
+    }
+}
+
+// Função auxiliar para salvar Pedidos (Mantida original)
+function salvarPedidos(dados) {
+    try {
+        fs.writeFileSync(pedidosPath, JSON.stringify(dados, null, 2));
+    } catch (err) {
+        console.error('Erro ao salvar pedidos.json:', err);
+    }
+}
+
+// Endpoint GET /pedidos (Mantido original)
+app.get('/pedidos', (req, res) => {
+    const dados = lerPedidos();
+    res.json(dados);
+});
+
+// Endpoint POST /pedidos (ATUALIZADO com Cupom, Subtotal e Status de Pagamento)
+app.post('/pedidos', (req, res) => {
+    try {
+        const dados = lerPedidos();
+        const p = req.body;
+
+        // O front-end enviará a lista de itens. Se o mesmo produto for adicionado 
+        // 2x no modal, o front deve apenas aumentar a 'quantidade' no array 'itens'.
+        const novoPedido = {
+            id: uuidv4(),
+            clienteId: p.clienteId,
+            data: p.data || new Date().toISOString().split('T')[0],
+            vendedor: p.vendedor || "ER Fashion - Matriz",
+            itens: p.itens || [], // Ex: [{produtoId, nome, variacao, quantidade, precoUnitario}]
+            
+            // Novos campos para cálculos
+            subtotal: p.subtotal || 0,        // Soma apenas dos produtos
+            frete: parseFloat(p.frete) || 0,  // Valor manual preenchido no modal
+            cupom: p.cupom || "",             // Campo para o nome do cupom
+            desconto: parseFloat(p.desconto) || 0, // Valor total de desconto (cupom + manual)
+            total: p.total || 0,              // Valor final calculado: (Subtotal + Frete - Desconto)
+            
+            tipoEnvio: p.tipoEnvio || "Uber Flash",
+            formaPagamento: p.formaPagamento || "Pix",
+            statusPagamento: p.statusPagamento || "Pendente", // "Pago" ou "Pendente"
+            status: p.status || "pendente"
+        };
+
+        dados.pedidos.push(novoPedido);
+        salvarPedidos(dados);
+        res.json({ sucesso: true, pedido: novoPedido });
+    } catch (err) {
+        console.error('Erro ao processar POST /pedidos:', err);
+        res.status(500).json({ sucesso: false, erro: "Erro ao salvar pedido" });
+    }
+});
+
 
 
 // Inicia o servidor
