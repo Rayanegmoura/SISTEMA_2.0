@@ -324,13 +324,22 @@
     </style>
 </head>
 
-<body>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ER Fashion - Fornecedores</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style-global.css">  <!-- Link adicionado para puxar o CSS global -->
+    <script src="menu.js" defer></script>  <!-- Script do menu, para consistência -->
+</head>
 
+<body>
     <div id="container-menu"></div>
 
     <main class="main-content">
-
-        <div class="header-flex">
+        <div class="header-flex">  <!-- Mantive o nome da classe como está -->
             <div>
                 <h1>Fornecedores</h1>
                 <p>Gerencie sua rede de fornecedores</p>
@@ -344,7 +353,7 @@
                     <span>Total de Fornecedores</span>
                     <strong>0</strong> <!-- Valor inicial, será atualizado dinamicamente -->
                 </div>
-                <div class="stat-icon bg-blue"><i class="bi bi-truck"></i></div>
+                <div class="stat-icon bg-blue"><i class="bi bi-truck"></i></div>  <!-- Classe mantida, estilizada via CSS global -->
             </div>
             <div class="stat-card">
                 <div class="stat-info">
@@ -352,7 +361,7 @@
                     <strong style="color: var(--success);">0</strong>
                     <!-- Valor inicial, será atualizado dinamicamente -->
                 </div>
-                <div class="stat-icon bg-green"><i class="bi bi-patch-check"></i></div>
+                <div class="stat-icon bg-green"><i class="bi bi-patch-check"></i></div>  <!-- Classe mantida, estilizada via CSS global -->
             </div>
             <div class="stat-card">
                 <div class="stat-info">
@@ -360,20 +369,20 @@
                     <strong style="color: var(--info);">R$ 0,00</strong>
                     <!-- Valor inicial, será atualizado dinamicamente -->
                 </div>
-                <div class="stat-icon bg-purple"><i class="bi bi-cart-check"></i></div>
+                <div class="stat-icon bg-purple"><i class="bi bi-cart-check"></i></div>  <!-- Classe mantida, estilizada via CSS global -->
             </div>
         </div>
 
-        <div class="main-card">
-            <div class="toolbar">
-                <div class="search-box">
+        <div class="main-card">  <!-- Classe mantida, estilizada via CSS global -->
+            <div class="toolbar">  <!-- Classe mantida, estilizada via CSS global -->
+                <div class="search-box">  <!-- Classe mantida, estilizada via CSS global -->
                     <i class="bi bi-search"></i>
                     <input type="text" id="searchInput" placeholder="Buscar por nome, contato, categoria ou código...">
                 </div>
-                <button class="tab-btn"><i class="bi bi-funnel"></i> Filtros</button>
+                <button class="tab-btn"><i class="bi bi-funnel"></i> Filtros</button>  <!-- Classe mantida, estilizada via CSS global -->
             </div>
 
-            <div class="filters">
+            <div class="filters">  <!-- Classe mantida, estilizada via CSS global -->
                 <button class="tab-btn active">Todos</button>
                 <button class="tab-btn">Ativos</button>
                 <button class="tab-btn">Inativos</button>
@@ -400,36 +409,27 @@
         </div>
     </main>
 
-    <div id="modalFornecedor"
-        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center;">
-        <div
-            style="background:white; padding:30px; border-radius:15px; width:450px; max-height: 90vh; overflow-y: auto;">
+    <div id="modalFornecedor" class="modal" style="display:none;">  <!-- Adicionei classe .modal para padronização -->
+        <div class="modal-content" style="background:white; padding:30px; border-radius:15px; width:450px; max-height: 90vh; overflow-y: auto;">  <!-- Adicionei classe .modal-content para padronização -->
             <h3 id="modalTitle" style="margin-top:0">Novo Fornecedor</h3>
             <form id="formFornecedor">
-                <input type="text" id="nome" placeholder="Nome do Fornecedor" required
-                    style="width:100%; margin-bottom:10px; padding:8px;">
+                <input type="text" id="nome" placeholder="Nome do Fornecedor" required style="width:100%; margin-bottom:10px; padding:8px;">
 
                 <div style="display:flex; gap:10px; margin-bottom:10px;">
                     <input type="text" id="telefone" placeholder="Telefone" style="flex:1; padding:8px;">
                     <input type="text" id="celular" placeholder="Celular" style="flex:1; padding:8px;">
                 </div>
 
-                <input type="text" id="localizacao" placeholder="Localizacao (Ex: Rio de Janeiro)"
-                    style="width:100%; margin-bottom:10px; padding:8px;">
-                <input type="text" id="instagram" placeholder="Instagram (Ex: @loja)"
-                    style="width:100%; margin-bottom:10px; padding:8px;">
-                <input type="text" id="produto_principal" placeholder="Produto Principal (Ex: ROUPA)"
-                    style="width:100%; margin-bottom:10px; padding:8px;">
+                <input type="text" id="localizacao" placeholder="Localizacao (Ex: Rio de Janeiro)" style="width:100%; margin-bottom:10px; padding:8px;">
+                <input type="text" id="instagram" placeholder="Instagram (Ex: @loja)" style="width:100%; margin-bottom:10px; padding:8px;">
+                <input type="text" id="produto_principal" placeholder="Produto Principal (Ex: ROUPA)" style="width:100%; margin-bottom:10px; padding:8px;">
 
                 <div style="display:flex; gap:10px; margin-bottom:10px;">
-                    <input type="text" id="total_compra" placeholder="Total em Compras (R$)"
-                        style="flex:1; padding:8px;">
-                    <input type="number" id="avaliacao" placeholder="Avaliação (1-5)" step="0.1" min="0" max="5"
-                        style="flex:1; padding:8px;">
+                    <input type="text" id="total_compra" placeholder="Total em Compras (R$)" style="flex:1; padding:8px;">
+                    <input type="number" id="avaliacao" placeholder="Avaliação (1-5)" step="0.1" min="0" max="5" style="flex:1; padding:8px;">
                 </div>
 
-                <select id="status"
-                    style="width:100%; margin-bottom:10px; padding:8px; border: 1px solid var(--border); border-radius: 5px;">
+                <select id="status" style="width:100%; margin-bottom:10px; padding:8px; border: 1px solid var(--border); border-radius: 5px;">
                     <option value="status_confiavel">✅ Confiável</option>
                     <option value="status_atraso">⚠️ Atrasa Entrega</option>
                     <option value="status_nao_entrega">❌ Não Entrega</option>
@@ -443,6 +443,7 @@
             </form>
         </div>
     </div>
+
 
     <script>
         const API_URL = 'http://localhost:3000';

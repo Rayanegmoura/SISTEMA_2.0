@@ -375,6 +375,36 @@
             font-size: 1.1rem;
             /* Tamanho ideal para ícones do Bootstrap */
         }
+
+        .modal-estoque {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.item-variacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.item-variacao input {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    text-align: center;
+}
     </style>
 </head>
 
@@ -457,6 +487,20 @@
         </table>
         </div>
     </main>
+
+    <div id="modalEstoque" class="modal-estoque" style="display: none;">
+    <div class="modal-content">
+        <h3>Editar Estoque</h3>
+        <p id="nomeProdutoEstoque" style="font-weight: bold; color: var(--blue);"></p>
+        <hr>
+        <div id="listaVariacoesEstoque">
+            </div>
+        <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
+            <button class="btn-action" onclick="fecharModalEstoque()">Cancelar</button>
+            <button class="btn-new" onclick="salvarEstoque()">Salvar Alterações</button>
+        </div>
+    </div>
+</div>
 
     <script>
         let todosOsProdutos = [];

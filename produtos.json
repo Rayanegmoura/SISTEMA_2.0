@@ -4711,9 +4711,87 @@
       "variacoes": [
         {
           "cor": "PRETO",
+          "tamanho": "PP",
+          "estoque": 0,
+          "sku_variacao": "SHO0005PRPP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0005PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0005PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0005PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0005PRGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G1",
+          "estoque": 0,
+          "sku_variacao": "SHO0005PRG1"
+        },
+        {
+          "cor": "PRETO",
           "tamanho": "G2",
           "estoque": 1,
           "sku_variacao": "SHO0005PRG2"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G3",
+          "estoque": 0,
+          "sku_variacao": "SHO0005PRG3"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "PP",
+          "estoque": 0,
+          "sku_variacao": "SHO0005BRPP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0005BRP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0005BRM"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0005BRG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0005BRGG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G1",
+          "estoque": 0,
+          "sku_variacao": "SHO0005BRG1"
         },
         {
           "cor": "BRANCO",
@@ -4722,10 +4800,58 @@
           "sku_variacao": "SHO0005BRG2"
         },
         {
+          "cor": "BRANCO",
+          "tamanho": "G3",
+          "estoque": 0,
+          "sku_variacao": "SHO0005BRG3"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "PP",
+          "estoque": 0,
+          "sku_variacao": "SHO0005NDPP"
+        },
+        {
           "cor": "NUDE",
           "tamanho": "P",
           "estoque": 1,
           "sku_variacao": "SHO0005NDP"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0005NDM"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0005NDG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0005NDGG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G1",
+          "estoque": 0,
+          "sku_variacao": "SHO0005NDG1"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G2",
+          "estoque": 0,
+          "sku_variacao": "SHO0005NDG2"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G3",
+          "estoque": 0,
+          "sku_variacao": "SHO0005NDG3"
         }
       ],
       "medidas": {
@@ -4750,7 +4876,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T16:58:04.899Z",
-      "atualizado_em": "2026-02-11T16:58:04.900Z"
+      "atualizado_em": "2026-02-13T21:47:02.864Z"
     },
     {
       "id": "c46da469-f5d2-4087-be52-ee412e32897c",
@@ -4770,9 +4896,63 @@
       "variacoes": [
         {
           "cor": "BRANCO",
+          "tamanho": "PP",
+          "estoque": 0,
+          "sku_variacao": "SHS0004BRPP"
+        },
+        {
+          "cor": "BRANCO",
           "tamanho": "P",
           "estoque": 1,
           "sku_variacao": "SHS0004BRP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHS0004BRM"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0004BRG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHS0004BRGG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G1",
+          "estoque": 0,
+          "sku_variacao": "SHS0004BRG1"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G2",
+          "estoque": 0,
+          "sku_variacao": "SHS0004BRG2"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G3",
+          "estoque": 0,
+          "sku_variacao": "SHS0004BRG3"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "PP",
+          "estoque": 0,
+          "sku_variacao": "SHS0004MRPP"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHS0004MRP"
         },
         {
           "cor": "MARROM",
@@ -4785,6 +4965,30 @@
           "tamanho": "G",
           "estoque": 1,
           "sku_variacao": "SHS0004MRG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHS0004MRGG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G1",
+          "estoque": 0,
+          "sku_variacao": "SHS0004MRG1"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G2",
+          "estoque": 0,
+          "sku_variacao": "SHS0004MRG2"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G3",
+          "estoque": 0,
+          "sku_variacao": "SHS0004MRG3"
         }
       ],
       "medidas": {
@@ -4807,7 +5011,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T16:59:19.117Z",
-      "atualizado_em": "2026-02-11T16:59:19.117Z"
+      "atualizado_em": "2026-02-13T21:47:36.670Z"
     },
     {
       "id": "1aad6701-18eb-4f5b-add7-82d6df4cc010",
