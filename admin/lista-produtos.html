@@ -350,10 +350,37 @@
             color: var(--text-sub) !important;
             /* Remove o verde do preço */
         }
+
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-action:hover {
+            background: #f1f5f9;
+            border-color: var(--text-sub);
+        }
+
+        .btn-action i {
+            font-size: 1.1rem;
+            /* Tamanho ideal para ícones do Bootstrap */
+        }
     </style>
 </head>
 
 <body>
+
+    <div id="container-menu"></div>
 
     <main class="main-content">
         <div class="header-section">
@@ -491,21 +518,21 @@
             }
 
             produtos.forEach(p => {
-            const estoqueTotal = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
+                const estoqueTotal = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
 
-            // 1. Lógica de Status (Adicionado Esgotado)
-            let statusClass = 'status-normal';
-            let statusTexto = 'Normal';
-            if (estoqueTotal <= 0) { statusClass = 'status-critical'; statusTexto = 'Esgotado'; }
-            else if (estoqueTotal <= 2) { statusClass = 'status-critical'; statusTexto = 'Crítico'; }
-            else if (estoqueTotal < 5) { statusClass = 'status-low'; statusTexto = 'Baixo'; }
+                // 1. Lógica de Status (Adicionado Esgotado)
+                let statusClass = 'status-normal';
+                let statusTexto = 'Normal';
+                if (estoqueTotal <= 0) { statusClass = 'status-critical'; statusTexto = 'Esgotado'; }
+                else if (estoqueTotal <= 2) { statusClass = 'status-critical'; statusTexto = 'Crítico'; }
+                else if (estoqueTotal < 5) { statusClass = 'status-low'; statusTexto = 'Baixo'; }
 
-            // 2. Lógica de Preço (Promoção com visual De/Por)
-            const isPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
-            let htmlPreco = `<span class="price-text">${formatarMoeda(p.preco)}</span>`;
-            
-            if (isPromo) {
-                htmlPreco = `
+                // 2. Lógica de Preço (Promoção com visual De/Por)
+                const isPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
+                let htmlPreco = `<span class="price-text">${formatarMoeda(p.preco)}</span>`;
+
+                if (isPromo) {
+                    htmlPreco = `
                     <div style="display: flex; flex-direction: column; line-height: 1.1;">
                         <small style="text-decoration: line-through; color: var(--text-sub); font-size: 0.85em;">
                             ${formatarMoeda(p.preco)}
@@ -514,36 +541,36 @@
                             ${formatarMoeda(p.preco_promocional)}
                         </strong>
                     </div>`;
-            }
+                }
 
-            const isPausado = p.status_id === 'status_pausado' || p.status_id === 'status_arquivado';
-            const tr = document.createElement('tr');
+                const isPausado = p.status_id === 'status_pausado' || p.status_id === 'status_arquivado';
+                const tr = document.createElement('tr');
 
-            // Aplica as cores de fundo e opacidade para esgotado
-            if (isPausado) {
-                tr.classList.add('linha-pausada');
-            } else if (estoqueTotal <= 0) {
-                tr.style.opacity = '0.5'; // Deixa a linha do produto esgotado mais clara
-                tr.style.backgroundColor = '#f9f9f9';
-            } else if (isPromo) {
-                tr.style.backgroundColor = '#fffafb'; // Rosado para promoção
-            }
+                // Aplica as cores de fundo e opacidade para esgotado
+                if (isPausado) {
+                    tr.classList.add('linha-pausada');
+                } else if (estoqueTotal <= 0) {
+                    tr.style.opacity = '0.5'; // Deixa a linha do produto esgotado mais clara
+                    tr.style.backgroundColor = '#f9f9f9';
+                } else if (isPromo) {
+                    tr.style.backgroundColor = '#fffafb'; // Rosado para promoção
+                }
 
-            // Lógica do ícone do Olho (Dinâmico conforme o JSON)
-            let iconeOlho = 'bi-eye'; 
-            let corOlho = '';
+                // Lógica do ícone do Olho (Dinâmico conforme o JSON)
+                let iconeOlho = 'bi-eye';
+                let corOlho = '';
 
-            if (p.status_id === 'status_pausado') {
-                iconeOlho = 'bi-eye-slash'; 
-                corOlho = 'color: var(--text-sub);';
-            } else if (p.status_id === 'status_arquivado') {
-                iconeOlho = 'bi-archive'; 
-                corOlho = 'color: var(--danger);';
-            }
+                if (p.status_id === 'status_pausado') {
+                    iconeOlho = 'bi-eye-slash';
+                    corOlho = 'color: var(--text-sub);';
+                } else if (p.status_id === 'status_arquivado') {
+                    iconeOlho = 'bi-archive';
+                    corOlho = 'color: var(--danger);';
+                }
 
-            const detalhesEstoque = p.variacoes.map(v => `${v.nome}: ${v.estoque}`).join('\n');
+                const detalhesEstoque = p.variacoes.map(v => `${v.nome}: ${v.estoque}`).join('\n');
 
-            tr.innerHTML = `
+                tr.innerHTML = `
             <td>${p.id.substring(0, 8)}</td>
             <td style="color:var(--text-sub)"><strong>${p.sku}</strong></td>
             <td>
@@ -563,22 +590,30 @@
             <td><span class="status-badge ${statusClass}">${statusTexto}</span></td>
             <td>
                 <div style="display:flex; gap:5px;">
-                    <button class="btn-icon" title="Ver Estoque Detalhado" onclick="alert('Estoque por Variação:\\n${detalhesEstoque}')">
-                        <i class="bi bi-box-seam"></i>
-                    </button>
-                    <button class="btn-icon" title="Configurar Promoção" onclick="abrirPromocao('${p.id}')">
-                        <i class="bi bi-tag" style="${isPromo ? 'color: var(--warning)' : ''}"></i>
-                    </button>
-                    <button class="btn-icon" onclick="editarProduto('${p.id}')">
-                        <i class="bi bi-pencil-square"></i>
-                    </button>
-<button class="btn-icon" title="Status: ${p.status_id}" onclick="alterarStatus('${p.id}')">
-    <i class="bi ${iconeOlho}" style="${corOlho}"></i>
-</button>
-                    <button class="btn-icon" style="color:var(--danger)" onclick="deletarProduto('${p.id}')">
-                        <i class="bi bi-trash"></i>
-                    </button>
-                </div>
+            <button class="btn-action" title="Imprimir" onclick="imprimir('${p.id}')">
+                <i class="bi bi-printer"></i>
+            </button>
+
+            <button class="btn-action" title="Estoque" onclick="alert('Estoque: ${detalhesEstoque}')">
+                <i class="bi bi-box-seam"></i>
+            </button>
+
+            <button class="btn-action" title="Promoção" onclick="abrirPromocao('${p.id}')">
+                <i class="bi bi-tag" style="${isPromo ? 'color: var(--warning)' : ''}"></i>
+            </button>
+
+            <button class="btn-action" title="Status" onclick="alterarStatus('${p.id}')">
+                <i class="bi ${p.status_id === 'ativo' ? 'bi-eye' : 'bi-eye-slash'}" style="${corOlho}"></i>
+            </button>
+
+            <button class="btn-action" title="Editar" onclick="editarProduto('${p.id}')">
+                <i class="bi bi-pencil"></i>
+            </button>
+
+            <button class="btn-action" title="Excluir" onclick="deletarProduto('${p.id}')" style="color:var(--danger)">
+                <i class="bi bi-trash3"></i>
+            </button>
+        </div>
             </td>
         `;
                 tbody.appendChild(tr);
