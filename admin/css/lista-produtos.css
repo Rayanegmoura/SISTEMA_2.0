@@ -1,0 +1,396 @@
+   :root {
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px;
+        }
+
+        /* HEADER */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .header-section h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .header-section p {
+            color: var(--text-sub);
+            margin: 5px 0 0;
+            font-size: 14px;
+        }
+
+        .btn-new {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* CARDS DE TOPO */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-info span {
+            color: var(--text-sub);
+            font-size: 13px;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .stat-info strong {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .bg-blue {
+            background: #eff6ff;
+            color: var(--info);
+        }
+
+        .bg-yellow {
+            background: #fffbeb;
+            color: var(--warning);
+        }
+
+        .bg-green {
+            background: #ecfdf5;
+            color: var(--success);
+        }
+
+        /* TABELA E FILTROS */
+        .table-container {
+            background: var(--white);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-sub);
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            padding: 12px 12px 12px 42px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #f1f5f9;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .filter-tabs {
+            padding: 0 20px 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        /* BADGES EXATOS DA FOTO */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-normal {
+            background: #ecfdf5;
+            color: #065f46;
+        }
+
+        .status-low {
+            background: #fffbeb;
+            color: #92400e;
+        }
+
+        .status-critical {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .price-text {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .stock-info {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .stock-min {
+            display: block;
+            font-size: 10px;
+            color: var(--text-sub);
+        }
+
+        .btn-icon {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 6px;
+            cursor: pointer;
+            color: var(--text-sub);
+            transition: 0.2s;
+        }
+
+        .btn-icon:hover {
+            background: #f1f5f9;
+            color: var(--primary);
+        }
+
+        /* Estilo para esconder as categorias em um seletor elegante */
+        .filter-controls {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .category-select {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: #fff;
+            color: var(--text-main);
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+            min-width: 200px;
+            transition: border-color 0.2s;
+        }
+
+        .category-select:focus {
+            border-color: var(--primary-color);
+        }
+
+        /* Garantir que os ícones apareçam centralizados */
+        .stat-icon {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-icon i {
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .price-old {
+            color: var(--text-sub);
+            /* Cinza mais escuro/subtil */
+            text-decoration: line-through;
+            /* Risco no meio */
+            font-size: 12px;
+            /* Menor que o normal */
+            margin-right: 5px;
+            font-weight: 400;
+        }
+
+        .price-promo {
+            color: var(--danger);
+            /* Vermelho conforme solicitado */
+            font-weight: 700;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f5f9;
+            /* Realça a linha que o usuário está olhando */
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-icon:hover {
+            transform: scale(1.1);
+            /* Um leve zoom nos botões de ação */
+        }
+
+        /* Para destacar quando o produto está desativado (opcional) */
+        .row-inactive {
+            opacity: 0.6;
+            filter: grayscale(1);
+        }
+
+        /* Tooltip simples para os botões */
+        .btn-icon {
+            position: relative;
+        }
+
+        /* Efeito para produtos pausados ou arquivados */
+        .linha-pausada {
+            opacity: 0.6;
+            /* Deixa a linha semitransparente */
+        }
+
+        .linha-pausada img {
+            filter: grayscale(1);
+            /* Foto em preto e branco */
+        }
+
+        .linha-pausada .price-text {
+            color: var(--text-sub) !important;
+            /* Remove o verde do preço */
+        }
+
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-action:hover {
+            background: #f1f5f9;
+            border-color: var(--text-sub);
+        }
+
+        .btn-action i {
+            font-size: 1.1rem;
+            /* Tamanho ideal para ícones do Bootstrap */
+        }
+
+        .modal-estoque {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.item-variacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.item-variacao input {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    text-align: center;
+}
