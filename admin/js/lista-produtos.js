@@ -48,116 +48,145 @@
         }
 
         function renderizarTabela(produtos) {
-            const tbody = document.getElementById('lista-produtos-corpo');
-            tbody.innerHTML = '';
+    const tbody = document.getElementById('lista-produtos-corpo');
+    tbody.innerHTML = '';
 
-            if (produtos.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">Nenhum produto encontrado.</td></tr>';
-                return;
-            }
+    if (produtos.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">Nenhum produto encontrado.</td></tr>';
+        return;
+    }
 
-            produtos.forEach(p => {
-                const estoqueTotal = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
+    produtos.forEach(p => {
+        const estoqueTotal = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
 
-                // 1. Lógica de Status (Adicionado Esgotado)
-                let statusClass = 'status-normal';
-                let statusTexto = 'Normal';
-                if (estoqueTotal <= 0) { statusClass = 'status-critical'; statusTexto = 'Esgotado'; }
-                else if (estoqueTotal <= 2) { statusClass = 'status-critical'; statusTexto = 'Crítico'; }
-                else if (estoqueTotal < 5) { statusClass = 'status-low'; statusTexto = 'Baixo'; }
+        // 1. Lógica de Status (Adicionado Esgotado)
+        let statusClass = 'status-normal';
+        let statusTexto = 'Normal';
+        if (estoqueTotal <= 0) { statusClass = 'status-critical'; statusTexto = 'Esgotado'; }
+        else if (estoqueTotal <= 2) { statusClass = 'status-critical'; statusTexto = 'Crítico'; }
+        else if (estoqueTotal < 5) { statusClass = 'status-low'; statusTexto = 'Baixo'; }
 
-                // 2. Lógica de Preço (Promoção com visual De/Por)
-                const isPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
-                let htmlPreco = `<span class="price-text">${formatarMoeda(p.preco)}</span>`;
+        // 2. Lógica de Preço (Promoção com visual De/Por)
+        const isPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
+        let htmlPreco = `<span class="price-text">${formatarMoeda(p.preco)}</span>`;
 
-                if (isPromo) {
-                    htmlPreco = `
-                    <div style="display: flex; flex-direction: column; line-height: 1.1;">
-                        <small style="text-decoration: line-through; color: var(--text-sub); font-size: 0.85em;">
-                            ${formatarMoeda(p.preco)}
-                        </small>
-                        <strong style="color: #e74c3c;">
-                            ${formatarMoeda(p.preco_promocional)}
-                        </strong>
-                    </div>`;
-                }
-
-                const isPausado = p.status_id === 'status_pausado' || p.status_id === 'status_arquivado';
-                const tr = document.createElement('tr');
-
-                // Aplica as cores de fundo e opacidade para esgotado
-                if (isPausado) {
-                    tr.classList.add('linha-pausada');
-                } else if (estoqueTotal <= 0) {
-                    tr.style.opacity = '0.5'; // Deixa a linha do produto esgotado mais clara
-                    tr.style.backgroundColor = '#f9f9f9';
-                } else if (isPromo) {
-                    tr.style.backgroundColor = '#fffafb'; // Rosado para promoção
-                }
-
-                // Lógica do ícone do Olho (Dinâmico conforme o JSON)
-                let iconeOlho = 'bi-eye';
-                let corOlho = '';
-
-                if (p.status_id === 'status_pausado') {
-                    iconeOlho = 'bi-eye-slash';
-                    corOlho = 'color: var(--text-sub);';
-                } else if (p.status_id === 'status_arquivado') {
-                    iconeOlho = 'bi-archive';
-                    corOlho = 'color: var(--danger);';
-                }
-
-                const detalhesEstoque = p.variacoes.map(v => `${v.nome}: ${v.estoque}`).join('\n');
-
-                tr.innerHTML = `
-            <td>${p.id.substring(0, 8)}</td>
-            <td style="color:var(--text-sub)"><strong>${p.sku}</strong></td>
-            <td>
-                <div style="display:flex; align-items:center; gap:10px;">
-                    <img src="http://localhost:3000/${p.imagem_principal}" 
-                         onerror="this.src='https://placehold.co/40x40?text=S/F'" 
-                         width="35" height="35" style="border-radius:6px; object-fit:cover;">
-                    <strong>${p.nome}</strong>
-                </div>
-            </td>
-            <td>${p.categoria_id}</td>
-            <td>${htmlPreco}</td>
-            <td style="color:var(--text-sub)">${formatarMoeda(p.preco_compra)}</td>
-            <td class="stock-info">
-                <strong>${estoqueTotal}</strong> <small>un</small>
-            </td>
-            <td><span class="status-badge ${statusClass}">${statusTexto}</span></td>
-            <td>
-                <div style="display:flex; gap:5px;">
-            <button class="btn-action" title="Imprimir" onclick="imprimir('${p.id}')">
-                <i class="bi bi-printer"></i>
-            </button>
-
-            <button class="btn-action" title="Estoque" onclick="alert('Estoque: ${detalhesEstoque}')">
-                <i class="bi bi-box-seam"></i>
-            </button>
-
-            <button class="btn-action" title="Promoção" onclick="abrirPromocao('${p.id}')">
-                <i class="bi bi-tag" style="${isPromo ? 'color: var(--warning)' : ''}"></i>
-            </button>
-
-            <button class="btn-action" title="Status" onclick="alterarStatus('${p.id}')">
-                <i class="bi ${p.status_id === 'ativo' ? 'bi-eye' : 'bi-eye-slash'}" style="${corOlho}"></i>
-            </button>
-
-            <button class="btn-action" title="Editar" onclick="editarProduto('${p.id}')">
-                <i class="bi bi-pencil"></i>
-            </button>
-
-            <button class="btn-action" title="Excluir" onclick="deletarProduto('${p.id}')" style="color:var(--danger)">
-                <i class="bi bi-trash3"></i>
-            </button>
-        </div>
-            </td>
-        `;
-                tbody.appendChild(tr);
-            });
+        if (isPromo) {
+            htmlPreco = `
+            <div style="display: flex; flex-direction: column; line-height: 1.1;">
+                <small style="text-decoration: line-through; color: var(--text-sub); font-size: 0.85em;">
+                    ${formatarMoeda(p.preco)}
+                </small>
+                <strong style="color: #e74c3c;">
+                    ${formatarMoeda(p.preco_promocional)}
+                </strong>
+            </div>`;
         }
+
+        // Usar status_produto (ativo = visível, pausado = invisível, arquivado = especial)
+        const isPausado = p.status_produto === 'status_pausado';
+        const isArquivado = p.status_produto === 'status_arquivado';
+        const tr = document.createElement('tr');
+
+        // Aplica as cores de fundo e opacidade para pausado ou esgotado
+        if (isPausado || isArquivado) {
+            tr.classList.add('linha-pausada');
+        } else if (estoqueTotal <= 0) {
+            tr.style.opacity = '0.5';
+            tr.style.backgroundColor = '#f9f9f9';
+        } else if (isPromo) {
+            tr.style.backgroundColor = '#fffafb';
+        }
+
+        // Lógica do ícone do Olho baseada em status_produto
+        let iconeOlho = 'bi-eye';
+        let corOlho = '';
+        let tituloOlho = 'Ativar/Desativar Visibilidade';
+
+        if (p.status_produto === 'status_pausado') {
+            iconeOlho = 'bi-eye-slash';
+            corOlho = 'color: var(--text-sub);';
+            tituloOlho = 'Produto pausado (clique para ativar)';
+        } else if (p.status_produto === 'status_arquivado') {
+            iconeOlho = 'bi-archive';
+            corOlho = 'color: var(--danger);';
+            tituloOlho = 'Produto arquivado (não editável)';
+        } else {
+            tituloOlho = 'Produto ativo (clique para pausar)';
+        }
+
+        const detalhesEstoque = p.variacoes.map(v => `${v.nome}: ${v.estoque}`).join('\n');
+
+        tr.innerHTML = `
+    <td>${p.id.substring(0, 8)}</td>
+    <td style="color:var(--text-sub)"><strong>${p.sku}</strong></td>
+    <td>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <img src="http://localhost:3000/${p.imagem_principal}" 
+                 onerror="this.src='https://placehold.co/40x40?text=S/F'" 
+                 width="35" height="35" style="border-radius:6px; object-fit:cover;">
+            <strong>${p.nome}</strong>
+        </div>
+    </td>
+    <td>${p.categoria_id}</td>
+    <td>${htmlPreco}</td>
+    <td style="color:var(--text-sub)">${formatarMoeda(p.preco_compra)}</td>
+    <td class="stock-info">
+        <strong>${estoqueTotal}</strong> <small>un</small>
+    </td>
+    <td><span class="status-badge ${statusClass}">${statusTexto}</span></td>
+    <td>
+        <div style="display:flex; gap:5px;">
+    <button class="btn-action" title="Imprimir" onclick="imprimir('${p.id}')">
+        <i class="bi bi-printer"></i>
+    </button>
+
+    <button class="btn-action" title="Estoque" onclick="alert('Estoque: ${detalhesEstoque}')">
+        <i class="bi bi-box-seam"></i>
+    </button>
+
+    <button class="btn-action" title="Promoção" onclick="abrirPromocao('${p.id}')">
+        <i class="bi bi-tag" style="${isPromo ? 'color: var(--warning)' : ''}"></i>
+    </button>
+
+    <button class="btn-action" title="${tituloOlho}" onclick="alterarStatus('${p.id}')" ${isArquivado ? 'disabled' : ''}>
+        <i class="bi ${iconeOlho}" style="${corOlho}"></i>
+    </button>
+
+    <button class="btn-action" title="Editar" onclick="editarProduto('${p.id}')" ${isArquivado ? 'disabled' : ''}>
+        <i class="bi bi-pencil"></i>
+    </button>
+
+    <button class="btn-action" title="Excluir" onclick="deletarProduto('${p.id}')" style="color:var(--danger)" ${isArquivado ? 'disabled' : ''}>
+        <i class="bi bi-trash3"></i>
+    </button>
+</div>
+    </td>
+`;
+        tbody.appendChild(tr);
+    });
+}
+
+// Função alterarStatus ATUALIZADA (com tratamento para arquivado)
+async function alterarStatus(id) {
+    try {
+        const response = await fetch(`http://localhost:3000/alterar-status/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+
+        if (response.ok) {
+            carregarDados();  // Recarrega para atualizar
+        } else {
+            const erro = await response.json();
+            alert(`Erro ao alterar o status: ${erro.erro || 'Erro desconhecido.'}`);
+        }
+    } catch (erro) {
+        console.error('Erro na requisição:', erro);
+        alert('Erro de conexão. Verifique o servidor.');
+    }
+}
 
         function atualizarCards(produtos) {
             const totalProdutos = produtos.length;

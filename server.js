@@ -41,15 +41,15 @@ function lerProdutos() {
         return JSON.parse(data);
     } catch (err) {
         console.error('Erro ao ler produtos.json:', err);
-        return { 
-            produtos: [], 
-            categorias: [], 
-            cores: [], 
-            tamanhos: [], 
-            tags: [], 
-            fornecedores: [], 
-            redes_sociais: [], 
-            status_produto: [] 
+        return {
+            produtos: [],
+            categorias: [],
+            cores: [],
+            tamanhos: [],
+            tags: [],
+            fornecedores: [],
+            redes_sociais: [],
+            status_produto: []
         };
     }
 }
@@ -70,14 +70,14 @@ const fornecedoresPath = path.join(__dirname, 'fornecedores.json');
 function lerFornecedores() {
     try {
         if (!fs.existsSync(fornecedoresPath)) {
-            const estruturaInicial = { 
+            const estruturaInicial = {
                 status_fornecedor: [
                     { "id": "status_confiavel", "nome": "Confiável", "cor": "#10b981" },
                     { "id": "status_atraso", "nome": "Atrasa Entrega", "cor": "#f59e0b" },
                     { "id": "status_nao_entrega", "nome": "Não Entrega", "cor": "#ef4444" },
                     { "id": "status_analise", "nome": "Em Análise", "cor": "#64748b" }
                 ],
-                fornecedores: [] 
+                fornecedores: []
             };
             // CRIAR O ARQUIVO FÍSICO NA HORA
             fs.writeFileSync(fornecedoresPath, JSON.stringify(estruturaInicial, null, 2));
@@ -286,7 +286,7 @@ app.delete('/deletar-produto/:id', (req, res) => {
         produto.imagens.forEach(caminhoRelativo => {
             // Converte o caminho do JSON (uploads/produtos/...) em caminho real no Windows/Linux
             const caminhoAbsoluto = path.join(__dirname, caminhoRelativo);
-            
+
             if (fs.existsSync(caminhoAbsoluto)) {
                 try {
                     fs.unlinkSync(caminhoAbsoluto); // Apaga o arquivo físico
@@ -298,11 +298,11 @@ app.delete('/deletar-produto/:id', (req, res) => {
     }
 
     // Remove o produto do Array
-    dados.produtos.splice(index, 1); 
-    
+    dados.produtos.splice(index, 1);
+
     // Salva o JSON atualizado
     salvarProdutos(dados);
-    
+
     res.json({ sucesso: true, mensagem: "Produto e imagens removidos com sucesso!" });
 });
 
@@ -310,7 +310,7 @@ app.delete('/deletar-produto/:id', (req, res) => {
 function gerarSiglaUnica(novaCor) {
     const palavras = novaCor.toUpperCase().trim().split(/\s+/); // Divide em palavras, remove espaços extras
     const siglasExistentes = coresDisponiveis.map(c => c.sigla.toUpperCase());
-    
+
     let sigla;
     if (palavras.length === 1) {
         // Uma palavra: primeira + terceira letra
@@ -322,12 +322,12 @@ function gerarSiglaUnica(novaCor) {
     } else {
         sigla = 'XX'; // Fallback raro
     }
-    
+
     // Verificar duplicatas e adicionar número se necessário
     if (!siglasExistentes.includes(sigla)) {
         return sigla;
     }
-    
+
     // Adicionar número sequencial (ex: VD1, VD2)
     let contador = 1;
     while (siglasExistentes.includes(`${sigla}${contador}`)) {
@@ -401,10 +401,10 @@ app.put('/editar-fornecedor/:id', (req, res) => {
 
         if (index !== -1) {
             // Mescla dados mantendo o ID original
-            dados.fornecedores[index] = { 
-                ...dados.fornecedores[index], 
-                ...novosDados, 
-                id: idParaEditar 
+            dados.fornecedores[index] = {
+                ...dados.fornecedores[index],
+                ...novosDados,
+                id: idParaEditar
             };
             salvarFornecedores(dados);
             res.json({ sucesso: true });
@@ -423,8 +423,8 @@ const clientesPath = path.join(__dirname, 'clientes.json');
 function lerClientes() {
     try {
         if (!fs.existsSync(clientesPath)) {
-            const estruturaInicial = { 
-                clientes: [], 
+            const estruturaInicial = {
+                clientes: [],
                 vip: [
                     { "id": 0, "nome": "Não VIP" },
                     { "id": 1, "nome": "VIP Bronze" },
@@ -521,10 +521,10 @@ app.put('/editar-cliente/:id', (req, res) => {
         const index = dados.clientes.findIndex(c => String(c.id) === String(idParaEditar));
 
         if (index !== -1) {
-            dados.clientes[index] = { 
-                ...dados.clientes[index], 
-                ...novosDados, 
-                id: idParaEditar 
+            dados.clientes[index] = {
+                ...dados.clientes[index],
+                ...novosDados,
+                id: idParaEditar
             };
             salvarClientes(dados);
             res.json({ sucesso: true });
@@ -602,14 +602,14 @@ app.post('/pedidos', (req, res) => {
             data: p.data || new Date().toISOString().split('T')[0],
             vendedor: p.vendedor || "ER Fashion - Matriz",
             itens: p.itens || [], // Ex: [{produtoId, nome, variacao, quantidade, precoUnitario}]
-            
+
             // Novos campos para cálculos
             subtotal: p.subtotal || 0,        // Soma apenas dos produtos
             frete: parseFloat(p.frete) || 0,  // Valor manual preenchido no modal
             cupom: p.cupom || "",             // Campo para o nome do cupom
             desconto: parseFloat(p.desconto) || 0, // Valor total de desconto (cupom + manual)
             total: p.total || 0,              // Valor final calculado: (Subtotal + Frete - Desconto)
-            
+
             tipoEnvio: p.tipoEnvio || "Uber Flash",
             formaPagamento: p.formaPagamento || "Pix",
             statusPagamento: p.statusPagamento || "Pendente", // "Pago" ou "Pendente"
@@ -622,6 +622,38 @@ app.post('/pedidos', (req, res) => {
     } catch (err) {
         console.error('Erro ao processar POST /pedidos:', err);
         res.status(500).json({ sucesso: false, erro: "Erro ao salvar pedido" });
+    }
+});
+
+// Novo endpoint PUT /alterar-status/:id: Alterna o status do produto entre ativo e pausado
+app.put('/alterar-status/:id', (req, res) => {
+    try {
+        const dados = lerProdutos();
+        const id = req.params.id;
+        const produtoIndex = dados.produtos.findIndex(p => p.id === id);
+
+        if (produtoIndex === -1) {
+            return res.status(404).json({ sucesso: false, erro: 'Produto não encontrado.' });
+        }
+
+        const statusAtual = dados.produtos[produtoIndex].status_produto;
+
+        // Se estiver arquivado, não permite alteração
+        if (statusAtual === 'status_arquivado') {
+            return res.status(400).json({ sucesso: false, erro: 'Produto arquivado não pode ter o status alterado.' });
+        }
+
+        // Alterna entre ativo e pausado
+        dados.produtos[produtoIndex].status_produto = (statusAtual === 'status_ativo') ? 'status_pausado' : 'status_ativo';
+
+        // Atualiza a data de modificação
+        dados.produtos[produtoIndex].atualizado_em = new Date().toISOString();
+
+        salvarProdutos(dados);
+        res.json({ sucesso: true, novoStatus: dados.produtos[produtoIndex].status_produto });
+    } catch (err) {
+        console.error('Erro ao alterar status:', err);
+        res.status(500).json({ sucesso: false, erro: 'Erro interno do servidor.' });
     }
 });
 
