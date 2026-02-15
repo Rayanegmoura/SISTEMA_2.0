@@ -140,7 +140,7 @@
         <i class="bi bi-printer"></i>
     </button>
 
-    <button class="btn-action" title="Estoque" onclick="alert('Estoque: ${detalhesEstoque}')">
+    <button class="btn-action" title="Estoque" onclick="abrirModalEstoque('${p.id}')">
         <i class="bi bi-box-seam"></i>
     </button>
 
@@ -246,5 +246,163 @@ async function alterarStatus(id) {
         function editarProduto(id) {
             location.href = `cadastro.html?id=${id}`;
         }
+
+        // Variável global para armazenar o ID do produto atual no modal
+let produtoIdAtual = null;
+
+// Função para abrir o modal e preencher com as variações
+function abrirModalEstoque(produtoId) {
+    produtoIdAtual = produtoId;
+    const produto = todosOsProdutos.find(p => p.id === produtoId);
+    if (!produto) return;
+
+    // Preenche o nome do produto
+    document.getElementById('produtoNome').innerText = `Produto: ${produto.nome}`;
+
+    // Preenche as variações (usando cor e tamanho como identificadores)
+    const container = document.getElementById('variacoesContainer');
+    container.innerHTML = ''; // Limpa conteúdo anterior
+
+    if (produto.variacoes.length === 0) {
+        container.innerHTML = '<p>Nenhuma variação encontrada.</p>';
+        return;
+    }
+
+    produto.variacoes.forEach(variacao => {
+        const div = document.createElement('div');
+        div.className = 'mb-3';
+        div.innerHTML = `
+            <label class="form-label">${variacao.cor} - ${variacao.tamanho}</label>
+            <input type="number" class="form-control" id="estoque-${variacao.cor}-${variacao.tamanho}" value="${variacao.estoque || 0}" min="0" step="1">
+        `;
+        container.appendChild(div);
+    });
+
+    // Abre o modal
+    const modal = new bootstrap.Modal(document.getElementById('modalEstoque'));
+    modal.show();
+}
+
+// Função para salvar as alterações de estoque
+async function salvarEstoque() {
+    if (!produtoIdAtual) return;
+
+    const produto = todosOsProdutos.find(p => p.id === produtoIdAtual);
+    if (!produto) return;
+
+    // Coleta os valores dos inputs (usando cor e tamanho)
+    const variacoesAtualizadas = produto.variacoes.map(variacao => ({
+        cor: variacao.cor,
+        tamanho: variacao.tamanho,
+        estoque: parseInt(document.getElementById(`estoque-${variacao.cor}-${variacao.tamanho}`).value) || 0
+    }));
+
+    try {
+        const response = await fetch(`http://localhost:3000/atualizar-estoque/${produtoIdAtual}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ variacoes: variacoesAtualizadas })
+        });
+
+        if (response.ok) {
+            // Fecha o modal e recarrega os dados
+            const modal = bootstrap.Modal.getInstance(document.getElementById('modalEstoque'));
+            modal.hide();
+            carregarDados(); // Recarrega a tabela e cards
+            alert('Estoque atualizado com sucesso!');
+        } else {
+            const erro = await response.json();
+            alert(`Erro ao atualizar: ${erro.erro || 'Erro desconhecido'}`);
+        }
+    } catch (erro) {
+        console.error('Erro na requisição:', erro);
+        alert('Erro de conexão. Verifique o servidor.');
+    }
+}
+
+// Variável global para armazenar o ID do produto atual no modal de promoção
+let produtoIdAtualPromo = null;
+
+// Função para abrir o modal de promoção e preencher com os valores atuais
+function abrirPromocao(produtoId) {
+    produtoIdAtualPromo = produtoId;
+    const produto = todosOsProdutos.find(p => p.id === produtoId);
+    if (!produto) return;
+
+    // Preenche o nome do produto
+    document.getElementById('produtoNomePromo').innerText = `Produto: ${produto.nome}`;
+
+    // Preenche o preço atual (formatação em reais)
+    const precoAtual = parseFloat(produto.preco) || 0;
+    document.getElementById('precoAtual').value = formatarMoeda(precoAtual);
+
+    // Reseta os campos de desconto
+    document.getElementById('descontoReais').checked = true;
+    document.getElementById('valorDesconto').value = '';
+    document.getElementById('precoPromocional').value = formatarMoeda(precoAtual);
+
+    // Adiciona event listeners para cálculo em tempo real
+    document.getElementById('valorDesconto').addEventListener('input', calcularPrecoPromocional);
+    document.querySelectorAll('input[name="tipoDesconto"]').forEach(radio => {
+        radio.addEventListener('change', calcularPrecoPromocional);
+    });
+
+    // Abre o modal
+    const modal = new bootstrap.Modal(document.getElementById('modalPromocao'));
+    modal.show();
+}
+
+// Função para calcular o preço promocional em tempo real
+function calcularPrecoPromocional() {
+    const precoAtual = parseFloat(document.getElementById('precoAtual').value.replace('R$', '').replace(',', '.').trim()) || 0;
+    const valorDesconto = parseFloat(document.getElementById('valorDesconto').value) || 0;
+    const tipoDesconto = document.querySelector('input[name="tipoDesconto"]:checked').value;
+
+    let precoPromocional = precoAtual;
+
+    if (tipoDesconto === 'reais') {
+        precoPromocional = precoAtual - valorDesconto;
+    } else if (tipoDesconto === 'percentual') {
+        const desconto = (precoAtual * valorDesconto) / 100;
+        precoPromocional = precoAtual - desconto;
+    }
+
+    // Validações: não permitir negativo ou maior que o preço atual
+    if (precoPromocional < 0) precoPromocional = 0;
+    if (precoPromocional > precoAtual) precoPromocional = precoAtual;
+
+    document.getElementById('precoPromocional').value = formatarMoeda(precoPromocional);
+}
+
+// Função para salvar a promoção
+async function salvarPromocao() {
+    if (!produtoIdAtualPromo) return;
+
+    const precoPromocionalStr = document.getElementById('precoPromocional').value;
+    const precoPromocional = parseFloat(precoPromocionalStr.replace('R$', '').replace(',', '.').trim()) || 0;
+
+    try {
+        const response = await fetch(`http://localhost:3000/atualizar-promocao/${produtoIdAtualPromo}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ preco_promocional: precoPromocional })
+        });
+
+        if (response.ok) {
+            // Fecha o modal e recarrega os dados
+            const modal = bootstrap.Modal.getInstance(document.getElementById('modalPromocao'));
+            modal.hide();
+            carregarDados(); // Recarrega a tabela e cards
+            alert('Promoção atualizada com sucesso!');
+        } else {
+            const erro = await response.json();
+            alert(`Erro ao atualizar: ${erro.erro || 'Erro desconhecido'}`);
+        }
+    } catch (erro) {
+        console.error('Erro na requisição:', erro);
+        alert('Erro de conexão. Verifique o servidor.');
+    }
+}
+
 
         window.onload = carregarDados;

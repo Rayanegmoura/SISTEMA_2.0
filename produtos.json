@@ -857,7 +857,7 @@
       "sku": "MOP0004",
       "preco_compra": 40,
       "preco": 79.9,
-      "preco_promocional": 59.9,
+      "preco_promocional": 49.9,
       "tags": [
         ""
       ],
@@ -906,7 +906,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T02:09:08.406Z",
-      "atualizado_em": "2026-02-07T18:33:49.635Z"
+      "atualizado_em": "2026-02-15T02:49:17.750Z"
     },
     {
       "id": "471976a6-c44a-453f-b25a-eb2ef6168ac6",
@@ -1696,7 +1696,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 11,
+          "estoque": 6,
           "sku_variacao": "CAR0002VMU"
         },
         {
@@ -1734,7 +1734,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:07:53.078Z",
-      "atualizado_em": "2026-01-30T06:07:53.078Z"
+      "atualizado_em": "2026-02-15T02:52:03.402Z"
     },
     {
       "id": "fcd8ca3d-60b2-4a3f-a8f8-6241decf9dc4",

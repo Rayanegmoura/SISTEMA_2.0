@@ -657,7 +657,63 @@ app.put('/alterar-status/:id', (req, res) => {
     }
 });
 
+// Novo endpoint PUT /atualizar-estoque/:id: Atualiza o estoque das variações de um produto
+app.put('/atualizar-estoque/:id', (req, res) => {
+    try {
+        const dados = lerProdutos();
+        const produtoId = req.params.id;
+        const produtoIndex = dados.produtos.findIndex(p => p.id === produtoId);
 
+        if (produtoIndex === -1) {
+            return res.status(404).json({ erro: 'Produto não encontrado' });
+        }
+
+        const { variacoes } = req.body; // Espera: [{ cor: 'Azul', tamanho: 'M', estoque: 10 }, ...]
+        const produto = dados.produtos[produtoIndex];
+
+        // Atualiza cada variação baseada em cor e tamanho
+        variacoes.forEach(v => {
+            const variacao = produto.variacoes.find(vari => vari.cor === v.cor && vari.tamanho === v.tamanho);
+            if (variacao) {
+                variacao.estoque = parseInt(v.estoque) || 0;
+            }
+        });
+
+        // Atualiza a data de modificação
+        produto.atualizado_em = new Date().toISOString();
+
+        salvarProdutos(dados);
+        res.json({ sucesso: true });
+    } catch (err) {
+        console.error('Erro ao atualizar estoque:', err);
+        res.status(500).json({ erro: 'Erro interno do servidor' });
+    }
+});
+
+// Novo endpoint PUT /atualizar-promocao/:id: Atualiza apenas o preço promocional de um produto
+app.put('/atualizar-promocao/:id', (req, res) => {
+    try {
+        const dados = lerProdutos();
+        const id = req.params.id;
+        const produtoIndex = dados.produtos.findIndex(p => p.id === id);
+
+        if (produtoIndex === -1) {
+            return res.status(404).json({ erro: 'Produto não encontrado' });
+        }
+
+        const { preco_promocional } = req.body;
+        dados.produtos[produtoIndex].preco_promocional = preco_promocional || 0; // Define como 0 se vazio
+
+        // Atualiza a data de modificação
+        dados.produtos[produtoIndex].atualizado_em = new Date().toISOString();
+
+        salvarProdutos(dados);
+        res.json({ sucesso: true });
+    } catch (err) {
+        console.error('Erro ao atualizar promoção:', err);
+        res.status(500).json({ erro: 'Erro interno do servidor' });
+    }
+});
 
 // Inicia o servidor
 app.listen(PORT, () => {
