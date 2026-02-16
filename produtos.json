@@ -2616,7 +2616,8 @@
       "imagens": [
         "uploads/produtos/1770492134261-f76f3184-1b93-4157-b7fe-794ad4416f02.jpg",
         "uploads/produtos/1770491523847-0c22a6dd-5730-409f-8b82-1caa162a0f26.jpg",
-        "uploads/produtos/1770492134246-a0a94034-8613-4140-bf47-31e49f30f551.jpg"
+        "uploads/produtos/1770492134246-a0a94034-8613-4140-bf47-31e49f30f551.jpg",
+        "uploads/produtos/1771269617370-IMG_9704.jpg"
       ],
       "marketing": {
         "postado": false,
@@ -2627,7 +2628,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T18:52:16.013Z",
-      "atualizado_em": "2026-02-07T20:00:59.333Z"
+      "atualizado_em": "2026-02-16T19:20:17.361Z"
     },
     {
       "id": "f704b43a-31f5-43f0-a111-a8304ae31189",
@@ -4535,7 +4536,10 @@
       },
       "imagem_principal": "uploads/produtos/1770522015186-IMG_9579 (1).jpg",
       "imagens": [
-        "uploads/produtos/1770522015186-IMG_9579 (1).jpg"
+        "uploads/produtos/1771267252157-IMG_9700.jpg",
+        "uploads/produtos/1771267252159-IMG_9701.jpg",
+        "uploads/produtos/1771267252160-IMG_9702.jpg",
+        "uploads/produtos/1771267252162-IMG_9703.jpg"
       ],
       "marketing": {
         "postado": false,
@@ -4546,7 +4550,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:40:15.149Z",
-      "atualizado_em": "2026-02-08T03:40:15.149Z"
+      "atualizado_em": "2026-02-16T18:41:47.251Z"
     },
     {
       "id": "dff96ce7-1c7b-4ee3-9baf-491845a37667",
@@ -4865,7 +4869,11 @@
       },
       "imagem_principal": "uploads/produtos/1770829084958-IMG_8133.jpg",
       "imagens": [
-        "uploads/produtos/1770829084958-IMG_8133.jpg"
+        "uploads/produtos/1770829084958-IMG_8133.jpg",
+        "uploads/produtos/1771266239470-IMG_9731.jpg",
+        "uploads/produtos/1771266239541-IMG_9732.jpg",
+        "uploads/produtos/1771266239558-IMG_9727.jpg",
+        "uploads/produtos/1771266239560-IMG_9728.jpg"
       ],
       "marketing": {
         "postado": false,
@@ -4876,7 +4884,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T16:58:04.899Z",
-      "atualizado_em": "2026-02-13T21:47:02.864Z"
+      "atualizado_em": "2026-02-16T18:27:33.436Z"
     },
     {
       "id": "c46da469-f5d2-4087-be52-ee412e32897c",
@@ -5000,8 +5008,13 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771266491499-IMG_9725.jpg",
+      "imagens": [
+        "uploads/produtos/1771266491499-IMG_9725.jpg",
+        "uploads/produtos/1771266491503-IMG_9726.jpg",
+        "uploads/produtos/1771266491505-IMG_9729.jpg",
+        "uploads/produtos/1771266491508-IMG_9730.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5011,7 +5024,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T16:59:19.117Z",
-      "atualizado_em": "2026-02-13T21:47:36.670Z"
+      "atualizado_em": "2026-02-16T18:28:11.462Z"
     },
     {
       "id": "1aad6701-18eb-4f5b-add7-82d6df4cc010",
@@ -5031,9 +5044,33 @@
       "variacoes": [
         {
           "cor": "PRETO",
+          "tamanho": "PP",
+          "estoque": 0,
+          "sku_variacao": "SAI0003PRPP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SAI0003PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SAI0003PRM"
+        },
+        {
+          "cor": "PRETO",
           "tamanho": "G",
           "estoque": 1,
           "sku_variacao": "SAI0003PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SAI0003PRGG"
         }
       ],
       "medidas": {
@@ -5058,15 +5095,15 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T17:02:25.419Z",
-      "atualizado_em": "2026-02-11T17:02:25.419Z"
+      "atualizado_em": "2026-02-16T18:39:36.475Z"
     },
     {
       "id": "c157d17d-f96c-46b0-a2ac-24254175c0ec",
       "nome": "Saia de Napa",
       "colecao": "",
-      "categoria_id": "",
+      "categoria_id": "SAI",
       "subcategoria": "",
-      "sku": "GEN0001",
+      "sku": "SAI0004",
       "preco_compra": 25,
       "preco": 59.9,
       "preco_promocional": 0,
@@ -5080,7 +5117,25 @@
           "cor": "PRETO",
           "tamanho": "P",
           "estoque": 1,
-          "sku_variacao": "GEN0001PRP"
+          "sku_variacao": "SAI0004PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SAI0004PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SAI0004PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SAI0004PRGG"
         }
       ],
       "medidas": {
@@ -5092,8 +5147,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771267363654-IMG_0624.jpg",
+      "imagens": [
+        "uploads/produtos/1771267363654-IMG_0624.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5103,7 +5160,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T17:02:56.389Z",
-      "atualizado_em": "2026-02-11T17:02:56.389Z"
+      "atualizado_em": "2026-02-16T18:42:43.649Z"
     },
     {
       "id": "3004b74b-dae7-471b-b69a-20f6031183c9",
@@ -5143,8 +5200,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771267574111-IMG_0625.jpg",
+      "imagens": [
+        "uploads/produtos/1771267574111-IMG_0625.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5154,7 +5213,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T17:04:17.560Z",
-      "atualizado_em": "2026-02-11T17:04:17.560Z"
+      "atualizado_em": "2026-02-16T18:46:14.101Z"
     },
     {
       "id": "cef1b901-128f-4a6a-98d8-3fcd676b5a7a",
@@ -5164,7 +5223,7 @@
       "subcategoria": "",
       "sku": "VEC0005",
       "preco_compra": 30,
-      "preco": 69.9,
+      "preco": 79.9,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -5177,6 +5236,24 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEC0005BRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEC0005PRU"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEC0005RSU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEC0005VMU"
         }
       ],
       "medidas": {
@@ -5188,8 +5265,14 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771267046723-IMG_9737.jpg",
+      "imagens": [
+        "uploads/produtos/1771267046728-IMG_9733.jpg",
+        "uploads/produtos/1771267046739-IMG_9734.jpg",
+        "uploads/produtos/1771267046741-IMG_9735.jpg",
+        "uploads/produtos/1771267046742-IMG_9736.jpg",
+        "uploads/produtos/1771267046723-IMG_9737.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5199,7 +5282,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T17:09:38.733Z",
-      "atualizado_em": "2026-02-11T17:09:38.734Z"
+      "atualizado_em": "2026-02-16T18:39:17.979Z"
     },
     {
       "id": "9bcccde8-1a9f-4dea-b618-79f365010042",
@@ -5209,7 +5292,7 @@
       "subcategoria": "",
       "sku": "VEC0006",
       "preco_compra": 30,
-      "preco": 69.9,
+      "preco": 79.9,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -5233,8 +5316,13 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771267095697-IMG_9741.jpg",
+      "imagens": [
+        "uploads/produtos/1771267095697-IMG_9741.jpg",
+        "uploads/produtos/1771267095700-IMG_9743.jpg",
+        "uploads/produtos/1771267095704-IMG_9744.jpg",
+        "uploads/produtos/1771267095707-IMG_9745.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5244,7 +5332,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T17:10:42.630Z",
-      "atualizado_em": "2026-02-11T17:10:42.630Z"
+      "atualizado_em": "2026-02-16T18:38:15.680Z"
     },
     {
       "id": "a3081bdb-132e-48d8-b045-9a31462b9929",
@@ -5264,6 +5352,24 @@
       "variacoes": [
         {
           "cor": "BRANCO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHS0005BRP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHS0005BRM"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0005BRG"
+        },
+        {
+          "cor": "BRANCO",
           "tamanho": "GG",
           "estoque": 1,
           "sku_variacao": "SHS0005BRGG"
@@ -5273,6 +5379,72 @@
           "tamanho": "P",
           "estoque": 1,
           "sku_variacao": "SHS0005VMP"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHS0005VMM"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0005VMG"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHS0005VMGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHS0005PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHS0005PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0005PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHS0005PRGG"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHS0005RSP"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHS0005RSM"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0005RSG"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHS0005RSGG"
         }
       ],
       "medidas": {
@@ -5284,8 +5456,12 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771267797672-IMG_9746.jpg",
+      "imagens": [
+        "uploads/produtos/1771267797672-IMG_9746.jpg",
+        "uploads/produtos/1771267797675-IMG_9747.jpg",
+        "uploads/produtos/1771267797677-IMG_9748.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5295,7 +5471,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T17:26:07.023Z",
-      "atualizado_em": "2026-02-11T17:26:07.023Z"
+      "atualizado_em": "2026-02-16T18:49:57.663Z"
     },
     {
       "id": "e8c3d5ad-d623-4b7d-ad93-3ceda71fa660",
@@ -5326,10 +5502,40 @@
           "sku_variacao": "SHS0006SLM"
         },
         {
+          "cor": "SALMÃO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0006SLG"
+        },
+        {
+          "cor": "SALMÃO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHS0006SLGG"
+        },
+        {
           "cor": "ROSA",
           "tamanho": "P",
           "estoque": 1,
           "sku_variacao": "SHS0006RSP"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0006RSG"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHS0006RSGG"
+        },
+        {
+          "cor": "VERDE ÁGUA",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHS0006VDAP"
         },
         {
           "cor": "VERDE ÁGUA",
@@ -5338,10 +5544,40 @@
           "sku_variacao": "SHS0006VDAM"
         },
         {
+          "cor": "VERDE ÁGUA",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0006VDAG"
+        },
+        {
+          "cor": "VERDE ÁGUA",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHS0006VDAGG"
+        },
+        {
           "cor": "VERDE MILITAR",
           "tamanho": "P",
           "estoque": 1,
           "sku_variacao": "SHS0006VDTP"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHS0006VDTM"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0006VDTG"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHS0006VDTGG"
         },
         {
           "cor": "LILÁS",
@@ -5354,6 +5590,90 @@
           "tamanho": "M",
           "estoque": 1,
           "sku_variacao": "SHS0006LIM"
+        },
+        {
+          "cor": "LILÁS",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0006LIG"
+        },
+        {
+          "cor": "LILÁS",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHS0006LIGG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHS0006BRP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHS0006BRM"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0006BRG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHS0006BRGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHS0006PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHS0006PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0006PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHS0006PRGG"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHS0006VMP"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHS0006VMM"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0006VMG"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHS0006VMGG"
         }
       ],
       "medidas": {
@@ -5365,8 +5685,13 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771268100674-IMG_9750.jpg",
+      "imagens": [
+        "uploads/produtos/1771268100674-IMG_9750.jpg",
+        "uploads/produtos/1771268100676-IMG_9752.jpg",
+        "uploads/produtos/1771268100678-IMG_9751.jpg",
+        "uploads/produtos/1771268860383-IMG_9749.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5376,7 +5701,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:08:32.743Z",
-      "atualizado_em": "2026-02-11T18:08:32.743Z"
+      "atualizado_em": "2026-02-16T19:08:00.198Z"
     },
     {
       "id": "6f798394-573f-42e8-978d-eb3d4eb0e145",
@@ -5401,16 +5726,70 @@
           "sku_variacao": "SHO0006VMP"
         },
         {
+          "cor": "VERMELHO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0006VMM"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0006VMG"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0006PKP"
+        },
+        {
           "cor": "PINK",
           "tamanho": "M",
           "estoque": 1,
           "sku_variacao": "SHO0006PKM"
         },
         {
+          "cor": "PINK",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0006PKG"
+        },
+        {
           "cor": "FÚCSIA",
           "tamanho": "P",
           "estoque": 1,
           "sku_variacao": "SHO0006FCP"
+        },
+        {
+          "cor": "FÚCSIA",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0006FCM"
+        },
+        {
+          "cor": "FÚCSIA",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0006FCG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0006PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0006PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0006PRG"
         }
       ],
       "medidas": {
@@ -5422,8 +5801,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771268924889-IMG_9758.jpg",
+      "imagens": [
+        "uploads/produtos/1771268924889-IMG_9758.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5433,11 +5814,11 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:10:09.475Z",
-      "atualizado_em": "2026-02-11T18:10:09.475Z"
+      "atualizado_em": "2026-02-16T19:08:44.879Z"
     },
     {
       "id": "8f19597c-ba29-4a95-9ebb-244f9251e2cd",
-      "nome": "Short Social",
+      "nome": "Short Social Linho",
       "colecao": "",
       "categoria_id": "SHO",
       "subcategoria": "",
@@ -5456,6 +5837,96 @@
           "tamanho": "P",
           "estoque": 1,
           "sku_variacao": "SHO0007BRP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0007BRM"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0007BRG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0007BRGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0007PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0007PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0007PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0007PRGG"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0007AZCP"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0007AZCM"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0007AZCG"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0007AZCGG"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0007RSP"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0007RSM"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0007RSG"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0007RSGG"
         }
       ],
       "medidas": {
@@ -5467,8 +5938,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771268999833-IMG_9754.jpg",
+      "imagens": [
+        "uploads/produtos/1771268999833-IMG_9754.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5478,7 +5951,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:10:43.010Z",
-      "atualizado_em": "2026-02-11T18:10:43.010Z"
+      "atualizado_em": "2026-02-16T19:10:16.553Z"
     },
     {
       "id": "c7bb3b9d-a90b-4d96-a7d6-5c099ed29597",
@@ -5498,6 +5971,12 @@
       "variacoes": [
         {
           "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0008PRP"
+        },
+        {
+          "cor": "PRETO",
           "tamanho": "M",
           "estoque": 0,
           "sku_variacao": "SHO0008PRM"
@@ -5507,6 +5986,84 @@
           "tamanho": "G",
           "estoque": 1,
           "sku_variacao": "SHO0008PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0008PRGG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0008NDP"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0008NDM"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0008NDG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0008NDGG"
+        },
+        {
+          "cor": "FÚCSIA",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0008FCP"
+        },
+        {
+          "cor": "FÚCSIA",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0008FCM"
+        },
+        {
+          "cor": "FÚCSIA",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0008FCG"
+        },
+        {
+          "cor": "FÚCSIA",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0008FCGG"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0008VDBP"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0008VDBM"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0008VDBG"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0008VDBGG"
         }
       ],
       "medidas": {
@@ -5518,8 +6075,11 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771269128870-IMG_1268.jpg",
+      "imagens": [
+        "uploads/produtos/1771269128870-IMG_1268.jpg",
+        "uploads/produtos/1771269128876-IMG_9757.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5529,7 +6089,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:11:19.550Z",
-      "atualizado_em": "2026-02-11T18:13:24.831Z"
+      "atualizado_em": "2026-02-16T19:12:08.858Z"
     },
     {
       "id": "074abc33-f679-4941-aa6f-5e5fbc4369de",
@@ -5549,9 +6109,147 @@
       "variacoes": [
         {
           "cor": "VERMELHO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0009VMP"
+        },
+        {
+          "cor": "VERMELHO",
           "tamanho": "M",
           "estoque": 1,
           "sku_variacao": "SHO0009VMM"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0009VMG"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0009VMGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0009PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0009PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0009PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0009PRGG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0009NDP"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0009NDM"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0009NDG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0009NDGG"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0009CRP"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0009CRM"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0009CRG"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0009CRGG"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0009AZP"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0009AZM"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0009AZG"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0009AZGG"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0009PKP"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0009PKM"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0009PKG"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0009PKGG"
         }
       ],
       "medidas": {
@@ -5563,8 +6261,11 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771269279446-IMG_6715.jpg",
+      "imagens": [
+        "uploads/produtos/1771269279446-IMG_6715.jpg",
+        "uploads/produtos/1771269279449-7C851ED2-64C2-4F10-B4F5-A16EA1946000.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5574,11 +6275,11 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:14:00.763Z",
-      "atualizado_em": "2026-02-11T18:14:00.763Z"
+      "atualizado_em": "2026-02-16T19:14:39.447Z"
     },
     {
       "id": "4bbb2934-719a-4a8e-be0b-0f879f4cf71f",
-      "nome": "Short 2 cintinho",
+      "nome": "Short Social Cinto",
       "colecao": "",
       "categoria_id": "SHO",
       "subcategoria": "",
@@ -5600,15 +6301,93 @@
         },
         {
           "cor": "VERDE ÁGUA",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0010VDAM"
+        },
+        {
+          "cor": "VERDE ÁGUA",
           "tamanho": "G",
           "estoque": 1,
           "sku_variacao": "SHO0010VDAG"
+        },
+        {
+          "cor": "VERDE ÁGUA",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0010VDAGG"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0010RSCP"
         },
         {
           "cor": "ROSA CLARO",
           "tamanho": "M",
           "estoque": 1,
           "sku_variacao": "SHO0010RSCM"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0010RSCG"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0010RSCGG"
+        },
+        {
+          "cor": "LILÁS",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0010LIP"
+        },
+        {
+          "cor": "LILÁS",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0010LIM"
+        },
+        {
+          "cor": "LILÁS",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0010LIG"
+        },
+        {
+          "cor": "LILÁS",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0010LIGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0010PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0010PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHO0010PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0010PRGG"
         }
       ],
       "medidas": {
@@ -5620,8 +6399,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771269339585-IMG_9756.jpg",
+      "imagens": [
+        "uploads/produtos/1771269339585-IMG_9756.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5631,7 +6412,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:19:56.600Z",
-      "atualizado_em": "2026-02-11T18:19:56.600Z"
+      "atualizado_em": "2026-02-16T19:15:39.586Z"
     },
     {
       "id": "b02df9d9-eb48-48c4-9c53-526c2c5451f7",
@@ -5651,15 +6432,39 @@
       "variacoes": [
         {
           "cor": "AMARELO MANTEIRA",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHS0007ARMP"
+        },
+        {
+          "cor": "AMARELO MANTEIRA",
           "tamanho": "M",
           "estoque": 1,
           "sku_variacao": "SHS0007ARMM"
+        },
+        {
+          "cor": "AMARELO MANTEIRA",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0007ARMG"
         },
         {
           "cor": "AZUL CLARO",
           "tamanho": "P",
           "estoque": 1,
           "sku_variacao": "SHS0007AZCP"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHS0007AZCM"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0007AZCG"
         },
         {
           "cor": "VERMELHO",
@@ -5669,9 +6474,33 @@
         },
         {
           "cor": "VERMELHO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHS0007VMM"
+        },
+        {
+          "cor": "VERMELHO",
           "tamanho": "G",
           "estoque": 1,
           "sku_variacao": "SHS0007VMG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHS0007NDP"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHS0007NDM"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0007NDG"
         }
       ],
       "medidas": {
@@ -5683,8 +6512,12 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771269454744-IMG_8775.jpg",
+      "imagens": [
+        "uploads/produtos/1771269454744-IMG_8775.jpg",
+        "uploads/produtos/1771269454748-IMG_8776.jpg",
+        "uploads/produtos/1771269454750-IMG_8777.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5694,7 +6527,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:27:52.405Z",
-      "atualizado_em": "2026-02-11T18:27:52.405Z"
+      "atualizado_em": "2026-02-16T19:17:34.733Z"
     },
     {
       "id": "1ec66c94-9313-42d6-87bc-a730e2fca53b",
@@ -5807,6 +6640,24 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEM0009SLU"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0009VDBU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0009PRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0009VMU"
         }
       ],
       "medidas": {
@@ -5818,8 +6669,13 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1771269578385-IMG_9715.jpg",
+      "imagens": [
+        "uploads/produtos/1771269578385-IMG_9715.jpg",
+        "uploads/produtos/1771269578389-IMG_9718.jpg",
+        "uploads/produtos/1771269578392-IMG_9716.jpg",
+        "uploads/produtos/1771269578395-IMG_9717.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -5829,7 +6685,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:29:49.480Z",
-      "atualizado_em": "2026-02-11T18:29:49.480Z"
+      "atualizado_em": "2026-02-16T19:19:38.371Z"
     },
     {
       "id": "e34663d9-fe89-452e-90d7-108328d7b885",
@@ -5839,7 +6695,7 @@
       "subcategoria": "",
       "sku": "VEM0010",
       "preco_compra": 35,
-      "preco": 84.99,
+      "preco": 84.9,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -5874,7 +6730,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:30:17.117Z",
-      "atualizado_em": "2026-02-11T18:30:17.118Z"
+      "atualizado_em": "2026-02-15T02:55:00.595Z"
     },
     {
       "id": "82228107-9d70-4c81-8348-74621df44009",
