@@ -258,13 +258,12 @@ app.post('/atualizar-produto', upload.array('fotos', 10), (req, res) => {
 app.post('/salvar-configuracoes', (req, res) => {
     const dados = lerProdutos();
     const config = req.body;
-
-    // Atualizar apenas os campos de configuração (mantém produtos e listas intactos)
     dados.site_em_manutencao = config.site_em_manutencao || false;
     dados.modo_vip = config.modo_vip || false;
-    dados.hora_inicio_vip = config.hora_inicio_vip || 0;
-    dados.hora_fim_vip = config.hora_fim_vip || 24;
+    dados.vip_comeca_em = config.vip_comeca_em || '';
+    dados.vip_expira_em = config.vip_expira_em || '';
     dados.mensagem_alerta = config.mensagem_alerta || '';
+    dados.senha_vip = config.senha_vip || ''; 
 
     salvarProdutos(dados);
     res.json({ sucesso: true, mensagem: 'Configurações salvas com sucesso!' });

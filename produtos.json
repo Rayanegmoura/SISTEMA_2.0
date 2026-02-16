@@ -1,9 +1,9 @@
 {
   "site_em_manutencao": false,
   "modo_vip": false,
-  "senha_vip": "123",
-  "hora_inicio_vip": 1,
-  "hora_fim_vip": 6,
+  "senha_vip": "12345",
+  "vip_comeca_em": "2026-02-18T00:00",
+  "vip_expira_em": "2026-05-20T11:00",
   "lucro_padrao_percentual": 100,
   "mensagem_alerta": "COLEÇÃO NOVA DISPONIVEL AGORA ",
   "categorias": [

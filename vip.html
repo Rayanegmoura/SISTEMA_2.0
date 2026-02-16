@@ -30,39 +30,42 @@
                 const agora = new Date();
                 const agoraBr = new Date(agora.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
 
-                const horaAtual = agoraBr.getHours();
-                const inicio = parseInt(dados.hora_inicio_vip);
-                const fim = parseInt(dados.hora_fim_vip);
+                // Novos campos: datas de início e fim do VIP
+                const inicioVip = new Date(dados.vip_comeca_em);
+                const fimVip = new Date(dados.vip_expira_em);
 
-                if (horaAtual >= fim) {
+                // Se o período VIP já acabou, redireciona e limpa acesso
+                if (agoraBr >= fimVip) {
                     sessionStorage.removeItem('acesso_vip_concedido');
+                    sessionStorage.removeItem('chave_utilizada');
                     window.location.href = 'index.html';
                     return;
                 }
 
-                if (horaAtual >= inicio && horaAtual < fim) {
+                // Se está no período VIP, mostra campo de senha
+                if (agoraBr >= inicioVip && agoraBr < fimVip) {
                     document.getElementById('timer-container').style.display = 'none';
                     document.getElementById('senha-container').style.display = 'block';
                     document.getElementById('vip-titulo').innerText = "Área VIP Liberada";
                     document.getElementById('status-tag').innerText = "ACESSO LIBERADO";
                     document.getElementById('main-icon').className = "bi bi-shield-lock icon-lock";
                 }
-                else if (horaAtual < inicio) {
-                    let dataAlvo = new Date(agoraBr);
-                    dataAlvo.setHours(inicio, 0, 0, 0);
-
-                    const diferenca = dataAlvo - agoraBr;
+                // Se ainda não começou, calcula countdown até o início
+                else if (agoraBr < inicioVip) {
+                    const diferenca = inicioVip - agoraBr;
                     const totalSegundos = Math.floor(diferenca / 1000);
-                    const h = Math.floor(totalSegundos / 3600);
-                    const m = Math.floor((totalSegundos % 3600) / 60);
-                    const s = totalSegundos % 60;
+                    const d = Math.floor(totalSegundos / 86400); // Dias
+                    const h = Math.floor((totalSegundos % 86400) / 3600); // Horas
+                    const m = Math.floor((totalSegundos % 3600) / 60); // Minutos
+                    const s = totalSegundos % 60; // Segundos
 
                     document.getElementById('countdown').innerText =
-                        `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                        `${String(d).padStart(2, '0')}:${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 
                     document.getElementById('timer-container').style.display = 'block';
                     document.getElementById('senha-container').style.display = 'none';
                     document.getElementById('status-tag').innerText = "LANÇAMENTO EM BREVE";
+                    document.getElementById('main-icon').className = "bi bi-clock-history icon-lock";
                 }
 
             } catch (e) {

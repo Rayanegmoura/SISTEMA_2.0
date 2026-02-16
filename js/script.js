@@ -7,62 +7,59 @@ async function controlarAcesso() {
         const resposta = await fetch('produtos.json', { cache: "no-store" });
         const dados = await resposta.json();
 
-        // 2. Pega o horário de Brasília
+        // 2. Pega o horário de Brasília (data completa agora, não só hora)
         const agora = new Date();
         const horaBrasilia = new Date(agora.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
-        const horaAtual = horaBrasilia.getHours();
 
-        const inicio = parseInt(dados.hora_inicio_vip);
-        const fim = parseInt(dados.hora_fim_vip);
+        // Novos campos: datas de início e fim do VIP
+        const inicioVip = new Date(dados.vip_comeca_em);
+        const fimVip = new Date(dados.vip_expira_em);
         const paginaAtual = window.location.pathname;
 
-        // 3. Verificação de Manutenção
+        // 3. Verificação de Manutenção (igual, não muda)
         if (dados.site_em_manutencao && !paginaAtual.includes('manutencao.html')) {
             window.location.href = 'manutencao.html';
             return;
         }
 
-        // 4. LÓGICA DE EXPULSÃO (Onde estava o erro)
-        if (dados.modo_vip) {
+       // SE O MODO VIP ESTÁ ATIVO NO JSON
+if (dados.modo_vip) {
 
-            // SE O HORÁRIO VIP ACABOU (Ex: passou das 06:00)
-            if (horaAtual >= fim) {
-                // Remove o acesso para que, se você ativar o VIP de novo depois, ele tenha que logar
-                sessionStorage.removeItem('acesso_vip_concedido');
-                sessionStorage.removeItem('chave_utilizada');
-                return; // Deixa acessar o site normal agora que o VIP acabou
-            }
+    // 1. Primeiro checa se JÁ EXPIROU (passou do fim)
+    if (horaBrasilia >= fimVip) {
+        sessionStorage.removeItem('acesso_vip_concedido');
+        sessionStorage.removeItem('chave_utilizada');
+        return; // Sai da função e libera o site
+    }
 
-            // SE ESTÁ NO HORÁRIO VIP
-            const jaLogouVip = sessionStorage.getItem('acesso_vip_concedido');
-            const senhaQueOUsuarioUsou = sessionStorage.getItem('chave_utilizada');
+    // 2. Se NÃO expirou e o usuário NÃO está logado
+    const jaLogouVip = sessionStorage.getItem('acesso_vip_concedido');
+    if (!jaLogouVip && !paginaAtual.includes('vip.html')) {
+        // Redireciona para vip.html (onde o cronômetro ou a senha aparecerão)
+        window.location.href = 'vip.html';
+        return;
+    }
 
-            // VERIFICAÇÃO DE SENHA ALTERADA:
-            // Se ele está logado, mas a senha no JSON é diferente da que ele usou... EXPULSA!
-            if (jaLogouVip && senhaQueOUsuarioUsou !== dados.senha_vip.toString()) {
-                sessionStorage.removeItem('acesso_vip_concedido');
-                sessionStorage.removeItem('chave_utilizada');
-                window.location.href = 'vip.html';
-                return;
-            }
-
-            // SE NÃO ESTÁ LOGADO: Manda para a página VIP
-            if (!jaLogouVip && !paginaAtual.includes('vip.html')) {
-                window.location.href = 'vip.html';
-                return;
-            }
-        } else {
-            // Se o modo VIP for desligado manualmente no JSON, limpa os dados de sessão
-            sessionStorage.removeItem('acesso_vip_concedido');
-            sessionStorage.removeItem('chave_utilizada');
-        }
+    // 3. Verificação de Senha (igual ao seu)
+    const senhaQueOUsuarioUsou = sessionStorage.getItem('chave_utilizada');
+    if (jaLogouVip && senhaQueOUsuarioUsou !== dados.senha_vip.toString()) {
+        sessionStorage.removeItem('acesso_vip_concedido');
+        sessionStorage.removeItem('chave_utilizada');
+        window.location.href = 'vip.html';
+        return;
+    }
+} else {
+    // Se o modo VIP estiver false, limpa tudo
+    sessionStorage.removeItem('acesso_vip_concedido');
+    sessionStorage.removeItem('chave_utilizada');
+}
 
     } catch (erro) {
         console.error("Erro na vigilância de acesso:", erro);
     }
 }
 
-// Executa a verificação assim que a página carrega
+// Executa a verificação assim que a página carrega (igual, não muda)
 controlarAcesso();
 
 // ==========================================

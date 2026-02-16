@@ -219,28 +219,28 @@
         </div>
 
         <div class="config-card" style="display: block;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <div class="info">
-                    <h3>Acesso VIP (Lançamentos)</h3>
-                    <p>Habilita a página VIP e restrição de horário.</p>
-                </div>
-                <label class="switch">
-                    <input type="checkbox" id="modo_vip">
-                    <span class="slider"></span>
-                </label>
-            </div>
-
-            <div class="grid-horas">
-                <div>
-                    <label style="font-size: 11px; color: #9ca3af;">Início (Hora: 0-23)</label>
-                    <input type="number" id="hora_inicio_vip" min="0" max="23">
-                </div>
-                <div>
-                    <label style="font-size: 11px; color: #9ca3af;">Fim (Hora: 0-23)</label>
-                    <input type="number" id="hora_fim_vip" min="0" max="23">
-                </div>
-            </div>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="info">
+            <h3>Acesso VIP (Lançamentos)</h3>
+            <p>Habilita a página VIP e restrição por período de datas.</p>
         </div>
+        <label class="switch">
+            <input type="checkbox" id="modo_vip">
+            <span class="slider"></span>
+        </label>
+    </div>
+    
+    <div class="grid-horas">
+        <div>
+            <label style="font-size: 11px; color: #9ca3af;">Início (Data e Hora)</label>
+            <input type="datetime-local" id="vip_comeca_em">
+        </div>
+        <div>
+            <label style="font-size: 11px; color: #9ca3af;">Fim (Data e Hora)</label>
+            <input type="datetime-local" id="vip_expira_em">
+        </div>
+    </div>
+</div>
 
         <div class="config-card" style="display: block;">
             <div class="info">
@@ -266,36 +266,38 @@
 
     <script>
 
-        async function carregarConfiguracoes() {
-            const res = await fetch('http://localhost:3000/produtos');
-            const dados = await res.json();
+       async function carregarConfiguracoes() {
+    const res = await fetch('http://localhost:3000/produtos');
+    const dados = await res.json();
 
-            document.getElementById('site_em_manutencao').checked = dados.site_em_manutencao;
-            document.getElementById('modo_vip').checked = dados.modo_vip;
-            document.getElementById('hora_inicio_vip').value = dados.hora_inicio_vip;
-            document.getElementById('hora_fim_vip').value = dados.hora_fim_vip;
-            document.getElementById('mensagem_alerta').value = dados.mensagem_alerta || "";
-            document.getElementById('senha_vip').value = dados.senha_vip || "";
-        }
+    document.getElementById('site_em_manutencao').checked = dados.site_em_manutencao;
+    document.getElementById('modo_vip').checked = dados.modo_vip;
+    // Novos campos: datas
+    document.getElementById('vip_comeca_em').value = dados.vip_comeca_em ? dados.vip_comeca_em.slice(0, 16) : ""; // Remove segundos para compatibilidade com datetime-local
+    document.getElementById('vip_expira_em').value = dados.vip_expira_em ? dados.vip_expira_em.slice(0, 16) : "";
+    document.getElementById('mensagem_alerta').value = dados.mensagem_alerta || "";
+    document.getElementById('senha_vip').value = dados.senha_vip || "";
+}
 
-        async function salvarConfiguracoes() {
-            const config = {
-                site_em_manutencao: document.getElementById('site_em_manutencao').checked,
-                modo_vip: document.getElementById('modo_vip').checked,
-                hora_inicio_vip: document.getElementById('hora_inicio_vip').value,
-                hora_fim_vip: document.getElementById('hora_fim_vip').value,
-                mensagem_alerta: document.getElementById('mensagem_alerta').value,
-                senha_vip: document.getElementById('senha_vip').value
-            };
+async function salvarConfiguracoes() {
+    const config = {
+        site_em_manutencao: document.getElementById('site_em_manutencao').checked,
+        modo_vip: document.getElementById('modo_vip').checked,
+        // Novos campos: datas
+        vip_comeca_em: document.getElementById('vip_comeca_em').value,
+        vip_expira_em: document.getElementById('vip_expira_em').value,
+        mensagem_alerta: document.getElementById('mensagem_alerta').value,
+        senha_vip: document.getElementById('senha_vip').value
+    };
 
-            const res = await fetch('http://localhost:3000/salvar-configuracoes', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(config)
-            });
+    const res = await fetch('http://localhost:3000/salvar-configuracoes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(config)
+    });
 
-            if (res.ok) alert("Configurações aplicadas com sucesso!");
-        }
+    if (res.ok) alert("Configurações aplicadas com sucesso!");
+}
 
         // Função para mostrar/ocultar senha
         function toggleSenha() {
