@@ -243,12 +243,18 @@
 </div>
 
         <div class="config-card" style="display: block;">
-            <div class="info">
-                <h3>Mensagem de Alerta</h3>
-                <p>Aparece no topo do site (Ex: "Frete Grátis acima de R$299")</p>
-            </div>
-            <input type="text" id="mensagem_alerta" placeholder="Digite o aviso aqui..." style="margin-top: 15px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="info">
+            <h3>Mensagem de Alerta</h3>
+            <p>Aparece no topo do site (Avisos/Promoções)</p>
         </div>
+        <label class="switch">
+            <input type="checkbox" id="exibir_alerta">
+            <span class="slider"></span>
+        </label>
+    </div>
+    <input type="text" id="mensagem_alerta" placeholder="Digite o aviso aqui..." style="margin-top: 15px;">
+</div>
 
         <div class="config-card" style="display: block;">
             <div class="info">
@@ -272,9 +278,9 @@
 
     document.getElementById('site_em_manutencao').checked = dados.site_em_manutencao;
     document.getElementById('modo_vip').checked = dados.modo_vip;
-    // Novos campos: datas
-    document.getElementById('vip_comeca_em').value = dados.vip_comeca_em ? dados.vip_comeca_em.slice(0, 16) : ""; // Remove segundos para compatibilidade com datetime-local
+    document.getElementById('vip_comeca_em').value = dados.vip_comeca_em ? dados.vip_comeca_em.slice(0, 16) : ""; 
     document.getElementById('vip_expira_em').value = dados.vip_expira_em ? dados.vip_expira_em.slice(0, 16) : "";
+    document.getElementById('exibir_alerta').checked = dados.exibir_alerta;
     document.getElementById('mensagem_alerta').value = dados.mensagem_alerta || "";
     document.getElementById('senha_vip').value = dados.senha_vip || "";
 }
@@ -283,9 +289,9 @@ async function salvarConfiguracoes() {
     const config = {
         site_em_manutencao: document.getElementById('site_em_manutencao').checked,
         modo_vip: document.getElementById('modo_vip').checked,
-        // Novos campos: datas
         vip_comeca_em: document.getElementById('vip_comeca_em').value,
         vip_expira_em: document.getElementById('vip_expira_em').value,
+        exibir_alerta: document.getElementById('exibir_alerta').checked,
         mensagem_alerta: document.getElementById('mensagem_alerta').value,
         senha_vip: document.getElementById('senha_vip').value
     };

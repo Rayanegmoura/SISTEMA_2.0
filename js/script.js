@@ -116,35 +116,49 @@ function aplicarFiltros() {
 
     let resultado = [...produtosOriginais];
 
-    // 1. Filtro de categoria (ajustado para considerar tag dinâmica)
+    // 1. Filtro de categoria
     if (filtroTag !== "todos") {
         resultado = resultado.filter(p => {
-            // Calcula a tag dinâmica (mesma lógica do renderizarNoHTML)
             let tagDinamica = "";
             if (p.preco_promocional) {
                 tagDinamica = "Promoção";
             } else if (p.tags && p.tags.length > 0) {
                 tagDinamica = p.tags[0];
             }
-            return tagDinamica === filtroTag; // Compara com o filtro selecionado
+            return tagDinamica === filtroTag;
         });
     }
 
-    // 2. Ordenação Inteligente (permanece igual)
+    // 2. Ordenação Inteligente com a Nova Hierarquia
     resultado.sort((a, b) => {
+        // Se o usuário escolher ordenar por preço, essa regra ignora os "pesos" abaixo
         if (filtroPreco === "menor") return a.preco - b.preco;
         if (filtroPreco === "maior") return b.preco - a.preco;
 
         const getPeso = (produto) => {
-            const tag = produto.tags && produto.tags[0];
-            if (tag === "Coleção Nova") return 1;
-            if (tag === "Promoção") return 3;
-            return 2; // Produtos sem tag ou com tags comuns
+            const estoqueTotal = produto.variacoes ? produto.variacoes.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) : 0;
+            
+            // PRIORIDADE 4: Esgotado (Fundo da página)
+            if (estoqueTotal <= 0) return 4;
+
+            // PRIORIDADE 3: Promoção (Abaixo dos normais)
+            if (produto.preco_promocional || (produto.tags && produto.tags.includes("Promoção"))) {
+                return 3;
+            }
+
+            // PRIORIDADE 1: Coleção Nova (Topo da página)
+            if (produto.tags && produto.tags.includes("Coleção Nova")) {
+                return 1;
+            }
+
+            // PRIORIDADE 2: Produtos "Normais"
+            return 2;
         };
+
         return getPeso(a) - getPeso(b);
     });
 
-    // 3. Regra da Home (permanece igual)
+    // 3. Regra da Home (Garante que só novidades apareçam lá)
     if (ehPaginaHome && filtroTag === "todos" && filtroPreco === "padrao") {
         resultado = resultado
             .filter(p => p.tags && p.tags.includes("Coleção Nova"))
