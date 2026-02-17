@@ -5305,6 +5305,24 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEC0006PRU"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0006PKU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0006AZCU"
+        },
+        {
+          "cor": "AMARELO MANTEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0006ARMU"
         }
       ],
       "medidas": {
@@ -5332,7 +5350,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T17:10:42.630Z",
-      "atualizado_em": "2026-02-16T18:38:15.680Z"
+      "atualizado_em": "2026-02-17T05:39:38.129Z"
     },
     {
       "id": "a3081bdb-132e-48d8-b045-9a31462b9929",
