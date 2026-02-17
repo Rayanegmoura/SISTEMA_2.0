@@ -876,32 +876,54 @@
 
         // --- MANTENDO SUAS FUNÇÕES DE VARIAÇÕES E AUXILIARES EXATAMENTE IGUAIS ---
         async function renderizarVariacoesEdicao(variacoes) {
-            if (!variacoes || variacoes.length === 0) return;
-            const lista = document.getElementById('listaVariacoes');
-            lista.innerHTML = '';
-            const coresAgrupadas = {};
-            variacoes.forEach(v => {
-                if (!coresAgrupadas[v.cor]) coresAgrupadas[v.cor] = [];
-                coresAgrupadas[v.cor].push(v);
-            });
-            for (const cor of Object.keys(coresAgrupadas)) {
-                addNovaCor();
-                const cards = document.querySelectorAll('.variacao-card');
-                const cardAtual = cards[cards.length - 1];
-                const selectCor = cardAtual.querySelector('.v-cor');
-                const selectGrade = cardAtual.querySelector('.v-grade');
-                selectCor.value = cor;
-                const tamanhos = coresAgrupadas[cor].map(v => v.tamanho);
-                if (tamanhos.some(t => ['ÚNICO', 'PP', 'P', 'M', 'G', 'GG', 'G1', 'G2', 'G3'].includes(t))) {
-                    selectGrade.value = 'pp-g3';
-                } else { selectGrade.value = 'numeracao'; }
-                gerarGrade(selectGrade);
-                coresAgrupadas[cor].forEach(v => {
-                    const inputEstoque = cardAtual.querySelector(`.v-estoque[data-tamanho="${v.tamanho}"]`);
-                    if (inputEstoque) { inputEstoque.value = v.estoque; }
-                });
-            }
+    if (!variacoes || variacoes.length === 0) return;
+    
+    const lista = document.getElementById('listaVariacoes');
+    lista.innerHTML = ''; // Limpa o estado inicial
+    
+    const coresAgrupadas = {};
+    
+    // Agrupa as variações por cor
+    variacoes.forEach(v => {
+        if (!coresAgrupadas[v.cor]) coresAgrupadas[v.cor] = [];
+        coresAgrupadas[v.cor].push(v);
+    });
+
+    for (const cor of Object.keys(coresAgrupadas)) {
+        // 1. Cria um novo card de cor
+        addNovaCor(); 
+        
+        const cards = document.querySelectorAll('.variacao-card');
+        const cardAtual = cards[cards.length - 1];
+        const selectCor = cardAtual.querySelector('.v-cor');
+        const selectGrade = cardAtual.querySelector('.v-grade');
+
+        // 2. Define a cor
+        selectCor.value = cor;
+
+        // 3. Identifica a grade correta baseada nos tamanhos existentes
+        const tamanhosExistentes = coresAgrupadas[cor].map(v => v.tamanho);
+        
+        if (tamanhosExistentes.some(t => ['ÚNICO', 'PP', 'P', 'M', 'G', 'GG', 'G1', 'G2', 'G3'].includes(t))) {
+            selectGrade.value = 'pp-g3';
+        } else if (tamanhosExistentes.some(t => parseInt(t) > 40 && !['34','36','38','40'].includes(t))) {
+            selectGrade.value = 'numeracao';
+        } else {
+            selectGrade.value = 'sapatos';
         }
+
+        // 4. Gera o HTML da grade e já passa os tamanhos que devem vir ativos
+        gerarGrade(selectGrade, tamanhosExistentes);
+
+        // 5. Preenche os valores de estoque nos inputs que agora estão visíveis
+        coresAgrupadas[cor].forEach(v => {
+            const inputEstoque = cardAtual.querySelector(`.v-estoque[data-tamanho="${v.tamanho}"]`);
+            if (inputEstoque) {
+                inputEstoque.value = v.estoque;
+            }
+        });
+    }
+}
 
         function preencherSelect(id, lista, textoPadrao) {
             const el = document.getElementById(id);
