@@ -636,10 +636,8 @@ section.box-colecao-da-semana {
 }
 
 .btn-filtro-principal {
-    position: relative; /* Garante que ele aceite o clique */
-    z-index: 10;        /* Coloca ele na frente de fundos/containers */
-    cursor: pointer !important; /* Força o ícone de mãozinha */
-    /* ... resto do seu css ... */
+    position: relative; 
+    cursor: pointer !important; 
 }
 
 /* Container da seção dentro do painel */

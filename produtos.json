@@ -1672,10 +1672,10 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "status_ativo",
+      "status_produto": "status_pausado",
       "observacoes": "",
       "criado_em": "2026-01-30T05:37:52.919Z",
-      "atualizado_em": "2026-01-30T05:37:52.919Z"
+      "atualizado_em": "2026-02-17T06:00:50.258Z"
     },
     {
       "id": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
@@ -1731,10 +1731,10 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "status_ativo",
+      "status_produto": "status_pausado",
       "observacoes": "",
       "criado_em": "2026-01-30T06:07:53.078Z",
-      "atualizado_em": "2026-02-15T02:52:03.402Z"
+      "atualizado_em": "2026-02-17T06:00:57.000Z"
     },
     {
       "id": "fcd8ca3d-60b2-4a3f-a8f8-6241decf9dc4",
@@ -1790,10 +1790,10 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "status_ativo",
+      "status_produto": "status_pausado",
       "observacoes": "",
       "criado_em": "2026-01-30T06:09:50.905Z",
-      "atualizado_em": "2026-01-30T06:09:50.905Z"
+      "atualizado_em": "2026-02-17T06:01:02.784Z"
     },
     {
       "id": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
@@ -6703,7 +6703,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:29:49.480Z",
-      "atualizado_em": "2026-02-16T19:19:38.371Z"
+      "atualizado_em": "2026-02-17T06:35:49.784Z"
     },
     {
       "id": "e34663d9-fe89-452e-90d7-108328d7b885",
