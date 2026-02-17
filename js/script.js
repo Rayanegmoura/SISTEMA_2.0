@@ -91,6 +91,32 @@ function getPrecoEfetivo(produto) {
     return produto.preco_promocional || produto.preco;
 }
 
+function gerarFiltrosDinamicos(dados) {
+    const containerCat = document.getElementById('container-filtro-categorias');
+    const containerCores = document.getElementById('container-filtro-cores');
+    const containerTam = document.getElementById('container-filtro-tamanhos');
+
+    // Se os containers existirem no HTML, eles serão preenchidos
+    if(containerCat && dados.categorias) {
+        containerCat.innerHTML = dados.categorias.map(cat => `
+            <label><input type="checkbox" class="check-categoria" value="${cat.nome}" onchange="aplicarFiltros()"> ${cat.nome}</label>
+        `).join('');
+    }
+
+    if(containerCores && dados.cores) {
+        containerCores.innerHTML = dados.cores.map(cor => `
+            <label><input type="checkbox" class="check-cor" value="${cor.nome}" onchange="aplicarFiltros()"> 
+            <span class="mini-cor" style="background: ${cor.hex}"></span> ${cor.nome}</label>
+        `).join('');
+    }
+
+    if(containerTam && dados.tamanhos) {
+        containerTam.innerHTML = dados.tamanhos.map(tam => `
+            <label><input type="checkbox" class="check-tamanho" value="${tam.nome}" onchange="aplicarFiltros()"> ${tam.nome}</label>
+        `).join('');
+    }
+}
+
 async function carregarProdutos() {
     const container = document.getElementById('container-produtos');
     if (!container) return;
@@ -100,8 +126,10 @@ async function carregarProdutos() {
         const dados = await resposta.json();
 
         produtosOriginais = dados.produtos.filter(p => p.status_produto === 'status_ativo');
-
         coresDisponiveisGlobal = dados.cores || [];
+
+        gerarFiltrosDinamicos(dados);
+
         aplicarFiltros();
     } catch (erro) {
         console.error("Erro ao carregar JSON:", erro);
@@ -110,13 +138,42 @@ async function carregarProdutos() {
 
 function aplicarFiltros() {
     const container = document.getElementById('container-produtos');
+    
+    // --- INÍCIO DAS ADIÇÕES (Capturando os novos filtros) ---
+    const categoriasSel = Array.from(document.querySelectorAll('.check-categoria:checked')).map(el => el.value);
+    const coresSel = Array.from(document.querySelectorAll('.check-cor:checked')).map(el => el.value);
+    const tamanhosSel = Array.from(document.querySelectorAll('.check-tamanho:checked')).map(el => el.value);
+    // --- FIM DAS ADIÇÕES ---
+
     const filtroTag = document.getElementById('filtro-tag')?.value || "todos";
     const filtroPreco = document.getElementById('filtro-preco')?.value || "padrao";
     const ehPaginaHome = container.getAttribute('data-page') === 'home';
 
     let resultado = [...produtosOriginais];
 
-    // 1. Filtro de categoria
+    // --- NOVOS FILTROS APLICADOS SEM MEXER NO RESTO ---
+    
+    // Filtro por Categorias do JSON
+    if (categoriasSel.length > 0) {
+        resultado = resultado.filter(p => categoriasSel.includes(p.categoria));
+    }
+
+    // Filtro por Cores do JSON (Varre variações)
+    if (coresSel.length > 0) {
+        resultado = resultado.filter(p => 
+            p.variacoes && p.variacoes.some(v => coresSel.includes(v.cor) && parseInt(v.estoque) > 0)
+        );
+    }
+
+    // Filtro por Tamanhos do JSON (Varre variações)
+    if (tamanhosSel.length > 0) {
+        resultado = resultado.filter(p => 
+            p.variacoes && p.variacoes.some(v => tamanhosSel.includes(v.tamanho) && parseInt(v.estoque) > 0)
+        );
+    }
+    // ------------------------------------------------
+
+    // 1. Filtro de categoria (SUA LÓGICA ORIGINAL)
     if (filtroTag !== "todos") {
         resultado = resultado.filter(p => {
             let tagDinamica = "";
@@ -129,37 +186,30 @@ function aplicarFiltros() {
         });
     }
 
-    // 2. Ordenação Inteligente com a Nova Hierarquia
+    // 2. Ordenação Inteligente (SUA LÓGICA ORIGINAL)
     resultado.sort((a, b) => {
-        // Se o usuário escolher ordenar por preço, essa regra ignora os "pesos" abaixo
         if (filtroPreco === "menor") return a.preco - b.preco;
         if (filtroPreco === "maior") return b.preco - a.preco;
 
         const getPeso = (produto) => {
             const estoqueTotal = produto.variacoes ? produto.variacoes.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) : 0;
-            
-            // PRIORIDADE 4: Esgotado (Fundo da página)
             if (estoqueTotal <= 0) return 4;
-
-            // PRIORIDADE 3: Promoção (Abaixo dos normais)
             if (produto.preco_promocional || (produto.tags && produto.tags.includes("Promoção"))) {
                 return 3;
             }
-
-            // PRIORIDADE 1: Coleção Nova (Topo da página)
             if (produto.tags && produto.tags.includes("Coleção Nova")) {
                 return 1;
             }
-
-            // PRIORIDADE 2: Produtos "Normais"
             return 2;
         };
-
         return getPeso(a) - getPeso(b);
     });
 
-    // 3. Regra da Home (Garante que só novidades apareçam lá)
-    if (ehPaginaHome && filtroTag === "todos" && filtroPreco === "padrao") {
+    // 3. Regra da Home (SUA LÓGICA ORIGINAL)
+    // Adicionei apenas as checagens dos novos filtros para não limitar a home se algo estiver filtrado
+    const nenhumFiltroNovoAtivo = categoriasSel.length === 0 && coresSel.length === 0 && tamanhosSel.length === 0;
+
+    if (ehPaginaHome && filtroTag === "todos" && filtroPreco === "padrao" && nenhumFiltroNovoAtivo) {
         resultado = resultado
             .filter(p => p.tags && p.tags.includes("Coleção Nova"))
             .slice(0, 12);
@@ -324,6 +374,27 @@ function selecionarTamanho(botao) {
 // FILTROS
 document.getElementById('filtro-tag')?.addEventListener('change', aplicarFiltros);
 document.getElementById('filtro-preco')?.addEventListener('change', aplicarFiltros);
+
+// ==========================================
+// LÓGICA DO BOTÃO LIMPAR FILTROS
+// ==========================================
+document.getElementById('limpar-filtros')?.addEventListener('click', () => {
+    // 1. Desmarca todos os checkboxes de Categorias, Cores e Tamanhos
+    document.querySelectorAll('.check-categoria, .check-cor, .check-tamanho').forEach(input => {
+        input.checked = false;
+    });
+
+    // 2. Volta o select de preço para o padrão (se você usar o ID filtro-preco)
+    const selectPreco = document.getElementById('filtro-preco');
+    if (selectPreco) selectPreco.value = 'padrao';
+
+    // 3. Volta o select de Tags para o padrão (se você usar o ID filtro-tag)
+    const selectTag = document.getElementById('filtro-tag');
+    if (selectTag) selectTag.value = 'todos';
+
+    // 4. Chama a sua função original para atualizar a lista de produtos na tela
+    aplicarFiltros();
+});
 
 // ==========================================
 // 3. SLIDERS
@@ -588,7 +659,43 @@ function mostrarToastErro(mensagem) {
 }
 
 // ==========================================
-// INICIAR
+// INICIALIZAÇÃO GERAL
 // ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Carrega os produtos e gera os filtros dinâmicos
+    carregarProdutos();
 
-document.addEventListener('DOMContentLoaded', carregarProdutos);
+    // 2. Configura os elementos do Painel de Filtros
+    const btnAbrir = document.getElementById('btn-abrir-filtros');
+    const painel = document.getElementById('painel-filtros');
+    const overlay = document.getElementById('overlay-filtros');
+    const btnFechar = document.getElementById('btn-fechar-filtros');
+    const btnAplicar = document.getElementById('aplicar-filtros-btn');
+
+    // Função para Abrir
+    if (btnAbrir) {
+        btnAbrir.onclick = function() {
+            painel.classList.add('ativo');
+            overlay.classList.add('ativo');
+            document.body.style.overflow = 'hidden';
+        };
+    }
+
+    // Função para Fechar
+    function fecharMenu() {
+        painel.classList.remove('ativo');
+        overlay.classList.remove('ativo');
+        document.body.style.overflow = 'auto';
+    }
+
+    if (btnFechar) btnFechar.onclick = fecharMenu;
+    if (overlay) overlay.onclick = fecharMenu;
+
+    // Fechar ao clicar em "Aplicar Filtros"
+    if (btnAplicar) {
+        btnAplicar.onclick = function() {
+            aplicarFiltros(); // Chama sua função de filtragem
+            fecharMenu();     // Fecha o painel
+        };
+    }
+});

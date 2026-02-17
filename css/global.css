@@ -446,50 +446,263 @@ section.box-colecao-da-semana {
     margin-bottom: 20px;
 }
 
-.filter-wrapper {
-    position: relative;
+/* 1. BOTÃO QUE ABRE O FILTRO (Mantendo seu estilo de wrapper) */
+.btn-filtro-principal {
     display: flex;
     align-items: center;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(214, 185, 140, 0.3);
     border-radius: 50px;
-    padding: 8px 15px;
+    padding: 10px 25px;
+    color: #000;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
     transition: 0.3s;
 }
 
-.filter-wrapper:hover {
+.btn-filtro-principal:hover {
     border-color: #d6b98c;
     background: rgba(214, 185, 140, 0.1);
+    transform: translateY(-2px);
 }
 
-.filter-wrapper i {
+.btn-filtro-principal i {
     color: #d6b98c;
-    margin-right: 8px;
-    font-size: 1.1rem;
+    margin-right: 10px;
 }
 
-.filter-wrapper select {
+/* 2. PAINEL LATERAL (ESTILO PREMIUM) */
+.painel-filtros {
+    position: fixed;
+    top: 0;
+    right: -320px; /* Escondido */
+    width: 320px;
+    height: 100%;
+    background: #F7F2EB; /* Cor bege clara do seu padrão */
+    z-index: 2000;
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+}
+
+.painel-filtros.ativo {
+    right: 0;
+}
+
+/* Cabeçalho do Filtro */
+.filtros-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(214, 185, 140, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filtros-header h3 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #333;
+}
+
+#btn-fechar-filtros {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #d6b98c;
+    cursor: pointer;
+}
+
+/* Corpo e Seções */
+.filtros-corpo {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.filtro-secao {
+    margin-bottom: 25px;
+}
+
+.filtro-secao h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #d6b98c;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(214, 185, 140, 0.1);
+    padding-bottom: 5px;
+}
+
+/* 3. ESTILO DOS CHECKBOXES CUSTOMIZADOS */
+.opcoes-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.opcoes-grid label {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #444;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.opcoes-grid input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #d6b98c;
+    border-radius: 4px;
+    margin-right: 10px;
+    position: relative;
+    cursor: pointer;
+}
+
+.opcoes-grid input[type="checkbox"]:checked {
+    background: #d6b98c;
+}
+
+.opcoes-grid input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    color: white;
+    font-size: 12px;
+    left: 3px;
+    top: 0px;
+}
+
+/* Bolinha de cor dentro do filtro */
+.mini-cor {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin-right: 8px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* 4. RODAPÉ (BOTÕES APLICAR E LIMPAR) */
+.filtros-footer {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    border-top: 1px solid rgba(214, 185, 140, 0.2);
+}
+
+#limpar-filtros {
+    background: transparent;
+    border: 1px solid #d6b98c;
+    color: #d6b98c;
+    padding: 12px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#aplicar-filtros-btn {
+    background: #d6b98c;
+    border: none;
+    color: white;
+    padding: 12px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Overlay Escuro */
+#overlay-filtros {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    z-index: 1999;
+    backdrop-filter: blur(3px);
+}
+
+#overlay-filtros.ativo {
+    display: block;
+}
+
+.btn-filtro-principal {
+    position: relative; /* Garante que ele aceite o clique */
+    z-index: 10;        /* Coloca ele na frente de fundos/containers */
+    cursor: pointer !important; /* Força o ícone de mãozinha */
+    /* ... resto do seu css ... */
+}
+
+/* Container da seção dentro do painel */
+.filtro-secao {
+    margin-bottom: 25px;
+    padding: 0 5px;
+}
+
+/* Título (Ordenar por, Cores, etc) */
+.filtro-secao h4 {
+    font-size: 0.85rem;
+    color: #d6b98c; /* Seu dourado */
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+/* O Wrapper do Select (Adaptado para o Painel) */
+.filtro-secao .filter-wrapper {
+    display: flex;
+    align-items: center;
+    background: #fff; /* Fundo branco para destacar no bege */
+    border: 1px solid rgba(214, 185, 140, 0.4);
+    border-radius: 50px;
+    padding: 10px 18px;
+    transition: 0.3s;
+    width: 100%; /* Ocupa a largura total do painel */
+}
+
+.filtro-secao .filter-wrapper:hover {
+    border-color: #d6b98c;
+    box-shadow: 0 2px 10px rgba(214, 185, 140, 0.15);
+}
+
+/* Ícone dentro do select */
+.filtro-secao .filter-wrapper i {
+    color: #d6b98c;
+    margin-right: 12px;
+    font-size: 1rem;
+}
+
+/* O Select em si */
+.filtro-secao .filter-wrapper select {
+    flex: 1;
     background: transparent;
     border: none;
-    color: #000;
-    font-size: 0.85rem;
+    color: #333;
+    font-size: 0.9rem;
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 1px;
     outline: none;
     cursor: pointer;
-    appearance: none;
-    padding-right: 10px;
+    appearance: none; /* Remove a seta padrão do navegador */
 }
 
-.filter-wrapper select option {
+/* Ajuste para as opções do select */
+.filtro-secao .filter-wrapper select option {
     background-color: #F7F2EB;
-    color: #000;
-    padding: 10px;
+    color: #333;
 }
 
 /* SELEÇÃO DE VARIAÇÃO */
-/* SELEÇÃO DE VARIAÇÃO COMPACTA */
+
 .selecao-variacao {
     display: flex;
     flex-direction: column;

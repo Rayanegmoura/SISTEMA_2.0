@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Catálogo |  | ER Fashion</title>
+    <title>Catálogo | | ER Fashion</title>
 
     <!--fonts google-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,8 +34,8 @@
     <!--js-->
 
     <script>
- 
-</script>
+
+    </script>
 
 </head>
 
@@ -57,13 +57,13 @@
             </div><!--txt-topo-menu-->
         </div><!--anuncios-->
 
-       <div class="logo">
-    <h1>
-        <a href="index.html" title="Ir para a página inicial">
-            <img src="img/logo.png" alt="ER Fashion">
-        </a>
-    </h1>
-</div>
+        <div class="logo">
+            <h1>
+                <a href="index.html" title="Ir para a página inicial">
+                    <img src="img/logo.png" alt="ER Fashion">
+                </a>
+            </h1>
+        </div>
 
         <!-- Menu Hamburguer -->
         <div class="menu-hamburguer">
@@ -112,27 +112,56 @@
                 <div class="interface">
                     <h2>Catálogo de Produtos</h2>
                     <p class="subtitle-topo">Toda semana uma coleção nova para você.</p>
+
                     <div class="shop-controls">
-                        <div class="filter-wrapper">
-                            <i class="bi bi-filter-left"></i>
-                            <select id="filtro-tag">
-                                <option value="todos">Todas as Coleções</option>
-                                <option value="Coleção Nova">Novidades</option>
-                                <option value="Destaque">Destaques</option>
-                                <option value="Promoção">Promoções</option>
-                            </select>
+                        <button id="btn-abrir-filtros" class="btn-filtro-principal">
+                            <i class="bi bi-sliders"></i> Filtrar e Ordenar
+                        </button>
+                    </div>
+
+                    <div id="painel-filtros" class="painel-filtros">
+                        <div class="filtros-header">
+                            <h3>Filtros</h3>
+                            <button id="btn-fechar-filtros">&times;</button>
                         </div>
 
-                        <div class="filter-wrapper">
-                            <i class="bi bi-sort-down"></i>
-                            <select id="filtro-preco">
-                                <option value="padrao">Ordenar por</option>
-                                <option value="menor">Menor Preço</option>
-                                <option value="maior">Maior Preço</option>
-                            </select>
+                        <div class="filtros-corpo">
+                            <div class="filtro-secao">
+                                <h4>Ordenar por</h4>
+                                <div class="filter-wrapper">
+                                    <i class="bi bi-sort-down"></i> <select id="filtro-preco">
+                                        <option value="padrao">Padrão</option>
+                                        <option value="menor">Menor Preço</option>
+                                        <option value="maior">Maior Preço</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="filtro-secao">
+                                <h4>Categorias</h4>
+                                <div id="container-filtro-categorias" class="opcoes-grid"></div>
+                            </div>
+
+                            <div class="filtro-secao">
+                                <h4>Cores</h4>
+                                <div id="container-filtro-cores" class="opcoes-grid"></div>
+                            </div>
+
+                            <div class="filtro-secao">
+                                <h4>Tamanhos</h4>
+                                <div id="container-filtro-tamanhos" class="opcoes-grid"></div>
+                            </div>
+                        </div>
+
+                        <div class="filtros-footer">
+                            <button id="limpar-filtros">Limpar</button>
+                            <button id="aplicar-filtros-btn">Aplicar Filtros</button>
                         </div>
                     </div>
+                    <div id="overlay-filtros"></div>
+
                     <div class="produtos-destaque" id="container-produtos" data-page="todos"></div>
+
                 </div><!--interface-->
             </section><!--Box Coleção da Semana-->
 
@@ -176,32 +205,32 @@
 
         </div><!-- interface -->
     </footer>
-    
+
     <div id="carrinho-flutuante" onclick="toggleCarrinho()">
-    <i class="bi bi-cart-fill"></i>
-    <span id="carrinho-contador">0</span>
-</div>
-
-<div id="carrinho-lateral" class="carrinho-fechado">
-    <div class="carrinho-header">
-        <h3>Meu Carrinho</h3>
-        <button onclick="toggleCarrinho()"><i class="bi bi-x-lg"></i></button>
+        <i class="bi bi-cart-fill"></i>
+        <span id="carrinho-contador">0</span>
     </div>
-    
-    <div id="itens-carrinho-lista">
+
+    <div id="carrinho-lateral" class="carrinho-fechado">
+        <div class="carrinho-header">
+            <h3>Meu Carrinho</h3>
+            <button onclick="toggleCarrinho()"><i class="bi bi-x-lg"></i></button>
         </div>
 
-    <div class="carrinho-footer">
-        <div class="total-container">
-            <span>Total:</span>
-            <span id="carrinho-total-valor">R$ 0,00</span>
+        <div id="itens-carrinho-lista">
         </div>
-        <button class="btn-enviar-whats" onclick="enviarCarrinho()">
-            <i class="bi bi-whatsapp"></i> Finalizar Pedido
-        </button>
+
+        <div class="carrinho-footer">
+            <div class="total-container">
+                <span>Total:</span>
+                <span id="carrinho-total-valor">R$ 0,00</span>
+            </div>
+            <button class="btn-enviar-whats" onclick="enviarCarrinho()">
+                <i class="bi bi-whatsapp"></i> Finalizar Pedido
+            </button>
+        </div>
     </div>
-</div>
-<div id="overlay-carrinho" onclick="toggleCarrinho()"></div>
+    <div id="overlay-carrinho" onclick="toggleCarrinho()"></div>
 </body>
 
 </html>
