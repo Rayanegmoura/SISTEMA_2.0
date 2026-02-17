@@ -130,6 +130,61 @@
             margin-top: 15px;
         }
 
+        .grid-tamanhos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tamanho-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid #ddd;
+            padding: 8px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            transition: 0.3s;
+            min-width: 60px;
+        }
+
+        /* Quando o tamanho está ativo */
+        .tamanho-item.ativo {
+            border-color: #d6b98c;
+            background: #fffdf9;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .tamanho-label {
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            background: #eee;
+            width: 100%;
+            text-align: center;
+        }
+
+        .tamanho-item.ativo .tamanho-label {
+            background: #d6b98c;
+            color: white;
+        }
+
+        .v-estoque {
+            width: 50px;
+            text-align: center;
+            display: none;
+            /* Escondido por padrão */
+        }
+
+        .tamanho-item.ativo .v-estoque {
+            display: block;
+            /* Só aparece se estiver ativo */
+        }
+
         /* BOTÕES */
         button[onclick="salvarProduto()"] {
             background: #000;
@@ -559,8 +614,8 @@
                                 <select class="v-grade" onchange="gerarGrade(this)">
                                     <option value="">Selecione a Grade...</option>
                                     <option value="pp-g3">Vestuário (Único + PP ao G3)</option>
-                                    <option value="sapatos">Sapatos (34 ao 40)</option>
                                     <option value="numeracao">Numeração (34 ao 52)</option>
+                                    <option value="sapatos">Sapatos (34 ao 40)</option>
                                 </select>
                             </div>
                         </div>
@@ -868,12 +923,14 @@
             selectElement.value = valorAtual;
         }
 
-        function gerarGrade(selectElement) {
+        function gerarGrade(selectElement, tamanhosAtivosAnteriores = []) {
             const card = selectElement.closest('.variacao-card');
             const gridTamanhos = card.querySelector('.grid-tamanhos');
             const grade = selectElement.value;
             gridTamanhos.innerHTML = '';
+
             if (!grade) return;
+
             let tamanhosParaExibir = [];
             if (grade === 'pp-g3') {
                 tamanhosParaExibir = ['ÚNICO', 'PP', 'P', 'M', 'G', 'GG', 'G1', 'G2', 'G3'];
@@ -882,46 +939,90 @@
             } else if (grade === 'numeracao') {
                 tamanhosParaExibir = ['34', '36', '38', '40', '42', '44', '46', '48', '50', '52', '54'];
             }
+
             tamanhosParaExibir.forEach(tam => {
                 const div = document.createElement('div');
                 div.className = 'tamanho-item';
-                div.innerHTML = `<span>${tam}</span><input type="number" class="v-estoque" data-tamanho="${tam}" placeholder="0">`;
+
+                // Verifica se este tamanho deve vir ativo (usado ao carregar edição ou copiar anterior)
+                const estaAtivo = tamanhosAtivosAnteriores.includes(tam);
+                if (estaAtivo) div.classList.add('ativo');
+
+                div.innerHTML = `
+            <span class="tamanho-label" onclick="toggleTamanho(this)">${tam}</span>
+            <input type="number" class="v-estoque" 
+                   data-tamanho="${tam}" 
+                   placeholder="Qtd" 
+                   ${estaAtivo ? 'style="display:block"' : ''}>
+        `;
                 gridTamanhos.appendChild(div);
             });
+        }
+
+        // Função para ativar/desativar o tamanho ao clicar
+        function toggleTamanho(labelElement) {
+            const container = labelElement.parentElement;
+            const input = container.querySelector('.v-estoque');
+
+            container.classList.toggle('ativo');
+
+            if (container.classList.contains('ativo')) {
+                input.style.display = 'block';
+                input.focus();
+            } else {
+                input.style.display = 'none';
+                input.value = ''; // Limpa o estoque se desativar
+            }
         }
 
         function addNovaCor() {
             const lista = document.getElementById('listaVariacoes');
             const cardsExistentes = document.querySelectorAll('.variacao-card');
-            let ultimaGradeSelecionada = "";
+
+            let ultimaGrade = "";
+            let tamanhosSelecionados = [];
+
+            // Se já existe uma cor, vamos descobrir o que o usuário selecionou nela
             if (cardsExistentes.length > 0) {
-                ultimaGradeSelecionada = cardsExistentes[cardsExistentes.length - 1].querySelector('.v-grade').value;
+                const ultimoCard = cardsExistentes[cardsExistentes.length - 1];
+                ultimaGrade = ultimoCard.querySelector('.v-grade').value;
+
+                // Pega apenas os tamanhos que o usuário ativou no card anterior
+                ultimoCard.querySelectorAll('.tamanho-item.ativo').forEach(item => {
+                    tamanhosSelecionados.push(item.querySelector('.v-estoque').dataset.tamanho);
+                });
             }
+
+            // [Seu template original de botões...]
             const template = `
-            <div class="variacao-card">
-                <div class="variacao-header">
-                    <div class="field-group"><label>Cor</label><select class="v-cor"></select></div>
-                    <div class="field-group"><label>Tipo de Grade</label>
-                        <select class="v-grade" onchange="gerarGrade(this)">
-                            <option value="">Selecione a Grade...</option>
-                            <option value="pp-g3">Vestuário (Único, P ao G3)</option>
-                            <option value="sapatos">Sapatos (34 ao 40)</option>
-                            <option value="numeracao">Numeração (34 ao 52)</option>
-                        </select>
-                    </div>
-                   ${lista.children.length > 0 ? '<button type="button" class="btn-remove" onclick="this.closest(\'.variacao-card\').remove()"><i class="bi bi-trash3"></i></button>' : ''}
-                </div>
-                <div class="grid-tamanhos"></div>
-            </div>`;
+    <div class="variacao-card">
+        <div class="variacao-header">
+            <div class="field-group"><label>Cor</label><select class="v-cor"></select></div>
+            <div class="field-group"><label>Tipo de Grade</label>
+                <select class="v-grade" onchange="gerarGrade(this)">
+                    <option value="">Selecione a Grade...</option>
+                    <option value="pp-g3">Vestuário (Único, P ao G3)</option>
+                    <option value="sapatos">Sapatos (34 ao 40)</option>
+                    <option value="numeracao">Numeração (34 ao 52)</option>
+                </select>
+            </div>
+           ${lista.children.length > 0 ? '<button type="button" class="btn-remove" onclick="this.closest(\'.variacao-card\').remove()">Excluir Cor</button>' : ''}
+        </div>
+        <div class="grid-tamanhos"></div>
+    </div>`;
+
             lista.insertAdjacentHTML('beforeend', template);
+
             const todosCards = lista.querySelectorAll('.variacao-card');
-            const cardRecemCriado = todosCards[todosCards.length - 1];
-            const selectCor = cardRecemCriado.querySelector('.v-cor');
-            popularSelectCores(selectCor);
-            if (ultimaGradeSelecionada) {
-                const selectGrade = cardRecemCriado.querySelector('.v-grade');
-                selectGrade.value = ultimaGradeSelecionada;
-                gerarGrade(selectGrade);
+            const cardNovo = todosCards[todosCards.length - 1];
+
+            popularSelectCores(cardNovo.querySelector('.v-cor'));
+
+            // Aplica a grade anterior e "acende" os mesmos tamanhos
+            if (ultimaGrade) {
+                const selectGrade = cardNovo.querySelector('.v-grade');
+                selectGrade.value = ultimaGrade;
+                gerarGrade(selectGrade, tamanhosSelecionados);
             }
         }
 
