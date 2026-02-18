@@ -624,22 +624,50 @@ app.post('/pedidos', (req, res) => {
     }
 });
 
-// Rota específica para atualizar status de pedidos
+// Rota específica para atualizar status de pedidos COM LOGICA DE ESTOQUE
 app.post('/pedidos/atualizar-status/:id', (req, res) => {
     try {
-        const dados = lerPedidos();
+        const dadosPedidos = lerPedidos();
+        const dadosProdutos = lerProdutos(); // Precisamos ler os produtos para mexer no estoque
         const { id } = req.params;
-        const { statusPagamento, status } = req.body;
+        const { statusPagamento: novoStatusPag, status: novoStatusLog } = req.body;
 
-        const index = dados.pedidos.findIndex(p => String(p.id) === String(id));
+        const index = dadosPedidos.pedidos.findIndex(p => String(p.id) === String(id));
 
         if (index !== -1) {
-            // Atualiza apenas os campos de status
-            dados.pedidos[index].statusPagamento = statusPagamento;
-            dados.pedidos[index].status = status;
+            const pedido = dadosPedidos.pedidos[index];
+            const statusAntigoPag = pedido.statusPagamento;
 
-            salvarPedidos(dados);
-            console.log(`✅ Pedido ${id} atualizado!`);
+            // LÓGICA DE ESTOQUE: Só age se o status de pagamento mudou
+            if (String(statusAntigoPag) !== String(novoStatusPag)) {
+                
+                pedido.itens.forEach(itemPedido => {
+                    // Busca o produto no banco de produtos
+                    const produto = dadosProdutos.produtos.find(p => String(p.id) === String(itemPedido.produtoId));
+                    
+                    if (produto) {
+                        // Se mudou para "Pago", retira do estoque
+                        if (novoStatusPag === "Pago") {
+                            console.log(`[ESTOQUE] Retirando item: ${produto.nome}`);
+                            alterarEstoque(produto, itemPedido, "subtrair");
+                        } 
+                        // Se era "Pago" e mudou para qualquer outra coisa (Cancelado/Pendente), devolve
+                        else if (statusAntigoPag === "Pago") {
+                            console.log(`[ESTOQUE] Devolvendo item: ${produto.nome}`);
+                            alterarEstoque(produto, itemPedido, "devolver");
+                        }
+                    }
+                });
+                // Salva os produtos com o novo estoque
+                salvarProdutos(dadosProdutos);
+            }
+
+            // Agora sim, atualiza os status no pedido
+            pedido.statusPagamento = novoStatusPag;
+            pedido.status = novoStatusLog;
+
+            salvarPedidos(dadosPedidos);
+            console.log(`✅ Pedido ${id} atualizado e estoque processado!`);
             res.json({ sucesso: true });
         } else {
             res.status(404).json({ sucesso: false, erro: "Pedido não encontrado" });
@@ -649,6 +677,32 @@ app.post('/pedidos/atualizar-status/:id', (req, res) => {
         res.status(500).json({ sucesso: false, erro: "Erro interno no servidor" });
     }
 });
+
+// Função auxiliar para não repetir código de stock
+function alterarEstoque(produto, itemPedido, operacao) {
+    const qtd = parseInt(itemPedido.quantidade) || 0;
+    const skuAlvo = itemPedido.skuVariacao || itemPedido.sku_variacao;
+
+    // Se o produto tem variações (tamanho/cor)
+    if (produto.variacoes && produto.variacoes.length > 0 && skuAlvo) {
+        const vIdx = produto.variacoes.findIndex(v => String(v.sku_variacao) === String(skuAlvo));
+        if (vIdx !== -1) {
+            if (operacao === "subtrair") {
+                produto.variacoes[vIdx].estoque = (parseInt(produto.variacoes[vIdx].estoque) || 0) - qtd;
+            } else {
+                produto.variacoes[vIdx].estoque = (parseInt(produto.variacoes[vIdx].estoque) || 0) + qtd;
+            }
+        }
+    } 
+    // Se for um produto simples sem variações
+    else {
+        if (operacao === "subtrair") {
+            produto.estoque = (parseInt(produto.estoque) || 0) - qtd;
+        } else {
+            produto.estoque = (parseInt(produto.estoque) || 0) + qtd;
+        }
+    }
+}
 
 // Novo endpoint PUT /alterar-status/:id: Alterna o status do produto entre ativo e pausado
 app.put('/alterar-status/:id', (req, res) => {
