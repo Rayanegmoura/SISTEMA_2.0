@@ -71,6 +71,7 @@ function atualizarEstatisticas() {
     if (document.getElementById('stat-revenue'))
         document.getElementById('stat-revenue').textContent = `R$ ${faturamento.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
 }
+
 function renderizarPedidos() {
     const tbody = document.getElementById('lista-pedidos');
     if (!tbody) return;
@@ -87,14 +88,18 @@ function renderizarPedidos() {
             dataExibicao = `${partes[2]}/${partes[1]}/${partes[0]}`;
         }
 
+        // Mapeamentos
         const statusNome = statusMap[pedido.status] || 'Pendente';
         const envioNome = envioMap[pedido.tipoEnvio] || 'Não definido';
         
-        // Pega o nome amigável do status de pagamento (ex: "Pago", "Pendente")
+        // BUSCA O NOME DA FORMA DE PAGAMENTO (Ex: "pix" -> "Pix")
+        const formaPagObj = pagamentosLista.find(p => String(p.id) === String(pedido.formaPagamento));
+        const formaPagNome = formaPagObj ? formaPagObj.nome : (pedido.formaPagamento || '---');
+
+        // BUSCA O NOME DO STATUS (Ex: "Pago", "Pendente")
         const statusPagNome = statusPagamentoMap[pedido.statusPagamento] || pedido.statusPagamento || 'Pendente';
 
         const tr = document.createElement('tr');
-        // Adicionamos o status como um atributo data-status para o filtro não errar
         tr.setAttribute('data-pagamento', pedido.statusPagamento);
 
         tr.innerHTML = `
@@ -103,8 +108,19 @@ function renderizarPedidos() {
             <td>${dataExibicao}</td>
             <td><span class="badge" style="background:#f1f5f9; color: #475569">${envioNome}</span></td>
             <td style="font-weight: 700;">R$ ${parseFloat(pedido.total || 0).toFixed(2).replace('.', ',')}</td>
-            <td><span class="badge-pagamento pag-${String(pedido.statusPagamento).toLowerCase()}">${statusPagNome}</span></td>
+            
+            <td style="font-weight: 500; color: #1e293b;">
+                ${formaPagNome}
+            </td>
+
+            <td>
+                <span class="badge-pagamento pag-${String(pedido.statusPagamento).toLowerCase()}">
+                    ${statusPagNome}
+                </span>
+            </td>
+
             <td><span class="badge status-${pedido.status}">${statusNome}</span></td>
+            
             <td>
                 <button class="btn-new" style="background:#fff; color:var(--text-main); border:1px solid var(--border); padding:5px 10px; font-size:12px" onclick="verDetalhes('${pedido.id}')">
                     <i class="bi bi-eye"></i> Detalhes

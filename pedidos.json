@@ -59,6 +59,10 @@
       "nome": "Cartão de Crédito"
     },
     {
+      "id": "cartao_debito",
+      "nome": "Cartão de Débito"
+    },
+    {
       "id": "dinheiro",
       "nome": "Dinheiro"
     }

@@ -442,5 +442,28 @@ select {
     background: #f1f5f9;
     color: #475569;
 }
-
 /* Cinza */
+
+/* Cores para o Status de Pagamento */
+.badge-pagamento {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.pag-pago {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.pag-pendente {
+    background-color: #fef9c3;
+    color: #a16207;
+}
+
+.pag-cancelado {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
