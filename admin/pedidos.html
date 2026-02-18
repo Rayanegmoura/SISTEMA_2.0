@@ -74,7 +74,8 @@
                         <th>Data</th>
                         <th>Tipo de Envio</th>
                         <th>Total</th>
-                        <th>Status</th>
+                        <th>Pagamento</th>
+                        <th>Status Pedido</th>
                         <th>Ações</th>
                     </tr>
                 </thead>
@@ -177,6 +178,13 @@
                                     <span style="color: #94a3b8;">Frete</span>
                                     <strong id="display_frete">R$ 0,00</strong>
                                 </div>
+
+                                <div>
+                                    <label>Cupom de Desconto</label>
+                                    <input type="text" id="modal_cupom" placeholder="Ex: BEMVINDO10"
+                                        oninput="calcularTotal()">
+                                </div>
+
                                 <div class="total-row"
                                     style="border-color: #334155; margin-top: 15px; padding-top: 15px;">
                                     <span style="color: white;">Total</span>
@@ -190,18 +198,10 @@
                                 </select>
                             </div>
 
-                            <div class="grid-2">
-                                <div>
-                                    <label>Cupom de Desconto</label>
-                                    <input type="text" id="modal_cupom" placeholder="Ex: BEMVINDO10"
-                                        oninput="calcularTotal()">
-                                </div>
-                            </div>
-
                             <div class="payment-section" style="margin-top: 15px;">
                                 <label style="color: #94a3b8;">Status do Pagamento</label>
                                 <select id="modal_status_pagamento">
-                                   
+
                                 </select>
                             </div>
 
@@ -216,6 +216,128 @@
                         </div>
                     </div>
                 </form>
+            </div>
+        </div>
+
+        <div class="modal" id="modalDetalhes" style="display:none;">
+            <div class="modal-content" style="max-width: 900px;">
+                <header class="modal-header">
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                        <div>
+                            <h2 id="detalhe_id" style="margin:0;">Pedido #---</h2>
+                            <p id="detalhe_data" style="margin:0; opacity: 0.8;">Realizado em --/--/----</p>
+                        </div>
+                        <button type="button" onclick="fecharModalDetalhes()"
+                            style="background:none; border:none; color:rgb(0, 0, 0); font-size:28px; cursor:pointer;">&times;</button>
+                    </div>
+                </header>
+
+                <div class="modal-body-grid">
+                    <div class="left-col">
+                        <div class="form-section">
+                            <h3><i class="bi bi-box-seam"></i> Itens do Pedido</h3>
+                            <div id="detalhe_lista_itens" class="items-container"
+                                style="max-height: 250px; overflow-y: auto;">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="bi bi-geo-alt"></i> Informações de Entrega</h3>
+                            <div
+                                style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                <div style="margin-bottom: 12px;">
+                                    <label
+                                        style="color: #64748b; font-size: 11px; text-transform: uppercase;">Cliente</label>
+                                    <strong id="detalhe_cliente_nome"
+                                        style="display:block; color: #1e293b; font-size: 15px;">---</strong>
+                                </div>
+                                <div style="margin-bottom: 12px;">
+                                    <label style="color: #64748b; font-size: 11px; text-transform: uppercase;">Endereço
+                                        de Entrega</label>
+                                    <p id="detalhe_endereco"
+                                        style="margin:0; color: #334155; font-weight: 500; font-size: 14px;">---</p>
+                                </div>
+                                <div style="display: flex; gap: 20px;">
+                                    <div>
+                                        <label
+                                            style="color: #64748b; font-size: 11px; text-transform: uppercase;">Método
+                                            de Envio</label>
+                                        <span class="badge" id="detalhe_envio_tag"
+                                            style="display:block; margin-top:4px;">---</span>
+                                    </div>
+                                    <div>
+                                        <label
+                                            style="color: #64748b; font-size: 11px; text-transform: uppercase;">Origem
+                                            da Venda</label>
+                                        <span id="detalhe_origem_tag"
+                                            style="display:block; margin-top:4px; font-weight: 700; color: #6366f1;">---</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-col"
+                        style="background: #1e293b; border-radius: 12px; padding: 20px; color: white;">
+                        <h3 style="color: #94a3b8; font-size: 12px; text-transform: uppercase; margin-bottom: 20px;">
+                            Resumo Financeiro</h3>
+
+                        <div class="summary-details">
+                            <div class="summary-row"
+                                style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                                <span style="color:#94a3b8;">Subtotal</span>
+                                <span id="detalhe_subtotal">R$ 0,00</span>
+                            </div>
+                            <div class="summary-row"
+                                style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                                <span style="color:#94a3b8;">Frete</span>
+                                <span id="detalhe_frete">R$ 0,00</span>
+                            </div>
+                            <div class="summary-row"
+                                style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                                <span style="color:#94a3b8;">Desconto</span>
+                                <span id="detalhe_desconto" style="color: #f87171;">- R$ 0,00</span>
+                            </div>
+                            <div class="total-row"
+                                style="border-top: 1px solid #334155; margin-top: 15px; padding-top: 15px; display:flex; justify-content:space-between; align-items:center;">
+                                <span style="font-weight: 600;">TOTAL</span>
+                                <span id="detalhe_total" style="color: #22c55e; font-size: 24px; font-weight: 800;">R$
+                                    0,00</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 30px; border-top: 1px solid #334155; padding-top: 20px;">
+                            <div style="margin-bottom: 15px;">
+                                <label
+                                    style="color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Status
+                                    do Pagamento</label>
+                                <select id="detalhe_status_pagamento" class="select-status-detalhe"
+                                    style="width:100%; padding:10px; background:#334155; border:1px solid #475569; color:white; border-radius:6px; margin-top:5px;"></select>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label
+                                    style="color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Status
+                                    da Logística</label>
+                                <select id="detalhe_status_pedido" class="select-status-detalhe"
+                                    style="width:100%; padding:10px; background:#334155; border:1px solid #475569; color:white; border-radius:6px; margin-top:5px;"></select>
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                                <button class="btn-new"
+                                    style="background: #22c55e; width: 100%; justify-content: center; font-weight: bold; padding: 12px;"
+                                    onclick="atualizarStatusPedido()">
+                                    <i class="bi bi-check-circle"></i> SALVAR ALTERAÇÕES
+                                </button>
+                                <button class="btn-new"
+                                    style="background: #3b82f6; width: 100%; justify-content: center; padding: 12px;"
+                                    onclick="window.print()">
+                                    <i class="bi bi-printer"></i> IMPRIMIR PEDIDO
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 

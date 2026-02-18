@@ -86,6 +86,29 @@
       "formaPagamento": "pix",
       "statusPagamento": "Pendente",
       "status": "pendente"
+    },
+    {
+      "id": "c13155d0-27cc-4b37-89aa-4e52dd8be344",
+      "clienteId": "c5e9a574-121a-4090-b519-3c2f388e6fde",
+      "data": "2026-02-18",
+      "vendedor": "ER Fashion - Matriz",
+      "itens": [
+        {
+          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
+          "skuVariacao": "CAR0002VMU",
+          "precoUnitario": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 24.9,
+      "frete": 20,
+      "cupom": "",
+      "desconto": 5,
+      "total": 39.9,
+      "tipoEnvio": "uber_flash",
+      "formaPagamento": "pix",
+      "statusPagamento": "Pago",
+      "status": "confirmado"
     }
   ]
 }

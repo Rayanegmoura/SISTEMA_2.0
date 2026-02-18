@@ -624,6 +624,32 @@ app.post('/pedidos', (req, res) => {
     }
 });
 
+// Rota específica para atualizar status de pedidos
+app.post('/pedidos/atualizar-status/:id', (req, res) => {
+    try {
+        const dados = lerPedidos();
+        const { id } = req.params;
+        const { statusPagamento, status } = req.body;
+
+        const index = dados.pedidos.findIndex(p => String(p.id) === String(id));
+
+        if (index !== -1) {
+            // Atualiza apenas os campos de status
+            dados.pedidos[index].statusPagamento = statusPagamento;
+            dados.pedidos[index].status = status;
+
+            salvarPedidos(dados);
+            console.log(`✅ Pedido ${id} atualizado!`);
+            res.json({ sucesso: true });
+        } else {
+            res.status(404).json({ sucesso: false, erro: "Pedido não encontrado" });
+        }
+    } catch (err) {
+        console.error("Erro no servidor:", err);
+        res.status(500).json({ sucesso: false, erro: "Erro interno no servidor" });
+    }
+});
+
 // Novo endpoint PUT /alterar-status/:id: Alterna o status do produto entre ativo e pausado
 app.put('/alterar-status/:id', (req, res) => {
     try {
