@@ -113,6 +113,29 @@
       "formaPagamento": "pix",
       "statusPagamento": "Pago",
       "status": "confirmado"
+    },
+    {
+      "id": "7f8ed41e-1275-40fe-bd16-18c1a138b05b",
+      "clienteId": "c5e9a574-121a-4090-b519-3c2f388e6fde",
+      "data": "2026-02-18",
+      "vendedor": "ER Fashion - Matriz",
+      "itens": [
+        {
+          "produtoId": "fcd8ca3d-60b2-4a3f-a8f8-6241decf9dc4",
+          "skuVariacao": "CAR0003DRU",
+          "precoUnitario": 9.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 9.9,
+      "frete": 0,
+      "cupom": "",
+      "desconto": 0,
+      "total": 9.9,
+      "tipoEnvio": "uber_flash",
+      "formaPagamento": "pix",
+      "statusPagamento": "Pago",
+      "status": "pendente"
     }
   ]
 }

@@ -642,7 +642,6 @@ app.post('/pedidos/atualizar-status/:id', (req, res) => {
             if (String(statusAntigoPag) !== String(novoStatusPag)) {
                 
                 pedido.itens.forEach(itemPedido => {
-                    // Busca o produto no banco de produtos
                     const produto = dadosProdutos.produtos.find(p => String(p.id) === String(itemPedido.produtoId));
                     
                     if (produto) {
@@ -662,12 +661,11 @@ app.post('/pedidos/atualizar-status/:id', (req, res) => {
                 salvarProdutos(dadosProdutos);
             }
 
-            // Agora sim, atualiza os status no pedido
+            // Atualiza os status no pedido
             pedido.statusPagamento = novoStatusPag;
             pedido.status = novoStatusLog;
 
             salvarPedidos(dadosPedidos);
-            console.log(`✅ Pedido ${id} atualizado e estoque processado!`);
             res.json({ sucesso: true });
         } else {
             res.status(404).json({ sucesso: false, erro: "Pedido não encontrado" });
@@ -678,12 +676,10 @@ app.post('/pedidos/atualizar-status/:id', (req, res) => {
     }
 });
 
-// Função auxiliar para não repetir código de stock
 function alterarEstoque(produto, itemPedido, operacao) {
     const qtd = parseInt(itemPedido.quantidade) || 0;
     const skuAlvo = itemPedido.skuVariacao || itemPedido.sku_variacao;
 
-    // Se o produto tem variações (tamanho/cor)
     if (produto.variacoes && produto.variacoes.length > 0 && skuAlvo) {
         const vIdx = produto.variacoes.findIndex(v => String(v.sku_variacao) === String(skuAlvo));
         if (vIdx !== -1) {
@@ -693,9 +689,8 @@ function alterarEstoque(produto, itemPedido, operacao) {
                 produto.variacoes[vIdx].estoque = (parseInt(produto.variacoes[vIdx].estoque) || 0) + qtd;
             }
         }
-    } 
-    // Se for um produto simples sem variações
-    else {
+    } else {
+        // Produto simples sem variações
         if (operacao === "subtrair") {
             produto.estoque = (parseInt(produto.estoque) || 0) - qtd;
         } else {
