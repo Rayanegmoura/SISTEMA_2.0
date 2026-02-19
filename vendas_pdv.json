@@ -49,6 +49,57 @@
       ],
       "total": 9.9,
       "formaPagamento": "dinheiro"
+    },
+    {
+      "id": "c2a8fbc2-5c5d-4c5f-9158-e801a2e35592",
+      "data": "2026-02-19T16:43:20.009Z",
+      "itens": [
+        {
+          "produtoId": "4545eaa6-25b0-4389-a854-cdebebe09dbe",
+          "nome": "Vestido Arrastão",
+          "sku_variacao": "CAR0001PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 34.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 34.9,
+      "formaPagamento": "pix"
+    },
+    {
+      "id": "36b2ce27-7fe8-41b2-88c1-9da24acbc2ae",
+      "data": "2026-02-19T16:43:43.178Z",
+      "itens": [
+        {
+          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
+          "nome": "Saia de Tule",
+          "sku_variacao": "CAR0002BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 24.9,
+      "formaPagamento": "cartao_debito"
+    },
+    {
+      "id": "8fd4571d-22fb-47da-82d5-054c42de0a1c",
+      "data": "2026-02-19T16:48:31.641Z",
+      "itens": [
+        {
+          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
+          "nome": "Saia de Tule",
+          "sku_variacao": "CAR0002PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 24.9,
+      "formaPagamento": "cartao_credito"
     }
   ]
 }

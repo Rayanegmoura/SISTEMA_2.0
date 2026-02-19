@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     carregarProdutos();
     carregarFormasPagamento();
     configurarBusca();
+    atualizarResumoDiario();
 });
 
 // Carrega produtos do produtos.json (via servidor)
@@ -98,7 +99,7 @@ function atualizarCarrinho() {
         container.innerHTML = carrinho.map((item, index) => {
             const valorItem = item.preco * item.quantidade;
             total += valorItem;
-            
+
             return `
                 <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f5f9;">
                     <div style="flex: 1;">
@@ -120,7 +121,7 @@ function atualizarCarrinho() {
     const totalFormatado = `R$ ${total.toFixed(2).replace('.', ',')}`;
     document.getElementById('subtotal-valor').innerText = totalFormatado;
     document.getElementById('total-valor').innerText = totalFormatado;
-    
+
     // Chama o cálculo de troco sempre que o total mudar
     if (typeof calcularTroco === "function") {
         calcularTroco();
@@ -146,7 +147,7 @@ async function carregarFormasPagamento() {
             container.innerHTML = dados.forma_pagamento.map((forma, index) => {
                 // Seleciona o ícone do mapa acima ou usa um padrão
                 const iconeClasse = icones[forma.id] || "bi-wallet2";
-                
+
                 // A primeira opção (index 0) começa com a classe 'active'
                 return `
                     <div class="pay-option ${index === 0 ? 'active' : ''}" 
@@ -190,7 +191,7 @@ function calcularTroco() {
     const total = parseFloat(document.getElementById('total-valor').innerText.replace('R$ ', '').replace(',', '.'));
     const recebido = parseFloat(document.getElementById('valor-recebido').value) || 0;
     const troco = recebido - total;
-    
+
     document.getElementById('valor-troco').innerText = `R$ ${troco > 0 ? troco.toFixed(2).replace('.', ',') : '0,00'}`;
 }
 
@@ -198,7 +199,7 @@ async function finalizarVenda() {
     if (carrinho.length === 0) return alert("Carrinho vazio!");
 
     const total = parseFloat(document.getElementById('total-valor').innerText.replace('R$ ', '').replace(',', '.'));
-    
+
     const venda = {
         itens: carrinho,
         total: total,
@@ -219,7 +220,8 @@ async function finalizarVenda() {
             alert("Venda realizada com sucesso!");
             carrinho = [];
             atualizarCarrinho();
-            carregarProdutos(); // Recarrega para atualizar estoques na tela
+            carregarProdutos(); // Atualiza estoque visualmente
+            atualizarResumoDiario(); // Atualiza o painel de "Vendas Hoje" imediatamente
         }
     } catch (err) {
         alert("Erro ao finalizar venda.");
@@ -238,10 +240,91 @@ function removerItem(index) {
 function configurarBusca() {
     document.getElementById('input-busca').addEventListener('input', (e) => {
         const termo = e.target.value.toLowerCase();
-        const filtrados = produtosData.filter(p => 
-            p.nome.toLowerCase().includes(termo) || 
+        const filtrados = produtosData.filter(p =>
+            p.nome.toLowerCase().includes(termo) ||
             p.sku.toLowerCase().includes(termo)
         );
         renderizarGradeProdutos(filtrados);
     });
 }
+
+// Função para atualizar os números do dashboard no topo
+async function atualizarResumoDiario() {
+    try {
+        const response = await fetch('http://localhost:3000/vendas-pdv'); // Rota que lê vendas_pdv.json
+        const vendas = await response.json();
+
+        const hoje = new Date().toISOString().split('T')[0];
+
+        // Filtra apenas vendas de hoje
+        const vendasHoje = vendas.filter(v => v.data.startsWith(hoje));
+
+        const totalDinheiro = vendasHoje.reduce((acc, v) => acc + parseFloat(v.total), 0);
+
+        // Atualiza o HTML
+        document.getElementById('resumo-total-hoje').innerText = `R$ ${totalDinheiro.toFixed(2).replace('.', ',')}`;
+        document.getElementById('resumo-qtd-hoje').innerText = `+ ${vendasHoje.length} pedidos realizados`;
+    } catch (err) {
+        console.error("Erro ao atualizar resumo:", err);
+    }
+}
+
+// Função para abrir o modal e listar as vendas
+async function abrirModalHistorico() {
+    const modal = document.getElementById('modal-historico');
+    const listaVendas = document.getElementById('lista-vendas-dia');
+    
+    try {
+        // 1. Busca as vendas e as configurações (para pegar os nomes das formas de pgto)
+        const [resVendas, resConfig] = await Promise.all([
+            fetch('http://localhost:3000/vendas-pdv'),
+            fetch('http://localhost:3000/config-pdv')
+        ]);
+        
+        const vendas = await resVendas.json();
+        const config = await resConfig.json();
+        const formasPagamento = config.forma_pagamento || [];
+
+        const hoje = new Date().toISOString().split('T')[0];
+        const vendasHoje = vendas.filter(v => v.data.startsWith(hoje)).reverse();
+
+        listaVendas.innerHTML = vendasHoje.map(v => {
+            // 2. Encontra o nome da forma de pagamento baseado no ID salvo na venda
+            const formaEncontrada = formasPagamento.find(f => f.id === v.formaPagamento);
+            const nomeExibicao = formaEncontrada ? formaEncontrada.nome : (v.formaPagamento || 'N/A');
+
+            const htmlProdutos = v.itens.map(item => `
+                <div style="font-size: 12px; color: #555; padding-left: 10px; border-left: 2px solid #ddd; margin: 4px 0;">
+                    ${item.quantidade}x ${item.nome} (${item.variacaoInfo}) - R$ ${(item.preco * item.quantidade).toFixed(2).replace('.', ',')}
+                </div>
+            `).join('');
+
+            return `
+                <div class="item-venda-historico" style="border-bottom: 1px solid #eee; padding: 15px 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                        <div>
+                            <strong style="color: var(--primary);">#${v.id.toString().slice(-4)}</strong> 
+                            <span style="font-size: 12px; color: #999; margin-left: 5px;">${new Date(v.data).toLocaleTimeString()}</span><br>
+                            <small style="background: #e2e8f0; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #475569; text-transform: uppercase; font-size: 10px;">
+                                <i class="bi bi-credit-card-2-back"></i> ${nomeExibicao}
+                            </small>
+                        </div>
+                        <div style="text-align: right;">
+                            <strong style="color: var(--success); font-size: 16px;">R$ ${parseFloat(v.total).toFixed(2).replace('.', ',')}</strong>
+                        </div>
+                    </div>
+                    <div class="detalhe-produtos">${htmlProdutos}</div>
+                </div>
+            `;
+        }).join('') || '<p style="padding: 20px; text-align:center;">Nenhuma venda realizada hoje.</p>';
+
+        modal.style.display = 'flex';
+    } catch (err) {
+        console.error("Erro ao carregar histórico:", err);
+    }
+}
+
+function fecharModalHistorico() {
+    document.getElementById('modal-historico').style.display = 'none';
+}
+

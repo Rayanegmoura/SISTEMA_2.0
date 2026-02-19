@@ -900,6 +900,8 @@ app.post('/finalizar-venda-pdv', (req, res) => {
     }
 });
 
+
+
 // Inicia o servidor
 app.listen(PORT, () => {
     console.log(`=========================================`);

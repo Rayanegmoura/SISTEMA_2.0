@@ -470,3 +470,19 @@
 }
 .variacao-item:hover { background: #f0fdf4; border-color: #22c55e; }
 .sem-estoque { opacity: 0.5; cursor: not-allowed; background: #fee2e2; }
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.btn-close-modal {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+}
