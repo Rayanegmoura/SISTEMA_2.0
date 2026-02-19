@@ -1702,13 +1702,13 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 6,
+          "estoque": 5,
           "sku_variacao": "CAR0002PRU"
         },
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 14,
+          "estoque": 13,
           "sku_variacao": "CAR0002BRU"
         }
       ],
@@ -1734,7 +1734,7 @@
       "status_produto": "status_pausado",
       "observacoes": "",
       "criado_em": "2026-01-30T06:07:53.078Z",
-      "atualizado_em": "2026-02-19T16:48:31.641Z"
+      "atualizado_em": "2026-02-19T18:17:15.220Z"
     },
     {
       "id": "fcd8ca3d-60b2-4a3f-a8f8-6241decf9dc4",

@@ -49,7 +49,7 @@
       "nome": "Correios (Sedex)"
     }
   ],
-  "forma_pagamento": [
+  "formaPagamento": [
     {
       "id": "pix",
       "nome": "Pix"

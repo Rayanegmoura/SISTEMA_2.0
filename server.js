@@ -554,7 +554,7 @@ function lerPedidos() {
                     { "id": "retirada_loja", "nome": "Retirada em Loja" },
                     { "id": "sedex", "nome": "Correios (Sedex)" }
                 ],
-                forma_pagamento: [
+                formaPagamento: [
                     { "id": "pix", "nome": "Pix" },
                     { "id": "cartao_credito", "nome": "Cartão de Crédito" },
                     { "id": "dinheiro", "nome": "Dinheiro" }
@@ -568,7 +568,7 @@ function lerPedidos() {
         return JSON.parse(data);
     } catch (err) {
         console.error('Erro ao ler pedidos:', err);
-        return { status_pedido: [], tipo_envio: [], forma_pagamento: [], pedidos: [] };
+        return { status_pedido: [], tipo_envio: [], formaPagamento: [], pedidos: [] };
     }
 }
 
@@ -796,7 +796,7 @@ function lerPdv() {
     try {
         if (!fs.existsSync(pdvPath)) {
             const estruturaInicial = {
-                forma_pagamento: [
+                formaPagamento: [
                     { "id": "pix", "nome": "Pix" },
                     { "id": "cartao_credito", "nome": "Cartão de Crédito" },
                     { "id": "cartao_debito", "nome": "Cartão de Débito" },
@@ -810,7 +810,7 @@ function lerPdv() {
         return JSON.parse(fs.readFileSync(pdvPath, 'utf8'));
     } catch (err) {
         console.error('Erro ao ler vendas_pdv.json:', err);
-        return { forma_pagamento: [], vendas: [] };
+        return { formaPagamento: [], vendas: [] };
     }
 }
 
@@ -827,15 +827,14 @@ function salvarPdv(dados) {
 app.get('/config-pdv', (req, res) => {
     const dadosPdv = lerPdv();
     res.json({
-        forma_pagamento: dadosPdv.forma_pagamento,
+        formaPagamento: dadosPdv.formaPagamento,
         // Você também pode enviar um resumo de vendas do dia aqui se quiser
     });
 });
 
-// GET /vendas-dia: Retorna as vendas registradas no PDV
 app.get('/vendas-pdv', (req, res) => {
     const dadosPdv = lerPdv();
-    res.json(dadosPdv.vendas);
+    res.json(dadosPdv); 
 });
 
 // POST /finalizar-venda-pdv: O coração do PDV
@@ -853,7 +852,7 @@ app.post('/finalizar-venda-pdv', (req, res) => {
             subtotal: venda.subtotal,
             desconto: venda.desconto || 0,
             total: venda.total,
-            forma_pagamento: venda.formaPagamento,
+            formaPagamento: venda.formaPagamento,
             valor_recebido: venda.valorRecebido,
             troco: venda.troco
         };

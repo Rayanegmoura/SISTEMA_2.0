@@ -143,8 +143,8 @@ async function carregarFormasPagamento() {
             "outros": "bi-plus-circle"
         };
 
-        if (dados.forma_pagamento) {
-            container.innerHTML = dados.forma_pagamento.map((forma, index) => {
+        if (dados.formaPagamento) {
+            container.innerHTML = dados.formaPagamento.map((forma, index) => {
                 // Seleciona o ícone do mapa acima ou usa um padrão
                 const iconeClasse = icones[forma.id] || "bi-wallet2";
 
@@ -160,8 +160,8 @@ async function carregarFormasPagamento() {
             }).join('');
 
             // Define a forma inicial no estado global do sistema
-            if (dados.forma_pagamento.length > 0) {
-                formaPagamentoSelecionada = dados.forma_pagamento[0].id;
+            if (dados.formaPagamento.length > 0) {
+                formaPagamentoSelecionada = dados.formaPagamento[0].id;
             }
         }
     } catch (err) {
@@ -283,7 +283,7 @@ async function abrirModalHistorico() {
         
         const vendas = await resVendas.json();
         const config = await resConfig.json();
-        const formasPagamento = config.forma_pagamento || [];
+        const formasPagamento = config.formaPagamento || [];
 
         const hoje = new Date().toISOString().split('T')[0];
         const vendasHoje = vendas.filter(v => v.data.startsWith(hoje)).reverse();

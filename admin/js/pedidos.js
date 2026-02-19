@@ -31,7 +31,7 @@ async function carregarDados() {
         statusMap = Object.fromEntries((pedidosData.status_pedido || []).map(s => [s.id, s.nome]));
         envioMap = Object.fromEntries((pedidosData.tipo_envio || []).map(e => [e.id, e.nome]));
         freteMap = Object.fromEntries((pedidosData.tipo_envio || []).map(e => [e.id, e.valor || 0]));
-        pagamentosLista = pedidosData.forma_pagamento || []; // Puxa do JSON
+        pagamentosLista = pedidosData.formaPagamento || []; // Puxa do JSON
 
         const clientesData = await clientesRes.json();
         clientes = clientesData.clientes || [];
