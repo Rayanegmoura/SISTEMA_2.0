@@ -25,18 +25,66 @@ async function carregarProdutos() {
 // Renderiza os produtos na tela principal
 function renderizarGradeProdutos(lista) {
     const grid = document.querySelector('.products-grid');
-    grid.innerHTML = lista.map(p => `
-        <div class="product-card" onclick="abrirVariacoes('${p.id}')">
-            <div class="product-img">
-                <img src="http://localhost:3000/${p.imagem_principal || 'admin/img/sem-foto.jpg'}" alt="${p.nome}">
+
+    const temEstoque = (p) => {
+        return p.variacoes.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) > 0;
+    };
+
+    const listaOrdenada = [...lista].sort((a, b) => {
+        const estoqueA = temEstoque(a);
+        const estoqueB = temEstoque(b);
+        const pausadoA = a.status_produto === 'status_pausado';
+        const pausadoB = b.status_produto === 'status_pausado';
+
+        if (estoqueA && !estoqueB) return -1;
+        if (!estoqueA && estoqueB) return 1;
+        if (!pausadoA && pausadoB) return -1;
+        if (pausadoA && !pausadoB) return 1;
+        return 0;
+    });
+
+    grid.innerHTML = listaOrdenada.map(p => {
+        const esgotado = !temEstoque(p);
+        const pausado = p.status_produto === 'status_pausado';
+        
+        const estiloEsgotado = esgotado 
+            ? 'filter: grayscale(1); opacity: 0.4; cursor: not-allowed;' 
+            : 'cursor: pointer;';
+        
+        let badge = '';
+        if (esgotado) {
+            badge = '<span style="position:absolute; top:8px; right:8px; background:#475569; color:white; font-size:9px; padding:3px 6px; border-radius:4px; font-weight:bold; z-index: 20;">ESGOTADO</span>';
+        } else if (pausado) {
+            badge = '<span style="position:absolute; top:8px; right:8px; background:#f59e0b; color:white; font-size:9px; padding:3px 6px; border-radius:4px; font-weight:bold; z-index: 20;">PAUSADO</span>';
+        }
+
+        return `
+            <div class="product-card" 
+                 onclick="${esgotado ? '' : `abrirVariacoes('${p.id}')`}" 
+                 style="position: relative; transition: all 0.2s; ${estiloEsgotado}">
+                
+                ${badge}
+
+                <div class="product-img" style="position: relative; overflow: hidden;">
+                    <span style="position: absolute; bottom: 8px; left: 8px; background: rgba(255,255,255,0.8); color: #64748b; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: bold; letter-spacing: 0.5px; z-index: 10;">
+                        ${p.sku}
+                    </span>
+                    
+                    <img src="http://localhost:3000/${p.imagem_principal || 'admin/img/sem-foto.jpg'}" alt="${p.nome}" style="display: block; width: 100%;">
+                </div>
+                
+                <div class="product-info" style="display: flex; flex-direction: column; gap: 2px; padding: 10px; text-align: center;">
+                    <strong class="product-name" style="font-size: 14px; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;">
+                        ${p.nome}
+                    </strong>
+                    
+                    <span class="product-price" style="font-size: 15px; color: #10b981; font-weight: 700;">
+                        R$ ${parseFloat(p.preco).toFixed(2).replace('.', ',')}
+                    </span>
+                </div>
             </div>
-            <div class="product-info">
-                <span class="product-sku">${p.sku}</span>
-                <strong class="product-name">${p.nome}</strong>
-                <span class="product-price">R$ ${parseFloat(p.preco).toFixed(2).replace('.', ',')}</span>
-            </div>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 }
 
 // Abre modal para escolher Cor/Tamanho antes de adicionar ao carrinho
@@ -238,13 +286,54 @@ function removerItem(index) {
 }
 
 function configurarBusca() {
-    document.getElementById('input-busca').addEventListener('input', (e) => {
-        const termo = e.target.value.toLowerCase();
-        const filtrados = produtosData.filter(p =>
-            p.nome.toLowerCase().includes(termo) ||
-            p.sku.toLowerCase().includes(termo)
-        );
+    const inputBusca = document.getElementById('input-busca');
+
+    inputBusca.addEventListener('input', (e) => {
+        const termo = e.target.value.toLowerCase().trim();
+        const filtrados = produtosData.filter(p => {
+            const nomeMatch = p.nome.toLowerCase().includes(termo);
+            const skuBaseMatch = p.sku.toLowerCase().includes(termo);
+            const skuVariacaoMatch = p.variacoes && p.variacoes.some(v => 
+                v.sku_variacao && v.sku_variacao.toLowerCase().includes(termo)
+            );
+            return nomeMatch || skuBaseMatch || skuVariacaoMatch;
+        });
         renderizarGradeProdutos(filtrados);
+    });
+
+    // LÓGICA PARA LEITOR DE CÓDIGO DE BARRAS (ENTER)
+    inputBusca.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            const termo = e.target.value.toLowerCase().trim();
+            
+            // Tenta encontrar o produto que tem EXATAMENTE esse SKU de variação
+            let produtoEncontrado = null;
+            let variacaoEncontrada = null;
+
+            for (const p of produtosData) {
+                const v = p.variacoes.find(v => v.sku_variacao && v.sku_variacao.toLowerCase() === termo);
+                if (v) {
+                    produtoEncontrado = p;
+                    variacaoEncontrada = v;
+                    break;
+                }
+            }
+
+            if (produtoEncontrado && variacaoEncontrada) {
+                // Verifica se tem estoque antes de adicionar
+                if (parseInt(variacaoEncontrada.estoque) > 0) {
+                    adicionarAoCarrinho(produtoEncontrado, variacaoEncontrada);
+                    
+                    // Limpa o campo para a próxima leitura
+                    e.target.value = '';
+                    renderizarGradeProdutos(produtosData); 
+                    
+                    console.log(`[PDV] ${produtoEncontrado.nome} adicionado via leitor.`);
+                } else {
+                    alert("Produto esgotado!");
+                }
+            }
+        }
     });
 }
 
