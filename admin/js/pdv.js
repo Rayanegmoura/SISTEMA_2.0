@@ -302,39 +302,62 @@ function configurarBusca() {
     });
 
     // LÓGICA PARA LEITOR DE CÓDIGO DE BARRAS (ENTER)
-    inputBusca.addEventListener('keydown', (e) => {
+   inputBusca.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             const termo = e.target.value.toLowerCase().trim();
             
-            // Tenta encontrar o produto que tem EXATAMENTE esse SKU de variação
-            let produtoEncontrado = null;
-            let variacaoEncontrada = null;
+            let produtoIdAchado = null;
+            let skuVariacaoAchado = null;
+            let estoqueDisponivel = 0;
 
+            // Busca nas variações para encontrar os IDs corretos
             for (const p of produtosData) {
                 const v = p.variacoes.find(v => v.sku_variacao && v.sku_variacao.toLowerCase() === termo);
                 if (v) {
-                    produtoEncontrado = p;
-                    variacaoEncontrada = v;
+                    produtoIdAchado = p.id;
+                    skuVariacaoAchado = v.sku_variacao;
+                    estoqueDisponivel = parseInt(v.estoque) || 0;
                     break;
                 }
             }
 
-            if (produtoEncontrado && variacaoEncontrada) {
-                // Verifica se tem estoque antes de adicionar
-                if (parseInt(variacaoEncontrada.estoque) > 0) {
-                    adicionarAoCarrinho(produtoEncontrado, variacaoEncontrada);
+            if (produtoIdAchado && skuVariacaoAchado) {
+                if (estoqueDisponivel > 0) {
+                    // Chamar passando exatamente o que a sua função espera: (string, string)
+                    adicionarAoCarrinho(produtoIdAchado, skuVariacaoAchado);
                     
-                    // Limpa o campo para a próxima leitura
+                    // Som de Sucesso
+                    reproduzirSomSucesso();
+                    
                     e.target.value = '';
                     renderizarGradeProdutos(produtosData); 
-                    
-                    console.log(`[PDV] ${produtoEncontrado.nome} adicionado via leitor.`);
                 } else {
                     alert("Produto esgotado!");
+                    e.target.value = '';
                 }
+            } else {
+                console.warn("Código não encontrado:", termo);
             }
         }
     });
+}
+
+function reproduzirSomSucesso() {
+    const context = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(880, context.currentTime); // Tom agudo
+    
+    gain.gain.setValueAtTime(0.1, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.1);
+
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+
+    oscillator.start();
+    oscillator.stop(context.currentTime + 0.1);
 }
 
 // Função para atualizar os números do dashboard no topo
