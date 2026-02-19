@@ -209,24 +209,30 @@ function renderizarTabela(filtroTipo = 'todas') {
     movsFiltradas.forEach(mov => {
         const tr = document.createElement('tr');
         
-        const badgeTipo = mov.tipo === 'entrada' 
-            ? '<span class="badge-tipo" style="background:#d1fae5; color:#065f46;">Entrada</span>'
-            : '<span class="badge-tipo" style="background:#dbeafe; color:#1e40af;">Saída</span>';
+        // Usa as classes do CSS do usuário
+        const badgeClasse = mov.tipo === 'entrada' ? 'type-entrada' : 'type-saida';
+        const iconTipo = mov.tipo === 'entrada' ? 'bi-arrow-up' : 'bi-arrow-down';
+        const qtdClasse = mov.tipo === 'entrada' ? 'qty-plus' : 'qty-minus';
 
         tr.innerHTML = `
             <td><strong>${mov.codigo}</strong></td>
-            <td>${mov.data}</td>
+            <td class="date-cell">${mov.data}</td>
             <td>
-                <div style="display:flex; flex-direction:column;">
-                    <strong>${mov.produto}</strong>
-                    <small style="color:#64748b">${mov.variacao}</small>
-                </div>
+                <div class="product-name">${mov.produto}</div>
+                <small style="color: var(--text-sub)">${mov.variacao}</small>
             </td>
-            <td>${badgeTipo}</td>
-            <td><strong>${mov.quantidade}</strong></td>
-            <td>${mov.origem}</td>
+            <td>
+                <span class="type-badge ${badgeClasse}">
+                    <i class="bi ${iconTipo}"></i>
+                    ${mov.tipo === 'entrada' ? 'Entrada' : 'Saída'}
+                </span>
+            </td>
+            <td>
+                <span class="${qtdClasse}">${mov.tipo === 'entrada' ? '+' : '-'}${mov.quantidade}</span>
+            </td>
+            <td class="origin-cell">${mov.origem}</td>
             <td>${mov.usuario}</td>
-            <td style="font-size: 12px; color: #64748b;">${mov.observacao}</td>
+            <td class="obs-cell" title="${mov.observacao}">${mov.observacao}</td>
         `;
         tbody.appendChild(tr);
     });
@@ -261,7 +267,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     });
 });
 
-// 11. Lógica de Busca
+// 11. Lógica de Busca (também atualizada para usar as classes)
 document.querySelector('.search-box input').addEventListener('input', function(e) {
     const termo = e.target.value.toLowerCase();
     
@@ -276,24 +282,30 @@ document.querySelector('.search-box input').addEventListener('input', function(e
 
     filtradas.forEach(mov => {
         const tr = document.createElement('tr');
-        const badgeTipo = mov.tipo === 'entrada' 
-            ? '<span class="badge-tipo" style="background:#d1fae5; color:#065f46;">Entrada</span>'
-            : '<span class="badge-tipo" style="background:#dbeafe; color:#1e40af;">Saída</span>';
+        
+        const badgeClasse = mov.tipo === 'entrada' ? 'type-entrada' : 'type-saida';
+        const iconTipo = mov.tipo === 'entrada' ? 'bi-arrow-up' : 'bi-arrow-down';
+        const qtdClasse = mov.tipo === 'entrada' ? 'qty-plus' : 'qty-minus';
 
         tr.innerHTML = `
             <td><strong>${mov.codigo}</strong></td>
-            <td>${mov.data}</td>
+            <td class="date-cell">${mov.data}</td>
             <td>
-                <div style="display:flex; flex-direction:column;">
-                    <strong>${mov.produto}</strong>
-                    <small style="color:#64748b">${mov.variacao}</small>
-                </div>
+                <div class="product-name">${mov.produto}</div>
+                <small style="color: var(--text-sub)">${mov.variacao}</small>
             </td>
-            <td>${badgeTipo}</td>
-            <td><strong>${mov.quantidade}</strong></td>
-            <td>${mov.origem}</td>
+            <td>
+                <span class="type-badge ${badgeClasse}">
+                    <i class="bi ${iconTipo}"></i>
+                    ${mov.tipo === 'entrada' ? 'Entrada' : 'Saída'}
+                </span>
+            </td>
+            <td>
+                <span class="${qtdClasse}">${mov.tipo === 'entrada' ? '+' : '-'}${mov.quantidade}</span>
+            </td>
+            <td class="origin-cell">${mov.origem}</td>
             <td>${mov.usuario}</td>
-            <td style="font-size: 12px; color: #64748b;">${mov.observacao}</td>
+            <td class="obs-cell" title="${mov.observacao}">${mov.observacao}</td>
         `;
         tbody.appendChild(tr);
     });
