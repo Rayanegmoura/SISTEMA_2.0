@@ -900,6 +900,30 @@ app.post('/finalizar-venda-pdv', (req, res) => {
 });
 
 
+// ==========================================
+// ROTAS PARA MOVIMENTAÇÃO DE ESTOQUE
+// ==========================================
+
+// Ajuste na rota GET /vendas-pdv para retornar apenas a lista de vendas
+app.get('/vendas-pdv-lista', (req, res) => {
+    const dados = lerPdv();
+    // Retornamos apenas o array de vendas para facilitar o fetch do front
+    res.json(dados.vendas || []);
+});
+
+// Ajuste na rota GET /pedidos para retornar apenas a lista de pedidos
+app.get('/pedidos-lista', (req, res) => {
+    const dados = lerPedidos();
+    // Retornamos apenas o array de pedidos
+    res.json(dados.pedidos || []);
+});
+
+// Inicialização do Servidor
+app.listen(PORT, () => {
+    console.log(`Servidor rodando em http://localhost:${PORT}`);
+    console.log(`Acesse o admin em http://localhost:${PORT}/admin/index.html`);
+});
+
 
 // Inicia o servidor
 app.listen(PORT, () => {

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimentações de Estoque - ERP ER Fashion</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/admin/css/menu.css">
+    <script src="/admin/js/menu.js" defer></script>
+
+    <link rel="stylesheet" href="/admin/css/movimentacao-estoque.css">
+    <script src="/admin/js/movimentacao-estoque.js" defer></script>
+</head>
+
+<body>
+
+    <div id="container-menu"></div>
+
+    <main class="main-content">
+
+        <div class="header-flex">
+            <div>
+                <h1>Movimentações de Estoque</h1>
+                <p>Acompanhe todas as movimentações do estoque</p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Total de Movimentações</span>
+                    <strong>0</strong>
+                </div>
+                <div class="stat-icon bg-blue-light"><i class="bi bi-box-seam"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Entradas</span>
+                    <strong style="color: var(--success);">0</strong>
+                </div>
+                <div class="stat-icon bg-green-light"><i class="bi bi-arrow-up-circle"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Saídas</span>
+                    <strong style="color: var(--info);">0</strong>
+                </div>
+                <div class="stat-icon bg-blue-light"><i class="bi bi-arrow-down-circle"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Ajustes</span>
+                    <strong style="color: var(--warning);">0</strong>
+                </div>
+                <div class="stat-icon bg-yellow-light"><i class="bi bi-sliders"></i></div>
+            </div>
+        </div>
+
+        <div class="main-card">
+            <div class="toolbar">
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Buscar por produto, código ou origem...">
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-tool"><i class="bi bi-filter"></i> Filtros</button>
+                    <button class="btn-tool"><i class="bi bi-download"></i> Exportar</button>
+                </div>
+            </div>
+
+            <div class="filters">
+                <button class="tab-btn active">Todas</button>
+                <button class="tab-btn">Entradas</button>
+                <button class="tab-btn">Saídas</button>
+                <button class="tab-btn">Ajustes</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Data/Hora</th>
+                        <th>Produto</th>
+                        <th>Tipo</th>
+                        <th>Quantidade</th>
+                        <th>Origem</th>
+                        <th>Usuário</th>
+                        <th>Observações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-movimentacoes">
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+</body>
+
+</html>

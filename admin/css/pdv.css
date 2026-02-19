@@ -30,7 +30,7 @@
             height: 100vh;
             box-sizing: border-box;
             margin-left: 80px;
-            /* Ajuste conforme a largura do seu menu lateral */
+            margin-top: 50px;
         }
 
         /* COLUNA ESQUERDA: PRODUTOS */
