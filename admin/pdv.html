@@ -36,7 +36,7 @@
             <div class="card-right cart-container">
                 <div class="cart-header">
                     <strong style="font-size: 16px;"><i class="bi bi-cart2"></i> Carrinho</strong>
-                    <span class="badge-cart">2 Itens</span>
+                    <span class="badge-cart">0 Itens</span>
                 </div>
 
                 <div id="cart-items">
@@ -46,10 +46,10 @@
                 </div>
 
                 <div class="cart-footer">
-                    <div class="row-total"><span>Subtotal:</span><strong id="subtotal-valor">R$ 39,90</strong></div>
+                    <div class="row-total"><span>Subtotal:</span><strong id="subtotal-valor">R$ 0,00</strong></div>
                     <div class="row-total" style="color: var(--success);"><span>Descontos:</span><strong>- R$
                             0,00</strong></div>
-                    <div class="row-total final-price"><span>Total:</span><span id="total-valor">R$ 39,90</span></div>
+                    <div class="row-total final-price"><span>Total:</span><span id="total-valor">R$ 0,00</span></div>
                 </div>
             </div>
 
@@ -63,11 +63,11 @@
                         <div class="pay-option" data-tipo="pix" onclick="selecionarPagamento('pix')">
                             <i class="bi bi-qr-code"></i>PIX
                         </div>
-                        <div class="pay-option" data-tipo="cartao" onclick="selecionarPagamento('cartao')">
-                            <i class="bi bi-credit-card"></i>Cartão
+                        <div class="pay-option" data-tipo="cartao_credito" onclick="selecionarPagamento('cartao_credito')">
+                            <i class="bi bi-credit-card"></i>Cartão Crédito
                         </div>
-                        <div class="pay-option" data-tipo="outros" onclick="selecionarPagamento('outros')">
-                            <i class="bi bi-plus-circle"></i>Outros
+                        <div class="pay-option" data-tipo="cartao_debito" onclick="selecionarPagamento('cartao_debito')">
+                            <i class="bi bi-credit-card"></i>Cartão Débito
                         </div>
                     </div>
 

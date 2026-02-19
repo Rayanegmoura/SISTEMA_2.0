@@ -789,6 +789,117 @@ app.put('/atualizar-promocao/:id', (req, res) => {
     }
 });
 
+const pdvPath = path.join(__dirname, 'vendas_pdv.json');
+
+// Função para ler o PDV (Vendas e Configurações como Formas de Pagamento)
+function lerPdv() {
+    try {
+        if (!fs.existsSync(pdvPath)) {
+            const estruturaInicial = {
+                forma_pagamento: [
+                    { "id": "pix", "nome": "Pix" },
+                    { "id": "cartao_credito", "nome": "Cartão de Crédito" },
+                    { "id": "cartao_debito", "nome": "Cartão de Débito" },
+                    { "id": "dinheiro", "nome": "Dinheiro" }
+                ],
+                vendas: []
+            };
+            fs.writeFileSync(pdvPath, JSON.stringify(estruturaInicial, null, 2));
+            return estruturaInicial;
+        }
+        return JSON.parse(fs.readFileSync(pdvPath, 'utf8'));
+    } catch (err) {
+        console.error('Erro ao ler vendas_pdv.json:', err);
+        return { forma_pagamento: [], vendas: [] };
+    }
+}
+
+// Função para salvar no PDV
+function salvarPdv(dados) {
+    try {
+        fs.writeFileSync(pdvPath, JSON.stringify(dados, null, 2));
+    } catch (err) {
+        console.error('Erro ao salvar vendas_pdv.json:', err);
+    }
+}
+
+// GET /config-pdv: Retorna formas de pagamento e dados necessários para iniciar o PDV
+app.get('/config-pdv', (req, res) => {
+    const dadosPdv = lerPdv();
+    res.json({
+        forma_pagamento: dadosPdv.forma_pagamento,
+        // Você também pode enviar um resumo de vendas do dia aqui se quiser
+    });
+});
+
+// GET /vendas-dia: Retorna as vendas registradas no PDV
+app.get('/vendas-pdv', (req, res) => {
+    const dadosPdv = lerPdv();
+    res.json(dadosPdv.vendas);
+});
+
+// POST /finalizar-venda-pdv: O coração do PDV
+app.post('/finalizar-venda-pdv', (req, res) => {
+    try {
+        const dadosPdv = lerPdv();
+        const dadosProdutos = lerProdutos(); // Para baixar o estoque
+        const venda = req.body; 
+
+        // 1. Criar o objeto da venda
+        const novaVenda = {
+            id: uuidv4(),
+            data: new Date().toISOString(),
+            itens: venda.itens, // [{produtoId, sku_variacao, quantidade, preco}]
+            subtotal: venda.subtotal,
+            desconto: venda.desconto || 0,
+            total: venda.total,
+            forma_pagamento: venda.formaPagamento,
+            valor_recebido: venda.valorRecebido,
+            troco: venda.troco
+        };
+
+        // 2. Lógica de Baixa de Estoque em tempo real
+        venda.itens.forEach(itemVenda => {
+            const produto = dadosProdutos.produtos.find(p => String(p.id) === String(itemVenda.produtoId));
+            
+            if (produto) {
+                // Reutilizando sua lógica de estoque existente no server
+                const skuAlvo = itemVenda.sku_variacao;
+                const qtd = parseInt(itemVenda.quantidade);
+
+                if (produto.variacoes && produto.variacoes.length > 0) {
+                    const vIdx = produto.variacoes.findIndex(v => String(v.sku_variacao) === String(skuAlvo));
+                    if (vIdx !== -1) {
+                        produto.variacoes[vIdx].estoque = (parseInt(produto.variacoes[vIdx].estoque) || 0) - qtd;
+                    }
+                } else {
+                    // Produto sem variações
+                    produto.estoque = (parseInt(produto.estoque) || 0) - qtd;
+                }
+                
+                // Atualiza data de modificação do produto
+                produto.atualizado_em = new Date().toISOString();
+            }
+        });
+
+        // 3. Salvar nos dois arquivos
+        dadosPdv.vendas.push(novaVenda);
+        
+        salvarPdv(dadosPdv);
+        salvarProdutos(dadosProdutos);
+
+        res.json({ 
+            sucesso: true, 
+            mensagem: "Venda finalizada e estoque atualizado!",
+            vendaId: novaVenda.id 
+        });
+
+    } catch (err) {
+        console.error("Erro ao processar venda PDV:", err);
+        res.status(500).json({ sucesso: false, erro: "Erro interno ao processar venda" });
+    }
+});
+
 // Inicia o servidor
 app.listen(PORT, () => {
     console.log(`=========================================`);

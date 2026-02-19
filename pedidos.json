@@ -63,8 +63,8 @@
       "nome": "Cartão de Débito"
     },
     {
-      "id": "dinheiro",
-      "nome": "Dinheiro"
+      "id": "boleto",
+      "nome": "Boleto"
     }
   ],
   "pedidos": [

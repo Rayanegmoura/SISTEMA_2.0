@@ -1696,7 +1696,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 6,
+          "estoque": 5,
           "sku_variacao": "CAR0002VMU"
         },
         {
@@ -1761,7 +1761,7 @@
         {
           "cor": "DOURADO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAR0003DRU"
         },
         {

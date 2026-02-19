@@ -1,0 +1,54 @@
+{
+  "forma_pagamento": [
+    {
+      "id": "pix",
+      "nome": "Pix"
+    },
+    {
+      "id": "cartao_credito",
+      "nome": "Cartão de Crédito"
+    },
+    {
+      "id": "cartao_debito",
+      "nome": "Cartão de Débito"
+    },
+    {
+      "id": "dinheiro",
+      "nome": "Dinheiro"
+    }
+  ],
+  "vendas": [
+    {
+      "id": "d891b57d-483d-43c9-a2ba-f31095fd19de",
+      "data": "2026-02-19T16:23:35.772Z",
+      "itens": [
+        {
+          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
+          "nome": "Saia de Tule",
+          "sku_variacao": "CAR0002VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "total": 24.9,
+      "formaPagamento": "dinheiro"
+    },
+    {
+      "id": "472ca49e-5436-4a85-8464-69f96658fe13",
+      "data": "2026-02-19T16:28:46.411Z",
+      "itens": [
+        {
+          "produtoId": "fcd8ca3d-60b2-4a3f-a8f8-6241decf9dc4",
+          "nome": "Saia Metalizada",
+          "sku_variacao": "CAR0003DRU",
+          "variacaoInfo": "DOURADO / ÚNICO",
+          "preco": 9.9,
+          "quantidade": 1
+        }
+      ],
+      "total": 9.9,
+      "formaPagamento": "dinheiro"
+    }
+  ]
+}
