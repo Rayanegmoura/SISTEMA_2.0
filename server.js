@@ -628,36 +628,51 @@ app.post('/pedidos', (req, res) => {
 app.post('/pedidos/atualizar-status/:id', (req, res) => {
     try {
         const dadosPedidos = lerPedidos();
-        const dadosProdutos = lerProdutos(); // Precisamos ler os produtos para mexer no estoque
+        const dadosProdutos = lerProdutos();
         const { id } = req.params;
         const { statusPagamento: novoStatusPag, status: novoStatusLog } = req.body;
+
+        console.log("=== ATUALIZANDO STATUS PEDIDO ===");
+        console.log("ID do pedido:", id);
+        console.log("Novo Status Pagamento:", novoStatusPag);
+        console.log("Status Logística:", novoStatusLog);
 
         const index = dadosPedidos.pedidos.findIndex(p => String(p.id) === String(id));
 
         if (index !== -1) {
             const pedido = dadosPedidos.pedidos[index];
             const statusAntigoPag = pedido.statusPagamento;
+            
+            console.log("Status Antigo:", statusAntigoPag);
 
             // LÓGICA DE ESTOQUE: Só age se o status de pagamento mudou
             if (String(statusAntigoPag) !== String(novoStatusPag)) {
                 
+                console.log("Mudou! Processando estoque...");
+                
                 pedido.itens.forEach(itemPedido => {
+                    console.log("Item:", itemPedido);
+                    
                     const produto = dadosProdutos.produtos.find(p => String(p.id) === String(itemPedido.produtoId));
                     
                     if (produto) {
+                        console.log("Produto encontrado:", produto.nome);
+                        
                         // Se mudou para "Pago", retira do estoque
                         if (novoStatusPag === "Pago") {
-                            console.log(`[ESTOQUE] Retirando item: ${produto.nome}`);
+                            console.log(`>> RETIRANDO ${itemPedido.quantidade} unidades`);
                             alterarEstoque(produto, itemPedido, "subtrair");
                         } 
                         // Se era "Pago" e mudou para qualquer outra coisa (Cancelado/Pendente), devolve
                         else if (statusAntigoPag === "Pago") {
-                            console.log(`[ESTOQUE] Devolvendo item: ${produto.nome}`);
+                            console.log(`>> DEVOLVENDO ${itemPedido.quantidade} unidades`);
                             alterarEstoque(produto, itemPedido, "devolver");
                         }
+                    } else {
+                        console.log(">> PRODUTO NÃO ENCONTRADO NO ESTOQUE!");
                     }
                 });
-                // Salva os produtos com o novo estoque
+                
                 salvarProdutos(dadosProdutos);
             }
 
@@ -678,19 +693,28 @@ app.post('/pedidos/atualizar-status/:id', (req, res) => {
 
 function alterarEstoque(produto, itemPedido, operacao) {
     const qtd = parseInt(itemPedido.quantidade) || 0;
-    const skuAlvo = itemPedido.skuVariacao || itemPedido.sku_variacao;
+    // TentaskuVariacao primeiro, senão usasku_variacao
+    const skuAlvo = itemPedido.skuVariacao || itemPedido.sku_variacao || null;
+
+    console.log("Procurando SKU:", skuAlvo);
 
     if (produto.variacoes && produto.variacoes.length > 0 && skuAlvo) {
         const vIdx = produto.variacoes.findIndex(v => String(v.sku_variacao) === String(skuAlvo));
+        console.log("Índice variação encontrada:", vIdx);
+        
         if (vIdx !== -1) {
             if (operacao === "subtrair") {
                 produto.variacoes[vIdx].estoque = (parseInt(produto.variacoes[vIdx].estoque) || 0) - qtd;
             } else {
                 produto.variacoes[vIdx].estoque = (parseInt(produto.variacoes[vIdx].estoque) || 0) + qtd;
             }
+            console.log("Novo estoque variação:", produto.variacoes[vIdx].estoque);
+        } else {
+            console.log(">> VARIAÇÃO NÃO ENCONTRADA!");
         }
     } else {
         // Produto simples sem variações
+        console.log("Produto sem variações ou sem SKU");
         if (operacao === "subtrair") {
             produto.estoque = (parseInt(produto.estoque) || 0) - qtd;
         } else {

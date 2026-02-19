@@ -24,8 +24,8 @@ async function carregarDados() {
 
         const pedidosData = await pedidosRes.json();
         pedidos = pedidosData.pedidos || [];
-        statusPagamentoMap = Object.fromEntries((pedidosData.status_pagamento || []).map(s => [s.id, s.nome]));
         statusPagamentoLista = pedidosData.status_pagamento || [];
+statusPagamentoMap = Object.fromEntries(statusPagamentoLista.map(s => [s.id, s.nome]));
 
         // Mapeamentos fundamentais do JSON
         statusMap = Object.fromEntries((pedidosData.status_pedido || []).map(s => [s.id, s.nome]));
@@ -208,7 +208,7 @@ function adicionarItem() {
         if (opt.value === valorBusca) {
             produtoEncontrado = {
                 produtoId: opt.dataset.produtoId,
-                skuVariacao: opt.dataset.skuVariacao || '',
+                sku_variacao: opt.dataset.skuVariacao || '',
                 precoUnitario: parseFloat(opt.dataset.preco) || 0
             };
         }
@@ -465,10 +465,14 @@ function popularStatusNoDetalhe(pedido) {
     const selPag = document.getElementById('detalhe_status_pagamento');
     const selPed = document.getElementById('detalhe_status_pedido');
 
+    console.log("Status pagamento do pedido:", pedido.statusPagamento);
+    console.log("Lista de status disponível:", statusPagamentoLista);
+
     if (selPag) {
-        selPag.innerHTML = statusPagamentoLista.map(s =>
-            `<option value="${s.id}" ${s.id === pedido.statusPagamento ? 'selected' : ''}>${s.nome}</option>`
-        ).join('');
+        selPag.innerHTML = statusPagamentoLista.map(s => {
+            const selected = s.id === pedido.statusPagamento ? 'selected' : '';
+            return `<option value="${s.id}" ${selected}>${s.nome}</option>`;
+        }).join('');
     }
 
     if (selPed) {

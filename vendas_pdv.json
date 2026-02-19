@@ -134,6 +134,23 @@
       "desconto": 0,
       "total": 24.9,
       "formaPagamento": "cartao_credito"
+    },
+    {
+      "id": "b7e58062-31b7-4d1b-b4c1-c530d2ea0776",
+      "data": "2026-02-19T22:57:34.832Z",
+      "itens": [
+        {
+          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
+          "nome": "Saia de Tule",
+          "sku_variacao": "CAR0002BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 24.9,
+      "formaPagamento": "dinheiro"
     }
   ]
 }
