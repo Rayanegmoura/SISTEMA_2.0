@@ -25,13 +25,13 @@ async function carregarDados() {
         const pedidosData = await pedidosRes.json();
         pedidos = pedidosData.pedidos || [];
         statusPagamentoLista = pedidosData.status_pagamento || [];
-statusPagamentoMap = Object.fromEntries(statusPagamentoLista.map(s => [s.id, s.nome]));
+        statusPagamentoMap = Object.fromEntries(statusPagamentoLista.map(s => [s.id, s.nome]));
 
         // Mapeamentos fundamentais do JSON
         statusMap = Object.fromEntries((pedidosData.status_pedido || []).map(s => [s.id, s.nome]));
         envioMap = Object.fromEntries((pedidosData.tipo_envio || []).map(e => [e.id, e.nome]));
         freteMap = Object.fromEntries((pedidosData.tipo_envio || []).map(e => [e.id, e.valor || 0]));
-        pagamentosLista = pedidosData.formaPagamento || []; // Puxa do JSON
+        pagamentosLista = pedidosData.formaPagamento || [];
 
         const clientesData = await clientesRes.json();
         clientes = clientesData.clientes || [];
@@ -91,9 +91,10 @@ function renderizarPedidos() {
         // Mapeamentos
         const statusNome = statusMap[pedido.status] || 'Pendente';
         const envioNome = envioMap[pedido.tipoEnvio] || 'Não definido';
-        
+
         // BUSCA O NOME DA FORMA DE PAGAMENTO (Ex: "pix" -> "Pix")
-        const formaPagObj = pagamentosLista.find(p => String(p.id) === String(pedido.formaPagamento));
+        const idForma = pedido.formaPagamento || pedido.forma_pagamento;
+        const formaPagObj = pagamentosLista.find(p => String(p.id) === String(idForma));
         const formaPagNome = formaPagObj ? formaPagObj.nome : (pedido.formaPagamento || '---');
 
         // BUSCA O NOME DO STATUS (Ex: "Pago", "Pendente")
@@ -497,9 +498,9 @@ async function atualizarStatusPedido() {
         const res = await fetch(`${API_URL}/pedidos/atualizar-status/${pedidoAbertoId}`, {
             method: 'POST', // Usando POST para evitar erros de PATCH em alguns navegadores
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ 
-                statusPagamento: statusPag, 
-                status: statusLog 
+            body: JSON.stringify({
+                statusPagamento: statusPag,
+                status: statusLog
             })
         });
 
@@ -508,9 +509,9 @@ async function atualizarStatusPedido() {
         if (res.ok && result.sucesso) {
             alert("✅ Status atualizado!");
             fecharModalDetalhes();
-            
+
             // Recarrega tudo
-            await carregarDados(); 
+            await carregarDados();
             renderizarPedidos();
             atualizarEstatisticas();
         } else {
@@ -526,7 +527,7 @@ function filter() {
     const termoBusca = document.getElementById('search').value.toLowerCase();
     const abaAtivaElemento = document.querySelector('.tab.active');
     const abaAtiva = abaAtivaElemento ? abaAtivaElemento.textContent.trim() : 'Todos';
-    
+
     const tbody = document.getElementById('lista-pedidos');
     const linhas = tbody.getElementsByTagName('tr');
 
@@ -558,14 +559,14 @@ window.onload = async () => {
     atualizarEstatisticas();
 
     // Configura o comportamento das abas
-document.querySelectorAll('.tabs .tab').forEach(tab => {
-    tab.addEventListener('click', function() {
-        // Remove 'active' de todas e adiciona na clicada
-        document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
-        this.classList.add('active');
-        
-        // Executa o filtro
-        filter();
+    document.querySelectorAll('.tabs .tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+            // Remove 'active' de todas e adiciona na clicada
+            document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+
+            // Executa o filtro
+            filter();
+        });
     });
-});
 };

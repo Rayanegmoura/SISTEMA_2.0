@@ -205,6 +205,29 @@
       "formaPagamento": "cartao_debito",
       "statusPagamento": "Pago",
       "status": "confirmado"
+    },
+    {
+      "id": "805f5981-8182-4319-b861-1c0d756d886f",
+      "clienteId": "c5e9a574-121a-4090-b519-3c2f388e6fde",
+      "data": "2026-02-20",
+      "vendedor": "ER Fashion - Matriz",
+      "itens": [
+        {
+          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
+          "sku_variacao": "CAR0002BRU",
+          "precoUnitario": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 24.9,
+      "frete": 0,
+      "cupom": "",
+      "desconto": 0,
+      "total": 24.9,
+      "tipoEnvio": "retirada_loja",
+      "formaPagamento": "cartao_credito",
+      "statusPagamento": "Cancelado",
+      "status": "pendente"
     }
   ]
 }
