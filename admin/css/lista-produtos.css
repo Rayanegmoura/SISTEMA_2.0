@@ -365,315 +365,237 @@
        /* Tamanho ideal para ícones do Bootstrap */
    }
 
-   .modal-estoque {
-       position: fixed;
-       top: 0;
-       left: 0;
-       width: 100%;
-       height: 100%;
-       background: rgba(0, 0, 0, 0.5);
-       display: flex;
-       justify-content: center;
-       align-items: center;
-       z-index: 1000;
-   }
+/* ================================
+   MODAL ERP — CLEAN / PREMIUM
+   ================================ */
 
-   .modal-content {
-       background: white;
-       padding: 25px;
-       border-radius: 12px;
-       width: 400px;
-       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-   }
-
-   .item-variacao {
-       display: flex;
-       justify-content: space-between;
-       align-items: center;
-       margin-bottom: 15px;
-   }
-
-   .item-variacao input {
-       width: 80px;
-       padding: 8px;
-       border: 1px solid #ddd;
-       border-radius: 6px;
-       text-align: center;
-   }
-
-/* ==========================================
-   ESTILOS PARA O MODAL DE EDIÇÃO DE ESTOQUE
-   ========================================== */
-
-/* Fundo do modal (overlay) - mais escuro e com blur leve para foco */
-.modal-backdrop {
-    background-color: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(2px); /* Efeito de blur para modernidade */
+/* Fundo escurecido */
+.modal-backdrop.show {
+    opacity: 0.6;
 }
 
-/* Container principal do modal - centralizado e com bordas arredondadas */
-.modal-dialog {
-    max-width: 500px; /* Largura máxima para não ocupar toda a tela */
-    margin: 1.75rem auto; /* Centraliza verticalmente */
-}
-
+/* Caixa do modal */
 .modal-content {
-    border: none; /* Remove borda padrão do Bootstrap */
-    border-radius: 12px; /* Bordas arredondadas para suavidade */
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); /* Sombra suave para profundidade */
-    background-color: var(--bg-primary, #ffffff); /* Usa variável do tema ou branco */
-    color: var(--text-primary, #333333); /* Texto principal */
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    overflow: hidden;
+    background: var(--white);
 }
 
-/* Cabeçalho do modal */
+/* HEADER */
 .modal-header {
-    border-bottom: 1px solid var(--border-color, #e0e0e0); /* Linha sutil */
-    padding: 1.5rem 2rem; /* Espaçamento interno */
-    background-color: var(--bg-secondary, #f8f9fa); /* Fundo leve */
-    border-radius: 12px 12px 0 0; /* Bordas arredondadas apenas no topo */
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    background: #f8fafc;
 }
 
 .modal-title {
-    font-size: 1.25rem; /* Tamanho da fonte */
-    font-weight: 600; /* Negrito */
-    color: var(--text-primary, #333333);
-    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-main);
 }
 
+/* Botão fechar */
 .btn-close {
-    background: none; /* Remove fundo padrão */
-    border: none;
+    filter: grayscale(1);
     opacity: 0.7;
-    transition: opacity 0.2s ease;
 }
 
-.btn-close:hover {
-    opacity: 1;
-}
-
-/* Corpo do modal */
+/* BODY */
 .modal-body {
-    padding: 2rem; /* Espaçamento interno generoso */
-    background-color: var(--bg-primary, #ffffff);
+    padding: 24px;
+    color: var(--text-main);
 }
 
-#produtoNome {
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: var(--text-primary, #333333);
-    margin-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border-color, #e0e0e0);
-    padding-bottom: 0.5rem;
-}
-
-/* Container das variações */
-#variacoesContainer {
-    max-height: 300px; /* Altura máxima com scroll se houver muitas variações */
-    overflow-y: auto; /* Scroll vertical se necessário */
-}
-
-#variacoesContainer .mb-3 {
-    margin-bottom: 1rem; /* Espaçamento entre campos */
-}
-
-#variacoesContainer label {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--text-sub, #666666);
-    margin-bottom: 0.5rem;
-    display: block;
-}
-
-#variacoesContainer input[type="number"] {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid var(--border-color, #e0e0e0);
-    border-radius: 8px;
-    font-size: 1rem;
-    color: var(--text-primary, #333333);
-    background-color: var(--bg-primary, #ffffff);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-#variacoesContainer input[type="number"]:focus {
-    border-color: var(--primary-color, #007bff); /* Cor de foco (ajuste se tiver variável) */
-    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1); /* Sombra leve no foco */
-    outline: none;
-}
-
-/* Rodapé do modal */
+/* FOOTER */
 .modal-footer {
-    border-top: 1px solid var(--border-color, #e0e0e0);
-    padding: 1.5rem 2rem;
-    background-color: var(--bg-secondary, #f8f9fa);
-    border-radius: 0 0 12px 12px; /* Bordas arredondadas apenas na base */
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.75rem; /* Espaçamento entre botões */
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: #f8fafc;
 }
 
+/* Inputs */
+.modal-body .form-control,
+.modal-body textarea,
+.modal-body select {
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f1f5f9;
+    padding: 10px 12px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.modal-body .form-control:focus {
+    border-color: #000;
+    background: #fff;
+    box-shadow: none;
+}
+
+/* Labels */
+.modal-body .form-label {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-sub);
+}
+
+/* Radio / check */
+.form-check-input:checked {
+    background-color: #000;
+    border-color: #000;
+}
+
+/* Blocos internos (como operação) */
+.operation-selector {
+    background: #f8fafc !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+}
+
+/* Botões padrão ERP */
 .modal-footer .btn {
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
-    border: none; /* Remove borda padrão */
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-weight: 600;
+    font-size: 14px;
 }
 
-.modal-footer .btn-secondary {
-    background-color: var(--text-sub, #6c757d);
-    color: #ffffff;
-}
-
-.modal-footer .btn-secondary:hover {
-    background-color: var(--text-muted, #5a6268);
-}
-
+/* Botão primário */
 .modal-footer .btn-primary {
-    background-color: var(--success, #28a745); /* Verde para "Salvar" (ajuste se tiver variável) */
-    color: #ffffff;
+    background: #000;
+    border: none;
 }
 
 .modal-footer .btn-primary:hover {
-    background-color: var(--success-hover, #218838); /* Verde mais escuro no hover */
+    background: #111;
 }
 
-/* Responsividade - Para telas menores */
-@media (max-width: 576px) {
-    .modal-dialog {
-        margin: 1rem; /* Margem menor em mobile */
-    }
-    
-    .modal-header,
-    .modal-body,
-    .modal-footer {
-        padding: 1rem; /* Espaçamento reduzido */
-    }
-    
-    .modal-title {
-        font-size: 1.1rem;
-    }
-    
-    #variacoesContainer input[type="number"] {
-        padding: 0.5rem; /* Inputs menores */
-    }
+/* Botão secundário */
+.modal-footer .btn-secondary {
+    background: #fff;
+    color: var(--text-main);
+    border: 1px solid var(--border);
 }
 
-/* Animação de entrada do modal (opcional, para suavidade) */
-.modal.fade .modal-dialog {
-    transition: transform 0.3s ease-out;
-    transform: translate(0, -50px);
+.modal-footer .btn-secondary:hover {
+    background: #f1f5f9;
 }
 
-.modal.show .modal-dialog {
-    transform: translate(0, 0);
+/* Garante que as colunas fiquem na mesma linha */
+.variacao-row.row, #variacoesContainer .row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    margin-left: 0;
+    margin-right: 0;
 }
 
-/* Estilos para o Modal de Promoção */
-#modalPromocao .modal-content {
+/* Badge de estoque mais bonito */
+.stock-badge {
+    background-color: #f1f5f9;
+    color: #475569;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border: 1px solid #e2e8f0;
+    display: inline-block;
+    min-width: 40px;
+}
+
+/* Ajuste do input para não ficar gigante */
+.input-movimento {
+    max-width: 80px;
+    margin: 0 auto;
+    font-weight: 600;
+}
+
+/* Container com rolagem se houver muitas variações */
+#variacoesContainer {
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid #e2e8f0;
     border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
-#modalPromocao .modal-header {
-    background-color: var(--primary, #007bff); /* Usa variável --primary se definida, senão azul padrão */
-    color: white;
-    border-bottom: none;
+/* Container das variações com altura fixa e scroll */
+#variacoesContainer {
+    max-height: 320px; /* Define a altura máxima antes de aparecer o scroll */
+    overflow-y: auto;  /* Ativa o scroll vertical */
+    overflow-x: hidden; /* Evita scroll horizontal indesejado */
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background-color: #fff;
 }
 
-#modalPromocao .modal-title {
+/* Badge de estoque fixo (cinza claro como na imagem) */
+.stock-badge-fixed {
+    display: inline-block;
+    background-color: #f8f9fa;
+    color: #6c757d;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid #e9ecef;
     font-weight: 600;
-    font-size: 1.2rem;
+    min-width: 45px;
 }
 
-#modalPromocao .modal-body {
-    padding: 20px;
+/* Estilização da barra de rolagem para ficar mais discreta */
+#variacoesContainer::-webkit-scrollbar {
+    width: 6px;
 }
 
-#modalPromocao #produtoNomePromo {
-    font-weight: 500;
-    color: var(--text, #333);
-    margin-bottom: 15px;
+#variacoesContainer::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
 }
 
-#modalPromocao .form-label {
-    font-weight: 500;
-    color: var(--text-sub, #666);
+#variacoesContainer::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
 }
 
-#modalPromocao .form-control {
-    border-radius: 6px;
-    border: 1px solid var(--border, #ddd);
-    padding: 10px;
-    font-size: 1rem;
+#variacoesContainer::-webkit-scrollbar-thumb:hover {
+    background: #b3b3b3;
 }
 
-#modalPromocao .form-control:focus {
-    border-color: var(--primary, #007bff);
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+/* Força o container a ter altura fixa e scroll */
+#variacoesContainer {
+    max-height: 300px !important; /* Altura máxima do card */
+    overflow-y: auto !important;  /* Ativa scroll vertical */
+    overflow-x: hidden !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
 }
 
-#modalPromocao .modal-footer {
-    border-top: none;
-    padding: 15px 20px;
+/* Garante que a linha se comporte como Flexbox */
+#variacoesContainer .row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    margin: 0 !important;
 }
 
-#modalPromocao .btn-secondary {
-    background-color: var(--text-sub, #6c757d);
-    border-color: var(--text-sub, #6c757d);
-}
-
-#modalPromocao .btn-primary {
-    background-color: var(--primary, #007bff);
-    border-color: var(--primary, #007bff);
-}
-
-#modalPromocao .btn-primary:hover {
-    background-color: var(--primary-hover, #0056b3);
-    border-color: var(--primary-hover, #0056b3);
-}
-
-/* Estilos adicionais para o Modal de Promoção */
-#modalPromocao .form-check {
-    margin-bottom: 8px;
-}
-
-#modalPromocao .form-check-label {
-    font-weight: 400;
-    color: var(--text-sub, #666);
-}
-
-#modalPromocao #precoAtual {
-    background-color: var(--bg-light, #f8f9fa);
-    color: var(--text, #333);
-    font-weight: 500;
-}
-
-#modalPromocao #precoPromocional {
-    background-color: var(--success-bg, #d4edda);
-    color: var(--success, #155724);
+/* Badge cinza do estoque atual */
+.stock-badge-fixed {
+    background-color: #f8fafc;
+    color: #64748b;
+    padding: 5px 12px;
+    border-radius: 5px;
+    border: 1px solid #e2e8f0;
     font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-block;
+    min-width: 45px;
 }
 
-/* Responsividade para telas menores */
-@media (max-width: 768px) {
-    #modalPromocao .modal-body {
-        padding: 15px;
-    }
-
-    #modalPromocao .form-check {
-        font-size: 0.9rem;
-    }
+/* Estilização da barra de scroll (mais fina e moderna) */
+#variacoesContainer::-webkit-scrollbar {
+    width: 5px;
 }
-
-/* Responsividade para telas menores */
-@media (max-width: 768px) {
-    #modalPromocao .modal-dialog {
-        margin: 10px;
-    }
-
-    #modalPromocao .modal-body {
-        padding: 15px;
-    }
+#variacoesContainer::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
 }

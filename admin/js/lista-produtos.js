@@ -250,66 +250,124 @@ async function alterarStatus(id) {
         // Variável global para armazenar o ID do produto atual no modal
 let produtoIdAtual = null;
 
-// Função para abrir o modal e preencher com as variações
+// 1. Abre o modal e preenche as variações com estoque travado + campo de adição
 function abrirModalEstoque(produtoId) {
     produtoIdAtual = produtoId;
     const produto = todosOsProdutos.find(p => p.id === produtoId);
     if (!produto) return;
 
-    // Preenche o nome do produto
-    document.getElementById('produtoNome').innerText = `Produto: ${produto.nome}`;
+    // Nome do produto no topo
+    document.getElementById('produtoNome').innerText = produto.nome;
 
-    // Preenche as variações (usando cor e tamanho como identificadores)
     const container = document.getElementById('variacoesContainer');
-    container.innerHTML = ''; // Limpa conteúdo anterior
+    container.innerHTML = ''; // Limpa tudo
 
-    if (produto.variacoes.length === 0) {
-        container.innerHTML = '<p>Nenhuma variação encontrada.</p>';
+    if (!produto.variacoes || produto.variacoes.length === 0) {
+        container.innerHTML = '<p class="p-3 text-center">Nenhuma variação encontrada.</p>';
         return;
     }
 
+    // Criando cada linha da lista
     produto.variacoes.forEach(variacao => {
-        const div = document.createElement('div');
-        div.className = 'mb-3';
-        div.innerHTML = `
-            <label class="form-label">${variacao.cor} - ${variacao.tamanho}</label>
-            <input type="number" class="form-control" id="estoque-${variacao.cor}-${variacao.tamanho}" value="${variacao.estoque || 0}" min="0" step="1">
+        const row = document.createElement('div');
+        // A classe 'row' é essencial para alinhar lado a lado
+        row.className = 'row align-items-center py-2 px-3 border-bottom mx-0'; 
+        
+        row.innerHTML = `
+            <div class="col-6 text-start">
+                <span class="fw-bold" style="color: #475569; font-size: 0.9rem;">
+                    ${variacao.cor} / ${variacao.tamanho}
+                </span>
+            </div>
+            <div class="col-3 text-center">
+                <span class="stock-badge-fixed">${variacao.estoque || 0}</span>
+            </div>
+            <div class="col-3 text-end">
+                <input type="number" 
+                       class="form-control form-control-sm text-center input-movimento" 
+                       id="mov-estoque-${variacao.cor}-${variacao.tamanho}" 
+                       placeholder="0" 
+                       min="0"
+                       style="width: 70px; margin-left: auto;">
+            </div>
         `;
-        container.appendChild(div);
+        container.appendChild(row);
     });
 
-    // Abre o modal
+    // Mostra o modal
     const modal = new bootstrap.Modal(document.getElementById('modalEstoque'));
     modal.show();
 }
 
-// Função para salvar as alterações de estoque
+// 2. Salva as alterações calculando a entrada ou saída
 async function salvarEstoque() {
     if (!produtoIdAtual) return;
 
     const produto = todosOsProdutos.find(p => p.id === produtoIdAtual);
     if (!produto) return;
 
-    // Coleta os valores dos inputs (usando cor e tamanho)
-    const variacoesAtualizadas = produto.variacoes.map(variacao => ({
-        cor: variacao.cor,
-        tamanho: variacao.tamanho,
-        estoque: parseInt(document.getElementById(`estoque-${variacao.cor}-${variacao.tamanho}`).value) || 0
-    }));
+    // Detecta se é Entrada ou Saída pelos Radio Buttons
+    const tipoMov = document.querySelector('input[name="tipoMovimentacao"]:checked').value;
+    const observacaoUser = document.getElementById('observacaoMovimento').value;
+
+    let houveAlteracao = false;
+
+    // Mapeia as variações calculando o NOVO ESTOQUE baseado no que foi digitado
+    const variacoesAtualizadas = produto.variacoes.map(variacao => {
+        const inputMov = document.getElementById(`mov-estoque-${variacao.cor}-${variacao.tamanho}`);
+        const qtdInformada = parseInt(inputMov.value) || 0;
+        const estoqueAtual = parseInt(variacao.estoque) || 0;
+
+        if (qtdInformada > 0) houveAlteracao = true;
+
+        let novoValor;
+        if (tipoMov === 'entrada') {
+            novoValor = estoqueAtual + qtdInformada;
+        } else {
+            novoValor = estoqueAtual - qtdInformada;
+            if (novoValor < 0) novoValor = 0; // Impede estoque negativo
+        }
+
+        return {
+            cor: variacao.cor,
+            tamanho: variacao.tamanho,
+            estoque: novoValor,
+            // Enviamos também os dados da movimentação para o servidor registrar no histórico
+            movimentacao: {
+                tipo: tipoMov,
+                quantidade: qtdInformada,
+                observacao: observacaoUser || (tipoMov === 'entrada' ? 'Reposição' : 'Ajuste de Saída')
+            }
+        };
+    });
+
+    if (!houveAlteracao) {
+        alert('Informe uma quantidade para movimentar o estoque.');
+        return;
+    }
 
     try {
         const response = await fetch(`http://localhost:3000/atualizar-estoque/${produtoIdAtual}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ variacoes: variacoesAtualizadas })
+            body: JSON.stringify({ 
+                variacoes: variacoesAtualizadas,
+                infoMovimentacao: { // Objeto extra caso seu backend queira salvar o log
+                    tipo: tipoMov,
+                    data: new Date().toISOString(),
+                    observacao: observacaoUser
+                }
+            })
         });
 
         if (response.ok) {
-            // Fecha o modal e recarrega os dados
-            const modal = bootstrap.Modal.getInstance(document.getElementById('modalEstoque'));
-            modal.hide();
-            carregarDados(); // Recarrega a tabela e cards
-            alert('Estoque atualizado com sucesso!');
+            const modalElement = document.getElementById('modalEstoque');
+            const modalInstance = bootstrap.Modal.getInstance(modalElement);
+            modalInstance.hide();
+            
+            // Recarrega os dados da tela principal
+            carregarDados(); 
+            alert(`Estoque atualizado com sucesso (${tipoMov === 'entrada' ? 'Entrada' : 'Saída'})!`);
         } else {
             const erro = await response.json();
             alert(`Erro ao atualizar: ${erro.erro || 'Erro desconhecido'}`);
