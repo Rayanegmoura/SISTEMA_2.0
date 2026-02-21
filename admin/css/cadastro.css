@@ -1,0 +1,491 @@
+ :root {
+            --bg-page: #f8fafc;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: #e2e8f0;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .section {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+            display: block;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        /* Realça campos obrigatórios vazios quando o navegador valida */
+        input:invalid,
+        select:invalid {
+            border-color: #fda4af;
+            /* um vermelho suave */
+        }
+
+        /* Estilo para o asterisco */
+        label span {
+            margin-left: 2px;
+        }
+
+        /* FORMULÁRIOS */
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #fff;
+            font-size: 14px;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* GRIDS ESPECÍFICOS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        /* Medidas e Tamanhos: 3 colunas conforme solicitado */
+        .section:nth-of-type(4) .grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .variacao-preco {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .grid-tamanhos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tamanho-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid #ddd;
+            padding: 8px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            transition: 0.3s;
+            min-width: 60px;
+        }
+
+        /* Quando o tamanho está ativo */
+        .tamanho-item.ativo {
+            border-color: #d6b98c;
+            background: #fffdf9;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .tamanho-label {
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            background: #eee;
+            width: 100%;
+            text-align: center;
+        }
+
+        .tamanho-item.ativo .tamanho-label {
+            background: #d6b98c;
+            color: white;
+        }
+
+        .v-estoque {
+            width: 50px;
+            text-align: center;
+            display: none;
+            /* Escondido por padrão */
+        }
+
+        .tamanho-item.ativo .v-estoque {
+            display: block;
+            /* Só aparece se estiver ativo */
+        }
+
+        /* BOTÕES */
+        button[onclick="salvarProduto()"] {
+            background: #000;
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn-add {
+            background: #eff6ff;
+            border: 1px dashed var(--primary);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Estilização do Botão Remover (Geralmente adicionado via JS) */
+        .btn-remove,
+        .btn-remover,
+        button.remover {
+            background: #fef2f2;
+            border: 1px solid #fee2e2;
+            color: var(--danger);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-remove:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* MARKETING & REDES SOCIAIS MODERNO */
+        .status-postagem {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .status-postagem label {
+            margin: 0;
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .status-postagem input[type="radio"] {
+            margin: 0;
+        }
+
+        .status-postagem label:has(input:checked) {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .redes-sociais {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .redes-sociais label {
+            margin: 0;
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .redes-sociais label:hover {
+            background: #f1f5f9;
+        }
+
+        .redes-sociais label:has(input:checked) {
+            border-color: var(--success);
+            background: #ecfdf5;
+            color: #065f46;
+        }
+
+        /* Isso fará com que os tamanhos fiquem em linha */
+        .grid-tamanhos {
+            display: grid;
+            /* Cria colunas automáticas de no mínimo 80px cada */
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 12px;
+            background: #f8fafc;
+            /* Um fundo sutil para destacar a área */
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .grid-tamanhos div {
+            text-align: center;
+        }
+
+        .grid-tamanhos label {
+            font-size: 11px;
+            margin-bottom: 4px;
+            color: var(--text-sub);
+        }
+
+        .grid-tamanhos input {
+            text-align: center;
+            padding: 8px;
+        }
+
+        /* VARIAÇÕES (UM AO LADO DO OUTRO) */
+        .variacao-card {
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            background: #fff;
+        }
+
+        /* Ajuste no cabeçalho para acomodar a lixeira ao lado dos selects */
+        .variacao-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            /* O 'auto' é para o botão da lixeira */
+            gap: 15px;
+            align-items: flex-end;
+            /* Alinha a lixeira com a base dos inputs */
+            margin-bottom: 20px;
+        }
+
+        /* Estilização do botão remover como uma lixeira moderna */
+        .btn-remove,
+        .btn-remover,
+        button.remover {
+            background: #fef2f2;
+            border: 1px solid #fee2e2;
+            color: var(--danger);
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 42px;
+            /* Mesma altura dos campos de input/select */
+            width: 42px;
+        }
+
+        .btn-remove:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .grid-tamanhos div {
+            text-align: center;
+        }
+
+        .grid-tamanhos label {
+            font-size: 11px;
+            margin-bottom: 4px;
+            color: var(--text-sub);
+        }
+
+        .grid-tamanhos input {
+            text-align: center;
+            padding: 8px;
+        }
+
+        textarea#marketing {
+            min-height: 120px;
+            background: #fdfdfd;
+            border-style: dashed;
+        }
+
+        .btn-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--text-sub);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .btn-voltar:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+            border-color: #cbd5e1;
+        }
+
+        /* Container para alinhar título e botão se quiser na mesma linha */
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        /* Esconde o input original */
+        input[type="file"] {
+            display: none;
+        }
+
+        /* Área de Upload Estilizada */
+        .upload-container {
+            border: 2px dashed #E5E7EB;
+            padding: 40px 20px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #F9FAFB;
+        }
+
+        .upload-container:hover {
+            border-color: #6366F1;
+            background: #F5F3FF;
+        }
+
+        /* Botão com Gradiente e Brilho */
+        .upload-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .upload-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .upload-button svg {
+            transition: transform 0.3s ease;
+        }
+
+        .upload-button:hover svg {
+            transform: translateY(-3px);
+        }
+
+        .upload-container small {
+            display: block;
+            margin-top: 15px;
+            color: #9CA3AF;
+            font-size: 0.85rem;
+        }
+
+        /* Grid de Previews */
+        .preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 16px;
+            margin-top: 25px;
+        }
+
+        /* Estilo das Imagens com Glassmorphism no hover */
+        .preview-container img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 14px;
+            background: #eee;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .preview-container img:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+        }
