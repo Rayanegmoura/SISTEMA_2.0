@@ -24,7 +24,7 @@ async function carregarDados() {
 
         const vendasPdv = await resVendasPdv.json();
         const pedidos = await resPedidos.json();
-        
+
         const produtosData = await resProdutos.json();
         produtosGlobal = produtosData.produtos || [];
 
@@ -58,7 +58,7 @@ async function carregarDados() {
 function buscarNomeProduto(produtoId, skuVariacao) {
     // Tenta encontrar o produto pelo ID
     const produto = produtosGlobal.find(p => p.id === produtoId);
-    
+
     if (!produto) {
         return { nome: "Produto não encontrado", variacao: skuVariacao || "-" };
     }
@@ -102,7 +102,7 @@ function processarVendasPdv(vendas) {
         return venda.itens.map(item => {
             const nomeProduto = item.nome || "Produto Desconhecido";
             const variacaoProduto = item.variacaoInfo || "-";
-            
+
             // Resolve o nome do pagamento (ex: dinheiro -> Dinheiro)
             const nomePagamento = resolverFormaPagamento(venda.formaPagamento, 'PDV');
 
@@ -126,13 +126,13 @@ function processarVendasPdv(vendas) {
 function processarPedidos(pedidos) {
     return pedidos.flatMap(pedido => {
         // Verifica o status do pagamento para definir o tipo de movimentação
-        
+
         // SE FOR PAGO = SAÍDA
         if (pedido.statusPagamento === 'Pago') {
             return pedido.itens.map(item => {
                 const infoProduto = buscarNomeProduto(item.produtoId, item.skuVariacao);
                 const partesData = pedido.data ? pedido.data.split('-') : [];
-                const dataFormatada = partesData.length === 3 
+                const dataFormatada = partesData.length === 3
                     ? `${partesData[2]}/${partesData[1]}/${partesData[0]}`
                     : pedido.data;
                 const nomePagamento = resolverFormaPagamento(pedido.formaPagamento, 'PEDIDO');
@@ -152,13 +152,13 @@ function processarPedidos(pedidos) {
                 };
             });
         }
-        
+
         // SE FOR CANCELADO = ENTRADA (Devolução)
         else if (pedido.statusPagamento === 'Cancelado') {
             return pedido.itens.map(item => {
                 const infoProduto = buscarNomeProduto(item.produtoId, item.skuVariacao);
                 const partesData = pedido.data ? pedido.data.split('-') : [];
-                const dataFormatada = partesData.length === 3 
+                const dataFormatada = partesData.length === 3
                     ? `${partesData[2]}/${partesData[1]}/${partesData[0]}`
                     : pedido.data;
                 const nomePagamento = resolverFormaPagamento(pedido.formaPagamento, 'PEDIDO');
@@ -170,7 +170,8 @@ function processarPedidos(pedidos) {
                     dataRaw: pedido.data,
                     produto: infoProduto.nome,
                     variacao: item.skuVariacao || infoProduto.variacao,
-                    tipo: 'entrada', // <-- Tipo ENTRADA
+                    tipo: 'entrada',
+                    subtipo: 'devolucao',
                     quantidade: item.quantidade,
                     origem: 'E-commerce / Pedido',
                     usuario: 'Online',
@@ -191,8 +192,8 @@ function renderizarTabela(filtroTipo = 'todas') {
 
     tbody.innerHTML = '';
 
-    const movsFiltradas = filtroTipo === 'todas' 
-        ? movimentacoes 
+    const movsFiltradas = filtroTipo === 'todas'
+        ? movimentacoes
         : movimentacoes.filter(m => m.tipo === filtroTipo);
 
     if (movsFiltradas.length === 0) {
@@ -208,11 +209,12 @@ function renderizarTabela(filtroTipo = 'todas') {
 
     movsFiltradas.forEach(mov => {
         const tr = document.createElement('tr');
-        
+
         // Usa as classes do CSS do usuário
-        const badgeClasse = mov.tipo === 'entrada' ? 'type-entrada' : 'type-saida';
-        const iconTipo = mov.tipo === 'entrada' ? 'bi-arrow-up' : 'bi-arrow-down';
-        const qtdClasse = mov.tipo === 'entrada' ? 'qty-plus' : 'qty-minus';
+
+        const badgeClasse = mov.subtipo === 'devolucao' ? 'type-devolucao' : (mov.tipo === 'entrada' ? 'type-entrada' : 'type-saida');
+        const iconTipo = mov.subtipo === 'devolucao' ? 'bi-arrow-counterclockwise' : (mov.tipo === 'entrada' ? 'bi-arrow-up' : 'bi-arrow-down');
+        const qtdClasse = mov.subtipo === 'devolucao' ? 'qty-devolucao' : (mov.tipo === 'entrada' ? 'qty-plus' : 'qty-minus');
 
         tr.innerHTML = `
             <td><strong>${mov.codigo}</strong></td>
@@ -221,12 +223,12 @@ function renderizarTabela(filtroTipo = 'todas') {
                 <div class="product-name">${mov.produto}</div>
                 <small style="color: var(--text-sub)">${mov.variacao}</small>
             </td>
-            <td>
-                <span class="type-badge ${badgeClasse}">
-                    <i class="bi ${iconTipo}"></i>
-                    ${mov.tipo === 'entrada' ? 'Entrada' : 'Saída'}
-                </span>
-            </td>
+          <td>
+    <span class="type-badge ${badgeClasse}">
+        <i class="bi ${iconTipo}"></i>
+        ${mov.subtipo === 'devolucao' ? 'Devolução' : (mov.tipo === 'entrada' ? 'Entrada' : 'Saída')}
+    </span>
+</td>
             <td>
                 <span class="${qtdClasse}">${mov.tipo === 'entrada' ? '+' : '-'}${mov.quantidade}</span>
             </td>
@@ -242,24 +244,24 @@ function renderizarTabela(filtroTipo = 'todas') {
 function atualizarEstatisticas() {
     const total = movimentacoes.length;
     const saidas = movimentacoes.filter(m => m.tipo === 'saida').length;
-    const entradas = movimentacoes.filter(m => m.tipo === 'entrada').length;
-    const ajustes = 0; 
+    const entradas = movimentacoes.filter(m => m.tipo === 'entrada' && m.subtipo !== 'devolucao').length;
+    const devolucoes = movimentacoes.filter(m => m.subtipo === 'devolucao').length;
 
     const cards = document.querySelectorAll('.stat-card');
     if (cards.length > 0) cards[0].querySelector('strong').innerText = total;
     if (cards.length > 1) cards[1].querySelector('strong').innerText = entradas;
     if (cards.length > 2) cards[2].querySelector('strong').innerText = saidas;
-    if (cards.length > 3) cards[3].querySelector('strong').innerText = ajustes;
+    if (cards.length > 3) cards[3].querySelector('strong').innerText = devolucoes;
 }
 
 // 10. Lógica das Abas (Filtros)
 document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
+    btn.addEventListener('click', function () {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         this.classList.add('active');
 
         const texto = this.innerText.toLowerCase();
-        
+
         if (texto.includes('todas')) renderizarTabela('todas');
         else if (texto.includes('entradas')) renderizarTabela('entrada');
         else if (texto.includes('saídas')) renderizarTabela('saida');
@@ -268,13 +270,13 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 });
 
 // 11. Lógica de Busca (também atualizada para usar as classes)
-document.querySelector('.search-box input').addEventListener('input', function(e) {
+document.querySelector('.search-box input').addEventListener('input', function (e) {
     const termo = e.target.value.toLowerCase();
-    
+
     const filtradas = movimentacoes.filter(m => {
         return m.produto.toLowerCase().includes(termo) ||
-               m.codigo.toLowerCase().includes(termo) ||
-               m.origem.toLowerCase().includes(termo);
+            m.codigo.toLowerCase().includes(termo) ||
+            m.origem.toLowerCase().includes(termo);
     });
 
     const tbody = document.getElementById('tabela-movimentacoes');
@@ -282,7 +284,7 @@ document.querySelector('.search-box input').addEventListener('input', function(e
 
     filtradas.forEach(mov => {
         const tr = document.createElement('tr');
-        
+
         const badgeClasse = mov.tipo === 'entrada' ? 'type-entrada' : 'type-saida';
         const iconTipo = mov.tipo === 'entrada' ? 'bi-arrow-up' : 'bi-arrow-down';
         const qtdClasse = mov.tipo === 'entrada' ? 'qty-plus' : 'qty-minus';

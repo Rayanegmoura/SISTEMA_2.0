@@ -228,6 +228,29 @@
       "formaPagamento": "cartao_credito",
       "statusPagamento": "Cancelado",
       "status": "pendente"
+    },
+    {
+      "id": "35a2e2be-e17b-4712-b446-ae5ff7d31163",
+      "clienteId": "c5e9a574-121a-4090-b519-3c2f388e6fde",
+      "data": "2026-02-20",
+      "vendedor": "ER Fashion - Matriz",
+      "itens": [
+        {
+          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
+          "sku_variacao": "CAR0002PRU",
+          "precoUnitario": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 24.9,
+      "frete": 0,
+      "cupom": "",
+      "desconto": 0,
+      "total": 24.9,
+      "tipoEnvio": "uber_flash",
+      "formaPagamento": "pix",
+      "statusPagamento": "Cancelado",
+      "status": "pendente"
     }
   ]
 }

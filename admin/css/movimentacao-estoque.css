@@ -269,3 +269,17 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+
+        /* Nova cor para Devolução (Cancelamentos) */
+.type-devolucao {
+    background: #f3e8ff; /* Roxo clarinho */
+    color: #6b21a8;      /* Roxo escuro */
+}
+
+/* Cor da quantidade para Devolução */
+.qty-devolucao {
+    color: #a855f7;
+    font-weight: 700;
+}
+
+        

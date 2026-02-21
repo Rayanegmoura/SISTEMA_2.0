@@ -942,17 +942,12 @@ app.get('/pedidos-lista', (req, res) => {
     res.json(dados.pedidos || []);
 });
 
+
 // Inicialização do Servidor
-app.listen(PORT, () => {
-    console.log(`Servidor rodando em http://localhost:${PORT}`);
-    console.log(`Acesse o admin em http://localhost:${PORT}/admin/index.html`);
-});
-
-
-// Inicia o servidor
 app.listen(PORT, () => {
     console.log(`=========================================`);
     console.log(`🚀 SERVIDOR RODANDO COM SUCESSO!`);
     console.log(` 📍 Link: http://localhost:${PORT}`);
+    console.log(` 📂 Arquivos estáticos em: http://localhost:${PORT}/admin`);
     console.log(`=========================================`);
 });
