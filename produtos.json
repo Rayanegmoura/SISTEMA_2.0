@@ -6941,6 +6941,75 @@
       "observacoes": "",
       "criado_em": "2026-02-11T18:33:32.040Z",
       "atualizado_em": "2026-02-11T18:33:32.040Z"
+    },
+    {
+      "id": "685fca18-64d9-4dab-aeb7-9ffa00a3d025",
+      "nome": "testets",
+      "colecao": "",
+      "categoria_id": "",
+      "subcategoria": "",
+      "sku": "GEN0001",
+      "preco_compra": 20,
+      "preco": 24,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERDE ESCURO",
+          "tamanho": "PP",
+          "estoque": 2,
+          "sku_variacao": "GEN0001VDEPP"
+        },
+        {
+          "cor": "VERDE ESCURO",
+          "tamanho": "M",
+          "estoque": 3,
+          "sku_variacao": "GEN0001VDEM"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "PP",
+          "estoque": 1,
+          "sku_variacao": "GEN0001BRPP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "GEN0001BRP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "GEN0001BRM"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-21T00:23:44.557Z",
+      "atualizado_em": "2026-02-21T00:23:44.558Z"
     }
   ]
 }

@@ -24,7 +24,6 @@ async function carregarDados() {
 
         const vendasPdv = await resVendasPdv.json();
         const pedidos = await resPedidos.json();
-
         const produtosData = await resProdutos.json();
         produtosGlobal = produtosData.produtos || [];
 
@@ -38,11 +37,12 @@ async function carregarDados() {
         };
 
         // Processa os dados
+        const entradasIniciais = processarEntradasIniciais(produtosGlobal);
         const saidasPdv = processarVendasPdv(vendasPdv);
         const saidasPedidos = processarPedidos(pedidos);
 
         // Junta tudo e ordena por data (mais recente primeiro)
-        movimentacoes = [...saidasPdv, ...saidasPedidos].sort((a, b) => {
+        movimentacoes = [...entradasIniciais, ...saidasPdv, ...saidasPedidos].sort((a, b) => {
             return new Date(b.dataRaw) - new Date(a.dataRaw);
         });
 
@@ -56,14 +56,10 @@ async function carregarDados() {
 
 // 3. Função auxiliar para resolver o nome do produto e variação
 function buscarNomeProduto(produtoId, skuVariacao) {
-    // Tenta encontrar o produto pelo ID
     const produto = produtosGlobal.find(p => p.id === produtoId);
 
-    if (!produto) {
-        return { nome: "Produto não encontrado", variacao: skuVariacao || "-" };
-    }
+    if (!produto) return { nome: "Produto não encontrado", variacao: "-" };
 
-    // Se tiver SKU de variação, tenta encontrar a variação específica
     let variacaoTexto = "-";
     if (skuVariacao && produto.variacoes) {
         const variacao = produto.variacoes.find(v => v.sku_variacao === skuVariacao);
@@ -94,6 +90,59 @@ function resolverFormaPagamento(id, origem) {
 function resolverTipoEnvio(id) {
     const envio = configPedidosGlobal.tipo_envio.find(e => e.id === id);
     return envio ? envio.nome : (id || 'N/I');
+}
+
+function processarEntradasIniciais(produtos) {
+    const movs = [];
+    
+    produtos.forEach(produto => {
+        const quantidadeTotal = produto.variacoes ? 
+            produto.variacoes.reduce((acc, v) => acc + (Number(v.estoque) || 0), 0) : 0;
+            
+        if (quantidadeTotal <= 0) return;
+
+        // Função para converter "DD/MM/YYYY" em objeto Date
+        const formatarParaData = (stringData) => {
+            if(!stringData) return new Date();
+            const [dia, mes, ano] = stringData.split('/');
+            return new Date(ano, mes - 1, dia);
+        };
+
+        // 1. ENTRADA INICIAL (CADASTRO)
+        const dataCriacao = formatarParaData(produto.data_criacao);
+        movs.push({
+            codigo: `#CAD-${produto.id.slice(0, 6)}`,
+            data: produto.data_criacao, 
+            dataRaw: dataCriacao,
+            produto: produto.nome,
+            variacao: "Carga Inicial",
+            tipo: 'entrada',
+            subtipo: 'estoque_inicial',
+            quantidade: quantidadeTotal,
+            origem: 'Sistema / Cadastro',
+            usuario: 'Admin',
+            observacao: 'Cadastro inicial do produto'
+        });
+
+        // 2. REPOSIÇÃO (Se a última atualização for após o cadastro)
+        if (produto.ultima_atualizacao && produto.ultima_atualizacao !== produto.data_criacao) {
+            const dataRep = formatarParaData(produto.ultima_atualizacao);
+            movs.push({
+                codigo: `#REP-${produto.id.slice(0, 6)}`, // Código de Reposição
+                data: produto.ultima_atualizacao,
+                dataRaw: dataRep,
+                produto: produto.nome,
+                variacao: "Estoque Renovado",
+                tipo: 'entrada',
+                subtipo: 'reposicao', // Mudamos o subtipo aqui
+                quantidade: quantidadeTotal,
+                origem: 'Abastecimento',
+                usuario: 'Admin',
+                observacao: 'Reposição de estoque efetuada'
+            });
+        }
+    });
+    return movs;
 }
 
 // 6. Processar Vendas do PDV (Saídas)
@@ -154,31 +203,31 @@ function processarPedidos(pedidos) {
         }
 
         // SE FOR CANCELADO = ENTRADA (Devolução)
-        else if (pedido.statusPagamento === 'Cancelado') {
-            return pedido.itens.map(item => {
-                const infoProduto = buscarNomeProduto(item.produtoId, item.skuVariacao);
-                const partesData = pedido.data ? pedido.data.split('-') : [];
-                const dataFormatada = partesData.length === 3
-                    ? `${partesData[2]}/${partesData[1]}/${partesData[0]}`
-                    : pedido.data;
-                const nomePagamento = resolverFormaPagamento(pedido.formaPagamento, 'PEDIDO');
-                const nomeEnvio = resolverTipoEnvio(pedido.tipoEnvio);
+else if (pedido.statusPagamento === 'Cancelado') {
+    return pedido.itens.map(item => {
+        // 1. Busca os dados reais do produto e variação usando o ID e o SKU
+        const infoProduto = buscarNomeProduto(item.produtoId, item.skuVariacao);
+        
+        const partesData = pedido.data ? pedido.data.split('-') : [];
+        const dataFormatada = partesData.length === 3
+            ? `${partesData[2]}/${partesData[1]}/${partesData[0]}`
+            : pedido.data;
 
-                return {
-                    codigo: `#PED-${pedido.id.slice(0, 6)}`,
-                    data: dataFormatada,
-                    dataRaw: pedido.data,
-                    produto: infoProduto.nome,
-                    variacao: item.skuVariacao || infoProduto.variacao,
-                    tipo: 'entrada',
-                    subtipo: 'devolucao',
-                    quantidade: item.quantidade,
-                    origem: 'E-commerce / Pedido',
-                    usuario: 'Online',
-                    observacao: `CANCELAMENTO - ${nomePagamento} - ${nomeEnvio}`
-                };
-            });
-        }
+        return {
+            codigo: `#PED-${pedido.id.slice(0, 6)}`,
+            data: dataFormatada,
+            dataRaw: pedido.data,
+            produto: infoProduto.nome, 
+            variacao: (infoProduto.variacao === '-' || !infoProduto.variacao) ? 'Tamanho Único' : infoProduto.variacao,
+            tipo: 'entrada',
+            subtipo: 'devolucao',
+            quantidade: item.quantidade,
+            origem: 'E-commerce / Pedido',
+            usuario: 'Online',
+            observacao: `CANCELAMENTO - ${resolverFormaPagamento(pedido.formaPagamento, 'PEDIDO')}`
+        };
+    });
+}
 
         // Pendente = Não aparece (nem tirou, nem devolveu)
         return [];
