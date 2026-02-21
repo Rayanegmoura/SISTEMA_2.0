@@ -92,53 +92,73 @@ function resolverTipoEnvio(id) {
     return envio ? envio.nome : (id || 'N/I');
 }
 
+function parseData(dataString) {
+    if (!dataString) return new Date(); 
+
+    if (dataString.includes('/')) {
+        const partes = dataString.split(' ');
+        const dataPartes = partes[0].split('/');
+        if (dataPartes.length === 3) {
+            const [dia, mes, ano] = dataPartes;
+            const hora = partes[1] ? partes[1] : '00:00:00';
+            return new Date(`${ano}-${mes}-${dia}T${hora}`);
+        }
+    }
+
+    return new Date(dataString);
+}
+
+// Função simples que funciona com o formato do seu banco (ISO)
+function converterParaData(dataString) {
+    if (!dataString) return new Date();
+    const d = new Date(dataString);
+    return isNaN(d.getTime()) ? new Date() : d;
+}
+
+// 5. Processar Entradas
 function processarEntradasIniciais(produtos) {
     const movs = [];
-    
+
     produtos.forEach(produto => {
-        const quantidadeTotal = produto.variacoes ? 
+        const quantidadeTotal = produto.variacoes ?
             produto.variacoes.reduce((acc, v) => acc + (Number(v.estoque) || 0), 0) : 0;
-            
+
         if (quantidadeTotal <= 0) return;
 
-        // Função para converter "DD/MM/YYYY" em objeto Date
-        const formatarParaData = (stringData) => {
-            if(!stringData) return new Date();
-            const [dia, mes, ano] = stringData.split('/');
-            return new Date(ano, mes - 1, dia);
-        };
+        if (produto.criado_em) {
+            const dataObj = converterParaData(produto.criado_em);
 
-        // 1. ENTRADA INICIAL (CADASTRO)
-        const dataCriacao = formatarParaData(produto.data_criacao);
-        movs.push({
-            codigo: `#CAD-${produto.id.slice(0, 6)}`,
-            data: produto.data_criacao, 
-            dataRaw: dataCriacao,
-            produto: produto.nome,
-            variacao: "Carga Inicial",
-            tipo: 'entrada',
-            subtipo: 'estoque_inicial',
-            quantidade: quantidadeTotal,
-            origem: 'Sistema / Cadastro',
-            usuario: 'Admin',
-            observacao: 'Cadastro inicial do produto'
-        });
-
-        // 2. REPOSIÇÃO (Se a última atualização for após o cadastro)
-        if (produto.ultima_atualizacao && produto.ultima_atualizacao !== produto.data_criacao) {
-            const dataRep = formatarParaData(produto.ultima_atualizacao);
             movs.push({
-                codigo: `#REP-${produto.id.slice(0, 6)}`, // Código de Reposição
-                data: produto.ultima_atualizacao,
-                dataRaw: dataRep,
+                codigo: `#CAD-${produto.id.slice(0, 6)}`,
+                data: dataObj.toLocaleString('pt-BR'),
+                dataRaw: dataObj,
                 produto: produto.nome,
-                variacao: "Estoque Renovado",
+                variacao: "Carga Inicial",
                 tipo: 'entrada',
-                subtipo: 'reposicao', // Mudamos o subtipo aqui
+                subtipo: 'estoque_inicial',
                 quantidade: quantidadeTotal,
+                origem: 'Sistema / Cadastro',
+                usuario: 'Admin',
+                observacao: 'Cadastro inicial do produto'
+            });
+        }
+
+        if (produto.ultima_reposicao) {
+            const dataRepObj = converterParaData(produto.ultima_reposicao);
+            const qtdReposta = produto.quantidade_reposta || quantidadeTotal;
+
+            movs.push({
+                codigo: `#REP-${produto.id.slice(0, 6)}`,
+                data: dataRepObj.toLocaleString('pt-BR'),
+                dataRaw: dataRepObj,
+                produto: produto.nome,
+                variacao: "Reposição de Estoque",
+                tipo: 'entrada',
+                subtipo: 'reposicao',
+                quantidade: qtdReposta,
                 origem: 'Abastecimento',
                 usuario: 'Admin',
-                observacao: 'Reposição de estoque efetuada'
+                observacao: `Reposição de ${qtdReposta} unidades`
             });
         }
     });
@@ -151,14 +171,12 @@ function processarVendasPdv(vendas) {
         return venda.itens.map(item => {
             const nomeProduto = item.nome || "Produto Desconhecido";
             const variacaoProduto = item.variacaoInfo || "-";
-
-            // Resolve o nome do pagamento (ex: dinheiro -> Dinheiro)
             const nomePagamento = resolverFormaPagamento(venda.formaPagamento, 'PDV');
 
             return {
                 codigo: `#PDV-${venda.id.slice(0, 6)}`,
                 data: new Date(venda.data).toLocaleString('pt-BR'),
-                dataRaw: venda.data, // Para ordenação
+                dataRaw: venda.data,
                 produto: nomeProduto,
                 variacao: variacaoProduto,
                 tipo: 'saida',
@@ -171,19 +189,17 @@ function processarVendasPdv(vendas) {
     });
 }
 
-// 7. Processar Pedidos (Saídas e Entradas por Cancelamento)
+// 7. Processar Pedidos (Saídas e Entradas por Cancelamento) - CORRIGIDO HORA
 function processarPedidos(pedidos) {
     return pedidos.flatMap(pedido => {
-        // Verifica o status do pagamento para definir o tipo de movimentação
-
-        // SE FOR PAGO = SAÍDA
         if (pedido.statusPagamento === 'Pago') {
             return pedido.itens.map(item => {
                 const infoProduto = buscarNomeProduto(item.produtoId, item.skuVariacao);
-                const partesData = pedido.data ? pedido.data.split('-') : [];
-                const dataFormatada = partesData.length === 3
-                    ? `${partesData[2]}/${partesData[1]}/${partesData[0]}`
-                    : pedido.data;
+                
+                // CORREÇÃO: Agora usa a função de data completa para pegar as horas
+                const dataObj = converterParaData(pedido.data);
+                const dataFormatada = dataObj.toLocaleString('pt-BR');
+
                 const nomePagamento = resolverFormaPagamento(pedido.formaPagamento, 'PEDIDO');
                 const nomeEnvio = resolverTipoEnvio(pedido.tipoEnvio);
 
@@ -202,34 +218,29 @@ function processarPedidos(pedidos) {
             });
         }
 
-        // SE FOR CANCELADO = ENTRADA (Devolução)
-else if (pedido.statusPagamento === 'Cancelado') {
-    return pedido.itens.map(item => {
-        // 1. Busca os dados reais do produto e variação usando o ID e o SKU
-        const infoProduto = buscarNomeProduto(item.produtoId, item.skuVariacao);
-        
-        const partesData = pedido.data ? pedido.data.split('-') : [];
-        const dataFormatada = partesData.length === 3
-            ? `${partesData[2]}/${partesData[1]}/${partesData[0]}`
-            : pedido.data;
+        else if (pedido.statusPagamento === 'Cancelado') {
+            return pedido.itens.map(item => {
+                const infoProduto = buscarNomeProduto(item.produtoId, item.skuVariacao);
 
-        return {
-            codigo: `#PED-${pedido.id.slice(0, 6)}`,
-            data: dataFormatada,
-            dataRaw: pedido.data,
-            produto: infoProduto.nome, 
-            variacao: (infoProduto.variacao === '-' || !infoProduto.variacao) ? 'Tamanho Único' : infoProduto.variacao,
-            tipo: 'entrada',
-            subtipo: 'devolucao',
-            quantidade: item.quantidade,
-            origem: 'E-commerce / Pedido',
-            usuario: 'Online',
-            observacao: `CANCELAMENTO - ${resolverFormaPagamento(pedido.formaPagamento, 'PEDIDO')}`
-        };
-    });
-}
+                // CORREÇÃO: Agora usa a função de data completa para pegar as horas
+                const dataObj = converterParaData(pedido.data);
+                const dataFormatada = dataObj.toLocaleString('pt-BR');
 
-        // Pendente = Não aparece (nem tirou, nem devolveu)
+                return {
+                    codigo: `#PED-${pedido.id.slice(0, 6)}`,
+                    data: dataFormatada,
+                    dataRaw: pedido.data,
+                    produto: infoProduto.nome,
+                    variacao: (infoProduto.variacao === '-' || !infoProduto.variacao) ? 'Tamanho Único' : infoProduto.variacao,
+                    tipo: 'entrada',
+                    subtipo: 'devolucao',
+                    quantidade: item.quantidade,
+                    origem: 'E-commerce / Pedido',
+                    usuario: 'Online',
+                    observacao: `CANCELAMENTO - ${resolverFormaPagamento(pedido.formaPagamento, 'PEDIDO')}`
+                };
+            });
+        }
         return [];
     });
 }
@@ -246,21 +257,12 @@ function renderizarTabela(filtroTipo = 'todas') {
         : movimentacoes.filter(m => m.tipo === filtroTipo);
 
     if (movsFiltradas.length === 0) {
-        tbody.innerHTML = `
-            <tr>
-                <td colspan="8" style="text-align: center; padding: 30px; color: #94a3b8;">
-                    Nenhuma movimentação encontrada.
-                </td>
-            </tr>
-        `;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 30px; color: #94a3b8;">Nenhuma movimentação encontrada.</td></tr>`;
         return;
     }
 
     movsFiltradas.forEach(mov => {
         const tr = document.createElement('tr');
-
-        // Usa as classes do CSS do usuário
-
         const badgeClasse = mov.subtipo === 'devolucao' ? 'type-devolucao' : (mov.tipo === 'entrada' ? 'type-entrada' : 'type-saida');
         const iconTipo = mov.subtipo === 'devolucao' ? 'bi-arrow-counterclockwise' : (mov.tipo === 'entrada' ? 'bi-arrow-up' : 'bi-arrow-down');
         const qtdClasse = mov.subtipo === 'devolucao' ? 'qty-devolucao' : (mov.tipo === 'entrada' ? 'qty-plus' : 'qty-minus');
@@ -272,12 +274,12 @@ function renderizarTabela(filtroTipo = 'todas') {
                 <div class="product-name">${mov.produto}</div>
                 <small style="color: var(--text-sub)">${mov.variacao}</small>
             </td>
-          <td>
-    <span class="type-badge ${badgeClasse}">
-        <i class="bi ${iconTipo}"></i>
-        ${mov.subtipo === 'devolucao' ? 'Devolução' : (mov.tipo === 'entrada' ? 'Entrada' : 'Saída')}
-    </span>
-</td>
+            <td>
+                <span class="type-badge ${badgeClasse}">
+                    <i class="bi ${iconTipo}"></i>
+                    ${mov.subtipo === 'devolucao' ? 'Devolução' : (mov.tipo === 'entrada' ? 'Entrada' : 'Saída')}
+                </span>
+            </td>
             <td>
                 <span class="${qtdClasse}">${mov.tipo === 'entrada' ? '+' : '-'}${mov.quantidade}</span>
             </td>
@@ -310,7 +312,6 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
         this.classList.add('active');
 
         const texto = this.innerText.toLowerCase();
-
         if (texto.includes('todas')) renderizarTabela('todas');
         else if (texto.includes('entradas')) renderizarTabela('entrada');
         else if (texto.includes('saídas')) renderizarTabela('saida');
@@ -318,7 +319,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     });
 });
 
-// 11. Lógica de Busca (também atualizada para usar as classes)
+// 11. Lógica de Busca (Corrigida para manter o padrão visual)
 document.querySelector('.search-box input').addEventListener('input', function (e) {
     const termo = e.target.value.toLowerCase();
 
@@ -333,10 +334,10 @@ document.querySelector('.search-box input').addEventListener('input', function (
 
     filtradas.forEach(mov => {
         const tr = document.createElement('tr');
-
-        const badgeClasse = mov.tipo === 'entrada' ? 'type-entrada' : 'type-saida';
-        const iconTipo = mov.tipo === 'entrada' ? 'bi-arrow-up' : 'bi-arrow-down';
-        const qtdClasse = mov.tipo === 'entrada' ? 'qty-plus' : 'qty-minus';
+        // Usa a mesma lógica de classes da renderização principal
+        const badgeClasse = mov.subtipo === 'devolucao' ? 'type-devolucao' : (mov.tipo === 'entrada' ? 'type-entrada' : 'type-saida');
+        const iconTipo = mov.subtipo === 'devolucao' ? 'bi-arrow-counterclockwise' : (mov.tipo === 'entrada' ? 'bi-arrow-up' : 'bi-arrow-down');
+        const qtdClasse = mov.subtipo === 'devolucao' ? 'qty-devolucao' : (mov.tipo === 'entrada' ? 'qty-plus' : 'qty-minus');
 
         tr.innerHTML = `
             <td><strong>${mov.codigo}</strong></td>
@@ -348,7 +349,7 @@ document.querySelector('.search-box input').addEventListener('input', function (
             <td>
                 <span class="type-badge ${badgeClasse}">
                     <i class="bi ${iconTipo}"></i>
-                    ${mov.tipo === 'entrada' ? 'Entrada' : 'Saída'}
+                    ${mov.subtipo === 'devolucao' ? 'Devolução' : (mov.tipo === 'entrada' ? 'Entrada' : 'Saída')}
                 </span>
             </td>
             <td>
