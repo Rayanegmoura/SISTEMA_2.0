@@ -599,3 +599,175 @@
     background: #cbd5e1;
     border-radius: 10px;
 }
+
+/* =========================================
+   ESTILOS PARA ETIQUETAS (40x40mm)
+   ========================================= */
+
+/* Container das etiquetas na visualização */
+#area-visualizacao-etiquetas {
+    min-height: 150px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.etiquetas-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Estilo da Etiqueta - 40x40mm */
+.etiqueta {
+    width: 40mm;
+    height: 40mm;
+    padding: 3mm;
+    border: 1px solid #ccc;
+    background: white;
+    font-family: 'Arial', sans-serif;
+    font-size: 9px;
+    line-height: 1.2;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+/* Cabeçalho da etiqueta */
+.etiqueta-cabecalho {
+    border-bottom: 1px solid #333;
+    padding-bottom: 2mm;
+    margin-bottom: 2mm;
+}
+
+.etiqueta-loja {
+    font-weight: bold;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.etiqueta-cnpj {
+    font-size: 7px;
+    color: #666;
+}
+
+/* Corpo da etiqueta */
+.etiqueta-corpo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1mm;
+}
+
+.etiqueta-produto {
+    font-weight: bold;
+    font-size: 9px;
+    text-transform: uppercase;
+    word-wrap: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 18px;
+    line-height: 1.1;
+}
+
+.etiqueta-tamanho {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.etiqueta-valor {
+    font-size: 12px;
+    font-weight: bold;
+    color: #000;
+}
+
+/* Código de barras */
+.etiqueta-codigo-barras {
+    text-align: center;
+    margin-top: 2mm;
+}
+
+.codigo-barras-img {
+    max-width: 100%;
+    height: 8mm;
+    display: block;
+    margin: 0 auto;
+}
+
+.etiqueta-sku {
+    font-size: 6px;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.5px;
+    text-align: center;
+    margin-top: 1mm;
+}
+
+/* =========================================
+   CONFIGURAÇÃO PARA IMPRESSÃO (@media print)
+   ========================================= */
+
+@media print {
+    /* Oculta absolutamente tudo na página */
+    body * {
+        visibility: hidden !important;
+        display: none !important;
+    }
+
+    /* Exibe apenas a área de impressão e seus filhos */
+    #area-impressao, 
+    #area-impressao * {
+        visibility: visible !important;
+        display: block !important;
+    }
+
+    /* Configurações específicas da área de impressão */
+    #area-impressao {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        display: block !important;
+    }
+
+    .etiquetas-grid {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 5px;
+    }
+
+    .etiqueta {
+        page-break-inside: avoid;
+        break-inside: avoid;
+        border: 1px solid #000; /* Garante que a borda apareça no papel */
+        display: flex !important;
+    }
+}
+
+/* Estilos da tabela de variações */
+#tabela-variacoes-etiqueta input[type="number"] {
+    width: 80px;
+    text-align: center;
+}
+
+#tabela-variacoes-etiqueta .btn-imprimir-variacao {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.etiqueta-codigo-barras svg {
+    width: 100%;
+    height: auto;
+    max-height: 12mm; /* Ajuste conforme necessário */
+}
+
+.etiqueta-codigo-barras {
+    text-align: center;
+    margin-top: auto; /* Empurra o código para o final da etiqueta */
+    padding-top: 2mm;
+}
+
+.barcode {
+    max-width: 100%;
+    height: auto;
+}
