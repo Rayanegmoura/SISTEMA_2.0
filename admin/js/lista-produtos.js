@@ -1,53 +1,53 @@
-  let todosOsProdutos = [];
+let todosOsProdutos = [];
 
-        async function carregarDados() {
-            try {
-                const response = await fetch('http://localhost:3000/produtos');
-                const dados = await response.json();
-                todosOsProdutos = dados.produtos;
+async function carregarDados() {
+    try {
+        const response = await fetch('http://localhost:3000/produtos');
+        const dados = await response.json();
+        todosOsProdutos = dados.produtos;
 
-                renderizarCategorias(dados.categorias);
-                renderizarTabela(todosOsProdutos);
-                atualizarCards(todosOsProdutos);
-            } catch (erro) {
-                console.error('Erro ao carregar dados:', erro);
-                document.getElementById('lista-produtos-corpo').innerHTML = '<tr><td colspan="9">Erro ao conectar com o servidor.</td></tr>';
-            }
-        }
+        renderizarCategorias(dados.categorias);
+        renderizarTabela(todosOsProdutos);
+        atualizarCards(todosOsProdutos);
+    } catch (erro) {
+        console.error('Erro ao carregar dados:', erro);
+        document.getElementById('lista-produtos-corpo').innerHTML = '<tr><td colspan="9">Erro ao conectar com o servidor.</td></tr>';
+    }
+}
 
-        function renderizarCategorias(categorias) {
-            const select = document.getElementById('selectCategorias');
-            // Limpa mantendo apenas a opção "Todas"
-            select.innerHTML = '<option value="todas">Todas as Categorias</option>';
+function renderizarCategorias(categorias) {
+    const select = document.getElementById('selectCategorias');
+    // Limpa mantendo apenas a opção "Todas"
+    select.innerHTML = '<option value="todas">Todas as Categorias</option>';
 
-            categorias.forEach(cat => {
-                const option = document.createElement('option');
-                option.value = cat.id;
-                option.innerText = cat.nome.toUpperCase();
-                select.appendChild(option);
-            });
-        }
+    categorias.forEach(cat => {
+        const option = document.createElement('option');
+        option.value = cat.id;
+        option.innerText = cat.nome.toUpperCase();
+        select.appendChild(option);
+    });
+}
 
-        function filtrarPorSelect() {
-            const select = document.getElementById('selectCategorias');
-            const valorSelecionado = select.value;
+function filtrarPorSelect() {
+    const select = document.getElementById('selectCategorias');
+    const valorSelecionado = select.value;
 
-            const filtrados = (valorSelecionado === 'todas')
-                ? todosOsProdutos
-                : todosOsProdutos.filter(p => p.categoria_id === valorSelecionado);
+    const filtrados = (valorSelecionado === 'todas')
+        ? todosOsProdutos
+        : todosOsProdutos.filter(p => p.categoria_id === valorSelecionado);
 
-            renderizarTabela(filtrados);
-        }
+    renderizarTabela(filtrados);
+}
 
-        function formatarMoeda(valor) {
-            return new Intl.NumberFormat('pt-BR', {
-                style: 'currency',
-                currency: 'BRL',
-                minimumFractionDigits: 2
-            }).format(valor || 0);
-        }
+function formatarMoeda(valor) {
+    return new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+        minimumFractionDigits: 2
+    }).format(valor || 0);
+}
 
-        function renderizarTabela(produtos) {
+function renderizarTabela(produtos) {
     const tbody = document.getElementById('lista-produtos-corpo');
     tbody.innerHTML = '';
 
@@ -136,30 +136,34 @@
     <td><span class="status-badge ${statusClass}">${statusTexto}</span></td>
     <td>
         <div style="display:flex; gap:5px;">
-    <button class="btn-action" title="Imprimir" onclick="imprimir('${p.id}')">
-        <i class="bi bi-printer"></i>
-    </button>
+            <button class="btn-action" title="Imprimir" onclick="imprimir('${p.id}')">
+                <i class="bi bi-printer"></i>
+            </button>
 
-    <button class="btn-action" title="Estoque" onclick="abrirModalEstoque('${p.id}')">
-        <i class="bi bi-box-seam"></i>
-    </button>
+            <button class="btn-action" title="Estoque" onclick="abrirModalEstoque('${p.id}')">
+                <i class="bi bi-box-seam"></i>
+            </button>
 
-    <button class="btn-action" title="Promoção" onclick="abrirPromocao('${p.id}')">
-        <i class="bi bi-tag" style="${isPromo ? 'color: var(--warning)' : ''}"></i>
-    </button>
+            <button class="btn-action" title="Promoção" onclick="abrirPromocao('${p.id}')">
+                <i class="bi bi-tag" style="${isPromo ? 'color: var(--warning)' : ''}"></i>
+            </button>
 
-    <button class="btn-action" title="${tituloOlho}" onclick="alterarStatus('${p.id}')" ${isArquivado ? 'disabled' : ''}>
-        <i class="bi ${iconeOlho}" style="${corOlho}"></i>
-    </button>
+            <button class="btn-action" title="Marketing/Redes Sociais" onclick="abrirModalMarketing('${p.id}')">
+                <i class="bi bi-megaphone" style="${p.status_postagem === 'sim' ? 'color: #0d6efd' : ''}"></i>
+            </button>
 
-    <button class="btn-action" title="Editar" onclick="editarProduto('${p.id}')" ${isArquivado ? 'disabled' : ''}>
-        <i class="bi bi-pencil"></i>
-    </button>
+            <button class="btn-action" title="${tituloOlho}" onclick="alterarStatus('${p.id}')" ${isArquivado ? 'disabled' : ''}>
+                <i class="bi ${iconeOlho}" style="${corOlho}"></i>
+            </button>
 
-    <button class="btn-action" title="Excluir" onclick="deletarProduto('${p.id}')" style="color:var(--danger)" ${isArquivado ? 'disabled' : ''}>
-        <i class="bi bi-trash3"></i>
-    </button>
-</div>
+            <button class="btn-action" title="Editar" onclick="editarProduto('${p.id}')" ${isArquivado ? 'disabled' : ''}>
+                <i class="bi bi-pencil"></i>
+            </button>
+
+            <button class="btn-action" title="Excluir" onclick="deletarProduto('${p.id}')" style="color:var(--danger)" ${isArquivado ? 'disabled' : ''}>
+                <i class="bi bi-trash3"></i>
+            </button>
+        </div>
     </td>
 `;
         tbody.appendChild(tr);
@@ -188,66 +192,66 @@ async function alterarStatus(id) {
     }
 }
 
-        function atualizarCards(produtos) {
-            const totalProdutos = produtos.length;
+function atualizarCards(produtos) {
+    const totalProdutos = produtos.length;
 
-            const criticoCount = produtos.filter(p => {
-                const total = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
-                return total < 5;
-            }).length;
+    const criticoCount = produtos.filter(p => {
+        const total = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
+        return total < 5;
+    }).length;
 
-            // CÁLCULOS DE VALORES
-            let somaCusto = 0;
-            let somaVenda = 0;
+    // CÁLCULOS DE VALORES
+    let somaCusto = 0;
+    let somaVenda = 0;
 
-            produtos.forEach(p => {
-                const qtd = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
-                somaCusto += (qtd * parseFloat(p.preco_compra || 0));
+    produtos.forEach(p => {
+        const qtd = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
+        somaCusto += (qtd * parseFloat(p.preco_compra || 0));
 
-                const precoEfetivo = (p.preco_promocional && parseFloat(p.preco_promocional) > 0)
-                    ? parseFloat(p.preco_promocional)
-                    : parseFloat(p.preco || 0);
+        const precoEfetivo = (p.preco_promocional && parseFloat(p.preco_promocional) > 0)
+            ? parseFloat(p.preco_promocional)
+            : parseFloat(p.preco || 0);
 
-                somaVenda += (qtd * precoEfetivo);
-            });
+        somaVenda += (qtd * precoEfetivo);
+    });
 
-            document.getElementById('card-total-produtos').innerText = totalProdutos;
-            document.getElementById('card-estoque-baixo').innerText = criticoCount;
-            document.getElementById('card-valor-custo').innerText = formatarMoeda(somaCusto);
-            document.getElementById('card-valor-venda').innerText = formatarMoeda(somaVenda);
-        }
+    document.getElementById('card-total-produtos').innerText = totalProdutos;
+    document.getElementById('card-estoque-baixo').innerText = criticoCount;
+    document.getElementById('card-valor-custo').innerText = formatarMoeda(somaCusto);
+    document.getElementById('card-valor-venda').innerText = formatarMoeda(somaVenda);
+}
 
-        // Busca
-        document.getElementById('inputBusca').addEventListener('input', (e) => {
-            const termo = e.target.value.toLowerCase();
-            const filtrados = todosOsProdutos.filter(p =>
-                p.nome.toLowerCase().includes(termo) ||
-                p.sku.toLowerCase().includes(termo) ||
-                p.id.toLowerCase().includes(termo)
-            );
-            renderizarTabela(filtrados);
-        });
+// Busca
+document.getElementById('inputBusca').addEventListener('input', (e) => {
+    const termo = e.target.value.toLowerCase();
+    const filtrados = todosOsProdutos.filter(p =>
+        p.nome.toLowerCase().includes(termo) ||
+        p.sku.toLowerCase().includes(termo) ||
+        p.id.toLowerCase().includes(termo)
+    );
+    renderizarTabela(filtrados);
+});
 
-        // Filtro Categorias
-        function filtrarCategoria(catId, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const filtrados = (catId === 'todas') ? todosOsProdutos : todosOsProdutos.filter(p => p.categoria_id === catId);
-            renderizarTabela(filtrados);
-        }
+// Filtro Categorias
+function filtrarCategoria(catId, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filtrados = (catId === 'todas') ? todosOsProdutos : todosOsProdutos.filter(p => p.categoria_id === catId);
+    renderizarTabela(filtrados);
+}
 
-        async function deletarProduto(id) {
-            if (confirm('Excluir este produto?')) {
-                const res = await fetch(`http://localhost:3000/deletar-produto/${id}`, { method: 'DELETE' });
-                if (res.ok) carregarDados();
-            }
-        }
+async function deletarProduto(id) {
+    if (confirm('Excluir este produto?')) {
+        const res = await fetch(`http://localhost:3000/deletar-produto/${id}`, { method: 'DELETE' });
+        if (res.ok) carregarDados();
+    }
+}
 
-        function editarProduto(id) {
-            location.href = `cadastro.html?id=${id}`;
-        }
+function editarProduto(id) {
+    location.href = `cadastro.html?id=${id}`;
+}
 
-        // Variável global para armazenar o ID do produto atual no modal
+// Variável global para armazenar o ID do produto atual no modal
 let produtoIdAtual = null;
 
 // 1. Abre o modal e preenche as variações com estoque travado + campo de adição
@@ -271,8 +275,8 @@ function abrirModalEstoque(produtoId) {
     produto.variacoes.forEach(variacao => {
         const row = document.createElement('div');
         // A classe 'row' é essencial para alinhar lado a lado
-        row.className = 'row align-items-center py-2 px-3 border-bottom mx-0'; 
-        
+        row.className = 'row align-items-center py-2 px-3 border-bottom mx-0';
+
         row.innerHTML = `
             <div class="col-6 text-start">
                 <span class="fw-bold" style="color: #475569; font-size: 0.9rem;">
@@ -350,7 +354,7 @@ async function salvarEstoque() {
         const response = await fetch(`http://localhost:3000/atualizar-estoque/${produtoIdAtual}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ 
+            body: JSON.stringify({
                 variacoes: variacoesAtualizadas,
                 infoMovimentacao: { // Objeto extra caso seu backend queira salvar o log
                     tipo: tipoMov,
@@ -364,9 +368,9 @@ async function salvarEstoque() {
             const modalElement = document.getElementById('modalEstoque');
             const modalInstance = bootstrap.Modal.getInstance(modalElement);
             modalInstance.hide();
-            
+
             // Recarrega os dados da tela principal
-            carregarDados(); 
+            carregarDados();
             alert(`Estoque atualizado com sucesso (${tipoMov === 'entrada' ? 'Entrada' : 'Saída'})!`);
         } else {
             const erro = await response.json();
@@ -462,5 +466,139 @@ async function salvarPromocao() {
     }
 }
 
+// Abre o modal e preenche os dados existentes
+async function abrirModalMarketing(id, nomePadrao) {
+    try {
+        // 1. Carregar arquivo de redes sociais
+        let redesDisponiveis = [];
+        try {
+            const resRedes = await fetch('/redes-sociais.json');
+            if (!resRedes.ok) throw new Error("Não achou redes-sociais.json");
+            const dataRedes = await resRedes.json();
+            redesDisponiveis = dataRedes.redes_sociais || [];
+            
+            if (redesDisponiveis.length === 0) {
+                throw new Error("Array de redes sociais vazio no JSON");
+            }
+        } catch (redeError) {
+            console.error("Erro ao carregar redes sociais:", redeError);
+            // Fallback com redes padrão
+            redesDisponiveis = ['instagram', 'facebook', 'tiktok', 'youtube'];
+        }
 
-        window.onload = carregarDados;
+        // 2. Buscar dados do produto na API
+        let produtoCarcado = null;
+        try {
+            const resProd = await fetch(`http://localhost:3000/produtos/${id}`);
+            if (resProd.ok) {
+                const dadosApi = await resProd.json();
+                // Verificar se a resposta tem a estrutura correta
+                produtoCarcado = dadosApi.produto || dadosApi.data || dadosApi || null;
+            }
+        } catch (e) {
+            console.warn("Não conseguiu buscar dados extras da API:", e);
+        }
+
+        // 3. Preencher campos básicos
+        document.getElementById('marketingProdutoId').value = id;
+        document.getElementById('marketingProdutoNome').innerText = produtoCarcado?.nome || nomePadrao || 'Produto';
+        document.getElementById('marketing_obs_modal').value = produtoCarcado?.marketing || '';
+        document.getElementById('data_programada_modal').value = produtoCarcado?.data_programada || '';
+
+        // 4. Renderizar Checkboxes das Redes Sociais
+        const containerRedes = document.getElementById('container-redes-sociais');
+        containerRedes.innerHTML = '';
+
+        // Obter redes já marcadas do produto
+        const redesMarcadas = produtoCarcado?.redes_sociais || [];
+
+        redesDisponiveis.forEach(rede => {
+            const label = rede.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+            const isChecked = redesMarcadas.includes(rede) ? 'checked' : '';
+
+            containerRedes.innerHTML += `
+                <div class="form-check" style="min-width: 140px;">
+                    <input class="form-check-input" type="checkbox" name="redes_sociais_modal" value="${rede}" id="check-${rede}" ${isChecked}>
+                    <label class="form-check-label" for="check-${rede}">${label}</label>
+                </div>`;
+        });
+
+        // 5. Marcar o Radio do Status de Postagem
+        const status = produtoCarcado?.status_postagem || 'nao';
+        const radio = document.querySelector(`input[name="status_postagem_modal"][value="${status}"]`);
+        if (radio) {
+            radio.checked = true;
+        } else {
+            // Se não encontrar o status salvo, marca como "não"
+            const radioNao = document.querySelector('input[name="status_postagem_modal"][value="nao"]');
+            if (radioNao) radioNao.checked = true;
+        }
+
+        // 6. Abrir o Modal
+        const modalElement = document.getElementById('modalMarketing');
+        if (modalElement) {
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+        } else {
+            console.error("Elemento modalMarketing não encontrado no DOM");
+            alert("Erro: Modal de marketing não encontrado");
+        }
+
+    } catch (error) {
+        console.error("Erro Crítico na função abrirModalMarketing:", error);
+        alert("Erro ao abrir o modal de marketing: " + error.message);
+    }
+}
+async function salvarMarketing() {
+    const produtoId = document.getElementById('marketingProdutoId').value;
+    if (!produtoId) {
+        alert("ID do produto não encontrado");
+        return;
+    }
+
+    // Coletar redes sociais marcadas
+    const redesSelecionadas = [];
+    document.querySelectorAll('input[name="redes_sociais_modal"]:checked').forEach(checkbox => {
+        redesSelecionadas.push(checkbox.value);
+    });
+
+    // Coletar status da postagem
+    const statusPostagem = document.querySelector('input[name="status_postagem_modal"]:checked')?.value || 'nao';
+
+    // Coletar observações e data
+    const marketing = document.getElementById('marketing_obs_modal').value;
+    const dataProgramada = document.getElementById('data_programada_modal').value;
+
+    const dadosAtualizados = {
+        redes_sociais: redesSelecionadas,
+        status_postagem: statusPostagem,
+        marketing: marketing,
+        data_programada: dataProgramada
+    };
+
+    try {
+        const response = await fetch(`http://localhost:3000/atualizar-marketing/${produtoId}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(dadosAtualizados)
+        });
+
+        if (response.ok) {
+            const modal = bootstrap.Modal.getInstance(document.getElementById('modalMarketing'));
+            modal.hide();
+            carregarDados(); // Recarrega a tabela principal
+            alert('Dados de marketing atualizados com sucesso!');
+        } else {
+            const erro = await response.json();
+            alert(`Erro ao salvar: ${erro.erro || 'Erro desconhecido'}`);
+        }
+    } catch (erro) {
+        console.error('Erro na requisição:', erro);
+        alert('Erro de conexão. Verifique o servidor.');
+    }
+}
+
+
+window.onload = carregarDados;

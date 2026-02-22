@@ -19,7 +19,7 @@
 
 <body>
 
-    
+
     <script src="/admin/js/lista-produtos.js" defer></script>
 
     <div id="container-menu"></div>
@@ -102,112 +102,162 @@
 
     <!-- Modal para Editar Estoque -->
     <div class="modal fade" id="modalEstoque" tabindex="-1" aria-labelledby="modalEstoqueLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg"> <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="modalEstoqueLabel">Movimentação de Estoque</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="product-info-header mb-4">
-                    <h4 id="produtoNome" class="text-primary mb-1">Nome do Produto</h4>
-                    <p class="text-muted small">Selecione o tipo de operação e informe as quantidades.</p>
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalEstoqueLabel">Movimentação de Estoque</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-
-                <div class="operation-selector mb-4 p-3 bg-light rounded border">
-                    <label class="form-label d-block fw-bold mb-3">Tipo de Operação:</label>
-                    <div class="d-flex gap-4">
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="tipoMovimentacao" id="tipoEntrada" value="entrada" checked>
-                            <label class="form-check-label text-success fw-bold" for="tipoEntrada">
-                                <i class="bi bi-arrow-up-circle-fill"></i> ENTRADA (Reposição)
-                            </label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="tipoMovimentacao" id="tipoSaida" value="saida">
-                            <label class="form-check-label text-danger fw-bold" for="tipoSaida">
-                                <i class="bi bi-arrow-down-circle-fill"></i> SAÍDA (Ajuste/Perda)
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row fw-bold mb-2 px-2 text-secondary small">
-                    <div class="col-6">VARIAÇÃO (COR / TAMANHO)</div>
-                    <div class="col-3 text-center">ESTOQUE ATUAL</div>
-                    <div class="col-3 text-center">QTD. MOVIMENTAR</div>
-                </div>
-
-                <div id="variacoesContainer" class="border rounded overflow-hidden">
+                <div class="modal-body">
+                    <div class="product-info-header mb-4">
+                        <h4 id="produtoNome" class="text-primary mb-1">Nome do Produto</h4>
+                        <p class="text-muted small">Selecione o tipo de operação e informe as quantidades.</p>
                     </div>
 
-                <div class="mt-3">
-                    <label for="observacaoMovimento" class="form-label small fw-bold">Observação (Opcional):</label>
-                    <textarea class="form-control" id="observacaoMovimento" rows="2" placeholder="Ex: Reposição de estoque via fornecedor X"></textarea>
+                    <div class="operation-selector mb-4 p-3 bg-light rounded border">
+                        <label class="form-label d-block fw-bold mb-3">Tipo de Operação:</label>
+                        <div class="d-flex gap-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="tipoMovimentacao" id="tipoEntrada"
+                                    value="entrada" checked>
+                                <label class="form-check-label text-success fw-bold" for="tipoEntrada">
+                                    <i class="bi bi-arrow-up-circle-fill"></i> ENTRADA (Reposição)
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="tipoMovimentacao" id="tipoSaida"
+                                    value="saida">
+                                <label class="form-check-label text-danger fw-bold" for="tipoSaida">
+                                    <i class="bi bi-arrow-down-circle-fill"></i> SAÍDA (Ajuste/Perda)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row fw-bold mb-2 px-2 text-secondary small">
+                        <div class="col-6">VARIAÇÃO (COR / TAMANHO)</div>
+                        <div class="col-3 text-center">ESTOQUE ATUAL</div>
+                        <div class="col-3 text-center">QTD. MOVIMENTAR</div>
+                    </div>
+
+                    <div id="variacoesContainer" class="border rounded overflow-hidden">
+                    </div>
+
+                    <div class="mt-3">
+                        <label for="observacaoMovimento" class="form-label small fw-bold">Observação (Opcional):</label>
+                        <textarea class="form-control" id="observacaoMovimento" rows="2"
+                            placeholder="Ex: Reposição de estoque via fornecedor X"></textarea>
+                    </div>
                 </div>
-            </div>
-            <div class="modal-footer bg-light">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary px-4" onclick="salvarEstoque()">
-                    <i class="bi bi-check-lg"></i> Confirmar Movimentação
-                </button>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary px-4" onclick="salvarEstoque()">
+                        <i class="bi bi-check-lg"></i> Confirmar Movimentação
+                    </button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
     <!-- Modal para Editar Promoção -->
-<div class="modal fade" id="modalPromocao" tabindex="-1" aria-labelledby="modalPromocaoLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="modalPromocaoLabel">Editar Promoção do Produto</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <p id="produtoNomePromo">Carregando...</p>
-                
-                <!-- Preço Atual (somente leitura) -->
-                <div class="mb-3">
-                    <label class="form-label">Preço Atual (R$)</label>
-                    <input type="text" class="form-control" id="precoAtual" readonly>
+    <div class="modal fade" id="modalPromocao" tabindex="-1" aria-labelledby="modalPromocaoLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalPromocaoLabel">Editar Promoção do Produto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                
-                <!-- Tipo de Desconto -->
-                <div class="mb-3">
-                    <label class="form-label">Tipo de Desconto</label>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="tipoDesconto" id="descontoReais" value="reais" checked>
-                        <label class="form-check-label" for="descontoReais">
-                            Desconto em Reais (R$)
-                        </label>
+                <div class="modal-body">
+                    <p id="produtoNomePromo">Carregando...</p>
+
+                    <!-- Preço Atual (somente leitura) -->
+                    <div class="mb-3">
+                        <label class="form-label">Preço Atual (R$)</label>
+                        <input type="text" class="form-control" id="precoAtual" readonly>
                     </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="tipoDesconto" id="descontoPercentual" value="percentual">
-                        <label class="form-check-label" for="descontoPercentual">
-                            Desconto em Porcentagem (%)
-                        </label>
+
+                    <!-- Tipo de Desconto -->
+                    <div class="mb-3">
+                        <label class="form-label">Tipo de Desconto</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="tipoDesconto" id="descontoReais"
+                                value="reais" checked>
+                            <label class="form-check-label" for="descontoReais">
+                                Desconto em Reais (R$)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="tipoDesconto" id="descontoPercentual"
+                                value="percentual">
+                            <label class="form-check-label" for="descontoPercentual">
+                                Desconto em Porcentagem (%)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Valor do Desconto -->
+                    <div class="mb-3">
+                        <label for="valorDesconto" class="form-label">Valor do Desconto</label>
+                        <input type="number" class="form-control" id="valorDesconto" step="0.01" min="0"
+                            placeholder="Ex: 10.00 ou 10">
+                    </div>
+
+                    <!-- Preço Promocional Calculado (somente leitura) -->
+                    <div class="mb-3">
+                        <label for="precoPromocional" class="form-label">Preço Promocional Calculado (R$)</label>
+                        <input type="text" class="form-control" id="precoPromocional" readonly>
                     </div>
                 </div>
-                
-                <!-- Valor do Desconto -->
-                <div class="mb-3">
-                    <label for="valorDesconto" class="form-label">Valor do Desconto</label>
-                    <input type="number" class="form-control" id="valorDesconto" step="0.01" min="0" placeholder="Ex: 10.00 ou 10">
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="salvarPromocao()">Salvar Alterações</button>
                 </div>
-                
-                <!-- Preço Promocional Calculado (somente leitura) -->
-                <div class="mb-3">
-                    <label for="precoPromocional" class="form-label">Preço Promocional Calculado (R$)</label>
-                    <input type="text" class="form-control" id="precoPromocional" readonly>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary" onclick="salvarPromocao()">Salvar Alterações</button>
             </div>
         </div>
     </div>
-</div>
+
+    <div class="modal fade" id="modalMarketing" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Marketing</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="marketingProdutoId">
+                    <h5 id="marketingProdutoNome" class="mb-3"></h5>
+
+                    <label class="form-label fw-bold">Status da postagem</label>
+                    <div class="mb-3">
+                        <input type="radio" name="status_postagem_modal" value="sim"> Sim
+                        <input type="radio" name="status_postagem_modal" value="nao" checked> Não
+                        <input type="radio" name="status_postagem_modal" value="agendado"> Agendado
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Data</label>
+                        <input type="date" class="form-control" id="data_programada_modal">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Canais de Divulgação:</label>
+                        <div id="container-redes-sociais" class="d-flex flex-wrap gap-3 p-2 border rounded bg-light">
+                            <small class="text-muted">Carregando redes...</small>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Legenda</label>
+                        <textarea class="form-control" id="marketing_obs_modal"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-primary" onclick="salvarMarketing()">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
 
 </body>
