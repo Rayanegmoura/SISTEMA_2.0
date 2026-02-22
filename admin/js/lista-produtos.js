@@ -476,7 +476,7 @@ async function abrirModalMarketing(id, nomePadrao) {
             if (!resRedes.ok) throw new Error("Não achou redes-sociais.json");
             const dataRedes = await resRedes.json();
             redesDisponiveis = dataRedes.redes_sociais || [];
-            
+
             if (redesDisponiveis.length === 0) {
                 throw new Error("Array de redes sociais vazio no JSON");
             }
@@ -618,16 +618,16 @@ function imprimir(produtoId) {
         alert('Produto não encontrado');
         return;
     }
-    
+
     produtoParaImpressao = produto;
     quantidadesSelecionadas = {};
-    
+
     // Preenche a tabela de variações
     preencherTabelaVariacoes(produto);
-    
+
     // Limpa a visualização
     document.getElementById('grid-etiquetas').innerHTML = '<p class="text-muted text-center w-100 py-3">Selecione as variações acima para visualizar as etiquetas</p>';
-    
+
     // Abre o modal
     const modal = new bootstrap.Modal(document.getElementById('modalImpressao'));
     modal.show();
@@ -635,15 +635,22 @@ function imprimir(produtoId) {
 
 // Preenche a tabela de variações com estoque e campos de quantidade
 function preencherTabelaVariacoes(produto) {
+    // Dentro da função que abre o modal:
+    const nomeSalvo = localStorage.getItem('nomeLoja_salvo');
+    const cnpjSalvo = localStorage.getItem('cnpjLoja_salvo');
+
+    document.getElementById('nomeLojaEtiqueta').value = nomeSalvo || 'ER FASHION | MODA FEMININA';
+    document.getElementById('cnpjLojaEtiqueta').value = cnpjSalvo || '52.151.773/0001-72';
+
     const tbody = document.getElementById('corpo-tabela-variacoes');
     tbody.innerHTML = '';
-    
+
     if (!produto.variacoes || produto.variacoes.length === 0) {
         // Produto sem variação
         const sku = produto.sku;
         const nome = produto.nome;
         const preco = parseFloat(produto.preco_promocional || produto.preco || 0);
-        
+
         tbody.innerHTML = `
             <tr data-sku="${sku}" data-tamanho="-" data-nome="${nome}" data-preco="${preco}">
                 <td><strong>${nome}</strong></td>
@@ -663,7 +670,7 @@ function preencherTabelaVariacoes(produto) {
         `;
         return;
     }
-    
+
     // Produto com variações
     produto.variacoes.forEach((variacao, index) => {
         const sku = variacao.sku_variacao;
@@ -672,10 +679,10 @@ function preencherTabelaVariacoes(produto) {
         const preco = parseFloat(produto.preco_promocional || produto.preco || 0);
         const tamanho = variacao.tamanho;
         const cor = variacao.cor;
-        
+
         // Inicializa a quantidade selecionada com o estoque
         quantidadesSelecionadas[sku] = estoque > 0 ? estoque : 1;
-        
+
         tbody.innerHTML += `
             <tr data-sku="${sku}" data-tamanho="${tamanho}" data-nome="${nome}" data-preco="${preco}">
                 <td>
@@ -709,10 +716,10 @@ function atualizarQuantidade(sku, valor) {
 // Imprime todas as etiquetas com base no estoque
 function imprimirTodasEstoque() {
     if (!produtoParaImpressao) return;
-    
+
     const grid = document.getElementById('grid-etiquetas');
     grid.innerHTML = '';
-    
+
     // Para cada variação, cria a quantidade de etiquetas igual ao estoque
     if (produtoParaImpressao.variacoes && produtoParaImpressao.variacoes.length > 0) {
         produtoParaImpressao.variacoes.forEach((variacao) => {
@@ -727,7 +734,7 @@ function imprimirTodasEstoque() {
         // Produto sem variação
         grid.innerHTML += criarEtiquetaHTML(produtoParaImpressao, null);
     }
-    
+
     // Dispara a impressão
     setTimeout(imprimirArea, 500);
 }
@@ -735,7 +742,7 @@ function imprimirTodasEstoque() {
 // Imprime apenas uma variação específica
 function imprimirUmaVariacao(sku) {
     if (!produtoParaImpressao) return;
-    
+
     const grid = document.getElementById('grid-etiquetas');
     const inputQtd = document.getElementById(`qtd-${sku}`);
     const qtd = parseInt(inputQtd.value) || 0;
@@ -744,19 +751,19 @@ function imprimirUmaVariacao(sku) {
         alert("Informe uma quantidade maior que zero para esta variação.");
         return;
     }
-    
+
     // Limpa a frase de "Selecione as variações" se ela existir
     if (grid.innerHTML.includes("Selecione as variações")) {
         grid.innerHTML = '';
     }
-    
+
     const variacao = produtoParaImpressao.variacoes?.find(v => v.sku_variacao === sku);
-    
+
     // Adiciona as etiquetas à prévia
     for (let i = 0; i < qtd; i++) {
         grid.innerHTML += criarEtiquetaHTML(produtoParaImpressao, variacao);
     }
-    
+
     // Atualiza os códigos de barras na visualização do modal
     renderizarCodigosBarras('grid-etiquetas');
 }
@@ -765,19 +772,19 @@ function imprimirUmaVariacao(sku) {
 function imprimirSelecionadas() {
     const gridOriginal = document.getElementById('grid-etiquetas');
     const areaImpressao = document.getElementById('area-impressao');
-    
+
     // Em vez de gerar tudo de novo, vamos usar exatamente o que você adicionou na prévia
     if (!gridOriginal || gridOriginal.querySelectorAll('.etiqueta').length === 0) {
         alert('Adicione pelo menos uma etiqueta à prévia clicando no ícone da impressora ou ajustando as quantidades.');
         return;
     }
-    
+
     // Copia o que está aparecendo no modal para a área de impressão
     areaImpressao.innerHTML = `<div class="etiquetas-grid">${gridOriginal.innerHTML}</div>`;
-    
+
     // Renderiza os códigos de barras especificamente para a área de impressão
     renderizarCodigosBarras('area-impressao');
-    
+
     // Dispara a impressão
     setTimeout(() => {
         window.print();
@@ -788,14 +795,14 @@ function imprimirSelecionadas() {
 // Limpa a seleção de quantidades
 function limparSelecao() {
     if (!produtoParaImpressao) return;
-    
+
     // Reseta todas as quantidades para 1 ou 0
     Object.keys(quantidadesSelecionadas).forEach(sku => {
         quantidadesSelecionadas[sku] = 1;
         const input = document.getElementById(`qtd-${sku}`);
         if (input) input.value = 1;
     });
-    
+
     // Limpa a visualização
     document.getElementById('grid-etiquetas').innerHTML = '<p class="text-muted text-center w-100 py-3">Seleção limpa. Selecione as variações acima.</p>';
 }
@@ -803,7 +810,7 @@ function limparSelecao() {
 function renderizarCodigosBarras(containerId) {
     const container = document.getElementById(containerId);
     const barcodes = container.querySelectorAll('.barcode');
-    
+
     barcodes.forEach(el => {
         const codigo = el.getAttribute('data-code');
         try {
@@ -824,18 +831,18 @@ function renderizarCodigosBarras(containerId) {
 function imprimirArea() {
     const gridOriginal = document.getElementById('grid-etiquetas');
     const areaImpressao = document.getElementById('area-impressao');
-    
+
     if (!gridOriginal || gridOriginal.querySelectorAll('.etiqueta').length === 0) {
         alert('Nenhuma etiqueta na prévia para imprimir');
         return;
     }
-    
+
     // Copia o conteúdo para a div oculta de impressão
     areaImpressao.innerHTML = `<div class="etiquetas-grid">${gridOriginal.innerHTML}</div>`;
-    
+
     // Renderiza os códigos na área de impressão
     renderizarCodigosBarras('area-impressao');
-    
+
     // Dispara a impressão
     setTimeout(() => {
         window.print();
@@ -846,7 +853,7 @@ function imprimirArea() {
 
 // Cria o HTML de uma etiqueta
 function criarEtiquetaHTML(produto, variacao) {
-    const nomeLoja = document.getElementById('nomeLojaEtiqueta').value || 'ER Fashion | MODA FEMININA';
+    const nomeLoja = document.getElementById('nomeLojaEtiqueta').value || 'ER FASHION | MODA FEMININA';
     const cnpj = document.getElementById('cnpjLojaEtiqueta').value || '52.151.772/0001-72';
     const nomeProduto = produto.nome;
     const preco = parseFloat(produto.preco_promocional || produto.preco || 0);
@@ -881,18 +888,18 @@ function criarEtiquetaHTML(produto, variacao) {
 function gerarCodigoBarras(codigo) {
     // Limpa o código para garantir que apenas caracteres válidos sejam enviados
     const codigoLimpo = codigo.trim();
-    
+
     // URL da API bwip-js
     const urlBarcode = `https://bwipjs-api.metafloor.com/v3?text=${encodeURIComponent(codigoLimpo)}&bcid=code128&height=10&scale=2&includetext=false&backgroundcolor=ffffff`;
-    
+
     // Retornamos a imagem. Removi o 'onerror' do placeholder para ajudar a identificar se o link está quebrado.
     return `<img src="${urlBarcode}" class="codigo-barras-img" alt="Código: ${codigo}">`;
 }
 
 // Atualiza as etiquetas quando mudar o nome da loja ou CNPJ
-document.getElementById('nomeLojaEtiqueta').addEventListener('input', function() {
-    localStorage.setItem('nomeLoja_salvo', this.value); 
-    
+document.getElementById('nomeLojaEtiqueta').addEventListener('input', function () {
+    localStorage.setItem('nomeLoja_salvo', this.value);
+
     // Atualiza a visualização se houver etiquetas
     const grid = document.getElementById('grid-etiquetas');
     if (grid.children.length > 0 && grid.children[0].classList.contains('etiqueta')) {
@@ -904,7 +911,7 @@ document.getElementById('nomeLojaEtiqueta').addEventListener('input', function()
     }
 });
 
-document.getElementById('cnpjLojaEtiqueta').addEventListener('input', function() {
+document.getElementById('cnpjLojaEtiqueta').addEventListener('input', function () {
     localStorage.setItem('cnpjLoja_salvo', this.value);
 
     // Atualiza a visualização se houver etiquetas
@@ -918,8 +925,6 @@ document.getElementById('cnpjLojaEtiqueta').addEventListener('input', function()
     }
 });
 
-
-
 window.onload = carregarDados;
 
 function carregarDadosSalvos() {
@@ -930,7 +935,7 @@ function carregarDadosSalvos() {
         document.getElementById('nomeLojaEtiqueta').value = nomeSalvo;
     } else {
         // Valor padrão caso nunca tenha sido salvo
-        document.getElementById('nomeLojaEtiqueta').value = 'ER Fashion | MODA FEMININA';
+        document.getElementById('nomeLojaEtiqueta').value = 'ER FASHION | MODA FEMININA';
     }
 
     if (cnpjSalvo) {
