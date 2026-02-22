@@ -621,86 +621,83 @@
 .etiqueta {
     width: 40mm;
     height: 40mm;
-    padding: 3mm;
-    border: 1px solid #ccc;
+    padding: 2mm;
     background: white;
     font-family: 'Arial', sans-serif;
-    font-size: 9px;
-    line-height: 1.2;
-    box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: space-between;
-    flex-shrink: 0;
+    text-align: center;
+    box-sizing: border-box;
+    border: 1px solid #eee; /* Apenas para visualização no navegador */
 }
 
-/* Cabeçalho da etiqueta */
-.etiqueta-cabecalho {
-    border-bottom: 1px solid #333;
-    padding-bottom: 2mm;
-    margin-bottom: 2mm;
-}
-
-.etiqueta-loja {
-    font-weight: bold;
-    font-size: 10px;
-    text-transform: uppercase;
-}
-
-.etiqueta-cnpj {
-    font-size: 7px;
-    color: #666;
-}
-
-/* Corpo da etiqueta */
-.etiqueta-corpo {
-    flex: 1;
+/* Estilo da Etiqueta - 40x40mm */
+.etiqueta {
+    width: 40mm;
+    height: 40mm;
+    padding: 2mm;
+    background: white;
+    font-family: 'Arial', sans-serif;
     display: flex;
     flex-direction: column;
-    gap: 1mm;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    box-sizing: border-box;
+    border: 1px solid #eee; /* Apenas para visualização no navegador */
 }
 
-.etiqueta-produto {
+/* Cabeçalho */
+.etiqueta-header {
+    margin-bottom: 1mm;
+}
+.loja-nome {
+    font-size: 7px;
     font-weight: bold;
-    font-size: 9px;
     text-transform: uppercase;
-    word-wrap: break-word;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-height: 18px;
-    line-height: 1.1;
 }
-
-.etiqueta-tamanho {
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.etiqueta-valor {
-    font-size: 12px;
-    font-weight: bold;
-    color: #000;
-}
-
-/* Código de barras */
-.etiqueta-codigo-barras {
-    text-align: center;
-    margin-top: 2mm;
-}
-
-.codigo-barras-img {
-    max-width: 100%;
-    height: 8mm;
-    display: block;
-    margin: 0 auto;
-}
-
-.etiqueta-sku {
+.loja-cnpj {
     font-size: 6px;
-    font-family: 'Courier New', monospace;
-    letter-spacing: 0.5px;
-    text-align: center;
-    margin-top: 1mm;
+    color: #333;
+}
+
+/* Preço em destaque no centro */
+.etiqueta-preco {
+    font-size: 22px;
+    font-weight: 900;
+    margin: 1mm 0;
+}
+
+/* Nome e Tamanho */
+.etiqueta-detalhes {
+    line-height: 1.2;
+}
+.produto-nome {
+    font-size: 9px;
+    text-transform: capitalize;
+}
+.produto-tamanho {
+    font-size: 9px;
+    font-weight: bold;
+    margin-top: 0.5mm;
+}
+
+/* Código de Barras */
+.etiqueta-barcode-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+.barcode {
+    max-width: 100%;
+    height: 10mm; /* Ajuste conforme necessário */
+}
+
+@media print {
+    
 }
 
 /* =========================================
@@ -737,10 +734,7 @@
     }
 
     .etiqueta {
-        page-break-inside: avoid;
-        break-inside: avoid;
-        border: 1px solid #000; /* Garante que a borda apareça no papel */
-        display: flex !important;
+        border: none; /* Remove bordas na hora de imprimir */
     }
 }
 
