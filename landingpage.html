@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista VIP Exclusiva | ER Fashion</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zain:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --bronze: #d4a373;
+            --dark: #1a1a1a;
+            --light: #fdfaf7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Zain', sans-serif; background-color: #fff; color: var(--dark); line-height: 1.4; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('img/loja-fisica\ \(2\).jpeg');
+            background-size: cover;
+            background-position: center;
+            padding: 20px;
+        }
+
+        .hero-content { max-width: 800px; }
+        .hero-logo { width: 150px; margin-bottom: 30px; }
+        .hero h1 { font-size: 4rem; text-transform: uppercase; letter-spacing: -1px; line-height: 0.9; margin-bottom: 20px; }
+        .hero h1 span { color: var(--bronze); }
+        .hero p { font-size: 1.5rem; color: #555; margin-bottom: 35px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* --- COMO FUNCIONA --- */
+        .section-padding { padding: 100px 20px; text-align: center; }
+        .section-title { font-size: 2.5rem; text-transform: uppercase; margin-bottom: 50px; letter-spacing: 2px; }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .step-card { padding: 30px; position: relative; }
+        .step-number { 
+            font-size: 5rem; font-weight: 700; color: #f0f0f0; 
+            position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: -1; 
+        }
+        .step-card i { font-size: 2.5rem; color: var(--bronze); margin-bottom: 20px; display: block; }
+        .step-card h3 { font-size: 1.8rem; margin-bottom: 15px; text-transform: uppercase; }
+        .step-card p { font-size: 1.2rem; color: #666; }
+
+        /* --- VANTAGENS --- */
+        .advantages { background-color: var(--dark); color: #fff; }
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: left;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .adv-list { list-style: none; }
+        .adv-list li { 
+            font-size: 1.5rem; margin-bottom: 25px; display: flex; align-items: center; gap: 15px; 
+            border-bottom: 1px solid #333; padding-bottom: 15px;
+        }
+        .adv-list li i { color: var(--bronze); }
+
+        /* --- CTA FINAL --- */
+        .cta-section { background-color: var(--light); }
+        .cta-box {
+            max-width: 700px; margin: 0 auto; background: #fff; padding: 60px;
+            border-radius: 40px; box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+
+        .btn-final {
+            display: inline-flex; align-items: center; gap: 15px;
+            background: var(--dark); color: #fff; padding: 25px 50px;
+            border-radius: 100px; font-size: 1.5rem; text-decoration: none;
+            font-weight: bold; text-transform: uppercase; transition: 0.3s;
+            margin-top: 20px;
+        }
+        .btn-final:hover { background: var(--bronze); transform: translateY(-5px); }
+
+        /* RESPONSIVO */
+        @media (max-width: 850px) {
+            .steps-container, .advantages-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+            .advantages-grid { text-align: center; }
+            .adv-list li { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <img src="img/logo.png" alt="ER Fashion" class="hero-logo">
+            <h1>Onde a Exclusividade <span>Encontra Você.</span></h1>
+            <p>Junte-se à nossa Lista VIP e receba curadorias de moda, descontos secretos e lançamentos antes de todo mundo.</p>
+            <a href="#como-funciona" class="btn-final" style="background: var(--bronze);">Descobrir Como Funciona</a>
+        </div>
+    </section>
+
+    <section id="como-funciona" class="section-padding">
+        <h2 class="section-title">Como funciona a Lista VIP?</h2>
+        <div class="steps-container">
+            <div class="step-card">
+                <span class="step-number">01</span>
+                <i class="bi bi-whatsapp"></i>
+                <h3>Inscrição Rápida</h3>
+                <p>Clique no botão abaixo para ser redirecionada ao nosso canal exclusivo de atendimento VIP.</p>
+            </div>
+            <div class="step-card">
+                <span class="step-number">02</span>
+                <i class="bi bi-bell"></i>
+                <h3>Alertas de Estreia</h3>
+                <p>Sempre que uma coleção nova chegar, você recebe o catálogo completo 24h antes do Instagram.</p>
+            </div>
+            <div class="step-card">
+                <span class="step-number">03</span>
+                <i class="bi bi-gem"></i>
+                <h3>Mimos e Cupons</h3>
+                <p>Receba cupons de frete grátis e descontos progressivos válidos apenas para membros da lista.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding advantages">
+        <div class="advantages-grid">
+            <div class="adv-text">
+                <h2 class="section-title" style="text-align: left; color: #fff;">Por que ser <br><span style="color: var(--bronze);">uma cliente VIP?</span></h2>
+                <p style="font-size: 1.3rem; color: #aaa; margin-bottom: 30px;">Na ER Fashion, acreditamos que você não deve apenas vestir uma roupa, mas viver uma experiência de cuidado.</p>
+            </div>
+            <ul class="adv-list">
+                <li><i class="bi bi-check-circle-fill"></i> Provadores exclusivos em vídeo</li>
+                <li><i class="bi bi-check-circle-fill"></i> Reserva de peças por até 12h</li>
+                <li><i class="bi bi-check-circle-fill"></i> Consultoria de estilo no Whats</li>
+                <li><i class="bi bi-check-circle-fill"></i> Participação em sorteios mensais</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section-padding cta-section">
+        <div class="cta-box">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Pronta para o próximo nível?</h2>
+            <p style="font-size: 1.2rem; color: #666; margin-bottom: 40px;">Não enviamos spam. Apenas elegância, praticidade e benefícios reais diretamente no seu celular.</p>
+            <a href="https://wa.me/5521987209252?text=Quero%20fazer%20parte%20da%20Lista%20VIP" class="btn-final">
+                <i class="bi bi-whatsapp"></i> Quero meu acesso VIP
+            </a>
+            <p style="margin-top: 30px; font-size: 0.9rem; color: #bbb; text-transform: uppercase; letter-spacing: 2px;">Vagas limitadas para atendimento personalizado</p>
+        </div>
+    </section>
+
+    <footer style="padding: 40px; text-align: center; color: #ccc; font-size: 0.8rem; letter-spacing: 2px;">
+        © 2026 ER FASHION — PROIBIDA CÓPIA TOTAL OU PARCIAL.
+    </footer>
+
+</body>
+</html>
