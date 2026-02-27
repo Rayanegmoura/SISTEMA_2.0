@@ -31,6 +31,51 @@
     <script src="js/script.js" defer></script>
     <script src="js/acessibilidade.js" defer></script>
 
+    <style>
+        .troca-dinamica {
+  max-width: 700px;
+  margin: 50px auto;
+  text-align: center;
+}
+
+.tipo-compra button {
+  padding: 15px 25px;
+  margin: 10px;
+  border: none;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.regras-box {
+  background: #f5f5f5;
+  padding: 20px;
+  margin-top: 20px;
+  text-align: left;
+  border-radius: 8px;
+}
+
+#formTroca input,
+#formTroca select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+#formTroca button {
+  margin-top: 20px;
+  padding: 15px;
+  width: 100%;
+  background: #25D366;
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+    </style>
+
 </head>
 
 <body>
@@ -113,8 +158,8 @@
             <div class="info-card">
                 <h2><i class="bi bi-calendar-check"></i> Prazos</h2>
                 <p>
-                    <strong>Trocas:</strong> Até 30 dias corridos após o recebimento.<br>
-                    <strong>Devoluções:</strong> Até 7 dias corridos após o recebimento (Arrependimento de compra).
+                    <strong>Trocas:</strong> Até 30 dias corridos após o recebimento por defeito de fábrica.<br>
+                    <strong>Devoluções:</strong> Até 7 dias corridos após o recebimento (Arrependimento de compra online).
                 </p>
             </div>
 
@@ -133,72 +178,113 @@
             </div>
         </section>
 
-        <!-- NOVAS SEÇÕES ADICIONADAS -->
+        <section class="troca-dinamica">
 
-        <section class="loja-fisica-info">
+  <h2>Solicitação de Troca ou Devolução</h2>
 
-            <div class="info-card">
-                <h2><i class="bi bi-arrow-repeat"></i> Como Solicitar Troca ou Devolução</h2>
-                <p>
-                    1️⃣ Entre em contato pelo WhatsApp informando o número do pedido.<br>
-                    2️⃣ Envie fotos do produto e explique o motivo da solicitação.<br>
-                    3️⃣ Nossa equipe orientará sobre envio ou troca presencial.<br>
-                    4️⃣ Após análise, a troca ou estorno será processado.
-                </p>
-            </div>
+  <!-- ESCOLHA DO TIPO -->
+  <div class="tipo-compra">
+    <button onclick="selecionarTipo('online')">Compra Online</button>
+    <button onclick="selecionarTipo('fisica')">Loja Física</button>
+  </div>
 
-            <div class="info-card">
-                <h2><i class="bi bi-truck"></i> Frete</h2>
-                <p>
-                    • Em casos de defeito ou erro no envio, o frete é por nossa conta.<br>
-                    • Em trocas por tamanho ou preferência, o frete é por conta do cliente.<br>
-                    • Trocas presenciais não possuem custo adicional.
-                </p>
-            </div>
+  <!-- REGRAS -->
+  <div id="regras" class="regras-box" style="display:none;"></div>
 
-            <div class="info-card">
-                <h2><i class="bi bi-x-circle"></i> Itens Não Elegíveis para Troca</h2>
-                <p>
-                    • Peças com sinais de uso ou lavagem.<br>
-                    • Produtos sem etiqueta fixada.<br>
-                    • Peças íntimas ou promocionais com aviso de não troca.<br>
-                    • Produtos danificados por mau uso.
-                </p>
-            </div>
+  <!-- FORMULÁRIO -->
+  <form id="formTroca" style="display:none;">
+    
+    <h3>Solicitar troca agora</h3>
 
-            <div class="info-card">
-                <h2><i class="bi bi-cash-stack"></i> Estorno e Reembolso</h2>
-                <p>
-                    • Cartão: estorno solicitado à operadora (prazo depende do banco).<br>
-                    • Pix ou dinheiro: devolução em até 7 dias úteis.<br>
-                    • Compras na loja física podem gerar crédito para novas compras.
-                </p>
-            </div>
+    <input type="text" id="nome" placeholder="Seu nome completo" required>
+    <input type="text" id="cpf" placeholder="CPF" required>
 
-        </section>
+    <select id="motivo" required>
+      <option value="">Motivo da troca</option>
+      <option>Tamanho não serviu</option>
+      <option>Produto com defeito</option>
+      <option>Não gostei</option>
+      <option>Recebi errado</option>
+      <option>Outro</option>
+    </select>
 
-        <section class="sobre-loja">
-            <h3>Informações Importantes:</h3>
-            <ul style="text-align: left; max-width: 800px; margin: 0 auto; line-height: 1.8; color: #555;">
-                <li><i class="bi bi-check2-circle"></i> <strong>Defeito de Fabricação:</strong> Prazo de 90 dias conforme o CDC.</li>
-                <li><i class="bi bi-check2-circle"></i> <strong>Peças em Promoção:</strong> Podem ter regras específicas.</li>
-                <li><i class="bi bi-check2-circle"></i> <strong>Estorno:</strong> Pelo mesmo método de pagamento utilizado.</li>
-            </ul>
+    <input type="text" id="produto" placeholder="Qual produto deseja trocar?" required>
 
-            <p class="slogan" style="margin-top: 40px;">
-                Dúvidas? Nossa equipe está pronta para te ajudar no WhatsApp!
-            </p>
-        </section>
+    <button type="button" onclick="enviarWhats()">Enviar Solicitação</button>
 
-        <section class="sobre-loja">
-            <h3>Nosso Compromisso</h3>
-            <p>
-                Trabalhamos para que sua experiência com a ER Fashion seja incrível do início ao fim.
-                Caso algo não saia como esperado, nossa equipe fará o possível para resolver de forma rápida, justa e transparente.
-            </p>
-        </section>
+  </form>
+
+</section>
 
     </main>
+
+    <script>
+
+let tipoSelecionado = "";
+
+function selecionarTipo(tipo) {
+  tipoSelecionado = tipo;
+
+  const regras = document.getElementById("regras");
+  const form = document.getElementById("formTroca");
+
+  regras.style.display = "block";
+  form.style.display = "block";
+
+  if (tipo === "online") {
+    regras.innerHTML = `
+      <h4>Regras — Compra Online</h4>
+      • Troca até 30 dias após recebimento<br>
+      • Devolução por arrependimento até 7 dias<br>
+      • Frete por conta do cliente (exceto defeito)<br><br>
+
+      ❌ NÃO trocamos:<br>
+      Peças brancas, prata ou douradas, paetê, tricot modal,
+      napa, aplicações, moda praia, carnaval, peças promocionais,
+      etiqueta violada, troca da troca e roupas vermelhas em dezembro.
+    `;
+  }
+
+  if (tipo === "fisica") {
+    regras.innerHTML = `
+      <h4>Regras — Loja Física</h4>
+      • Prazo de 3 dias corridos<br>
+      • Troca somente pela mesma coleção<br><br>
+
+      ❌ NÃO trocamos:<br>
+      Peças brancas, prata ou douradas, paetê, tricot modal,
+      napa, aplicações, moda praia, carnaval, peças promocionais,
+      etiqueta violada, troca da troca e roupas vermelhas em dezembro.
+    `;
+  }
+}
+
+function enviarWhats() {
+
+  const nome = document.getElementById("nome").value;
+  const cpf = document.getElementById("cpf").value;
+  const motivo = document.getElementById("motivo").value;
+  const produto = document.getElementById("produto").value;
+
+  const numero = "5521987209252";
+
+  const mensagem = `
+📦 SOLICITAÇÃO DE TROCA — ER Fashion
+
+🛍️ Tipo de compra: ${tipoSelecionado.toUpperCase()}
+👤 Nome: ${nome}
+🪪 CPF: ${cpf}
+👗 Produto: ${produto}
+❗ Motivo: ${motivo}
+
+Aguardando orientações para a troca.
+`;
+
+  const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+  window.open(url, "_blank");
+}
+
+</script>
 
     <footer class="footer-erfashion">
         <div class="interface">
