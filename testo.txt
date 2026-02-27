@@ -1,0 +1,1880 @@
+eu tenho um projeto de ERP que ao editar o cadastro as variações dos produtos não aparecem e isso aconteceu depois que eu adicionei o botão estoque na lista,então o estoque só ta aparecendo lá, mas o problmea maior não é esse é pq qnd eu vou editar um produto as variações não apareceremquando eu salvo consta que eui apaguei todas as variações do produto e se eu for adicionar variações novasnão vou conseguir pq ele vai apagar as antigas e vai ficar só as novas. como eu resolvo isso ?cadastro.html <!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/admin/css/cadastro.css">
+    <script src="/admin/js/cadastro.js" defer></script>
+    <title>Painel Administrativo - Cadastro Pro</title>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header-actions">
+            <h2 style="margin: 0;">Cadastro de Produto</h2>
+            <a href="lista-produtos.html" class="btn-voltar" style="margin: 0;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Voltar
+            </a>
+        </div>
+
+        <form id="formProduto">
+            <div class="section">
+                <div class="section-title">Identificação e Preços</div>
+                <div class="grid">
+                    <div>
+                        <label>Nome do Produto</label>
+                        <input type="text" id="nome" required placeholder="Digite o nome do produto">
+                    </div>
+                    <div>
+                        <label>Coleção</label>
+                        <input type="text" id="colecao" required placeholder="Qual coleção ele pertence?">
+                    </div>
+                    <div>
+                        <label>Categoria</label>
+                        <select id="categoria_id" required>
+                            <option value="">Nenhuma Categoria</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Subcategoria</label>
+                        <input type="text" id="subcategoria" placeholder="Ex: Jeans, Floral...">
+                    </div>
+                </div>
+                <div id="lista-precos">
+                    <div class="variacao-preco">
+                        <div class="preco-item">
+                            <label style="margin-top:10px;">Valor de Compra (R$)</label>
+                            <input type="number" id="preco_compra" step="0.01" placeholder="0.00" required>
+                        </div>
+                        <div class="preco-item">
+                            <label style="margin-top:10px;">Preço de Venda (R$)</label>
+                            <input type="number" id="preco" step="0.01" placeholder="0.00" required>
+                        </div>
+                        <div class="preco-item">
+                            <label style="margin-top:10px;">Preço Promocional (R$)</label>
+                            <input type="number" id="preco_promocional" step="0.01" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div>
+                        <label style="margin-top:10px;">Tag do Produto</label>
+                        <select id="tags">
+                            <option value="">Nenhuma Tag</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="margin-top:10px;">Fornecedor</label>
+                        <select id="fornecedor" onchange="verificarAdicionarFornecedor(this)">
+                            <option value="">Nenhum Fornecedor</option>
+                            <!-- As opções serão populadas pelo script -->
+                            <option value="adicionar-novo-fornecedor">+ Adicionar novo fornecedor...</option>
+                        </select>
+                    </div>
+                </div>
+                <label style="margin-top:10px;">Descrição</label>
+                <textarea id="descricao"></textarea>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Fotos do Produto</div>
+
+                <div class="upload-container">
+                    <label for="fotos" class="upload-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        Selecionar Fotos
+                    </label>
+                    <input type="file" id="fotos" multiple accept="image/*">
+                    <small>Arraste ou selecione arquivos do seu PC</small>
+                </div>
+
+                <div id="preview-fotos-atuais" class="preview-container"></div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Variações (Cor e Tamanho)</div>
+                <div id="listaVariacoes">
+                    <div class="variacao-card">
+                        <div class="variacao-header">
+                            <div class="field-group">
+                                <label>Cor</label>
+                                <select class="v-cor" onchange="verificarAdicionarCor(this)">
+                                    <option value="">Carregando cores...</option>
+                                    <option value="adicionar-nova-cor">+ Adicionar nova cor...</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label>Tipo de Grade</label>
+                                <select class="v-grade" onchange="gerarGrade(this)">
+                                    <option value="">Selecione a Grade...</option>
+                                    <option value="pp-g3">Vestuário (Único + PP ao G3)</option>
+                                    <option value="numeracao">Numeração (34 ao 52)</option>
+                                    <option value="sapatos">Sapatos (34 ao 40)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid-tamanhos"></div>
+                    </div>
+                </div>
+                <button type="button" class="btn-add" onclick="addNovaCor()">+ Adicionar Outra Cor</button>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Medidas e Tamanhos</div>
+                <div class="grid">
+                    <div>
+                        <label>Peso do Produto (kg)</label>
+                        <input type="number" step="0.001" id="peso_produto" />
+                    </div>
+                    <div>
+                        <label>Busto (cm)</label>
+                        <input type="number" id="busto" placeholder="0">
+                    </div>
+                    <div>
+                        <label>Cintura (cm)</label>
+                        <input type="number" id="cintura" placeholder="0">
+                    </div>
+                    <div>
+                        <label>Quadril (cm)</label>
+                        <input type="number" id="quadril" placeholder="0">
+                    </div>
+                    <div>
+                        <label>Comprimento (cm)</label>
+                        <input type="number" id="comprimento" placeholder="0">
+                    </div>
+                    <div>
+                        <label>Manga (cm)</label>
+                        <input type="number" id="manga" placeholder="0">
+                    </div>
+                </div>
+                <div>
+                    <label style="margin-top:10px;">Observações das Medidas</label>
+                    <textarea id="observacoes-medidas" placeholder="Notas sobre o caimento..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Status e Registro</div>
+                <div class="grid">
+                    <div>
+                        <label style="margin-top:10px;" for="criado_em">Data de Criação</label>
+                        <input type="text" id="criado_em" readonly placeholder="Gerado automaticamente">
+                    </div>
+                    <div>
+                        <label style="margin-top:10px;" for="atualizado_em">Última Atualização</label>
+                        <input type="text" id="atualizado_em" readonly placeholder="Gerado automaticamente">
+                    </div>
+                </div>
+                <label style="margin-top:10px;" for="obs_internas">Observações Internas (Final)</label>
+                <textarea id="obs_internas" placeholder="Notas sobre estoque ou defeitos..."></textarea>
+            </div>
+
+            <button type="button" onclick="salvarProduto()">Finalizar Cadastro</button>
+
+        </form>
+    </div>
+</body>
+
+</html>, cadastro.js let editandoID = null;
+        let coresDisponiveis = [];
+        let produtoCarregado = null;
+        let imagensParaManter = []; // Gerenciamento das fotos atuais
+
+        window.onload = async () => {
+            try {
+                const resIniciais = await fetch('http://localhost:3000/dados-iniciais');
+                const dataIniciais = await resIniciais.json();
+                coresDisponiveis = dataIniciais.cores || [];
+
+                preencherSelect('categoria_id', dataIniciais.categorias, "Selecione a Categoria");
+                preencherSelect('fornecedor', dataIniciais.fornecedores, "Selecione o Fornecedor");
+                preencherSelect('tags', dataIniciais.tags, "Selecione a Tag");
+
+                const urlParams = new URLSearchParams(window.location.search);
+                const idParaEditar = urlParams.get('id');
+
+                if (idParaEditar) {
+                    editandoID = idParaEditar;
+                    await carregarProdutoParaEdicao(idParaEditar);
+                } else {
+                    popularSelectCores(document.querySelector('.v-cor'));
+                }
+            } catch (e) {
+                console.error("Erro ao iniciar página:", e);
+                alert("Erro ao conectar com o servidor.");
+            }
+        };
+
+        async function carregarProdutoParaEdicao(id) {
+            try {
+                const res = await fetch('http://localhost:3000/produtos');
+                const dados = await res.json();
+                const produto = dados.produtos.find(p => p.id === id);
+
+                if (!produto) {
+                    alert("Produto não encontrado!");
+                    return;
+                }
+
+                produtoCarregado = produto;
+                imagensParaManter = [...(produto.imagens || [])]; // Carrega fotos existentes
+
+                // Preencher Campos Básicos
+                document.getElementById('nome').value = produto.nome || '';
+                document.getElementById('colecao').value = produto.colecao || '';
+                document.getElementById('categoria_id').value = produto.categoria_id || '';
+                document.getElementById('subcategoria').value = produto.subcategoria || '';
+                document.getElementById('preco_compra').value = produto.preco_compra || '';
+                document.getElementById('preco').value = produto.preco || '';
+                document.getElementById('preco_promocional').value = produto.preco_promocional || '';
+                document.getElementById('tags').value = produto.tags?.[0] || '';
+                document.getElementById('fornecedor').value = produto.fornecedor || '';
+                document.getElementById('descricao').value = produto.descricao || '';
+
+                // Medidas
+                document.getElementById('peso_produto').value = produto.medidas?.peso_produto || '';
+                document.getElementById('busto').value = produto.medidas?.busto || '';
+                document.getElementById('cintura').value = produto.medidas?.cintura || '';
+                document.getElementById('quadril').value = produto.medidas?.quadril || '';
+                document.getElementById('comprimento').value = produto.medidas?.comprimento || '';
+                document.getElementById('manga').value = produto.medidas?.manga || '';
+                document.getElementById('observacoes-medidas').value = produto.medidas?.['observacoes-medidas'] || '';
+
+                // Marketing & Redes Sociais
+                document.getElementById('marketing').value = produto.marketing?.notas || '';
+                document.getElementById('data_programada').value = produto.marketing?.data_programada || '';
+
+                if (produto.marketing?.redes_sociais) {
+                    produto.marketing.redes_sociais.forEach(rede => {
+                        const cb = document.querySelector(`input[name="redes_sociais"][value="${rede}"]`);
+                        if (cb) cb.checked = true;
+                    });
+                }
+
+                // --- SISTEMA DE PREVIEW COM EXCLUSÃO ---
+                renderizarPreviewImagens();
+
+                // --- VARIAÇÕES (SUA LÓGICA ORIGINAL) ---
+                await renderizarVariacoesEdicao(produto.variacoes);
+
+                document.querySelector('h2').innerHTML = '🚀 Editando Produto: <small>' + (produto.sku || '') + '</small>';
+                document.querySelector('button[onclick="salvarProduto()"]').innerText = 'SALVAR ALTERAÇÕES';
+
+                if (produto.criado_em) document.getElementById('criado_em').value = new Date(produto.criado_em).toLocaleDateString();
+                if (produto.atualizado_em) document.getElementById('atualizado_em').value = new Date(produto.atualizado_em).toLocaleDateString();
+
+                // Observações Internas (Seu ID original)
+                if (produto.observacoes) document.getElementById('obs_internas').value = produto.observacoes;
+
+            } catch (erro) {
+                console.error("Erro ao carregar produto:", erro);
+            }
+        }
+
+        // --- AJUSTE NA FUNÇÃO DE PREVIEW PARA NÃO APAGAR AS NOVAS ---
+        function renderizarPreviewImagens() {
+            const previewContainer = document.getElementById('preview-fotos-atuais');
+            const inputFotos = document.getElementById('fotos'); // Referência ao input de novas fotos
+            if (!previewContainer) return;
+            previewContainer.innerHTML = '';
+
+            // 1. Renderiza as Imagens Atuais (Salvas no Servidor)
+            if (imagensParaManter.length > 0) {
+                const title = document.createElement('h4'); title.innerText = 'Imagens Atuais:';
+                previewContainer.appendChild(title);
+                imagensParaManter.forEach((imgUrl, index) => {
+                    const wrap = document.createElement('div');
+                    wrap.style.position = 'relative'; wrap.style.display = 'inline-block'; wrap.style.marginRight = '10px';
+                    wrap.innerHTML = `
+                        <img src="http://localhost:3000/${imgUrl}" style="width:80px; height:80px; object-fit:cover; border-radius:8px;">
+                        <button type="button" onclick="removerFotoExistente(${index})" style="position:absolute; top:-5px; right:-5px; background:red; color:white; border:none; border-radius:50%; width:20px; height:20px; cursor:pointer;">×</button>
+                    `;
+                    previewContainer.appendChild(wrap);
+                });
+            }
+
+            // 2. Renderiza as Novas Fotos (que estão selecionadas no input agora)
+            if (inputFotos && inputFotos.files.length > 0) {
+                const h4 = document.createElement('h4'); h4.innerText = 'Novas fotos selecionadas:';
+                previewContainer.appendChild(h4);
+
+                Array.from(inputFotos.files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.style.width = "80px"; img.style.height = "80px";
+                        img.style.objectFit = "cover"; img.style.borderRadius = "8px";
+                        img.style.marginRight = "10px"; img.style.border = "2px dashed #28a745";
+                        previewContainer.appendChild(img);
+                    }
+                    reader.readAsDataURL(file);
+                });
+            }
+        }
+
+        function removerFotoExistente(index) {
+            imagensParaManter.splice(index, 1);
+            renderizarPreviewImagens(); // Agora ele chama a função que redesenha TUDO (atuais e novas)
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputFotos = document.getElementById('fotos');
+            if (inputFotos) {
+                inputFotos.addEventListener('change', function () {
+                    renderizarPreviewImagens(); // Apenas chama a função centralizada
+                });
+            }
+        });
+
+        // --- MANTENDO SUAS FUNÇÕES DE VARIAÇÕES E AUXILIARES EXATAMENTE IGUAIS ---
+        async function renderizarVariacoesEdicao(variacoes) {
+            if (!variacoes || variacoes.length === 0) return;
+
+            const lista = document.getElementById('listaVariacoes');
+            lista.innerHTML = ''; // Limpa o estado inicial
+
+            const coresAgrupadas = {};
+
+            // Agrupa as variações por cor
+            variacoes.forEach(v => {
+                if (!coresAgrupadas[v.cor]) coresAgrupadas[v.cor] = [];
+                coresAgrupadas[v.cor].push(v);
+            });
+
+            for (const cor of Object.keys(coresAgrupadas)) {
+                // 1. Cria um novo card de cor
+                addNovaCor();
+
+                const cards = document.querySelectorAll('.variacao-card');
+                const cardAtual = cards[cards.length - 1];
+                const selectCor = cardAtual.querySelector('.v-cor');
+                const selectGrade = cardAtual.querySelector('.v-grade');
+
+                // 2. Define a cor
+                selectCor.value = cor;
+
+                // 3. Identifica a grade correta baseada nos tamanhos existentes
+                const tamanhosExistentes = coresAgrupadas[cor].map(v => v.tamanho);
+
+                if (tamanhosExistentes.some(t => ['ÚNICO', 'PP', 'P', 'M', 'G', 'GG', 'G1', 'G2', 'G3'].includes(t))) {
+                    selectGrade.value = 'pp-g3';
+                } else if (tamanhosExistentes.some(t => parseInt(t) > 40 && !['34', '36', '38', '40'].includes(t))) {
+                    selectGrade.value = 'numeracao';
+                } else {
+                    selectGrade.value = 'sapatos';
+                }
+
+                // 4. Gera o HTML da grade e já passa os tamanhos que devem vir ativos
+                gerarGrade(selectGrade, tamanhosExistentes);
+
+                // 5. Preenche os valores de estoque nos inputs que agora estão visíveis
+                coresAgrupadas[cor].forEach(v => {
+                    const inputEstoque = cardAtual.querySelector(`.v-estoque[data-tamanho="${v.tamanho}"]`);
+                    if (inputEstoque) {
+                        inputEstoque.value = v.estoque;
+                    }
+                });
+            }
+        }
+
+        function preencherSelect(id, lista, textoPadrao) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.innerHTML = `<option value="">${textoPadrao}</option>`;
+            lista.forEach(item => {
+                const valor = item.id || item.nome;
+                el.innerHTML += `<option value="${valor}">${item.nome}</option>`;
+            });
+        }
+
+        function popularSelectCores(selectElement) {
+            if (!selectElement) return;
+            const valorAtual = selectElement.value;
+            selectElement.innerHTML = '<option value="">Selecione a Cor</option>';
+            coresDisponiveis.forEach(c => {
+                selectElement.innerHTML += `<option value="${c.nome}">${c.nome}</option>`;
+            });
+            selectElement.value = valorAtual;
+        }
+
+        function gerarGrade(selectElement, tamanhosAtivosAnteriores = []) {
+            const card = selectElement.closest('.variacao-card');
+            const gridTamanhos = card.querySelector('.grid-tamanhos');
+            const grade = selectElement.value;
+            gridTamanhos.innerHTML = '';
+
+            if (!grade) return;
+
+            let tamanhosParaExibir = [];
+            if (grade === 'pp-g3') {
+                tamanhosParaExibir = ['ÚNICO', 'PP', 'P', 'M', 'G', 'GG', 'G1', 'G2', 'G3'];
+            } else if (grade === 'sapatos') {
+                tamanhosParaExibir = ['34', '35', '36', '37', '38', '39', '40'];
+            } else if (grade === 'numeracao') {
+                tamanhosParaExibir = ['34', '36', '38', '40', '42', '44', '46', '48', '50', '52', '54'];
+            }
+
+            tamanhosParaExibir.forEach(tam => {
+                const div = document.createElement('div');
+                div.className = 'tamanho-item';
+
+                // Verifica se este tamanho deve vir ativo (usado ao carregar edição ou copiar anterior)
+                const estaAtivo = tamanhosAtivosAnteriores.includes(tam);
+                if (estaAtivo) div.classList.add('ativo');
+
+                div.innerHTML = `
+            <span class="tamanho-label" onclick="toggleTamanho(this)">${tam}</span>
+            <input type="number" class="v-estoque" 
+                   data-tamanho="${tam}" 
+                   placeholder="Qtd" 
+                   ${estaAtivo ? 'style="display:block"' : ''}>
+        `;
+                gridTamanhos.appendChild(div);
+            });
+        }
+
+        // Função para ativar/desativar o tamanho ao clicar
+        function toggleTamanho(labelElement) {
+            const container = labelElement.parentElement;
+            const input = container.querySelector('.v-estoque');
+
+            container.classList.toggle('ativo');
+
+            if (container.classList.contains('ativo')) {
+                input.style.display = 'block';
+                input.focus();
+            } else {
+                input.style.display = 'none';
+                input.value = ''; // Limpa o estoque se desativar
+            }
+        }
+
+        function addNovaCor() {
+            const lista = document.getElementById('listaVariacoes');
+            const cardsExistentes = document.querySelectorAll('.variacao-card');
+
+            let ultimaGrade = "";
+            let tamanhosSelecionados = [];
+
+            // Se já existe uma cor, vamos descobrir o que o usuário selecionou nela
+            if (cardsExistentes.length > 0) {
+                const ultimoCard = cardsExistentes[cardsExistentes.length - 1];
+                ultimaGrade = ultimoCard.querySelector('.v-grade').value;
+
+                // Pega apenas os tamanhos que o usuário ativou no card anterior
+                ultimoCard.querySelectorAll('.tamanho-item.ativo').forEach(item => {
+                    tamanhosSelecionados.push(item.querySelector('.v-estoque').dataset.tamanho);
+                });
+            }
+
+            // [Seu template original de botões...]
+            const template = `
+    <div class="variacao-card">
+        <div class="variacao-header">
+            <div class="field-group"><label>Cor</label><select class="v-cor"></select></div>
+            <div class="field-group"><label>Tipo de Grade</label>
+                <select class="v-grade" onchange="gerarGrade(this)">
+                    <option value="">Selecione a Grade...</option>
+                    <option value="pp-g3">Vestuário (Único, P ao G3)</option>
+                    <option value="sapatos">Sapatos (34 ao 40)</option>
+                    <option value="numeracao">Numeração (34 ao 52)</option>
+                </select>
+            </div>
+           ${lista.children.length > 0 ? '<button type="button" class="btn-remove" onclick="this.closest(\'.variacao-card\').remove()"><i class="bi bi-trash3"></i></button>' : ''}
+        </div>
+        <div class="grid-tamanhos"></div>
+    </div>`;
+
+            lista.insertAdjacentHTML('beforeend', template);
+
+            const todosCards = lista.querySelectorAll('.variacao-card');
+            const cardNovo = todosCards[todosCards.length - 1];
+
+            popularSelectCores(cardNovo.querySelector('.v-cor'));
+
+            // Aplica a grade anterior e "acende" os mesmos tamanhos
+            if (ultimaGrade) {
+                const selectGrade = cardNovo.querySelector('.v-grade');
+                selectGrade.value = ultimaGrade;
+                gerarGrade(selectGrade, tamanhosSelecionados);
+            }
+        }
+
+        async function salvarProduto() {
+            if (!document.getElementById('nome').value) { alert("Nome é obrigatório"); return; }
+            const formData = new FormData();
+            const variacoes = [];
+            document.querySelectorAll('.variacao-card').forEach(card => {
+                const cor = card.querySelector('.v-cor').value;
+                card.querySelectorAll('.v-estoque').forEach(input => {
+                    if (input.value !== "" && cor) {
+                        const qtd = parseInt(input.value);
+                        variacoes.push({ cor: cor, tamanho: input.dataset.tamanho, estoque: qtd });
+                    }
+                });
+            });
+            const redesSociais = Array.from(document.querySelectorAll('input[name="redes_sociais"]:checked')).map(cb => cb.value);
+            const dados = {
+                id: editandoID || null,
+                nome: document.getElementById('nome').value,
+                colecao: document.getElementById('colecao').value,
+                categoria_id: document.getElementById('categoria_id').value,
+                subcategoria: document.getElementById('subcategoria').value,
+                sku: produtoCarregado ? produtoCarregado.sku : '',
+                preco_compra: parseFloat(document.getElementById('preco_compra').value) || 0,
+                preco: parseFloat(document.getElementById('preco').value) || 0,
+                preco_promocional: parseFloat(document.getElementById('preco_promocional').value) || 0,
+                tags: [document.getElementById('tags').value],
+                fornecedor: document.getElementById('fornecedor').value,
+                descricao: document.getElementById('descricao').value,
+                imagens: imagensParaManter,
+                imagem_principal: imagensParaManter.length > 0 ? imagensParaManter[0] : '',
+                variacoes: variacoes,
+                medidas: {
+                    peso_produto: parseFloat(document.getElementById('peso_produto').value) || 0,
+                    busto: document.getElementById('busto').value,
+                    cintura: document.getElementById('cintura').value,
+                    quadril: document.getElementById('quadril').value,
+                    comprimento: document.getElementById('comprimento').value,
+                    manga: document.getElementById('manga').value,
+                    "observacoes-medidas": document.getElementById('observacoes-medidas').value
+                },
+                marketing: {
+                    postado: document.querySelector('input[name="status_postagem"]:checked').value === 'sim',
+                    data_programada: document.getElementById('data_programada').value,
+                    notas: document.getElementById('marketing').value,
+                    redes_sociais: redesSociais
+                },
+                status_produto: "status_ativo",
+                observacoes: document.getElementById('obs_internas').value,
+                criado_em: produtoCarregado ? produtoCarregado.criado_em : new Date().toISOString(),
+                atualizado_em: new Date().toISOString()
+            };
+            const inputFotos = document.getElementById('fotos');
+            for (let i = 0; i < inputFotos.files.length; i++) {
+                formData.append('fotos', inputFotos.files[i]);
+            }
+            formData.append('dados', JSON.stringify(dados));
+            try {
+                const url = editandoID ? 'http://localhost:3000/atualizar-produto' : 'http://localhost:3000/adicionar-produto';
+                const res = await fetch(url, { method: 'POST', body: formData });
+                const info = await res.json();
+                if (info.sucesso) {
+                    alert(editandoID ? "Produto atualizado!" : "Produto cadastrado!");
+                    window.location.href = 'lista-produtos.html';
+                } else { alert("Erro: " + info.erro); }
+            } catch (err) { alert("Erro ao salvar."); }
+        } ... lista.html <!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - ER Fashion</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <link rel="stylesheet" href="/admin/css/menu.css">
+    <link rel="stylesheet" href="/admin/css/lista-produtos.css">
+    <script src="/admin/js/menu.js" defer></script>
+    <script src="/admin/js/lista-produtos.js" defer></script>
+
+    <!-- Biblioteca JsBarcode (adicione no head) -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+
+    <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+
+<body>
+
+
+    <script src="/admin/js/lista-produtos.js" defer></script>
+
+    <div id="container-menu"></div>
+
+    <main class="main-content">
+        <div class="header-section">
+            <div>
+                <h1>Produtos</h1>
+                <p>Gerencie seu catálogo de produtos</p>
+            </div>
+            <button class="btn-new" onclick="location.href='/admin/cadastro.html'">
+                <i class="bi bi-plus-lg"></i> Novo Produto
+            </button>
+        </div>
+
+        <div class="stats-container" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Total de Produtos</span>
+                    <strong id="card-total-produtos">-</strong>
+                </div>
+                <div class="stat-icon bg-blue"><i class="bi bi-box-seam"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Estoque Crítico</span>
+                    <strong id="card-estoque-baixo" style="color: var(--danger);">-</strong>
+                </div>
+                <div class="stat-icon bg-yellow"><i class="bi bi-exclamation-triangle"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Valor em Estoque (Custo)</span>
+                    <strong id="card-valor-custo" style="font-size: 18px;">-</strong>
+                </div>
+                <div class="stat-icon bg-green"><i class="bi-cash-stack"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Valor Estimado (Venda)</span>
+                    <strong id="card-valor-venda" class="price-text" style="font-size: 18px;">-</strong>
+                </div>
+                <div class="stat-icon bg-blue" style="background:#e0f2fe; color:#0369a1;"><i
+                        class="bi bi-graph-up-arrow"></i></div>
+            </div>
+        </div>
+
+        <div class="filter-controls">
+            <div class="search-wrapper" style="margin-right: 15px; flex: 1;">
+                <i class="bi bi-search"></i>
+                <input type="text" id="inputBusca" placeholder="Buscar por nome, SKU ou código...">
+            </div>
+            <select class="category-select" id="selectCategorias" onchange="filtrarPorSelect()">
+                <option value="todas">Todas as Categorias</option>
+            </select>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>SKU</th>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th>Preço Venda</th>
+                    <th>Custo</th>
+                    <th>Estoque</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="lista-produtos-corpo">
+                <tr>
+                    <td colspan="9" style="text-align:center; padding:40px;">Carregando produtos...</td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+    </main>
+
+    <!-- Modal para Editar Estoque -->
+    <div class="modal fade" id="modalEstoque" tabindex="-1" aria-labelledby="modalEstoqueLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalEstoqueLabel">Movimentação de Estoque</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="product-info-header mb-4">
+                        <h4 id="produtoNome" class="text-primary mb-1">Nome do Produto</h4>
+                        <p class="text-muted small">Selecione o tipo de operação e informe as quantidades.</p>
+                    </div>
+
+                    <div class="operation-selector mb-4 p-3 bg-light rounded border">
+                        <label class="form-label d-block fw-bold mb-3">Tipo de Operação:</label>
+                        <div class="d-flex gap-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="tipoMovimentacao" id="tipoEntrada"
+                                    value="entrada" checked>
+                                <label class="form-check-label text-success fw-bold" for="tipoEntrada">
+                                    <i class="bi bi-arrow-up-circle-fill"></i> ENTRADA (Reposição)
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="tipoMovimentacao" id="tipoSaida"
+                                    value="saida">
+                                <label class="form-check-label text-danger fw-bold" for="tipoSaida">
+                                    <i class="bi bi-arrow-down-circle-fill"></i> SAÍDA (Ajuste/Perda)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row fw-bold mb-2 px-2 text-secondary small">
+                        <div class="col-6">VARIAÇÃO (COR / TAMANHO)</div>
+                        <div class="col-3 text-center">ESTOQUE ATUAL</div>
+                        <div class="col-3 text-center">QTD. MOVIMENTAR</div>
+                    </div>
+
+                    <div id="variacoesContainer" class="border rounded overflow-hidden">
+                    </div>
+
+                    <div class="mt-3">
+                        <label for="observacaoMovimento" class="form-label small fw-bold">Observação (Opcional):</label>
+                        <textarea class="form-control" id="observacaoMovimento" rows="2"
+                            placeholder="Ex: Reposição de estoque via fornecedor X"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary px-4" onclick="salvarEstoque()">
+                        <i class="bi bi-check-lg"></i> Confirmar Movimentação
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Editar Promoção -->
+    <div class="modal fade" id="modalPromocao" tabindex="-1" aria-labelledby="modalPromocaoLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalPromocaoLabel">Editar Promoção do Produto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="produtoNomePromo">Carregando...</p>
+
+                    <!-- Preço Atual (somente leitura) -->
+                    <div class="mb-3">
+                        <label class="form-label">Preço Atual (R$)</label>
+                        <input type="text" class="form-control" id="precoAtual" readonly>
+                    </div>
+
+                    <!-- Tipo de Desconto -->
+                    <div class="mb-3">
+                        <label class="form-label">Tipo de Desconto</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="tipoDesconto" id="descontoReais"
+                                value="reais" checked>
+                            <label class="form-check-label" for="descontoReais">
+                                Desconto em Reais (R$)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="tipoDesconto" id="descontoPercentual"
+                                value="percentual">
+                            <label class="form-check-label" for="descontoPercentual">
+                                Desconto em Porcentagem (%)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Valor do Desconto -->
+                    <div class="mb-3">
+                        <label for="valorDesconto" class="form-label">Valor do Desconto</label>
+                        <input type="number" class="form-control" id="valorDesconto" step="0.01" min="0"
+                            placeholder="Ex: 10.00 ou 10">
+                    </div>
+
+                    <!-- Preço Promocional Calculado (somente leitura) -->
+                    <div class="mb-3">
+                        <label for="precoPromocional" class="form-label">Preço Promocional Calculado (R$)</label>
+                        <input type="text" class="form-control" id="precoPromocional" readonly>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="salvarPromocao()">Salvar Alterações</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMarketing" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Marketing</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="marketingProdutoId">
+                    <h5 id="marketingProdutoNome" class="mb-3"></h5>
+
+                    <label class="form-label fw-bold">Status da postagem</label>
+                    <div class="mb-3">
+                        <input type="radio" name="status_postagem_modal" value="sim"> Sim
+                        <input type="radio" name="status_postagem_modal" value="nao" checked> Não
+                        <input type="radio" name="status_postagem_modal" value="agendado"> Agendado
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Data</label>
+                        <input type="date" class="form-control" id="data_programada_modal">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Canais de Divulgação:</label>
+                        <div id="container-redes-sociais" class="d-flex flex-wrap gap-3 p-2 border rounded bg-light">
+                            <small class="text-muted">Carregando redes...</small>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Legenda</label>
+                        <textarea class="form-control" id="marketing_obs_modal"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-primary" onclick="salvarMarketing()">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Impressão de Etiquetas -->
+<div class="modal fade" id="modalImpressao" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Imprimir Etiquetas</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Dados da Loja -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nome da Loja</label>
+                        <input type="text" class="form-control" id="nomeLojaEtiqueta" value="ER Fashion">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">CNPJ</label>
+                        <input type="text" class="form-control" id="cnpjLojaEtiqueta" placeholder="00.000.000/0000-00">
+                    </div>
+                </div>
+
+                <!-- Lista de Variações -->
+                <div class="card mb-3">
+                    <div class="card-header bg-light">
+                        <h6 class="mb-0">Variações do Produto</h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-sm table-hover mb-0" id="tabela-variacoes-etiqueta">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Variação</th>
+                                    <th class="text-center">Estoque</th>
+                                    <th class="text-center">Qtd. a Imprimir</th>
+                                    <th class="text-center">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="corpo-tabela-variacoes">
+                                <!-- Preenchido via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="d-flex gap-2 mb-3">
+                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="imprimirTodasEstoque()">
+                        <i class="bi bi-printer"></i> Imprimir Tudo (Estoque)
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="limparSelecao()">
+                        <i class="bi bi-x-circle"></i> Limpar Seleção
+                    </button>
+                </div>
+
+                <!-- Visualização das Etiquetas -->
+                <div class="border rounded bg-white p-3" id="area-visualizacao-etiquetas" style="min-height: 150px; max-height: 300px; overflow-y: auto;">
+                    <h6 class="text-muted mb-2">Prévia das Etiquetas</h6>
+                    <div class="etiquetas-grid" id="grid-etiquetas">
+                        <p class="text-muted text-center w-100 py-3">Selecione as variações acima para visualizar as etiquetas</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-primary" onclick="imprimirSelecionadas()">
+                    <i class="bi bi-printer"></i> Imprimir Selecionadas
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Área Oculta para Impressão -->
+<div id="area-impressao" style="display: none;"></div>
+
+</body>
+
+</html> lista.js let todosOsProdutos = [];
+
+async function carregarDados() {
+    try {
+        const response = await fetch('http://localhost:3000/produtos');
+        const dados = await response.json();
+        todosOsProdutos = dados.produtos;
+
+        renderizarCategorias(dados.categorias);
+        renderizarTabela(todosOsProdutos);
+        atualizarCards(todosOsProdutos);
+    } catch (erro) {
+        console.error('Erro ao carregar dados:', erro);
+        document.getElementById('lista-produtos-corpo').innerHTML = '<tr><td colspan="9">Erro ao conectar com o servidor.</td></tr>';
+    }
+}
+
+function renderizarCategorias(categorias) {
+    const select = document.getElementById('selectCategorias');
+    // Limpa mantendo apenas a opção "Todas"
+    select.innerHTML = '<option value="todas">Todas as Categorias</option>';
+
+    categorias.forEach(cat => {
+        const option = document.createElement('option');
+        option.value = cat.id;
+        option.innerText = cat.nome.toUpperCase();
+        select.appendChild(option);
+    });
+}
+
+function filtrarPorSelect() {
+    const select = document.getElementById('selectCategorias');
+    const valorSelecionado = select.value;
+
+    const filtrados = (valorSelecionado === 'todas')
+        ? todosOsProdutos
+        : todosOsProdutos.filter(p => p.categoria_id === valorSelecionado);
+
+    renderizarTabela(filtrados);
+}
+
+function formatarMoeda(valor) {
+    return new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+        minimumFractionDigits: 2
+    }).format(valor || 0);
+}
+
+function renderizarTabela(produtos) {
+    const tbody = document.getElementById('lista-produtos-corpo');
+    tbody.innerHTML = '';
+
+    if (produtos.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">Nenhum produto encontrado.</td></tr>';
+        return;
+    }
+
+    produtos.forEach(p => {
+        const estoqueTotal = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
+
+        // 1. Lógica de Status (Adicionado Esgotado)
+        let statusClass = 'status-normal';
+        let statusTexto = 'Normal';
+        if (estoqueTotal <= 0) { statusClass = 'status-critical'; statusTexto = 'Esgotado'; }
+        else if (estoqueTotal <= 2) { statusClass = 'status-critical'; statusTexto = 'Crítico'; }
+        else if (estoqueTotal < 5) { statusClass = 'status-low'; statusTexto = 'Baixo'; }
+
+        // 2. Lógica de Preço (Promoção com visual De/Por)
+        const isPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
+        let htmlPreco = `<span class="price-text">${formatarMoeda(p.preco)}</span>`;
+
+        if (isPromo) {
+            htmlPreco = `
+            <div style="display: flex; flex-direction: column; line-height: 1.1;">
+                <small style="text-decoration: line-through; color: var(--text-sub); font-size: 0.85em;">
+                    ${formatarMoeda(p.preco)}
+                </small>
+                <strong style="color: #e74c3c;">
+                    ${formatarMoeda(p.preco_promocional)}
+                </strong>
+            </div>`;
+        }
+
+        // Usar status_produto (ativo = visível, pausado = invisível, arquivado = especial)
+        const isPausado = p.status_produto === 'status_pausado';
+        const isArquivado = p.status_produto === 'status_arquivado';
+        const tr = document.createElement('tr');
+
+        // Aplica as cores de fundo e opacidade para pausado ou esgotado
+        if (isPausado || isArquivado) {
+            tr.classList.add('linha-pausada');
+        } else if (estoqueTotal <= 0) {
+            tr.style.opacity = '0.5';
+            tr.style.backgroundColor = '#f9f9f9';
+        } else if (isPromo) {
+            tr.style.backgroundColor = '#fffafb';
+        }
+
+        // Lógica do ícone do Olho baseada em status_produto
+        let iconeOlho = 'bi-eye';
+        let corOlho = '';
+        let tituloOlho = 'Ativar/Desativar Visibilidade';
+
+        if (p.status_produto === 'status_pausado') {
+            iconeOlho = 'bi-eye-slash';
+            corOlho = 'color: var(--text-sub);';
+            tituloOlho = 'Produto pausado (clique para ativar)';
+        } else if (p.status_produto === 'status_arquivado') {
+            iconeOlho = 'bi-archive';
+            corOlho = 'color: var(--danger);';
+            tituloOlho = 'Produto arquivado (não editável)';
+        } else {
+            tituloOlho = 'Produto ativo (clique para pausar)';
+        }
+
+        const detalhesEstoque = p.variacoes.map(v => `${v.nome}: ${v.estoque}`).join('\n');
+
+        tr.innerHTML = `
+    <td>${p.id.substring(0, 8)}</td>
+    <td style="color:var(--text-sub)"><strong>${p.sku}</strong></td>
+    <td>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <img src="http://localhost:3000/${p.imagem_principal}" 
+                 onerror="this.src='https://placehold.co/40x40?text=S/F'" 
+                 width="35" height="35" style="border-radius:6px; object-fit:cover;">
+            <strong>${p.nome}</strong>
+        </div>
+    </td>
+    <td>${p.categoria_id}</td>
+    <td>${htmlPreco}</td>
+    <td style="color:var(--text-sub)">${formatarMoeda(p.preco_compra)}</td>
+    <td class="stock-info">
+        <strong>${estoqueTotal}</strong> <small>un</small>
+    </td>
+    <td><span class="status-badge ${statusClass}">${statusTexto}</span></td>
+    <td>
+        <div style="display:flex; gap:5px;">
+            <button class="btn-action" title="Imprimir" onclick="imprimir('${p.id}')">
+                <i class="bi bi-printer"></i>
+            </button>
+
+            <button class="btn-action" title="Estoque" onclick="abrirModalEstoque('${p.id}')">
+                <i class="bi bi-box-seam"></i>
+            </button>
+
+            <button class="btn-action" title="Promoção" onclick="abrirPromocao('${p.id}')">
+                <i class="bi bi-tag" style="${isPromo ? 'color: var(--warning)' : ''}"></i>
+            </button>
+
+            <button class="btn-action" title="Marketing/Redes Sociais" onclick="abrirModalMarketing('${p.id}')">
+                <i class="bi bi-megaphone" style="${p.status_postagem === 'sim' ? 'color: #0d6efd' : ''}"></i>
+            </button>
+
+            <button class="btn-action" title="${tituloOlho}" onclick="alterarStatus('${p.id}')" ${isArquivado ? 'disabled' : ''}>
+                <i class="bi ${iconeOlho}" style="${corOlho}"></i>
+            </button>
+
+            <button class="btn-action" title="Editar" onclick="editarProduto('${p.id}')" ${isArquivado ? 'disabled' : ''}>
+                <i class="bi bi-pencil"></i>
+            </button>
+
+            <button class="btn-action" title="Excluir" onclick="deletarProduto('${p.id}')" style="color:var(--danger)" ${isArquivado ? 'disabled' : ''}>
+                <i class="bi bi-trash3"></i>
+            </button>
+        </div>
+    </td>
+`;
+        tbody.appendChild(tr);
+    });
+}
+
+// Função alterarStatus ATUALIZADA (com tratamento para arquivado)
+async function alterarStatus(id) {
+    try {
+        const response = await fetch(`http://localhost:3000/alterar-status/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+
+        if (response.ok) {
+            carregarDados();  // Recarrega para atualizar
+        } else {
+            const erro = await response.json();
+            alert(`Erro ao alterar o status: ${erro.erro || 'Erro desconhecido.'}`);
+        }
+    } catch (erro) {
+        console.error('Erro na requisição:', erro);
+        alert('Erro de conexão. Verifique o servidor.');
+    }
+}
+
+function atualizarCards(produtos) {
+    const totalProdutos = produtos.length;
+
+    const criticoCount = produtos.filter(p => {
+        const total = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
+        return total < 5;
+    }).length;
+
+    // CÁLCULOS DE VALORES
+    let somaCusto = 0;
+    let somaVenda = 0;
+
+    produtos.forEach(p => {
+        const qtd = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
+        somaCusto += (qtd * parseFloat(p.preco_compra || 0));
+
+        const precoEfetivo = (p.preco_promocional && parseFloat(p.preco_promocional) > 0)
+            ? parseFloat(p.preco_promocional)
+            : parseFloat(p.preco || 0);
+
+        somaVenda += (qtd * precoEfetivo);
+    });
+
+    document.getElementById('card-total-produtos').innerText = totalProdutos;
+    document.getElementById('card-estoque-baixo').innerText = criticoCount;
+    document.getElementById('card-valor-custo').innerText = formatarMoeda(somaCusto);
+    document.getElementById('card-valor-venda').innerText = formatarMoeda(somaVenda);
+}
+
+// Busca
+document.getElementById('inputBusca').addEventListener('input', (e) => {
+    const termo = e.target.value.toLowerCase();
+    const filtrados = todosOsProdutos.filter(p =>
+        p.nome.toLowerCase().includes(termo) ||
+        p.sku.toLowerCase().includes(termo) ||
+        p.id.toLowerCase().includes(termo)
+    );
+    renderizarTabela(filtrados);
+});
+
+// Filtro Categorias
+function filtrarCategoria(catId, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filtrados = (catId === 'todas') ? todosOsProdutos : todosOsProdutos.filter(p => p.categoria_id === catId);
+    renderizarTabela(filtrados);
+}
+
+async function deletarProduto(id) {
+    if (confirm('Excluir este produto?')) {
+        const res = await fetch(`http://localhost:3000/deletar-produto/${id}`, { method: 'DELETE' });
+        if (res.ok) carregarDados();
+    }
+}
+
+function editarProduto(id) {
+    location.href = `cadastro.html?id=${id}`;
+}
+
+// Variável global para armazenar o ID do produto atual no modal
+let produtoIdAtual = null;
+
+// 1. Abre o modal e preenche as variações com estoque travado + campo de adição
+function abrirModalEstoque(produtoId) {
+    produtoIdAtual = produtoId;
+    const produto = todosOsProdutos.find(p => p.id === produtoId);
+    if (!produto) return;
+
+    // Nome do produto no topo
+    document.getElementById('produtoNome').innerText = produto.nome;
+
+    const container = document.getElementById('variacoesContainer');
+    container.innerHTML = ''; // Limpa tudo
+
+    if (!produto.variacoes || produto.variacoes.length === 0) {
+        container.innerHTML = '<p class="p-3 text-center">Nenhuma variação encontrada.</p>';
+        return;
+    }
+
+    // Criando cada linha da lista
+    produto.variacoes.forEach(variacao => {
+        const row = document.createElement('div');
+        // A classe 'row' é essencial para alinhar lado a lado
+        row.className = 'row align-items-center py-2 px-3 border-bottom mx-0';
+
+        row.innerHTML = `
+            <div class="col-6 text-start">
+                <span class="fw-bold" style="color: #475569; font-size: 0.9rem;">
+                    ${variacao.cor} / ${variacao.tamanho}
+                </span>
+            </div>
+            <div class="col-3 text-center">
+                <span class="stock-badge-fixed">${variacao.estoque || 0}</span>
+            </div>
+            <div class="col-3 text-end">
+                <input type="number" 
+                       class="form-control form-control-sm text-center input-movimento" 
+                       id="mov-estoque-${variacao.cor}-${variacao.tamanho}" 
+                       placeholder="0" 
+                       min="0"
+                       style="width: 70px; margin-left: auto;">
+            </div>
+        `;
+        container.appendChild(row);
+    });
+
+    // Mostra o modal
+    const modal = new bootstrap.Modal(document.getElementById('modalEstoque'));
+    modal.show();
+}
+
+// 2. Salva as alterações calculando a entrada ou saída
+async function salvarEstoque() {
+    if (!produtoIdAtual) return;
+
+    const produto = todosOsProdutos.find(p => p.id === produtoIdAtual);
+    if (!produto) return;
+
+    // Detecta se é Entrada ou Saída pelos Radio Buttons
+    const tipoMov = document.querySelector('input[name="tipoMovimentacao"]:checked').value;
+    const observacaoUser = document.getElementById('observacaoMovimento').value;
+
+    let houveAlteracao = false;
+
+    // Mapeia as variações calculando o NOVO ESTOQUE baseado no que foi digitado
+    const variacoesAtualizadas = produto.variacoes.map(variacao => {
+        const inputMov = document.getElementById(`mov-estoque-${variacao.cor}-${variacao.tamanho}`);
+        const qtdInformada = parseInt(inputMov.value) || 0;
+        const estoqueAtual = parseInt(variacao.estoque) || 0;
+
+        if (qtdInformada > 0) houveAlteracao = true;
+
+        let novoValor;
+        if (tipoMov === 'entrada') {
+            novoValor = estoqueAtual + qtdInformada;
+        } else {
+            novoValor = estoqueAtual - qtdInformada;
+            if (novoValor < 0) novoValor = 0; // Impede estoque negativo
+        }
+
+        return {
+            cor: variacao.cor,
+            tamanho: variacao.tamanho,
+            estoque: novoValor,
+            // Enviamos também os dados da movimentação para o servidor registrar no histórico
+            movimentacao: {
+                tipo: tipoMov,
+                quantidade: qtdInformada,
+                observacao: observacaoUser || (tipoMov === 'entrada' ? 'Reposição' : 'Ajuste de Saída')
+            }
+        };
+    });
+
+    if (!houveAlteracao) {
+        alert('Informe uma quantidade para movimentar o estoque.');
+        return;
+    }
+
+    try {
+        const response = await fetch(`http://localhost:3000/atualizar-estoque/${produtoIdAtual}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                variacoes: variacoesAtualizadas,
+                infoMovimentacao: { // Objeto extra caso seu backend queira salvar o log
+                    tipo: tipoMov,
+                    data: new Date().toISOString(),
+                    observacao: observacaoUser
+                }
+            })
+        });
+
+        if (response.ok) {
+            const modalElement = document.getElementById('modalEstoque');
+            const modalInstance = bootstrap.Modal.getInstance(modalElement);
+            modalInstance.hide();
+
+            // Recarrega os dados da tela principal
+            carregarDados();
+            alert(`Estoque atualizado com sucesso (${tipoMov === 'entrada' ? 'Entrada' : 'Saída'})!`);
+        } else {
+            const erro = await response.json();
+            alert(`Erro ao atualizar: ${erro.erro || 'Erro desconhecido'}`);
+        }
+    } catch (erro) {
+        console.error('Erro na requisição:', erro);
+        alert('Erro de conexão. Verifique o servidor.');
+    }
+}
+
+// Variável global para armazenar o ID do produto atual no modal de promoção
+let produtoIdAtualPromo = null;
+
+// Função para abrir o modal de promoção e preencher com os valores atuais
+function abrirPromocao(produtoId) {
+    produtoIdAtualPromo = produtoId;
+    const produto = todosOsProdutos.find(p => p.id === produtoId);
+    if (!produto) return;
+
+    // Preenche o nome do produto
+    document.getElementById('produtoNomePromo').innerText = `Produto: ${produto.nome}`;
+
+    // Preenche o preço atual (formatação em reais)
+    const precoAtual = parseFloat(produto.preco) || 0;
+    document.getElementById('precoAtual').value = formatarMoeda(precoAtual);
+
+    // Reseta os campos de desconto
+    document.getElementById('descontoReais').checked = true;
+    document.getElementById('valorDesconto').value = '';
+    document.getElementById('precoPromocional').value = formatarMoeda(precoAtual);
+
+    // Adiciona event listeners para cálculo em tempo real
+    document.getElementById('valorDesconto').addEventListener('input', calcularPrecoPromocional);
+    document.querySelectorAll('input[name="tipoDesconto"]').forEach(radio => {
+        radio.addEventListener('change', calcularPrecoPromocional);
+    });
+
+    // Abre o modal
+    const modal = new bootstrap.Modal(document.getElementById('modalPromocao'));
+    modal.show();
+}
+
+// Função para calcular o preço promocional em tempo real
+function calcularPrecoPromocional() {
+    const precoAtual = parseFloat(document.getElementById('precoAtual').value.replace('R$', '').replace(',', '.').trim()) || 0;
+    const valorDesconto = parseFloat(document.getElementById('valorDesconto').value) || 0;
+    const tipoDesconto = document.querySelector('input[name="tipoDesconto"]:checked').value;
+
+    let precoPromocional = precoAtual;
+
+    if (tipoDesconto === 'reais') {
+        precoPromocional = precoAtual - valorDesconto;
+    } else if (tipoDesconto === 'percentual') {
+        const desconto = (precoAtual * valorDesconto) / 100;
+        precoPromocional = precoAtual - desconto;
+    }
+
+    // Validações: não permitir negativo ou maior que o preço atual
+    if (precoPromocional < 0) precoPromocional = 0;
+    if (precoPromocional > precoAtual) precoPromocional = precoAtual;
+
+    document.getElementById('precoPromocional').value = formatarMoeda(precoPromocional);
+}
+
+// Função para salvar a promoção
+async function salvarPromocao() {
+    if (!produtoIdAtualPromo) return;
+
+    const precoPromocionalStr = document.getElementById('precoPromocional').value;
+    const precoPromocional = parseFloat(precoPromocionalStr.replace('R$', '').replace(',', '.').trim()) || 0;
+
+    try {
+        const response = await fetch(`http://localhost:3000/atualizar-promocao/${produtoIdAtualPromo}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ preco_promocional: precoPromocional })
+        });
+
+        if (response.ok) {
+            // Fecha o modal e recarrega os dados
+            const modal = bootstrap.Modal.getInstance(document.getElementById('modalPromocao'));
+            modal.hide();
+            carregarDados(); // Recarrega a tabela e cards
+            alert('Promoção atualizada com sucesso!');
+        } else {
+            const erro = await response.json();
+            alert(`Erro ao atualizar: ${erro.erro || 'Erro desconhecido'}`);
+        }
+    } catch (erro) {
+        console.error('Erro na requisição:', erro);
+        alert('Erro de conexão. Verifique o servidor.');
+    }
+}
+
+// Abre o modal e preenche os dados existentes
+async function abrirModalMarketing(id, nomePadrao) {
+    try {
+        // 1. Carregar arquivo de redes sociais
+        let redesDisponiveis = [];
+        try {
+            const resRedes = await fetch('/redes-sociais.json');
+            if (!resRedes.ok) throw new Error("Não achou redes-sociais.json");
+            const dataRedes = await resRedes.json();
+            redesDisponiveis = dataRedes.redes_sociais || [];
+
+            if (redesDisponiveis.length === 0) {
+                throw new Error("Array de redes sociais vazio no JSON");
+            }
+        } catch (redeError) {
+            console.error("Erro ao carregar redes sociais:", redeError);
+            // Fallback com redes padrão
+            redesDisponiveis = ['instagram', 'facebook', 'tiktok', 'youtube'];
+        }
+
+        // 2. Buscar dados do produto na API
+        let produtoCarcado = null;
+        try {
+            const resProd = await fetch(`http://localhost:3000/produtos/${id}`);
+            if (resProd.ok) {
+                const dadosApi = await resProd.json();
+                // Verificar se a resposta tem a estrutura correta
+                produtoCarcado = dadosApi.produto || dadosApi.data || dadosApi || null;
+            }
+        } catch (e) {
+            console.warn("Não conseguiu buscar dados extras da API:", e);
+        }
+
+        // 3. Preencher campos básicos
+        document.getElementById('marketingProdutoId').value = id;
+        document.getElementById('marketingProdutoNome').innerText = produtoCarcado?.nome || nomePadrao || 'Produto';
+        document.getElementById('marketing_obs_modal').value = produtoCarcado?.marketing || '';
+        document.getElementById('data_programada_modal').value = produtoCarcado?.data_programada || '';
+
+        // 4. Renderizar Checkboxes das Redes Sociais
+        const containerRedes = document.getElementById('container-redes-sociais');
+        containerRedes.innerHTML = '';
+
+        // Obter redes já marcadas do produto
+        const redesMarcadas = produtoCarcado?.redes_sociais || [];
+
+        redesDisponiveis.forEach(rede => {
+            const label = rede.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+            const isChecked = redesMarcadas.includes(rede) ? 'checked' : '';
+
+            containerRedes.innerHTML += `
+                <div class="form-check" style="min-width: 140px;">
+                    <input class="form-check-input" type="checkbox" name="redes_sociais_modal" value="${rede}" id="check-${rede}" ${isChecked}>
+                    <label class="form-check-label" for="check-${rede}">${label}</label>
+                </div>`;
+        });
+
+        // 5. Marcar o Radio do Status de Postagem
+        const status = produtoCarcado?.status_postagem || 'nao';
+        const radio = document.querySelector(`input[name="status_postagem_modal"][value="${status}"]`);
+        if (radio) {
+            radio.checked = true;
+        } else {
+            // Se não encontrar o status salvo, marca como "não"
+            const radioNao = document.querySelector('input[name="status_postagem_modal"][value="nao"]');
+            if (radioNao) radioNao.checked = true;
+        }
+
+        // 6. Abrir o Modal
+        const modalElement = document.getElementById('modalMarketing');
+        if (modalElement) {
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+        } else {
+            console.error("Elemento modalMarketing não encontrado no DOM");
+            alert("Erro: Modal de marketing não encontrado");
+        }
+
+    } catch (error) {
+        console.error("Erro Crítico na função abrirModalMarketing:", error);
+        alert("Erro ao abrir o modal de marketing: " + error.message);
+    }
+}
+async function salvarMarketing() {
+    const produtoId = document.getElementById('marketingProdutoId').value;
+    if (!produtoId) {
+        alert("ID do produto não encontrado");
+        return;
+    }
+
+    // Coletar redes sociais marcadas
+    const redesSelecionadas = [];
+    document.querySelectorAll('input[name="redes_sociais_modal"]:checked').forEach(checkbox => {
+        redesSelecionadas.push(checkbox.value);
+    });
+
+    // Coletar status da postagem
+    const statusPostagem = document.querySelector('input[name="status_postagem_modal"]:checked')?.value || 'nao';
+
+    // Coletar observações e data
+    const marketing = document.getElementById('marketing_obs_modal').value;
+    const dataProgramada = document.getElementById('data_programada_modal').value;
+
+    const dadosAtualizados = {
+        redes_sociais: redesSelecionadas,
+        status_postagem: statusPostagem,
+        marketing: marketing,
+        data_programada: dataProgramada
+    };
+
+    try {
+        const response = await fetch(`http://localhost:3000/atualizar-marketing/${produtoId}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(dadosAtualizados)
+        });
+
+        if (response.ok) {
+            const modal = bootstrap.Modal.getInstance(document.getElementById('modalMarketing'));
+            modal.hide();
+            carregarDados(); // Recarrega a tabela principal
+            alert('Dados de marketing atualizados com sucesso!');
+        } else {
+            const erro = await response.json();
+            alert(`Erro ao salvar: ${erro.erro || 'Erro desconhecido'}`);
+        }
+    } catch (erro) {
+        console.error('Erro na requisição:', erro);
+        alert('Erro de conexão. Verifique o servidor.');
+    }
+}
+
+
+// ==========================================
+// FUNÇÕES DE IMPRESSÃO DE ETIQUETAS
+// ==========================================
+
+// Variável global para armazenar o produto atual para impressão
+let produtoParaImpressao = null;
+
+// Armazena as quantidades selecionadas para cada variação
+let quantidadesSelecionadas = {};
+
+// Função principal chamada pelo botão na tabela
+function imprimir(produtoId) {
+    const produto = todosOsProdutos.find(p => p.id === produtoId);
+    if (!produto) {
+        alert('Produto não encontrado');
+        return;
+    }
+
+    produtoParaImpressao = produto;
+    quantidadesSelecionadas = {};
+
+    // Preenche a tabela de variações
+    preencherTabelaVariacoes(produto);
+
+    // Limpa a visualização
+    document.getElementById('grid-etiquetas').innerHTML = '<p class="text-muted text-center w-100 py-3">Selecione as variações acima para visualizar as etiquetas</p>';
+
+    // Abre o modal
+    const modal = new bootstrap.Modal(document.getElementById('modalImpressao'));
+    modal.show();
+}
+
+// Preenche a tabela de variações com estoque e campos de quantidade
+function preencherTabelaVariacoes(produto) {
+    // Dentro da função que abre o modal:
+    const nomeSalvo = localStorage.getItem('nomeLoja_salvo');
+    const cnpjSalvo = localStorage.getItem('cnpjLoja_salvo');
+
+    document.getElementById('nomeLojaEtiqueta').value = nomeSalvo || 'ER FASHION | MODA FEMININA';
+    document.getElementById('cnpjLojaEtiqueta').value = cnpjSalvo || '52.151.773/0001-72';
+
+    const tbody = document.getElementById('corpo-tabela-variacoes');
+    tbody.innerHTML = '';
+
+    if (!produto.variacoes || produto.variacoes.length === 0) {
+        // Produto sem variação
+        const sku = produto.sku;
+        const nome = produto.nome;
+        const preco = parseFloat(produto.preco_promocional || produto.preco || 0);
+
+        tbody.innerHTML = `
+            <tr data-sku="${sku}" data-tamanho="-" data-nome="${nome}" data-preco="${preco}">
+                <td><strong>${nome}</strong></td>
+                <td class="text-center"><span class="badge bg-secondary">-</span></td>
+                <td class="text-center">
+                    <input type="number" class="form-control form-control-sm d-inline-block" 
+                           id="qtd-${sku}" value="1" min="0" max="99" 
+                           onchange="atualizarQuantidade('${sku}', this.value)">
+                </td>
+                <td class="text-center">
+                    <button class="btn btn-outline-primary btn-sm btn-imprimir-variacao" 
+                            onclick="imprimirUmaVariacao('${sku}')">
+                        <i class="bi bi-printer"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    // Produto com variações
+    produto.variacoes.forEach((variacao, index) => {
+        const sku = variacao.sku_variacao;
+        const estoque = variacao.estoque || 0;
+        const nome = produto.nome;
+        const preco = parseFloat(produto.preco_promocional || produto.preco || 0);
+        const tamanho = variacao.tamanho;
+        const cor = variacao.cor;
+
+        // Inicializa a quantidade selecionada com o estoque
+        quantidadesSelecionadas[sku] = estoque > 0 ? estoque : 1;
+
+        tbody.innerHTML += `
+            <tr data-sku="${sku}" data-tamanho="${tamanho}" data-nome="${nome}" data-preco="${preco}">
+                <td>
+                    <strong>${cor}</strong> / ${tamanho}
+                    <br><small class="text-muted">${sku}</small>
+                </td>
+                <td class="text-center">
+                    <span class="badge ${estoque > 0 ? 'bg-success' : 'bg-danger'}">${estoque}</span>
+                </td>
+                <td class="text-center">
+                    <input type="number" class="form-control form-control-sm d-inline-block" 
+                           id="qtd-${sku}" value="${estoque > 0 ? estoque : 1}" min="0" max="99" 
+                           onchange="atualizarQuantidade('${sku}', this.value)">
+                </td>
+                <td class="text-center">
+                    <button class="btn btn-outline-primary btn-sm btn-imprimir-variacao" 
+                            onclick="imprimirUmaVariacao('${sku}')">
+                        <i class="bi bi-printer"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+// Atualiza a quantidade selecionada para uma variação
+function atualizarQuantidade(sku, valor) {
+    quantidadesSelecionadas[sku] = parseInt(valor) || 0;
+}
+
+// Imprime todas as etiquetas com base no estoque
+function imprimirTodasEstoque() {
+    if (!produtoParaImpressao) return;
+
+    const grid = document.getElementById('grid-etiquetas');
+    grid.innerHTML = '';
+
+    // Para cada variação, cria a quantidade de etiquetas igual ao estoque
+    if (produtoParaImpressao.variacoes && produtoParaImpressao.variacoes.length > 0) {
+        produtoParaImpressao.variacoes.forEach((variacao) => {
+            const estoque = variacao.estoque || 0;
+            if (estoque > 0) {
+                for (let i = 0; i < estoque; i++) {
+                    grid.innerHTML += criarEtiquetaHTML(produtoParaImpressao, variacao);
+                }
+            }
+        });
+    } else {
+        // Produto sem variação
+        grid.innerHTML += criarEtiquetaHTML(produtoParaImpressao, null);
+    }
+
+    // Dispara a impressão
+    setTimeout(imprimirArea, 500);
+}
+
+// Imprime apenas uma variação específica
+function imprimirUmaVariacao(sku) {
+    if (!produtoParaImpressao) return;
+
+    const grid = document.getElementById('grid-etiquetas');
+    const inputQtd = document.getElementById(`qtd-${sku}`);
+    const qtd = parseInt(inputQtd.value) || 0;
+
+    if (qtd <= 0) {
+        alert("Informe uma quantidade maior que zero para esta variação.");
+        return;
+    }
+
+    // Limpa a frase de "Selecione as variações" se ela existir
+    if (grid.innerHTML.includes("Selecione as variações")) {
+        grid.innerHTML = '';
+    }
+
+    const variacao = produtoParaImpressao.variacoes?.find(v => v.sku_variacao === sku);
+
+    // Adiciona as etiquetas à prévia
+    for (let i = 0; i < qtd; i++) {
+        grid.innerHTML += criarEtiquetaHTML(produtoParaImpressao, variacao);
+    }
+
+    // Atualiza os códigos de barras na visualização do modal
+    renderizarCodigosBarras('grid-etiquetas');
+}
+
+// Imprime as etiquetas selecionadas (múltiplas variações)
+function imprimirSelecionadas() {
+    const gridOriginal = document.getElementById('grid-etiquetas');
+    const areaImpressao = document.getElementById('area-impressao');
+
+    // Em vez de gerar tudo de novo, vamos usar exatamente o que você adicionou na prévia
+    if (!gridOriginal || gridOriginal.querySelectorAll('.etiqueta').length === 0) {
+        alert('Adicione pelo menos uma etiqueta à prévia clicando no ícone da impressora ou ajustando as quantidades.');
+        return;
+    }
+
+    // Copia o que está aparecendo no modal para a área de impressão
+    areaImpressao.innerHTML = `<div class="etiquetas-grid">${gridOriginal.innerHTML}</div>`;
+
+    // Renderiza os códigos de barras especificamente para a área de impressão
+    renderizarCodigosBarras('area-impressao');
+
+    // Dispara a impressão
+    setTimeout(() => {
+        window.print();
+        areaImpressao.innerHTML = ''; // Limpa após imprimir
+    }, 500);
+}
+
+// Limpa a seleção de quantidades
+function limparSelecao() {
+    if (!produtoParaImpressao) return;
+
+    // Reseta todas as quantidades para 1 ou 0
+    Object.keys(quantidadesSelecionadas).forEach(sku => {
+        quantidadesSelecionadas[sku] = 1;
+        const input = document.getElementById(`qtd-${sku}`);
+        if (input) input.value = 1;
+    });
+
+    // Limpa a visualização
+    document.getElementById('grid-etiquetas').innerHTML = '<p class="text-muted text-center w-100 py-3">Seleção limpa. Selecione as variações acima.</p>';
+}
+
+function renderizarCodigosBarras(containerId) {
+    const container = document.getElementById(containerId);
+    const barcodes = container.querySelectorAll('.barcode');
+
+    barcodes.forEach(el => {
+        const codigo = el.getAttribute('data-code');
+        try {
+            JsBarcode(`#${el.id}`, codigo, {
+                format: "CODE128",
+                width: 1.5,
+                height: 30,
+                displayValue: true, // Se quiser o texto do SKU abaixo das barras
+                fontSize: 10,
+                margin: 0
+            });
+        } catch (e) {
+            console.error("Erro ao gerar código para: " + codigo, e);
+        }
+    });
+}
+
+function imprimirArea() {
+    const gridOriginal = document.getElementById('grid-etiquetas');
+    const areaImpressao = document.getElementById('area-impressao');
+
+    if (!gridOriginal || gridOriginal.querySelectorAll('.etiqueta').length === 0) {
+        alert('Nenhuma etiqueta na prévia para imprimir');
+        return;
+    }
+
+    // Copia o conteúdo para a div oculta de impressão
+    areaImpressao.innerHTML = `<div class="etiquetas-grid">${gridOriginal.innerHTML}</div>`;
+
+    // Renderiza os códigos na área de impressão
+    renderizarCodigosBarras('area-impressao');
+
+    // Dispara a impressão
+    setTimeout(() => {
+        window.print();
+        // Opcional: limpa a área após imprimir
+        areaImpressao.innerHTML = '';
+    }, 500);
+}
+
+// Cria o HTML de uma etiqueta
+function criarEtiquetaHTML(produto, variacao) {
+    const nomeLoja = document.getElementById('nomeLojaEtiqueta').value || 'ER FASHION | MODA FEMININA';
+    const cnpj = document.getElementById('cnpjLojaEtiqueta').value || '52.151.772/0001-72';
+    const nomeProduto = produto.nome;
+    const preco = parseFloat(produto.preco_promocional || produto.preco || 0);
+    const precoFormatado = preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const tamanho = variacao ? variacao.tamanho : '-';
+    const sku = variacao ? variacao.sku_variacao : produto.sku;
+
+    const idBarcode = `barcode-${sku}-${Math.random().toString(36).substr(2, 9)}`;
+
+    return `
+        <div class="etiqueta">
+            <div class="etiqueta-header">
+                <div class="loja-nome">${nomeLoja}</div>
+                <div class="loja-cnpj">${cnpj}</div>
+            </div>
+            
+            <div class="etiqueta-preco">${precoFormatado}</div>
+            
+            <div class="etiqueta-detalhes">
+                <div class="produto-nome">${nomeProduto}</div>
+                <div class="produto-tamanho">TAMANHO: ${tamanho}</div>
+            </div>
+            
+            <div class="etiqueta-barcode-container">
+                <svg class="barcode" id="${idBarcode}" data-code="${sku}"></svg>
+            </div>
+        </div>
+    `;
+}
+
+// Gera código de barras usando API bwipjs
+function gerarCodigoBarras(codigo) {
+    // Limpa o código para garantir que apenas caracteres válidos sejam enviados
+    const codigoLimpo = codigo.trim();
+
+    // URL da API bwip-js
+    const urlBarcode = `https://bwipjs-api.metafloor.com/v3?text=${encodeURIComponent(codigoLimpo)}&bcid=code128&height=10&scale=2&includetext=false&backgroundcolor=ffffff`;
+
+    // Retornamos a imagem. Removi o 'onerror' do placeholder para ajudar a identificar se o link está quebrado.
+    return `<img src="${urlBarcode}" class="codigo-barras-img" alt="Código: ${codigo}">`;
+}
+
+// Atualiza as etiquetas quando mudar o nome da loja ou CNPJ
+document.getElementById('nomeLojaEtiqueta').addEventListener('input', function () {
+    localStorage.setItem('nomeLoja_salvo', this.value);
+
+    // Atualiza a visualização se houver etiquetas
+    const grid = document.getElementById('grid-etiquetas');
+    if (grid.children.length > 0 && grid.children[0].classList.contains('etiqueta')) {
+        if (produtoParaImpressao) {
+            const primeiraVariacao = produtoParaImpressao.variacoes?.[0] || null;
+            grid.innerHTML = criarEtiquetaHTML(produtoParaImpressao, primeiraVariacao);
+            renderizarCodigosBarras('grid-etiquetas'); // Garante que o código de barras não suma ao digitar
+        }
+    }
+});
+
+document.getElementById('cnpjLojaEtiqueta').addEventListener('input', function () {
+    localStorage.setItem('cnpjLoja_salvo', this.value);
+
+    // Atualiza a visualização se houver etiquetas
+    const grid = document.getElementById('grid-etiquetas');
+    if (grid.children.length > 0 && grid.children[0].classList.contains('etiqueta')) {
+        if (produtoParaImpressao) {
+            const primeiraVariacao = produtoParaImpressao.variacoes?.[0] || null;
+            grid.innerHTML = criarEtiquetaHTML(produtoParaImpressao, primeiraVariacao);
+            renderizarCodigosBarras('grid-etiquetas'); // Garante que o código de barras não suma ao digitar
+        }
+    }
+});
+
+window.onload = carregarDados;
+
+function carregarDadosSalvos() {
+    const nomeSalvo = localStorage.getItem('nomeLoja_salvo');
+    const cnpjSalvo = localStorage.getItem('cnpjLoja_salvo');
+
+    if (nomeSalvo) {
+        document.getElementById('nomeLojaEtiqueta').value = nomeSalvo;
+    } else {
+        // Valor padrão caso nunca tenha sido salvo
+        document.getElementById('nomeLojaEtiqueta').value = 'ER FASHION | MODA FEMININA';
+    }
+
+    if (cnpjSalvo) {
+        document.getElementById('cnpjLojaEtiqueta').value = cnpjSalvo;
+    } else {
+        // Valor padrão caso nunca tenha sido salvo
+        document.getElementById('cnpjLojaEtiqueta').value = '52.151.773/0001-72';
+    }
+}
+
+// Chame a função ao carregar a página
+window.addEventListener('load', carregarDadosSalvos);
