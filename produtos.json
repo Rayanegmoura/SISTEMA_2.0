@@ -3512,10 +3512,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1770519808036-IMG_6630.jpg",
+      "imagem_principal": "uploads/produtos/1770519808167-IMG_6626.jpg",
       "imagens": [
-        "uploads/produtos/1770519808036-IMG_6630.jpg",
         "uploads/produtos/1770519808167-IMG_6626.jpg",
+        "uploads/produtos/1770519808036-IMG_6630.jpg",
         "uploads/produtos/1770519808335-IMG_6628.jpg"
       ],
       "marketing": {
@@ -6579,18 +6579,20 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1772239449124-IMG_9875.jpg",
+      "imagens": [
+        "uploads/produtos/1772239449124-IMG_9875.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "status_ativo",
+      "status_produto": "status_pausado",
       "observacoes": "",
       "criado_em": "2026-02-11T18:28:32.339Z",
-      "atualizado_em": "2026-02-11T18:28:32.340Z"
+      "atualizado_em": "2026-02-28T00:57:32.988Z"
     },
     {
       "id": "0fd59ec9-50fa-4243-a7c1-b47a947c3d27",
@@ -6624,8 +6626,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1772246216549-Gemini_Generated_Image_enj8laenj8laenj8.png",
+      "imagens": [
+        "uploads/produtos/1772246216549-Gemini_Generated_Image_enj8laenj8laenj8.png"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -6635,7 +6639,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:29:04.872Z",
-      "atualizado_em": "2026-02-11T18:29:04.872Z"
+      "atualizado_em": "2026-02-28T02:36:56.539Z"
     },
     {
       "id": "413620d1-cbd2-4f72-b288-5a647038fee4",
@@ -6707,7 +6711,7 @@
     },
     {
       "id": "e34663d9-fe89-452e-90d7-108328d7b885",
-      "nome": "Vestido Bengaline",
+      "nome": "Vestido Anarruga",
       "colecao": "",
       "categoria_id": "VEM",
       "subcategoria": "",
@@ -6726,6 +6730,18 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEM0010PKU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0010PRU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0010CRU"
         }
       ],
       "medidas": {
@@ -6737,8 +6753,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1772239943816-Gemini_Generated_Image_x5ni7px5ni7px5ni.png",
+      "imagens": [
+        "uploads/produtos/1772239943816-Gemini_Generated_Image_x5ni7px5ni7px5ni.png"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -6748,7 +6766,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:30:17.117Z",
-      "atualizado_em": "2026-02-15T02:55:00.595Z"
+      "atualizado_em": "2026-02-28T00:54:32.094Z"
     },
     {
       "id": "82228107-9d70-4c81-8348-74621df44009",
@@ -6771,6 +6789,30 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEM0011VMU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0011RSCU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0011AZCU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0011PRU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0011MRU"
         }
       ],
       "medidas": {
@@ -6782,8 +6824,13 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1772240028043-IMG_9885.jpg",
+      "imagens": [
+        "uploads/produtos/1772240028043-IMG_9885.jpg",
+        "uploads/produtos/1772240028047-IMG_9869.jpg",
+        "uploads/produtos/1772240028050-IMG_9861.jpg",
+        "uploads/produtos/1772240028039-IMG_9883.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -6793,7 +6840,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:31:19.605Z",
-      "atualizado_em": "2026-02-11T18:31:19.605Z"
+      "atualizado_em": "2026-02-28T00:53:48.024Z"
     },
     {
       "id": "d862d111-8256-4ebc-a97f-12866f38f4eb",
@@ -6835,10 +6882,10 @@
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "status_ativo",
+      "status_produto": "status_pausado",
       "observacoes": "",
       "criado_em": "2026-02-11T18:31:59.482Z",
-      "atualizado_em": "2026-02-11T18:31:59.482Z"
+      "atualizado_em": "2026-02-28T01:12:35.737Z"
     },
     {
       "id": "1336e28e-cbec-4bc3-b2e4-1aa0d48adbda",
@@ -6859,7 +6906,7 @@
         {
           "cor": "ROSÊ",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "CON0002RSEU"
         },
         {
@@ -6871,7 +6918,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CON0002PRU"
         }
       ],
@@ -6884,18 +6931,20 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1772241040497-IMG_9873.jpg",
+      "imagens": [
+        "uploads/produtos/1772241040497-IMG_9873.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
         "notas": "",
         "redes_sociais": []
       },
-      "status_produto": "status_ativo",
+      "status_produto": "status_pausado",
       "observacoes": "",
       "criado_em": "2026-02-11T18:32:50.188Z",
-      "atualizado_em": "2026-02-11T18:32:50.188Z"
+      "atualizado_em": "2026-02-28T01:13:55.771Z"
     },
     {
       "id": "1670aded-1996-41b2-ac08-c88139b0327b",
@@ -6918,6 +6967,18 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "MAC0002VMU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "MAC0002PRU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "MAC0002BRU"
         }
       ],
       "medidas": {
@@ -6929,8 +6990,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1772241144536-IMG_9653 (1).jpg",
+      "imagens": [
+        "uploads/produtos/1772241144536-IMG_9653 (1).jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -6940,7 +7003,1084 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:33:32.040Z",
-      "atualizado_em": "2026-02-11T18:33:32.040Z"
+      "atualizado_em": "2026-02-28T01:12:24.526Z"
+    },
+    {
+      "id": "32ef8646-5982-4011-8b68-f60e89087c53",
+      "nome": "Blusa bico",
+      "colecao": "Coleção 2025",
+      "categoria_id": "BLU",
+      "subcategoria": "",
+      "sku": "BLU0001",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "COLORIDO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0001CLU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "BLU0001PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772242393857-IMG_9692.jpg",
+      "imagens": [
+        "uploads/produtos/1772242393857-IMG_9692.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-28T01:33:13.846Z",
+      "atualizado_em": "2026-02-28T01:33:13.846Z"
+    },
+    {
+      "id": "31d36b3d-e7d0-4af6-99df-a3fc3fe2ae32",
+      "nome": "Vestido Curto Suplex",
+      "colecao": "Coleção 2025",
+      "categoria_id": "VEC",
+      "subcategoria": "",
+      "sku": "VEC0007",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0007PRU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEC0007NDU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772242930281-IMG_9694.jpg",
+      "imagens": [
+        "uploads/produtos/1772242930281-IMG_9694.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_pausado",
+      "observacoes": "",
+      "criado_em": "2026-02-28T01:42:10.264Z",
+      "atualizado_em": "2026-02-28T02:33:46.156Z"
+    },
+    {
+      "id": "66aa816f-6176-408e-933e-84b7e4b5287a",
+      "nome": "Conjunto Plus Size",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CON",
+      "subcategoria": "",
+      "sku": "CON0003",
+      "preco_compra": 45,
+      "preco": 109.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "G1",
+          "estoque": 1,
+          "sku_variacao": "CON0003VDCG1"
+        },
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "G2",
+          "estoque": 0,
+          "sku_variacao": "CON0003VDCG2"
+        },
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "G3",
+          "estoque": 0,
+          "sku_variacao": "CON0003VDCG3"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772242998026-IMG_9691.jpg",
+      "imagens": [
+        "uploads/produtos/1772242998026-IMG_9691.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_pausado",
+      "observacoes": "",
+      "criado_em": "2026-02-28T01:43:18.015Z",
+      "atualizado_em": "2026-02-28T02:34:00.268Z"
+    },
+    {
+      "id": "67723069-5d49-44da-89cd-63a1d5581bc0",
+      "nome": "Conjunto Plus Size",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CON",
+      "subcategoria": "",
+      "sku": "CON0004",
+      "preco_compra": 45,
+      "preco": 109.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PINK",
+          "tamanho": "G1",
+          "estoque": 1,
+          "sku_variacao": "CON0004PKG1"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "G2",
+          "estoque": 0,
+          "sku_variacao": "CON0004PKG2"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "G3",
+          "estoque": 0,
+          "sku_variacao": "CON0004PKG3"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772243058757-IMG_9690.jpg",
+      "imagens": [
+        "uploads/produtos/1772243058757-IMG_9690.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_pausado",
+      "observacoes": "",
+      "criado_em": "2026-02-28T01:44:18.747Z",
+      "atualizado_em": "2026-02-28T02:34:28.720Z"
+    },
+    {
+      "id": "36645869-d059-4b69-80b5-0dc7e89a7a32",
+      "nome": "Vestido Curto",
+      "colecao": "",
+      "categoria_id": "VEC",
+      "subcategoria": "",
+      "sku": "VEC0008",
+      "preco_compra": 30,
+      "preco": 79.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0008BRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772243104446-IMG_9689.jpg",
+      "imagens": [
+        "uploads/produtos/1772243104446-IMG_9689.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_pausado",
+      "observacoes": "",
+      "criado_em": "2026-02-28T01:45:04.437Z",
+      "atualizado_em": "2026-02-28T02:34:39.730Z"
+    },
+    {
+      "id": "33224823-58dd-436f-b564-a021d8ae1911",
+      "nome": "Cropped Bengaline Plus Size",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0016",
+      "preco_compra": 30,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "AMARELO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "CRO0016ARGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "CRO0016PRGG"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "CRO0016VMGG"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "CRO0016AZGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772243221674-IMG_9687.jpg",
+      "imagens": [
+        "uploads/produtos/1772243221674-IMG_9687.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_pausado",
+      "observacoes": "",
+      "criado_em": "2026-02-28T01:47:01.668Z",
+      "atualizado_em": "2026-02-28T02:34:47.840Z"
+    },
+    {
+      "id": "e618bc05-186d-449d-948d-f23bfb7fc305",
+      "nome": "Cropped Bengaline",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0017",
+      "preco_compra": 15,
+      "preco": 39.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERDE LIMÃO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0017VDLU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0017AZU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0017VMU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0017CRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772244831455-IMG_9688.jpg",
+      "imagens": [
+        "uploads/produtos/1772244831455-IMG_9688.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_pausado",
+      "observacoes": "",
+      "criado_em": "2026-02-28T02:13:51.446Z",
+      "atualizado_em": "2026-02-28T02:34:58.927Z"
+    },
+    {
+      "id": "2a6e0896-79e3-4a10-8a32-e87309a45432",
+      "nome": "Cropped Manga",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0018",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0018NDU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0018RSCU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0018PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772244909982-IMG_9679.jpg",
+      "imagens": [
+        "uploads/produtos/1772244909982-IMG_9679.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_pausado",
+      "observacoes": "",
+      "criado_em": "2026-02-28T02:15:09.974Z",
+      "atualizado_em": "2026-02-28T02:35:08.258Z"
+    },
+    {
+      "id": "41ed1fcd-6cc3-4370-aec6-ea9dfc636d20",
+      "nome": "Cropped OverSized",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0019",
+      "preco_compra": 18,
+      "preco": 49.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0019PRU"
+        },
+        {
+          "cor": "AMARELO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0019ARU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772245004503-IMG_9680.jpg",
+      "imagens": [
+        "uploads/produtos/1772245004503-IMG_9680.jpg",
+        "uploads/produtos/1772245004516-IMG_9681.jpg",
+        "uploads/produtos/1772245004524-IMG_9683.jpg",
+        "uploads/produtos/1772245038615-IMG_9682.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-28T02:16:44.490Z",
+      "atualizado_em": "2026-02-28T02:17:18.605Z"
+    },
+    {
+      "id": "ed2bcb92-5e1c-4af8-8c2c-975b0ed63f18",
+      "nome": "Cropped Plus Size",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0020",
+      "preco_compra": 20,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "CORAL",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "CRO0020CRGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "CRO0020PRGG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "CRO0020BRGG"
+        },
+        {
+          "cor": "AMARELO MANTEIRA",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "CRO0020ARMGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772245124944-IMG_9684.jpg",
+      "imagens": [
+        "uploads/produtos/1772245124944-IMG_9684.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_pausado",
+      "observacoes": "",
+      "criado_em": "2026-02-28T02:18:44.934Z",
+      "atualizado_em": "2026-02-28T02:35:25.800Z"
+    },
+    {
+      "id": "4bc2e77c-c2b0-43d4-ab88-e9bd1246e7ff",
+      "nome": "Cropped Bengaline Plus Size",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0021",
+      "preco_compra": 30,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "CRO0021BRGG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "CRO0021NDGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "CRO0021PRGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772245181500-IMG_9685.jpg",
+      "imagens": [
+        "uploads/produtos/1772245181500-IMG_9685.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_pausado",
+      "observacoes": "",
+      "criado_em": "2026-02-28T02:19:41.492Z",
+      "atualizado_em": "2026-02-28T02:35:35.402Z"
+    },
+    {
+      "id": "150fee46-6e9e-4fc7-aa62-8cdeeee15df7",
+      "nome": "Cropped Bengaline Plus Size",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0022",
+      "preco_compra": 30,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "CRO0022BRGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "CRO0022PRGG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "CRO0022NDGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772245666202-IMG_9686.jpg",
+      "imagens": [
+        "uploads/produtos/1772245666202-IMG_9686.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_pausado",
+      "observacoes": "",
+      "criado_em": "2026-02-28T02:27:46.192Z",
+      "atualizado_em": "2026-02-28T02:35:44.579Z"
+    },
+    {
+      "id": "8778f1ea-c59f-46de-b8da-eb9886ff118e",
+      "nome": "Cropped Manga",
+      "colecao": "Coleção 2025",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0023",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0023PRU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0023NDU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772245714547-IMG_9677.jpg",
+      "imagens": [
+        "uploads/produtos/1772245714547-IMG_9677.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_pausado",
+      "observacoes": "",
+      "criado_em": "2026-02-28T02:28:34.538Z",
+      "atualizado_em": "2026-02-28T02:35:18.455Z"
+    },
+    {
+      "id": "0282a9d4-18df-415a-ba7a-ba8574614cb2",
+      "nome": "Cropped Manga",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0024",
+      "preco_compra": 30,
+      "preco": 69.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0024PKU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0024PRU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0024NDU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0024VMU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772245769237-IMG_9678.jpg",
+      "imagens": [
+        "uploads/produtos/1772245769237-IMG_9678.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-28T02:29:29.230Z",
+      "atualizado_em": "2026-02-28T02:29:29.230Z"
+    },
+    {
+      "id": "3c24bb6c-b57f-4969-8040-dc61dae99fe3",
+      "nome": "Cropped Gola",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0025",
+      "preco_compra": 15,
+      "preco": 39.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0025PRU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0025NDU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0025BRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772245810510-IMG_9876.jpg",
+      "imagens": [
+        "uploads/produtos/1772245810510-IMG_9876.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-28T02:30:10.501Z",
+      "atualizado_em": "2026-02-28T02:30:10.502Z"
+    },
+    {
+      "id": "414cc554-e604-405c-872d-af8896723bd4",
+      "nome": "Macacão Longo",
+      "colecao": "Coleção 2025",
+      "categoria_id": "MAL",
+      "subcategoria": "",
+      "sku": "MAL0001",
+      "preco_compra": 75,
+      "preco": 159.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "TELHA",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "MAL0001TLM"
+        },
+        {
+          "cor": "TELHA",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "MAL0001TLG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "MAL0001PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "MAL0001PRG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "MAL0001NDM"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "MAL0001NDG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772246849352-Gemini_Generated_Image_4id0rw4id0rw4id0.png",
+      "imagens": [
+        "uploads/produtos/1772246849352-Gemini_Generated_Image_4id0rw4id0rw4id0.png"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-02-28T02:31:38.554Z",
+      "atualizado_em": "2026-02-28T02:47:29.341Z"
+    },
+    {
+      "id": "16aa8872-93c2-4f2f-8090-8e110d5ee5d8",
+      "nome": "Terninho",
+      "colecao": "",
+      "categoria_id": "CON",
+      "subcategoria": "",
+      "sku": "CON0005",
+      "preco_compra": 75,
+      "preco": 169.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "NUDE",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "CON0005NDP"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "CON0005NDM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "CON0005PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "CON0005PRM"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772245949811-IMG_9872.jpg",
+      "imagens": [
+        "uploads/produtos/1772245949811-IMG_9872.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_pausado",
+      "observacoes": "",
+      "criado_em": "2026-02-28T02:32:29.801Z",
+      "atualizado_em": "2026-02-28T02:36:18.437Z"
+    },
+    {
+      "id": "3fdf06b3-c9a6-4a8b-8ada-1bd47c9573b2",
+      "nome": "Cropped Acetinado",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0026",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0026PRU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0026NDU"
+        },
+        {
+          "cor": "TELHA",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0026TLU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772246007854-IMG_9879.jpg",
+      "imagens": [
+        "uploads/produtos/1772246007854-IMG_9879.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_pausado",
+      "observacoes": "",
+      "criado_em": "2026-02-28T02:33:27.856Z",
+      "atualizado_em": "2026-02-28T02:36:24.696Z"
     }
   ]
 }
