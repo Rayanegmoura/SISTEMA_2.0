@@ -717,8 +717,10 @@ function atualizarQuantidade(sku, valor) {
 function imprimirTodasEstoque() {
     if (!produtoParaImpressao) return;
 
-    const grid = document.getElementById('grid-etiquetas');
-    grid.innerHTML = '';
+    const areaImpressao = document.getElementById('area-impressao');
+    areaImpressao.innerHTML = ''; // Limpa a área de impressão real
+
+    let htmlEtiquetas = '';
 
     // Para cada variação, cria a quantidade de etiquetas igual ao estoque
     if (produtoParaImpressao.variacoes && produtoParaImpressao.variacoes.length > 0) {
@@ -726,17 +728,26 @@ function imprimirTodasEstoque() {
             const estoque = variacao.estoque || 0;
             if (estoque > 0) {
                 for (let i = 0; i < estoque; i++) {
-                    grid.innerHTML += criarEtiquetaHTML(produtoParaImpressao, variacao);
+                    htmlEtiquetas += criarEtiquetaHTML(produtoParaImpressao, variacao);
                 }
             }
         });
     } else {
-        // Produto sem variação
-        grid.innerHTML += criarEtiquetaHTML(produtoParaImpressao, null);
+        // Caso o produto não tenha variações, imprime pelo menos 1
+        htmlEtiquetas += criarEtiquetaHTML(produtoParaImpressao, null);
     }
 
+    // Coloca tudo dentro da área de impressão
+    areaImpressao.innerHTML = `<div class="etiquetas-grid">${htmlEtiquetas}</div>`;
+
+    // Renderiza os códigos de barras na área de impressão
+    renderizarCodigosBarras('area-impressao');
+
     // Dispara a impressão
-    setTimeout(imprimirArea, 500);
+    setTimeout(() => {
+        window.print();
+        areaImpressao.innerHTML = '';
+    }, 500);
 }
 
 // Imprime apenas uma variação específica
@@ -819,8 +830,10 @@ function renderizarCodigosBarras(containerId) {
                 width: 1.5,
                 height: 30,
                 displayValue: true, // Se quiser o texto do SKU abaixo das barras
-                fontSize: 10,
-                margin: 0
+                fontSize: 12,
+                fontOptions: "bold",
+                margin: 0,
+                textMargin: 2
             });
         } catch (e) {
             console.error("Erro ao gerar código para: " + codigo, e);
@@ -837,30 +850,29 @@ function imprimirArea() {
         return;
     }
 
-    // Copia o conteúdo para a div oculta de impressão
+    // Copia o conteúdo e garante que a classe de grid esteja presente
     areaImpressao.innerHTML = `<div class="etiquetas-grid">${gridOriginal.innerHTML}</div>`;
 
-    // Renderiza os códigos na área de impressão
+    // Renderiza os códigos de barras novamente na área oculta
     renderizarCodigosBarras('area-impressao');
 
-    // Dispara a impressão
+    // Um tempinho para o navegador processar o HTML novo antes de abrir a janela
     setTimeout(() => {
         window.print();
-        // Opcional: limpa a área após imprimir
-        areaImpressao.innerHTML = '';
-    }, 500);
+    }, 300);
 }
 
-// Cria o HTML de uma etiqueta
 function criarEtiquetaHTML(produto, variacao) {
     const nomeLoja = document.getElementById('nomeLojaEtiqueta').value || 'ER FASHION | MODA FEMININA';
-    const cnpj = document.getElementById('cnpjLojaEtiqueta').value || '52.151.772/0001-72';
+    const cnpj = document.getElementById('cnpjLojaEtiqueta').value || '52.151.773/0001-72';
     const nomeProduto = produto.nome;
-    const preco = parseFloat(produto.preco_promocional || produto.preco || 0);
-    const precoFormatado = preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    const tamanho = variacao ? variacao.tamanho : '-';
-    const sku = variacao ? variacao.sku_variacao : produto.sku;
+    const precoNormal = parseFloat(produto.preco || 0);
 
+    const precoNormalFormatado = precoNormal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    const tamanho = variacao ? variacao.tamanho : '-';
+    const cor = variacao ? (variacao.cor || '') : '';
+    const sku = variacao ? variacao.sku_variacao : produto.sku;
     const idBarcode = `barcode-${sku}-${Math.random().toString(36).substr(2, 9)}`;
 
     return `
@@ -868,13 +880,15 @@ function criarEtiquetaHTML(produto, variacao) {
             <div class="etiqueta-header">
                 <div class="loja-nome">${nomeLoja}</div>
                 <div class="loja-cnpj">${cnpj}</div>
+                ${produto.colecao ? `<div class="produto-colecao">${produto.colecao}</div>` : ''}
             </div>
-            
-            <div class="etiqueta-preco">${precoFormatado}</div>
             
             <div class="etiqueta-detalhes">
                 <div class="produto-nome">${nomeProduto}</div>
-                <div class="produto-tamanho">TAMANHO: ${tamanho}</div>
+                <div class="etiqueta-preco">${precoNormalFormatado}</div>
+
+                <div class="produto-detalhes">${cor}</div>
+                <div class="produto-tamanho">TAM: ${tamanho}</div>
             </div>
             
             <div class="etiqueta-barcode-container">

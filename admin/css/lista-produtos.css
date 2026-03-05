@@ -604,7 +604,6 @@
    ESTILOS PARA ETIQUETAS (40x40mm)
    ========================================= */
 
-/* Container das etiquetas na visualização */
 #area-visualizacao-etiquetas {
     min-height: 150px;
     max-height: 300px;
@@ -615,9 +614,9 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    justify-content: center;
 }
 
-/* Estilo da Etiqueta - 40x40mm */
 .etiqueta {
     width: 40mm;
     height: 40mm;
@@ -630,27 +629,15 @@
     justify-content: space-between;
     text-align: center;
     box-sizing: border-box;
-    border: 1px solid #eee; /* Apenas para visualização no navegador */
-}
-
-/* Estilo da Etiqueta - 40x40mm */
-.etiqueta {
-    width: 40mm;
-    height: 40mm;
-    padding: 2mm;
-    background: white;
-    font-family: 'Arial', sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    text-align: center;
-    box-sizing: border-box;
-    border: 1px solid #eee; /* Apenas para visualização no navegador */
+    border: 1px solid #eee; 
+    margin: 0 auto;
+    /* TRAVA DE SEGURANÇA: Impede que o conteúdo empurre a próxima etiqueta */
+    overflow: hidden; 
 }
 
 /* Cabeçalho */
 .etiqueta-header {
+    width: 100%;
     margin-bottom: 1mm;
 }
 .loja-nome {
@@ -662,42 +649,60 @@
     font-size: 6px;
     color: #333;
 }
-
-/* Preço em destaque no centro */
-.etiqueta-preco {
-    font-size: 22px;
-    font-weight: 900;
-    margin: 1mm 0;
-}
-
-/* Nome e Tamanho */
-.etiqueta-detalhes {
-    line-height: 1.2;
-}
-.produto-nome {
-    font-size: 9px;
-    text-transform: capitalize;
-}
-.produto-tamanho {
-    font-size: 9px;
+.produto-colecao {
+    font-size: 6px;
     font-weight: bold;
-    margin-top: 0.5mm;
+    color: #555;
+    text-transform: uppercase;
+    margin-top: 1px;
+}
+
+/* Preço */
+.etiqueta-preco {
+    width: 100%;
+    font-size: 28px !important;
+    font-weight: 900;
+}
+
+/* Nome do Produto */
+.produto-nome {
+    font-size: 10px !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    line-height: 1.1;
+    max-height: 2.2em; /* Corta o nome se for longo demais para não embolar */
+    overflow: hidden;
+}
+
+/* COR (4px) e TAMANHO (8px) */
+.produto-detalhes {
+    font-size: 6px !important;
+    font-weight: normal;
+    color: #444;
+    text-transform: uppercase;
+    display: block;
+}
+
+.produto-tamanho {
+    font-size: 10px !important;
+    font-weight: 700;
+    color: #000;
+    margin-top: 1px;
+    display: block;
 }
 
 /* Código de Barras */
 .etiqueta-barcode-container {
     width: 100%;
+    height: 10mm;
     display: flex;
     justify-content: center;
-    align-items: flex-end;
+    align-items: center;
+    margin-top: auto;
 }
 .barcode {
-    max-width: 100%;
-    height: 10mm; /* Ajuste conforme necessário */
-}
-
-@media print {
-    
+    max-width: 95%;
+    height: auto;
 }
 
 /* =========================================
@@ -705,63 +710,35 @@
    ========================================= */
 
 @media print {
-    /* Oculta absolutamente tudo na página */
-    body * {
-        visibility: hidden !important;
+    @page {
+        size: 40mm 40mm;
+        margin: 0;
+    }
+
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 40mm;
+    }
+
+    body > *:not(#area-impressao) {
         display: none !important;
     }
 
-    /* Exibe apenas a área de impressão e seus filhos */
-    #area-impressao, 
-    #area-impressao * {
-        visibility: visible !important;
-        display: block !important;
-    }
-
-    /* Configurações específicas da área de impressão */
     #area-impressao {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
         display: block !important;
-    }
-
-    .etiquetas-grid {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 5px;
+        width: 40mm !important;
+        margin: 0 !important;
     }
 
     .etiqueta {
-        border: none; /* Remove bordas na hora de imprimir */
+        display: flex !important;
+        width: 40mm !important;
+        height: 40mm !important;
+        padding: 2mm !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        border: none !important;
+        margin: 0 !important;
     }
-}
-
-/* Estilos da tabela de variações */
-#tabela-variacoes-etiqueta input[type="number"] {
-    width: 80px;
-    text-align: center;
-}
-
-#tabela-variacoes-etiqueta .btn-imprimir-variacao {
-    padding: 4px 8px;
-    font-size: 12px;
-}
-
-.etiqueta-codigo-barras svg {
-    width: 100%;
-    height: auto;
-    max-height: 12mm; /* Ajuste conforme necessário */
-}
-
-.etiqueta-codigo-barras {
-    text-align: center;
-    margin-top: auto; /* Empurra o código para o final da etiqueta */
-    padding-top: 2mm;
-}
-
-.barcode {
-    max-width: 100%;
-    height: auto;
 }

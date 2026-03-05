@@ -34,6 +34,32 @@
       "ultima-compra": "09/02/2026",
       "avaliacao": "3.5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "e01723a0-e116-4dc0-b548-197981578c6e",
+      "nome": "Araujo Store",
+      "telefone": "11917642016",
+      "celular": "",
+      "localizacao": "Rua Tiers, 315 - Bras",
+      "instagram": "araujo.store2020",
+      "produto_principal": "Calça, Blazer, Vestidos",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "05/03/2026",
+      "avaliacao": "0.0",
+      "status": "status_analise"
+    },
+    {
+      "id": "694f1f77-5f25-46fd-8fa3-d051ac4eeee0",
+      "nome": "Shaz Dy",
+      "telefone": "11992813463",
+      "celular": "",
+      "localizacao": "Rua Monsenhor de Andrade, 987",
+      "instagram": "shazady_modas",
+      "produto_principal": "short cargo moletom",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "05/03/2026",
+      "avaliacao": "0.0",
+      "status": "status_analise"
     }
   ]
 }
