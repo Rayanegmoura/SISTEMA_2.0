@@ -1489,13 +1489,13 @@
         {
           "cor": "AMARELO MANTEIRA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0001ARMU"
         },
         {
           "cor": "NUDE ESCURO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0001NDEU"
         },
         {
@@ -1548,7 +1548,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T04:55:32.878Z",
-      "atualizado_em": "2026-02-07T21:40:45.811Z"
+      "atualizado_em": "2026-03-05T14:17:42.648Z"
     },
     {
       "id": "1eed4db3-e5fc-48be-a336-6d5e87eaa3a5",
@@ -1814,7 +1814,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 0,
           "sku_variacao": "VEM0001PRU"
         },
         {
@@ -1866,7 +1866,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:16:33.043Z",
-      "atualizado_em": "2026-02-07T18:15:24.991Z"
+      "atualizado_em": "2026-03-05T14:17:42.648Z"
     },
     {
       "id": "35e41451-9ed7-4029-870d-9b974db10cd3",
@@ -1946,7 +1946,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEM0002PRU"
         },
         {
@@ -1986,7 +1986,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:22:58.408Z",
-      "atualizado_em": "2026-02-07T18:35:48.071Z"
+      "atualizado_em": "2026-03-05T14:17:42.648Z"
     },
     {
       "id": "51f5aab4-74a8-4bfd-818d-dfa88a52ceb7",
@@ -2197,7 +2197,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0002PRU"
         },
         {
@@ -2229,7 +2229,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:35:08.241Z",
-      "atualizado_em": "2026-01-30T06:35:08.241Z"
+      "atualizado_em": "2026-03-05T14:17:42.648Z"
     },
     {
       "id": "e6f3dc99-2462-4602-8bf5-46abde7db348",

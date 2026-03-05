@@ -151,6 +151,55 @@
       "desconto": 0,
       "total": 24.9,
       "formaPagamento": "dinheiro"
+    },
+    {
+      "id": "0ae1435c-955f-4e64-98cd-830c4a9b3fe3",
+      "data": "2026-03-05T14:17:42.634Z",
+      "itens": [
+        {
+          "produtoId": "9b942737-6d29-498c-b62c-a0f609fbd7a7",
+          "nome": "Vestido Nana",
+          "sku_variacao": "VEM0002PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 84.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "ea9d726d-e2a6-40bc-83f6-3ad21455c61a",
+          "nome": "Vestido Decote Dourado",
+          "sku_variacao": "VEL0002PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "fb458cb6-3565-460a-aabc-97c8d3ac467a",
+          "nome": "Vestido Costas Nua",
+          "sku_variacao": "VEC0001ARMU",
+          "variacaoInfo": "AMARELO MANTEIRA / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "fb458cb6-3565-460a-aabc-97c8d3ac467a",
+          "nome": "Vestido Costas Nua",
+          "sku_variacao": "VEC0001NDEU",
+          "variacaoInfo": "NUDE ESCURO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
+          "nome": "Vestido Drapeado Enfeite",
+          "sku_variacao": "VEM0001PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 99.9,
+          "quantidade": 2
+        }
+      ],
+      "desconto": 0,
+      "total": 554.4,
+      "formaPagamento": "pix"
     }
   ]
 }
