@@ -60,6 +60,19 @@
       "ultima-compra": "05/03/2026",
       "avaliacao": "0.0",
       "status": "status_analise"
+    },
+    {
+      "id": "312580d1-bd90-4a46-b628-6a04137ab7c9",
+      "nome": "Alex Cintos ",
+      "telefone": "11958909363",
+      "celular": "11978772496",
+      "localizacao": "Rua Alexandrino Pedroso, 235 - Brás, Sp",
+      "instagram": "karina_cinto",
+      "produto_principal": "Sutiã adesivo ",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "05/03/2026",
+      "avaliacao": "4.5",
+      "status": "status_confiavel"
     }
   ]
 }

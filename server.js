@@ -128,12 +128,15 @@ function mapearTagsParaNomes(tagsIds, dados) {
 // Endpoint GET /dados-iniciais
 app.get('/dados-iniciais', (req, res) => {
     const dados = lerProdutos();
+    
+    const dadosFornecedores = lerFornecedores();
+
     res.json({
         categorias: dados.categorias || [],
         cores: dados.cores || [],
         tamanhos: dados.tamanhos || [],
         tags: dados.tags || [],
-        fornecedores: dados.fornecedores || [],
+        fornecedores: dadosFornecedores.fornecedores || [], 
         redes_sociais: dados.redes_sociais || [],
         status_produto: dados.status_produto || []
     });

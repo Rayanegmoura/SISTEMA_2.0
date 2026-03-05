@@ -1,5 +1,5 @@
 {
-  "site_em_manutencao": false,
+  "site_em_manutencao": true,
   "modo_vip": false,
   "senha_vip": "12345",
   "vip_comeca_em": "2026-02-18T00:00",
@@ -86,6 +86,10 @@
     {
       "id": "ACE",
       "nome": "ACESSÓRIOS"
+    },
+    {
+      "id": "SUT",
+      "nome": "SUTIA"
     },
     {
       "id": "SAN",
@@ -8081,6 +8085,53 @@
       "observacoes": "",
       "criado_em": "2026-02-28T02:33:27.856Z",
       "atualizado_em": "2026-02-28T02:36:24.696Z"
+    },
+    {
+      "id": "c096fc2d-0b7f-4e69-9dd3-613644685363",
+      "nome": "Fita Adesiva ",
+      "colecao": "",
+      "categoria_id": "SUT",
+      "subcategoria": "",
+      "sku": "SUT0001",
+      "preco_compra": 8,
+      "preco": 22.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "312580d1-bd90-4a46-b628-6a04137ab7c9",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 6,
+          "sku_variacao": "SUT0001NDU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772734976388-IMG_0764.jpg",
+      "imagens": [
+        "uploads/produtos/1772734976388-IMG_0764.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-03-05T18:17:05.221Z",
+      "atualizado_em": "2026-03-05T18:22:56.303Z"
     }
   ]
 }
