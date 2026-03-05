@@ -8132,6 +8132,126 @@
       "observacoes": "",
       "criado_em": "2026-03-05T18:17:05.221Z",
       "atualizado_em": "2026-03-05T18:22:56.303Z"
+    },
+    {
+      "id": "062ce97c-0900-4687-ae13-910495bd33e9",
+      "nome": "Sutiã Adesivo Up",
+      "colecao": "",
+      "categoria_id": "SUT",
+      "subcategoria": "",
+      "sku": "SUT0002",
+      "preco_compra": 10,
+      "preco": 25.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "312580d1-bd90-4a46-b628-6a04137ab7c9",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "NUDE",
+          "tamanho": "M",
+          "estoque": 3,
+          "sku_variacao": "SUT0002NDM"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "GG",
+          "estoque": 2,
+          "sku_variacao": "SUT0002NDGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772736379197-IMG_9963.jpg",
+      "imagens": [
+        "uploads/produtos/1772736379197-IMG_9963.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-03-05T18:46:19.186Z",
+      "atualizado_em": "2026-03-05T18:46:19.186Z"
+    },
+    {
+      "id": "4ff9b8be-d02a-4154-8167-35b3be1ec0ee",
+      "nome": "Vestido Tricot Modal ",
+      "colecao": "Coleção Março",
+      "categoria_id": "VEC",
+      "subcategoria": "",
+      "sku": "VEC0009",
+      "preco_compra": 40,
+      "preco": 109.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "9b122e02-a271-40c4-8400-17179eebf277",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "VEC0009VDCU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0009MRU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0009AZCU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0009CRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1772738870546-IMG_9935.jpg",
+      "imagens": [
+        "uploads/produtos/1772738870546-IMG_9935.jpg",
+        "uploads/produtos/1772738870668-IMG_9939.jpg",
+        "uploads/produtos/1772738870724-IMG_9936.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-03-05T19:27:50.543Z",
+      "atualizado_em": "2026-03-05T19:27:50.544Z"
     }
   ]
 }

@@ -73,6 +73,19 @@
       "ultima-compra": "05/03/2026",
       "avaliacao": "4.5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "9b122e02-a271-40c4-8400-17179eebf277",
+      "nome": "Camila Malhas Tricot",
+      "telefone": "11980963588",
+      "celular": "11965285133",
+      "localizacao": "Rua Alexandrino Pedroso, Loja no Térreo em frente ao New Bancas",
+      "instagram": "camilamalhastricot",
+      "produto_principal": "Vestido curto de tricot modal",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "05/03/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }

@@ -709,18 +709,25 @@
    CONFIGURAÇÃO PARA IMPRESSÃO (@media print)
    ========================================= */
 
+/* =========================================
+   CONFIGURAÇÃO PARA IMPRESSÃO (@media print)
+   ========================================= */
+
 @media print {
     @page {
         size: 40mm 40mm;
-        margin: 0;
+        margin: 0 !important;
     }
 
+    /* Limpeza radical para evitar a etiqueta em branco */
     html, body {
         margin: 0 !important;
         padding: 0 !important;
-        width: 40mm;
+        background: #fff;
+        -webkit-print-color-adjust: exact;
     }
 
+    /* Esconde tudo que não for a área de impressão */
     body > *:not(#area-impressao) {
         display: none !important;
     }
@@ -729,16 +736,42 @@
         display: block !important;
         width: 40mm !important;
         margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .etiquetas-grid {
+        display: block !important; /* Muda de flex para block na impressão */
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
     .etiqueta {
-        display: flex !important;
+        /* O PULO DO GATO: 39.5mm para garantir que não sobre nada */
         width: 40mm !important;
-        height: 40mm !important;
+        height: 39.5mm !important; 
+        
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        
         padding: 2mm !important;
+        box-sizing: border-box !important;
+        
+        /* Força a quebra de página */
         page-break-after: always !important;
         break-after: page !important;
+        
+        /* Remove bordas e sombras que ocupam pixels extras */
         border: none !important;
+        box-shadow: none !important;
         margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    /* Remove a quebra da última etiqueta para não criar folha extra */
+    .etiqueta:last-child {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
     }
 }
