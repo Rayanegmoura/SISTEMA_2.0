@@ -285,9 +285,9 @@ section.box-colecao-da-semana {
 }
 
 .tela-produto.tag.novo::before {
-    content: "NOVO";
-    background: #f2d9c3;
-    color: #202020;
+    content: "REPOSIÇÃO";
+    background: #df5deb;
+    color: #fff;
 }
 
 .tela-produto.tag.promoção::before {
@@ -383,13 +383,13 @@ section.box-colecao-da-semana {
     z-index: 2;
 }
 
+
 .tela-produto.tag.esgotado::before {
     content: "ESGOTADO";
     background: #000000;
     color: #fff;
     font-weight: 800;
 }
-
 
 /* SLIDER DE IMAGENS */
 .slider-produto {

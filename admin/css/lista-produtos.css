@@ -660,13 +660,13 @@
 /* Preço */
 .etiqueta-preco {
     width: 100%;
-    font-size: 28px !important;
+    font-size: 25px !important;
     font-weight: 900;
 }
 
 /* Nome do Produto */
 .produto-nome {
-    font-size: 10px !important;
+    font-size: 9px !important;
     font-weight: bold;
     text-transform: uppercase;
     line-height: 1.1;
@@ -674,21 +674,34 @@
     overflow: hidden;
 }
 
-/* COR (4px) e TAMANHO (8px) */
+/* --- Seção de Detalhes e Tamanho Atualizada --- */
+
+/* Container que envolve os dois (criado no JS anterior) */
+.info-variacao-linha {
+    display: flex;
+    justify-content: center;
+    align-items: baseline; /* Alinha o texto pela base, mesmo com tamanhos diferentes */
+    gap: 8px;              /* Espaço entre a Cor e o Tamanho */
+    width: 100%;
+    margin-top: 1px;
+}
+
+/* COR (Mantendo 6px conforme solicitado) */
 .produto-detalhes {
     font-size: 6px !important;
     font-weight: normal;
     color: #444;
     text-transform: uppercase;
-    display: block;
+    display: inline-block; /* Mudado de block para inline-block */
 }
 
+/* TAMANHO (Mantendo 10px conforme solicitado) */
 .produto-tamanho {
     font-size: 10px !important;
     font-weight: 700;
     color: #000;
-    margin-top: 1px;
-    display: block;
+    display: inline-block; /* Mudado de block para inline-block */
+    margin-top: 0;         /* Removido o margin-top para não desalinharem */
 }
 
 /* Código de Barras */

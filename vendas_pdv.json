@@ -176,7 +176,7 @@
           "produtoId": "fb458cb6-3565-460a-aabc-97c8d3ac467a",
           "nome": "Vestido Costas Nua",
           "sku_variacao": "VEC0001ARMU",
-          "variacaoInfo": "AMARELO MANTEIRA / ÚNICO",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
           "preco": 89.9,
           "quantidade": 1
         },
@@ -199,6 +199,31 @@
       ],
       "desconto": 0,
       "total": 554.4,
+      "formaPagamento": "pix"
+    },
+    {
+      "id": "ade68410-64bb-4c64-9754-bd4bb021376d",
+      "data": "2026-03-07T04:48:25.945Z",
+      "itens": [
+        {
+          "produtoId": "9b942737-6d29-498c-b62c-a0f609fbd7a7",
+          "nome": "Vestido Nana",
+          "sku_variacao": "VEM0002PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 84.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "a3081bdb-132e-48d8-b045-9a31462b9929",
+          "nome": "Short Saia Neopreme",
+          "sku_variacao": "SHS0005VMP",
+          "variacaoInfo": "VERMELHO / P",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 144.8,
       "formaPagamento": "pix"
     }
   ]
