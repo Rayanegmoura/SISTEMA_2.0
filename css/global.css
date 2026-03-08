@@ -1136,12 +1136,26 @@ section.box-colecao-da-semana {
     width: 100%;
     flex-shrink: 0; /* Impede que o botão seja esmagado se o conteúdo crescer */
     z-index: 2;
-}
+} 
 
 .comprar-agora {
-    flex: 1.6; /* mais destaque */
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background: linear-gradient(90deg, #D6B96E, #E0C485);
-    position: relative;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+    height: 50px;
+    width: 100%;
+    border: 1px solid rgba(214, 185, 110, 0.3);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.comprar-agora i {
+    margin-right: 5px;
 }
 
 .comprar-agora::after {

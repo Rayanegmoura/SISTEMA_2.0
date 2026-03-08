@@ -292,7 +292,7 @@ function renderizarNoHTML(produtos) {
                 </div>`;
         } else {
             botoesHTML = `<button class="comprar-agora" onclick="enviarUmProduto(${JSON.stringify(produto).replace(/"/g, '&quot;')}, this.closest('.tela-produto'))"> 
-                            <i class="bi bi-whatsapp"></i> Comprar Agora
+                            <i class="bi bi-whatsapp"></i>  Comprar Agora
                           </button>`;
         }
 
