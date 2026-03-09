@@ -225,6 +225,57 @@
       "desconto": 0,
       "total": 144.8,
       "formaPagamento": "pix"
+    },
+    {
+      "id": "6acb3cce-9d09-4410-9aec-60f9ce085cd1",
+      "data": "2026-03-09T23:16:55.711Z",
+      "itens": [
+        {
+          "produtoId": "75ed30f6-591d-4d62-8d09-6fe4095f7bd1",
+          "nome": "Vestido Amarração",
+          "sku_variacao": "VEM0005PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 89.9,
+      "formaPagamento": "pix"
+    },
+    {
+      "id": "1b74018b-ce82-4f8d-b2a4-5a3cd0c33745",
+      "data": "2026-03-09T23:17:28.347Z",
+      "itens": [
+        {
+          "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
+          "nome": "Vestido Midi Canelado",
+          "sku_variacao": "VEM0013PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 89.9,
+      "formaPagamento": "pix"
+    },
+    {
+      "id": "1d8ce6a4-9af8-4d81-bef9-f50d6a2c9413",
+      "data": "2026-03-09T23:21:40.868Z",
+      "itens": [
+        {
+          "produtoId": "56122e83-c2b7-47ee-89ae-bfebe1b28f40",
+          "nome": "Calça Pantalona",
+          "sku_variacao": "CAL0001BRG",
+          "variacaoInfo": "BRANCO / G",
+          "preco": 84.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 84.9,
+      "formaPagamento": "pix"
     }
   ]
 }
