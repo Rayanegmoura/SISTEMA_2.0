@@ -3,63 +3,73 @@
 // ==========================================
 async function controlarAcesso() {
     try {
-        // 1. Busca os dados atualizados do servidor
         const resposta = await fetch('produtos.json', { cache: "no-store" });
         const dados = await resposta.json();
 
-        // 2. Pega o horário de Brasília (data completa agora, não só hora)
         const agora = new Date();
         const horaBrasilia = new Date(agora.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
 
-        // Novos campos: datas de início e fim do VIP
         const inicioVip = new Date(dados.vip_comeca_em);
         const fimVip = new Date(dados.vip_expira_em);
-        const paginaAtual = window.location.pathname;
+        
+        // CORREÇÃO 1: Normaliza o pathname para evitar erros com domínios
+        const path = window.location.pathname.toLowerCase();
+        const isNaPaginaVip = path.includes('vip.html');
+        const isNaPaginaManutencao = path.includes('manutencao.html');
 
-        // 3. Verificação de Manutenção (igual, não muda)
-        if (dados.site_em_manutencao && !paginaAtual.includes('manutencao.html')) {
-            window.location.href = 'manutencao.html';
-            return;
+        // 3. Verificação de Manutenção
+        if (dados.site_em_manutencao) {
+            if (!isNaPaginaManutencao) {
+                window.location.href = 'manutencao.html';
+            }
+            return; // Interrompe a execução aqui se estiver em manutenção
         }
 
-       // SE O MODO VIP ESTÁ ATIVO NO JSON
-if (dados.modo_vip) {
+        // SE O MODO VIP ESTÁ ATIVO NO JSON
+        if (dados.modo_vip) {
+            // 1. Checa se já expirou
+            if (horaBrasilia >= fimVip) {
+                sessionStorage.removeItem('acesso_vip_concedido');
+                sessionStorage.removeItem('chave_utilizada');
+                
+                // Se o usuário estiver na página VIP mas já expirou, manda pro index
+                if (isNaPaginaVip) {
+                    window.location.href = 'index.html';
+                }
+                return;
+            }
 
-    // 1. Primeiro checa se JÁ EXPIROU (passou do fim)
-    if (horaBrasilia >= fimVip) {
-        sessionStorage.removeItem('acesso_vip_concedido');
-        sessionStorage.removeItem('chave_utilizada');
-        return; // Sai da função e libera o site
-    }
+            // 2. Se NÃO expirou e o usuário NÃO está logado
+            const jaLogouVip = sessionStorage.getItem('acesso_vip_concedido');
+            const senhaUsada = sessionStorage.getItem('chave_utilizada');
 
-    // 2. Se NÃO expirou e o usuário NÃO está logado
-    const jaLogouVip = sessionStorage.getItem('acesso_vip_concedido');
-    if (!jaLogouVip && !paginaAtual.includes('vip.html')) {
-        // Redireciona para vip.html (onde o cronômetro ou a senha aparecerão)
-        window.location.href = 'vip.html';
-        return;
-    }
+            if (!jaLogouVip || senhaUsada !== dados.senha_vip.toString()) {
+                if (!isNaPaginaVip) {
+                    window.location.href = 'vip.html';
+                }
+                return;
+            }
+            
+            // 3. Se ele ESTÁ logado mas tentar entrar na vip.html manualmente, manda pro index
+            if (jaLogouVip && isNaPaginaVip && senhaUsada === dados.senha_vip.toString()) {
+                window.location.href = 'index.html';
+                return;
+            }
 
-    // 3. Verificação de Senha (igual ao seu)
-    const senhaQueOUsuarioUsou = sessionStorage.getItem('chave_utilizada');
-    if (jaLogouVip && senhaQueOUsuarioUsou !== dados.senha_vip.toString()) {
-        sessionStorage.removeItem('acesso_vip_concedido');
-        sessionStorage.removeItem('chave_utilizada');
-        window.location.href = 'vip.html';
-        return;
-    }
-} else {
-    // Se o modo VIP estiver false, limpa tudo
-    sessionStorage.removeItem('acesso_vip_concedido');
-    sessionStorage.removeItem('chave_utilizada');
-}
+        } else {
+            // Se o modo VIP estiver false, limpa tudo e tira da página VIP se ele estiver nela
+            sessionStorage.removeItem('acesso_vip_concedido');
+            sessionStorage.removeItem('chave_utilizada');
+            if (isNaPaginaVip) {
+                window.location.href = 'index.html';
+            }
+        }
 
     } catch (erro) {
         console.error("Erro na vigilância de acesso:", erro);
     }
 }
 
-// Executa a verificação assim que a página carrega (igual, não muda)
 controlarAcesso();
 
 // ==========================================
