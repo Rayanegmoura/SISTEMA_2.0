@@ -257,19 +257,45 @@ app.post('/atualizar-produto', upload.array('fotos', 10), (req, res) => {
     res.json({ sucesso: true });
 });
 
-// Endpoint POST /salvar-configuracoes: Salva configurações globais
-app.post('/salvar-configuracoes', (req, res) => {
-    const dados = lerProdutos();
-    const config = req.body;
-    dados.site_em_manutencao = config.site_em_manutencao || false;
-    dados.modo_vip = config.modo_vip || false;
-    dados.vip_comeca_em = config.vip_comeca_em || '';
-    dados.vip_expira_em = config.vip_expira_em || '';
-    dados.mensagem_alerta = config.mensagem_alerta || '';
-    dados.senha_vip = config.senha_vip || ''; 
+const configuracoesPath = path.join(__dirname, 'configuracoes.json');
 
-    salvarProdutos(dados);
-    res.json({ sucesso: true, mensagem: 'Configurações salvas com sucesso!' });
+// Função para ler o novo arquivo
+function lerConfiguracoes() {
+    try {
+        if (!fs.existsSync(configuracoesPath)) {
+            const inicial = {
+                site_em_manutencao: false,
+                modo_vip: false,
+                senha_vip: "123",
+                vip_comeca_em: "",
+                vip_expira_em: "",
+                lucro_padrao_percentual: 100,
+                mensagem_alerta: ""
+            };
+            fs.writeFileSync(configuracoesPath, JSON.stringify(inicial, null, 2));
+            return inicial;
+        }
+        return JSON.parse(fs.readFileSync(configuracoesPath, 'utf8'));
+    } catch (err) {
+        return {};
+    }
+}
+
+// Endpoint para salvar as configurações no arquivo correto
+app.post('/salvar-configuracoes', (req, res) => {
+    try {
+        const config = req.body;
+        // Salva direto no configuracoes.json
+        fs.writeFileSync(configuracoesPath, JSON.stringify(config, null, 2));
+        res.json({ sucesso: true });
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: err.message });
+    }
+});
+
+// Endpoint para o Admin buscar os dados atuais
+app.get('/obter-configuracoes', (req, res) => {
+    res.json(lerConfiguracoes());
 });
 
 // Endpoint DELETE /deletar-produto/:id: Remove um produto e suas fotos

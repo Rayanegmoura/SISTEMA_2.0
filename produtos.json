@@ -1,11 +1,4 @@
 {
-  "site_em_manutencao": false,
-  "modo_vip": false,
-  "senha_vip": "CLIENTEVIP2026",
-  "vip_comeca_em": "2026-03-10T00:00",
-  "vip_expira_em": "2026-03-10T12:00",
-  "lucro_padrao_percentual": 100,
-  "mensagem_alerta": "COLEÇÃO NOVA DISPONIVEL AGORA ",
   "categorias": [
     {
       "id": "CRO",

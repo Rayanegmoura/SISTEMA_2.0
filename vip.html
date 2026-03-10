@@ -12,70 +12,67 @@
     <script src="/admin/js/menu.js" defer></script>
 
     <script>
-        async function monitorarStatusVip() {
-            try {
-                const resposta = await fetch('produtos.json', { cache: "no-store" });
-                const dados = await resposta.json();
+    async function monitorarStatusVip() {
+        try {
+            // ALTERADO: de produtos.json para configuracoes.json
+            const resposta = await fetch('configuracoes.json', { cache: "no-store" });
+            const dados = await resposta.json();
 
-                if (dados.site_em_manutencao) {
-                    window.location.href = 'manutencao.html';
-                    return;
-                }
-
-                if (!dados.modo_vip) {
-                    window.location.href = 'index.html';
-                    return;
-                }
-
-                const agora = new Date();
-                const agoraBr = new Date(agora.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
-
-                // Novos campos: datas de início e fim do VIP
-                const inicioVip = new Date(dados.vip_comeca_em);
-                const fimVip = new Date(dados.vip_expira_em);
-
-                // Se o período VIP já acabou, redireciona e limpa acesso
-                if (agoraBr >= fimVip) {
-                    sessionStorage.removeItem('acesso_vip_concedido');
-                    sessionStorage.removeItem('chave_utilizada');
-                    window.location.href = 'index.html';
-                    return;
-                }
-
-                // Se está no período VIP, mostra campo de senha
-                if (agoraBr >= inicioVip && agoraBr < fimVip) {
-                    document.getElementById('timer-container').style.display = 'none';
-                    document.getElementById('senha-container').style.display = 'block';
-                    document.getElementById('vip-titulo').innerText = "Área VIP Liberada";
-                    document.getElementById('status-tag').innerText = "ACESSO LIBERADO";
-                    document.getElementById('main-icon').className = "bi bi-shield-lock icon-lock";
-                }
-                // Se ainda não começou, calcula countdown até o início
-                else if (agoraBr < inicioVip) {
-                    const diferenca = inicioVip - agoraBr;
-                    const totalSegundos = Math.floor(diferenca / 1000);
-                    const d = Math.floor(totalSegundos / 86400); // Dias
-                    const h = Math.floor((totalSegundos % 86400) / 3600); // Horas
-                    const m = Math.floor((totalSegundos % 3600) / 60); // Minutos
-                    const s = totalSegundos % 60; // Segundos
-
-                    document.getElementById('countdown').innerText =
-                        `${String(d).padStart(2, '0')}:${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-
-                    document.getElementById('timer-container').style.display = 'block';
-                    document.getElementById('senha-container').style.display = 'none';
-                    document.getElementById('status-tag').innerText = "LANÇAMENTO EM BREVE";
-                    document.getElementById('main-icon').className = "bi bi-clock-history icon-lock";
-                }
-
-            } catch (e) {
-                console.error("Erro:", e);
+            if (dados.site_em_manutencao) {
+                window.location.href = 'manutencao.html';
+                return;
             }
-        }
 
-        monitorarStatusVip();
-        setInterval(monitorarStatusVip, 1000);
-    </script>
+            if (!dados.modo_vip) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const agora = new Date();
+            const agoraBr = new Date(agora.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+
+            const inicioVip = new Date(dados.vip_comeca_em);
+            const fimVip = new Date(dados.vip_expira_em);
+
+            if (agoraBr >= fimVip) {
+                sessionStorage.removeItem('acesso_vip_concedido');
+                sessionStorage.removeItem('chave_utilizada');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            if (agoraBr >= inicioVip && agoraBr < fimVip) {
+                document.getElementById('timer-container').style.display = 'none';
+                document.getElementById('senha-container').style.display = 'block';
+                document.getElementById('vip-titulo').innerText = "Área VIP Liberada";
+                document.getElementById('status-tag').innerText = "ACESSO LIBERADO";
+                document.getElementById('main-icon').className = "bi bi-shield-lock icon-lock";
+            }
+            else if (agoraBr < inicioVip) {
+                const diferenca = inicioVip - agoraBr;
+                const totalSegundos = Math.floor(diferenca / 1000);
+                const d = Math.floor(totalSegundos / 86400); 
+                const h = Math.floor((totalSegundos % 86400) / 3600); 
+                const m = Math.floor((totalSegundos % 3600) / 60); 
+                const s = totalSegundos % 60; 
+
+                document.getElementById('countdown').innerText =
+                    `${String(d).padStart(2, '0')}:${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+                document.getElementById('timer-container').style.display = 'block';
+                document.getElementById('senha-container').style.display = 'none';
+                document.getElementById('status-tag').innerText = "LANÇAMENTO EM BREVE";
+                document.getElementById('main-icon').className = "bi bi-clock-history icon-lock";
+            }
+
+        } catch (e) {
+            console.error("Erro:", e);
+        }
+    }
+
+    monitorarStatusVip();
+    setInterval(monitorarStatusVip, 1000);
+</script>
 
     <style>
         /* SEU CSS ORIGINAL MANTIDO 100% */
@@ -281,41 +278,38 @@
     </div>
 
     <script>
-        async function entrar() {
-            // 1. Definimos as variáveis pegando os elementos do seu HTML
-            const senhaInput = document.getElementById('senha');
-            const erroDiv = document.getElementById('erro');
-            const box = document.querySelector('.box');
+    async function entrar() {
+        const senhaInput = document.getElementById('senha');
+        const erroDiv = document.getElementById('erro');
+        const box = document.querySelector('.box');
 
-            try {
-                // 2. Buscamos o JSON para saber a senha atual
-                const resposta = await fetch('produtos.json', { cache: "no-store" });
-                const dados = await resposta.json();
+        try {
+            // ALTERADO: de produtos.json para configuracoes.json
+            const resposta = await fetch('configuracoes.json', { cache: "no-store" });
+            const dados = await resposta.json();
 
-                // 3. Verificamos se a senha está correta
-                if (senhaInput.value === dados.senha_vip) {
-                    sessionStorage.setItem('acesso_vip_concedido', 'true');
-                    sessionStorage.setItem('chave_utilizada', dados.senha_vip);
-                    window.location.href = 'index.html';
-                } else {
-                    // Senha errada: mostra erro e treme a caixa
-                    erroDiv.style.display = 'block';
-                    senhaInput.value = '';
-                    box.style.animation = 'shake 0.4s ease';
-                    setTimeout(() => box.style.animation = '', 400);
-                }
-
-            } catch (erro) {
-                console.error("Erro ao validar acesso:", erro);
-                alert("Erro técnico ao verificar acesso.");
+            // Verificação de senha usando o novo arquivo
+            if (senhaInput.value === dados.senha_vip.toString()) {
+                sessionStorage.setItem('acesso_vip_concedido', 'true');
+                sessionStorage.setItem('chave_utilizada', dados.senha_vip);
+                window.location.href = 'index.html';
+            } else {
+                erroDiv.style.display = 'block';
+                senhaInput.value = '';
+                box.style.animation = 'shake 0.4s ease';
+                setTimeout(() => box.style.animation = '', 400);
             }
-        }
 
-        // Permite apertar Enter para entrar
-        document.getElementById('senha').addEventListener('keydown', function (e) {
-            if (e.key === 'Enter') entrar();
-        });
-    </script>
+        } catch (erro) {
+            console.error("Erro ao validar acesso:", erro);
+            alert("Erro técnico ao verificar acesso.");
+        }
+    }
+
+    document.getElementById('senha').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') entrar();
+    });
+</script>
 </body>
 
 </html>

@@ -3,8 +3,8 @@
 // ==========================================
 async function controlarAcesso() {
     try {
-        // 1. Busca os dados atualizados do servidor
-        const resposta = await fetch('produtos.json', { cache: "no-store" });
+        // 1. Busca os dados atualizados do servidor - ALTERADO PARA configuracoes.json
+        const resposta = await fetch('configuracoes.json', { cache: "no-store" });
         const dados = await resposta.json();
 
         // 2. Pega o horário de Brasília
