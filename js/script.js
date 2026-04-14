@@ -98,20 +98,20 @@ function gerarFiltrosDinamicos(dados) {
     const containerCores = document.getElementById('container-filtro-cores');
     const containerTam = document.getElementById('container-filtro-tamanhos');
 
-    if(containerCat && dados.categorias) {
+    if (containerCat && dados.categorias) {
         containerCat.innerHTML = dados.categorias.map(cat => `
             <label><input type="checkbox" class="check-categoria" value="${cat.id}" onchange="aplicarFiltros()"> ${cat.nome}</label>
         `).join('');
     }
 
-    if(containerCores && dados.cores) {
+    if (containerCores && dados.cores) {
         containerCores.innerHTML = dados.cores.map(cor => `
             <label><input type="checkbox" class="check-cor" value="${cor.nome}" onchange="aplicarFiltros()"> 
             <span class="mini-cor" style="background: ${cor.hex}"></span> ${cor.nome}</label>
         `).join('');
     }
 
-    if(containerTam && dados.tamanhos) {
+    if (containerTam && dados.tamanhos) {
         containerTam.innerHTML = dados.tamanhos.map(tam => `
             <label><input type="checkbox" class="check-tamanho" value="${tam.nome}" onchange="aplicarFiltros()"> ${tam.nome}</label>
         `).join('');
@@ -122,18 +122,28 @@ async function carregarProdutos() {
     const container = document.getElementById('container-produtos');
     if (!container) return;
 
+    // Aviso visual que está carregando
+    container.innerHTML = "<p style='text-align:center; grid-column: 1/-1;'>Carregando nossa melhor coleção...</p>";
+
     try {
-        const resposta = await fetch('json/produtos.json', { cache: "no-store" });
-        const dados = await resposta.json();
+        const [resConfig, resProdutos] = await Promise.all([
+            fetch('json/configuracoes.json', { cache: "force-cache" }),
+            fetch('json/produtos.json', { cache: "force-cache" })
+        ]);
 
-        produtosOriginais = dados.produtos.filter(p => p.status_produto === 'status_ativo');
-        coresDisponiveisGlobal = dados.cores || [];
+        const dadosConfig = await resConfig.json();
+        const dadosProdutos = await resProdutos.json();
 
-        gerarFiltrosDinamicos(dados);
+        produtosOriginais = dadosProdutos.produtos.filter(p => p.status_produto === 'status_ativo');
+        coresDisponiveisGlobal = dadosProdutos.cores || [];
 
+        gerarFiltrosDinamicos(dadosProdutos);
         aplicarFiltros();
+        setTimeout(() => lerFiltrosDaURL(), 10);
+
     } catch (erro) {
-        console.error("Erro ao carregar JSON:", erro);
+        console.error("Erro na carga rápida:", erro);
+        container.innerHTML = "Erro ao carregar produtos.";
     }
 }
 
@@ -164,14 +174,14 @@ function aplicarFiltros() {
 
     // Filtro por Cores
     if (coresSel.length > 0) {
-        resultado = resultado.filter(p => 
+        resultado = resultado.filter(p =>
             p.variacoes && p.variacoes.some(v => coresSel.includes(v.cor) && parseInt(v.estoque) > 0)
         );
     }
 
     // Filtro por Tamanhos
     if (tamanhosSel.length > 0) {
-        resultado = resultado.filter(p => 
+        resultado = resultado.filter(p =>
             p.variacoes && p.variacoes.some(v => tamanhosSel.includes(v.tamanho) && parseInt(v.estoque) > 0)
         );
     }
@@ -189,26 +199,29 @@ function aplicarFiltros() {
         });
     }
 
-    // 2. Ordenação Inteligente (SUA LÓGICA ORIGINAL)
+     // 2. Ordenação Inteligente
     resultado.sort((a, b) => {
         if (filtroPreco === "menor") return a.preco - b.preco;
         if (filtroPreco === "maior") return b.preco - a.preco;
 
         const getPeso = (produto) => {
             const estoqueTotal = produto.variacoes ? produto.variacoes.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) : 0;
-            if (estoqueTotal <= 0) return 4;
+            if (estoqueTotal <= 0) return 5;
             if (produto.preco_promocional || (produto.tags && produto.tags.includes("Promoção"))) {
-                return 3;
+                return 4;
             }
             if (produto.tags && produto.tags.includes("Coleção Nova")) {
                 return 1;
             }
-            return 2;
+           if (produto.tags && produto.tags.some(tag => tag.toLowerCase() === "novo" || tag.toLowerCase() === "reposição")) {
+                return 2;
+            }
+            return 3;
         };
         return getPeso(a) - getPeso(b);
     });
 
-    // 3. Regra da Home (SUA LÓGICA ORIGINAL)
+    // 3. Regra da Home
     const nenhumFiltroNovoAtivo = categoriasSel.length === 0 && coresSel.length === 0 && tamanhosSel.length === 0;
 
     if (ehPaginaHome && filtroTag === "todos" && filtroPreco === "padrao" && nenhumFiltroNovoAtivo) {
@@ -236,11 +249,11 @@ function renderizarNoHTML(produtos) {
 
         let tagTexto = "";
         if (isEsgotado) {
-            tagTexto = "Esgotado"; 
+            tagTexto = "Esgotado";
         } else if (produto.preco_promocional) {
-            tagTexto = "Promoção"; 
+            tagTexto = "Promoção";
         } else if (produto.tags && produto.tags.length > 0) {
-            tagTexto = produto.tags[0]; 
+            tagTexto = produto.tags[0];
         }
         const tagClasse = tagTexto.toLowerCase().replace(/\s+/g, '-');
 
@@ -269,7 +282,13 @@ function renderizarNoHTML(produtos) {
                 const fundoEstilo = temEstoque ? corHex : `linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), ${corHex}`;
                 return `<button class="bolinha-cor ${classeExtra}" data-cor="${cor}" style="background: ${fundoEstilo}; position: relative; opacity: 1 !important; filter: none !important;" ${onclick}>${xVermelho}</button>`;
             }).join('');
-            selecaoHTML = `<div class="selecao-variacao"><div class="bolinhas-cores">${bolinhasCores}</div><div class="botoes-tamanhos"></div></div>`;
+            selecaoHTML = `
+    <div class="selecao-variacao">
+        <div class="cor-selecionada-nome" style="font-size: 13px; color: #555; margin-bottom: 5px; height: 18px;">
+            </div>
+        <div class="bolinhas-cores">${bolinhasCores}</div>
+        <div class="botoes-tamanhos"></div>
+    </div>`;
         }
 
         // --- 4. LÓGICA DE BOTÕES (PRESERVANDO SUA ESTRUTURA DE CLASSES) ---
@@ -337,11 +356,17 @@ function selecionarCor(bolinha, variacoesPorCor, produto) {
     const card = bolinha.closest('.tela-produto');
     const corSelecionada = bolinha.getAttribute('data-cor');
 
-    // Remove seleção anterior de cores
+     // 1. Atualiza o texto com o nome da cor no topo das bolinhas
+    const labelCor = card.querySelector('.cor-selecionada-nome');
+    if (labelCor) {
+        labelCor.innerHTML = `Cor: <b>${corSelecionada}</b>`;
+    }
+
+    // 2. Remove seleção anterior de cores e marca a nova
     card.querySelectorAll('.bolinha-cor').forEach(b => b.classList.remove('ativo'));
     bolinha.classList.add('ativo');
 
-    // Atualiza tamanhos baseado na cor
+   // 3. Atualiza os tamanhos baseados na cor (sua lógica já existente)
     atualizarTamanhos(card, corSelecionada, variacoesPorCor, produto);
 }
 
@@ -676,7 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Função para Abrir
     if (btnAbrir) {
-        btnAbrir.onclick = function() {
+        btnAbrir.onclick = function () {
             painel.classList.add('ativo');
             overlay.classList.add('ativo');
             document.body.style.overflow = 'hidden';
@@ -695,7 +720,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Fechar ao clicar em "Aplicar Filtros"
     if (btnAplicar) {
-        btnAplicar.onclick = function() {
+        btnAplicar.onclick = function () {
             aplicarFiltros(); // Chama sua função de filtragem
             fecharMenu();     // Fecha o painel
         };

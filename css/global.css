@@ -437,6 +437,13 @@ section.box-colecao-da-semana {
 }
 
 /* CONTROLES DE FILTRO */
+
+.cor-selecionada-nome {
+    text-transform: capitalize;
+    font-weight: 400;
+    color: #444;
+}
+
 .shop-controls {
     display: flex;
     justify-content: center;
