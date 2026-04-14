@@ -1158,23 +1158,10 @@ section.box-colecao-da-semana {
     margin-right: 5px;
 }
 
-.comprar-agora::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 12px;
-    box-shadow: inset 0 0 0 rgba(0,0,0,0); /* animável no hover */
-    transition: all 0.3s ease;
-}
-
 .comprar-agora:hover {
     letter-spacing: 1px;
     background: linear-gradient(90deg, #C4A65A, #D6B96E);
     color: #fff;
-}
-
-.comprar-agora:hover::after {
-    box-shadow: inset 0 0 15px rgba(255,255,255,0.15);
 }
 
 /* --- BOTÃO CARRINHO --- */
