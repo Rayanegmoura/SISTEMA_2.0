@@ -1344,3 +1344,185 @@ section.box-colecao-da-semana {
         top: 10px;
     }
 }
+
+/*=== INSTAGRAM POPUP ===*/
+
+.ig-popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(3px);
+}
+
+.ig-popup-content {
+    background: #fff;
+    width: 85%;
+    max-width: 320px;
+    padding: 30px 20px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #999;
+    cursor: pointer;
+}
+
+.ig-icon img {
+    width: 60px;
+    margin-bottom: 15px;
+}
+
+.ig-popup-content h3 {
+    margin: 0 0 10px;
+    font-family: sans-serif;
+    color: #333;
+}
+
+.ig-popup-content p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.ig-button {
+    display: inline-block;
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* SELO GOOLE */
+
+.footer-trust-badges {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.badge-item {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.badge-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.g-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 10px;
+}
+
+.badge-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.badge-text span {
+    font-size: 10px;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1;
+}
+
+.badge-text strong {
+    font-size: 13px;
+    color: #333;
+    font-family: sans-serif;
+}
+
+.security-badge svg {
+    margin-right: 10px;
+}
+.footer-trust-badges {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 10px;
+    flex-wrap: wrap;
+    background-color: transparent; /* Deixa aparecer o seu fundo rosa */
+}
+
+.badge-item {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding: 10px 15px;
+    border-radius: 12px; /* Bordas mais arredondadas combinam com seu layout */
+    border: none;
+    text-decoration: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    min-width: 160px;
+}
+
+.badge-text span {
+    font-size: 9px;
+    color: #888;
+    display: block;
+}
+
+.badge-text strong {
+    font-size: 12px;
+    color: #333;
+}
+
+/* No mobile, os selos ficam um embaixo do outro se a tela for pequena */
+@media (max-width: 600px) {
+    .badge-item {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+/* Ajuste para telas pequenas */
+@media (max-width: 480px) {
+    .footer-trust-badges {
+        gap: 10px;
+    }
+    .badge-item {
+        width: 140px;
+        padding: 6px 10px;
+    }
+    .badge-text strong {
+        font-size: 11px;
+    }
+}

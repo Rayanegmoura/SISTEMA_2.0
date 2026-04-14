@@ -257,7 +257,7 @@ function renderizarNoHTML(produtos) {
         }
         const tagClasse = tagTexto.toLowerCase().replace(/\s+/g, '-');
 
-        // --- 2. VARIAÇÕES E CORES (MANTIDO ORIGINAL) ---
+        // --- 2. VARIAÇÕES E CORES (COM ORDENAÇÃO DE ESTOQUE) -
         const variacoesPorCor = {};
         if (produto.variacoes && produto.variacoes.length > 0) {
             produto.variacoes.forEach(v => {
@@ -265,10 +265,15 @@ function renderizarNoHTML(produtos) {
                     variacoesPorCor[v.cor] = { tamanhos: [], temEstoque: false };
                 }
                 variacoesPorCor[v.cor].tamanhos.push({ tamanho: v.tamanho, estoque: v.estoque });
-                if (v.estoque > 0) variacoesPorCor[v.cor].temEstoque = true;
+                if (parseInt(v.estoque) > 0) variacoesPorCor[v.cor].temEstoque = true;
             });
         }
-        const coresDisponiveis = Object.keys(variacoesPorCor);
+        // ORDENAÇÃO: Cores com estoque primeiro, cores com "X" por último
+        const coresDisponiveis = Object.keys(variacoesPorCor).sort((a, b) => {
+            const estoqueA = variacoesPorCor[a].temEstoque ? 0 : 1;
+            const estoqueB = variacoesPorCor[b].temEstoque ? 0 : 1;
+            return estoqueA - estoqueB;
+        });
 
         let selecaoHTML = '';
         if (coresDisponiveis.length > 0) {
@@ -284,11 +289,10 @@ function renderizarNoHTML(produtos) {
             }).join('');
             selecaoHTML = `
     <div class="selecao-variacao">
-        <div class="cor-selecionada-nome" style="font-size: 13px; color: #555; margin-bottom: 5px; height: 18px;">
-            </div>
-        <div class="bolinhas-cores">${bolinhasCores}</div>
-        <div class="botoes-tamanhos"></div>
-    </div>`;
+                <div class="cor-selecionada-nome" style="font-size: 13px; color: #555; margin-bottom: 5px; height: 18px;"></div>
+                <div class="bolinhas-cores">${bolinhasCores}</div>
+                <div class="botoes-tamanhos"></div>
+            </div>`;
         }
 
         // --- 4. LÓGICA DE BOTÕES (PRESERVANDO SUA ESTRUTURA DE CLASSES) ---
@@ -683,6 +687,36 @@ function mostrarToastErro(mensagem) {
     setTimeout(() => {
         toast.remove(); // Remove automaticamente após 3 segundos
     }, 3000);
+}
+
+// ==========================================
+// POPUP INSTAGRAM
+// ==========================================
+
+function showIGPopup() {
+    // Verifica se o usuário já viu o popup nesta sessão
+    if (!sessionStorage.getItem('ig_popup_viewed')) {
+        const popup = document.getElementById('instagram-popup');
+        popup.style.display = 'flex';
+        sessionStorage.setItem('ig_popup_viewed', 'true');
+    }
+}
+
+function closeIGPopup() {
+    document.getElementById('instagram-popup').style.display = 'none';
+}
+
+// Configura o tempo de espera (10000 ms = 10 segundos)
+window.onload = function() {
+    setTimeout(showIGPopup, 10000); 
+};
+
+// Fecha ao clicar fora do card branco
+window.onclick = function(event) {
+    const popup = document.getElementById('instagram-popup');
+    if (event.target == popup) {
+        closeIGPopup();
+    }
 }
 
 // ==========================================
