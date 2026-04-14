@@ -4,7 +4,7 @@
 async function controlarAcesso() {
     try {
         // 1. Busca os dados atualizados do servidor - ALTERADO PARA configuracoes.json
-        const resposta = await fetch('configuracoes.json', { cache: "no-store" });
+        const resposta = await fetch('json/configuracoes.json', { cache: "no-store" });
         const dados = await resposta.json();
 
         // 2. Pega o horário de Brasília
@@ -125,7 +125,7 @@ async function carregarProdutos() {
     if (!container) return;
 
     try {
-        const resposta = await fetch('produtos.json');
+        const resposta = await fetch('json/produtos.json');
         const dados = await resposta.json();
 
         produtosOriginais = dados.produtos.filter(p => p.status_produto === 'status_ativo');

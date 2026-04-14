@@ -15,7 +15,7 @@
     async function monitorarStatusVip() {
         try {
             // ALTERADO: de produtos.json para configuracoes.json
-            const resposta = await fetch('configuracoes.json', { cache: "no-store" });
+            const resposta = await fetch('json/configuracoes.json', { cache: "no-store" });
             const dados = await resposta.json();
 
             if (dados.site_em_manutencao) {
@@ -285,7 +285,7 @@
 
         try {
             // ALTERADO: de produtos.json para configuracoes.json
-            const resposta = await fetch('configuracoes.json', { cache: "no-store" });
+            const resposta = await fetch('json/configuracoes.json', { cache: "no-store" });
             const dados = await resposta.json();
 
             // Verificação de senha usando o novo arquivo

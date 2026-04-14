@@ -32,7 +32,7 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 // Caminho do arquivo produtos.json
-const produtosPath = path.join(__dirname, 'produtos.json');
+const produtosPath = path.join(__dirname, 'json', 'produtos.json');
 
 // Função auxiliar para ler o JSON
 function lerProdutos() {
@@ -64,7 +64,7 @@ function salvarProdutos(dados) {
 }
 
 // Novos caminhos
-const fornecedoresPath = path.join(__dirname, 'fornecedores.json');
+const fornecedoresPath = path.join(__dirname, 'json', 'fornecedores.json');
 
 // Nova função para ler Fornecedores
 function lerFornecedores() {
@@ -257,7 +257,7 @@ app.post('/atualizar-produto', upload.array('fotos', 10), (req, res) => {
     res.json({ sucesso: true });
 });
 
-const configuracoesPath = path.join(__dirname, 'configuracoes.json');
+const configuracoesPath = path.join(__dirname, 'json', 'configuracoes.json');
 
 // Função para ler o novo arquivo
 function lerConfiguracoes() {
@@ -445,7 +445,7 @@ app.put('/editar-fornecedor/:id', (req, res) => {
 });
 
 // Caminho do arquivo clientes.json
-const clientesPath = path.join(__dirname, 'clientes.json');
+const clientesPath = path.join(__dirname, 'json', 'clientes.json');
 
 // Função auxiliar para ler Clientes
 function lerClientes() {
@@ -565,7 +565,7 @@ app.put('/editar-cliente/:id', (req, res) => {
 });
 
 // Caminho do arquivo pedidos.json
-const pedidosPath = path.join(__dirname, 'pedidos.json');
+const pedidosPath = path.join(__dirname, 'json', 'pedidos.json');
 
 // Função auxiliar para ler Pedidos (Mantida original)
 function lerPedidos() {
@@ -842,7 +842,7 @@ app.put('/atualizar-promocao/:id', (req, res) => {
     }
 });
 
-const pdvPath = path.join(__dirname, 'vendas_pdv.json');
+const pdvPath = path.join(__dirname, 'json', 'vendas_pdv.json');
 
 // Função para ler o PDV (Vendas e Configurações como Formas de Pagamento)
 function lerPdv() {

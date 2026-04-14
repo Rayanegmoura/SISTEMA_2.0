@@ -472,7 +472,7 @@ async function abrirModalMarketing(id, nomePadrao) {
         // 1. Carregar arquivo de redes sociais
         let redesDisponiveis = [];
         try {
-            const resRedes = await fetch('/redes-sociais.json');
+            const resRedes = await fetch('json/redes-sociais.json');
             if (!resRedes.ok) throw new Error("Não achou redes-sociais.json");
             const dataRedes = await resRedes.json();
             redesDisponiveis = dataRedes.redes_sociais || [];
