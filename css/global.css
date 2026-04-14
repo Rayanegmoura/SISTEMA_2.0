@@ -1152,10 +1152,17 @@ section.box-colecao-da-semana {
     border: 1px solid rgba(214, 185, 110, 0.3);
     cursor: pointer;
     font-size: 16px;
+    color: #fff;
+    font-weight: 700;
 }
 
 .comprar-agora i {
     margin-right: 5px;
+}
+
+.comprar-agora button {
+    text-decoration: none;
+    color: #fff;
 }
 
 .comprar-agora:hover {

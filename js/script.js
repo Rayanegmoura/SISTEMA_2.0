@@ -86,10 +86,9 @@ menu.querySelectorAll('a').forEach(link => {
 // 2. SISTEMA DE PRODUTOS E FILTROS
 // ==========================================
 
-let produtosOriginais = [];
-let coresDisponiveisGlobal = [];  // Para armazenar as cores do JSON
+let coresDisponiveisGlobal = [];
 
-// Função para obter o preço efetivo (promocional se existir, senão normal)
+// Função para obter o preço efetivo
 function getPrecoEfetivo(produto) {
     return produto.preco_promocional || produto.preco;
 }
@@ -99,10 +98,9 @@ function gerarFiltrosDinamicos(dados) {
     const containerCores = document.getElementById('container-filtro-cores');
     const containerTam = document.getElementById('container-filtro-tamanhos');
 
-    // Se os containers existirem no HTML, eles serão preenchidos
     if(containerCat && dados.categorias) {
         containerCat.innerHTML = dados.categorias.map(cat => `
-            <label><input type="checkbox" class="check-categoria" value="${cat.nome}" onchange="aplicarFiltros()"> ${cat.nome}</label>
+            <label><input type="checkbox" class="check-categoria" value="${cat.id}" onchange="aplicarFiltros()"> ${cat.nome}</label>
         `).join('');
     }
 
@@ -125,7 +123,7 @@ async function carregarProdutos() {
     if (!container) return;
 
     try {
-        const resposta = await fetch('json/produtos.json');
+        const resposta = await fetch('json/produtos.json', { cache: "no-store" });
         const dados = await resposta.json();
 
         produtosOriginais = dados.produtos.filter(p => p.status_produto === 'status_ativo');
@@ -142,11 +140,10 @@ async function carregarProdutos() {
 function aplicarFiltros() {
     const container = document.getElementById('container-produtos');
     
-    // --- INÍCIO DAS ADIÇÕES (Capturando os novos filtros) ---
+    // Captura os filtros
     const categoriasSel = Array.from(document.querySelectorAll('.check-categoria:checked')).map(el => el.value);
     const coresSel = Array.from(document.querySelectorAll('.check-cor:checked')).map(el => el.value);
     const tamanhosSel = Array.from(document.querySelectorAll('.check-tamanho:checked')).map(el => el.value);
-    // --- FIM DAS ADIÇÕES ---
 
     const filtroTag = document.getElementById('filtro-tag')?.value || "todos";
     const filtroPreco = document.getElementById('filtro-preco')?.value || "padrao";
@@ -154,29 +151,32 @@ function aplicarFiltros() {
 
     let resultado = [...produtosOriginais];
 
-    // --- NOVOS FILTROS APLICADOS SEM MEXER NO RESTO ---
-    
-    // Filtro por Categorias do JSON
     if (categoriasSel.length > 0) {
-        resultado = resultado.filter(p => categoriasSel.includes(p.categoria));
+         resultado = resultado.filter(p => {
+            // Verifica se o produto tem categoria_id e se está na lista selecionada
+            return p.categoria_id && categoriasSel.includes(p.categoria_id);
+        });
+        
+        // Log para debug (F12 > Console)
+        console.log("Filtro Categoria Ativo:", categoriasSel);
+        console.log("Produtos filtrados por categoria:", resultado.length);
     }
 
-    // Filtro por Cores do JSON (Varre variações)
+    // Filtro por Cores
     if (coresSel.length > 0) {
         resultado = resultado.filter(p => 
             p.variacoes && p.variacoes.some(v => coresSel.includes(v.cor) && parseInt(v.estoque) > 0)
         );
     }
 
-    // Filtro por Tamanhos do JSON (Varre variações)
+    // Filtro por Tamanhos
     if (tamanhosSel.length > 0) {
         resultado = resultado.filter(p => 
             p.variacoes && p.variacoes.some(v => tamanhosSel.includes(v.tamanho) && parseInt(v.estoque) > 0)
         );
     }
-    // ------------------------------------------------
 
-    // 1. Filtro de categoria (SUA LÓGICA ORIGINAL)
+    // 1. Filtro de categoria
     if (filtroTag !== "todos") {
         resultado = resultado.filter(p => {
             let tagDinamica = "";
@@ -209,7 +209,6 @@ function aplicarFiltros() {
     });
 
     // 3. Regra da Home (SUA LÓGICA ORIGINAL)
-    // Adicionei apenas as checagens dos novos filtros para não limitar a home se algo estiver filtrado
     const nenhumFiltroNovoAtivo = categoriasSel.length === 0 && coresSel.length === 0 && tamanhosSel.length === 0;
 
     if (ehPaginaHome && filtroTag === "todos" && filtroPreco === "padrao" && nenhumFiltroNovoAtivo) {

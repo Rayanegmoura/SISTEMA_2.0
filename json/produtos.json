@@ -8649,7 +8649,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0002BRU"
         }
       ],
@@ -8676,7 +8676,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:31:45.480Z",
-      "atualizado_em": "2026-03-08T01:54:07.337Z"
+      "atualizado_em": "2026-03-10T18:51:55.148Z"
     },
     {
       "id": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
@@ -8703,7 +8703,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011AZCM"
         },
         {
@@ -8781,7 +8781,7 @@
         {
           "cor": "NUDE",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011NDG"
         },
         {
@@ -8839,7 +8839,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:58:24.855Z",
-      "atualizado_em": "2026-03-07T18:58:24.855Z"
+      "atualizado_em": "2026-03-10T18:51:55.148Z"
     },
     {
       "id": "ff31249b-b34e-4289-ad01-e9fa8c42abc9",
@@ -9974,7 +9974,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BOD0007OFWU"
         },
         {
@@ -10121,7 +10121,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0013MRU"
         },
         {
@@ -10350,6 +10350,46 @@
       "observacoes": "",
       "criado_em": "2026-04-12T23:39:34.341Z",
       "atualizado_em": "2026-04-12T23:39:34.342Z"
+    },
+    {
+      "id": "01c382b5-5d29-467e-94cf-78d21581ce41",
+      "nome": "teestes",
+      "colecao": "",
+      "categoria_id": "",
+      "subcategoria": "",
+      "sku": "GEN0001",
+      "preco_compra": 0,
+      "preco": 0,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1776187149783-Gemini_Generated_Image_7c3lku7c3lku7c3l.jpg",
+      "imagens": [
+        "uploads/produtos/1776187149783-Gemini_Generated_Image_7c3lku7c3lku7c3l.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-04-14T17:19:09.776Z",
+      "atualizado_em": "2026-04-14T17:19:09.776Z"
     }
   ]
 }
