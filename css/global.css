@@ -234,17 +234,14 @@ section.box-colecao-da-semana {
 
 .tela-produto {
     position: relative;
-    width: 280px;
-    height: 540px; /* antes era 500px, aumentei pra dar espaço */
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 20px;
-    border: 1.5px solid #d6b98c;
-    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-    box-sizing: border-box;
+    padding: 0; 
+    margin-bottom: 30px;
+    width: 280px; 
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
 }
 
 .tela-produto img {
@@ -253,17 +250,23 @@ section.box-colecao-da-semana {
     object-fit: cover;
     border-radius: 10px;
     flex-shrink: 0;
+    margin: 12px 10px 5px 10px;
+     text-align: center;
 }
 
 .tela-produto h3 {
     font-size: 18px;
     color: #202020;
-    margin: 12px 0 5px;
+    margin: 12px 10px 5px 10px;
+    text-align: center;
 }
 
 .tela-produto p {
     color: #D16C7C;
     font-weight: 700;
+    text-align: center;
+    margin-left: 10px;
+    margin-right: 10px;
 }
 
 /* TAGS */
@@ -392,13 +395,27 @@ section.box-colecao-da-semana {
 }
 
 /* SLIDER DE IMAGENS */
+
+/* CONTAINER DA IMAGEM (SLIDER) */
 .slider-produto {
-    width: 100%;
-    height: 280px;
+    width: 100%; /* Ocupa 100% da largura do .tela-produto */
+    height: 400px; /* Ajuste a altura conforme suas fotos */
     overflow: hidden;
+    margin-bottom: 15px;
     border-radius: 12px;
     cursor: pointer;
     position: relative;
+    padding: 0; /* Garante que não haja espaço interno */
+}
+
+.slider-produto img {
+    width: 100%; /* Faz a imagem esticar até as bordas laterais */
+    height: 100%;
+    object-fit: cover; /* Mantém a proporção sem achatar */
+    display: block;
+    border: 2.5px solid #d6b98c;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .slider-produto img {

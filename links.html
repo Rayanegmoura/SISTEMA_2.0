@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links Oficiais | ER Fashion</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="icon" type="image/x-icon" href="img/favicon.png">
+    
+    <style>
+        body {
+            background-color: #fce4ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .profile-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            color: #333;
+            margin: 0;
+        }
+
+        p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .links-container {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .link-card {
+            background: #fff;
+            color: #333;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px; /* Espaço entre o ícone e o texto */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .link-card i {
+            font-size: 1.2rem;
+        }
+
+        .link-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .link-card.highlight {
+            background: #d6b98c;
+            color: #fff;
+        }
+
+        .social-footer {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-footer svg {
+            fill: #555;
+            width: 28px;
+            height: 28px;
+            transition: fill 0.3s ease, transform 0.2s;
+        }
+
+        .social-footer a:hover svg {
+            fill: #e91e63;
+            transform: translateY(-3px);
+        }
+
+        /* Correção específica para o ícone do Threads */
+        .threads-icon {
+            fill: #555 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-container">
+        <img src="img/logo.png" alt="ER Fashion" class="profile-img"
+            onerror="this.src='https://via.placeholder.com/100?text=ER'">
+        <h1>@erfashion</h1>
+        <p>Moda Feminina | Rio de Janeiro</p>
+    </div>
+
+    <div class="links-container">
+        <a href="index.html" class="link-card highlight">
+            <i class="bi bi-bag-heart-fill"></i> Ver Coleção no Site
+        </a>
+        <a href="https://share.google/9cKs9oX790LBTKmKb" class="link-card">
+            <i class="bi bi-geo-alt"></i> Conheça Nossa Loja Física
+        </a>
+        
+        <a href="https://wa.me/5521987209252" class="link-card">
+            <i class="bi bi-whatsapp"></i> Falar no WhatsApp
+        </a>
+        <a href="landing-page.html" class="link-card">
+            <i class="bi bi-stars"></i> Acesso VIP (Lançamentos)
+        </a>
+        <a href="faq.html" class="link-card">
+            <i class="bi bi-question-circle"></i> Dúvidas Frequentes
+        </a>
+    </div>
+
+    <div class="social-footer">
+        <a href="https://instagram.com/lojaerfashion" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+        </a>
+
+        <a href="https://tiktok.com/lojaerfashion" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.9-.32-1.98-.23-2.8.12-.95.41-1.64 1.21-1.86 2.21-.14.8-.01 1.63.4 2.32.74 1.23 2.24 1.91 3.66 1.61 1.41-.25 2.52-1.45 2.76-2.85.13-1.02.05-2.04.05-3.06V.02z" />
+            </svg>
+        </a>
+
+        <a href="https://facebook.com/lojaerfashion" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
+            </svg>
+        </a>
+    </div>
+
+</body>
+
+</html>
