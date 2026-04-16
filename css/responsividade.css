@@ -104,16 +104,6 @@
     display: block;
   }
 
-  .menu-desktop, .redes-sociais-topo{
-    display: none;
-  }
-}
-
-/* RESPONSIVIDADE */
-
-@media screen and (max-width: 768px) {
-
-  /* MENU */
   .menu-desktop,
   .btn-topo,
   .redes-sociais-topo {
@@ -195,7 +185,7 @@
 
   /* ===== COLEÇÃO DA SEMANA ===== */
   section.box-colecao-da-semana {
-    padding: 20px 0;
+    padding: 40px 2%;
   }
 
   .shop-controls {
@@ -215,20 +205,20 @@
   .produtos-destaque {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    gap: 6px;
   }
 
   /* CARD PRODUTO */
   .produtos-destaque .tela-produto {
     width: 100%;
     height: auto;
-    padding: 12px;
+    padding: 2px;
     border-radius: 16px;
   }
 
   /* IMAGEM */
   .tela-produto img {
-    height: 260px;
+    width: 100%;
     object-fit: cover;
     border-radius: 12px;
   }

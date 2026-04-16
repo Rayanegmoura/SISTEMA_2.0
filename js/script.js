@@ -127,8 +127,8 @@ async function carregarProdutos() {
 
     try {
         const [resConfig, resProdutos] = await Promise.all([
-            fetch('json/configuracoes.json', { cache: "force-cache" }),
-            fetch('json/produtos.json', { cache: "force-cache" })
+            fetch('json/configuracoes.json', { cache: "no-store" }),
+            fetch('json/produtos.json', { cache: "no-store" })
         ]);
 
         const dadosConfig = await resConfig.json();
@@ -280,19 +280,23 @@ function renderizarNoHTML(produtos) {
             const bolinhasCores = coresDisponiveis.map(cor => {
                 const corObj = coresDisponiveisGlobal.find(c => c.nome === cor);
                 const corHex = corObj ? corObj.hex : "#CCCCCC";
-                const temEstoque = variacoesPorCor[cor].temEstoque;
+                const dadosCor = variacoesPorCor[cor];
+                const temEstoque = dadosCor.tamanhos.some(t => {
+                    const qtd = parseInt(t.estoque);
+                    return !isNaN(qtd) && qtd > 0;
+                });
                 const classeExtra = temEstoque ? '' : 'desabilitado';
                 const onclick = temEstoque ? `onclick="selecionarCor(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')}, ${JSON.stringify(produto).replace(/"/g, '&quot;')})"` : '';
                 const xVermelho = temEstoque ? '' : '<span style="color: #bd0202; font-weight: bold; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 14px; z-index: 2;">X</span>';
                 const fundoEstilo = temEstoque ? corHex : `linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), ${corHex}`;
-                return `<button class="bolinha-cor ${classeExtra}" data-cor="${cor}" style="background: ${fundoEstilo}; position: relative; opacity: 1 !important; filter: none !important;" ${onclick}>${xVermelho}</button>`;
+                return `<button class="bolinha-cor ${classeExtra}" data-cor="${cor}" style="background: ${fundoEstilo}; position: relative;" ${onclick}>${xVermelho}</button>`;
             }).join('');
             selecaoHTML = `
     <div class="selecao-variacao">
-                <div class="cor-selecionada-nome" style="font-size: 13px; color: #555; margin-bottom: 5px; height: 18px;"></div>
-                <div class="bolinhas-cores">${bolinhasCores}</div>
-                <div class="botoes-tamanhos"></div>
-            </div>`;
+                    <div class="cor-selecionada-nome" style="font-size: 15px; color: #555; margin-bottom: 5px; height: 18px;">Cores disponíveis:</div>
+                    <div class="bolinhas-cores">${bolinhasCores}</div>
+                    <div class="botoes-tamanhos"></div>
+                </div>`;
         }
 
         // --- 4. LÓGICA DE BOTÕES (PRESERVANDO SUA ESTRUTURA DE CLASSES) ---
@@ -360,17 +364,14 @@ function selecionarCor(bolinha, variacoesPorCor, produto) {
     const card = bolinha.closest('.tela-produto');
     const corSelecionada = bolinha.getAttribute('data-cor');
 
-     // 1. Atualiza o texto com o nome da cor no topo das bolinhas
     const labelCor = card.querySelector('.cor-selecionada-nome');
     if (labelCor) {
         labelCor.innerHTML = `Cor: <b>${corSelecionada}</b>`;
     }
 
-    // 2. Remove seleção anterior de cores e marca a nova
     card.querySelectorAll('.bolinha-cor').forEach(b => b.classList.remove('ativo'));
     bolinha.classList.add('ativo');
 
-   // 3. Atualiza os tamanhos baseados na cor (sua lógica já existente)
     atualizarTamanhos(card, corSelecionada, variacoesPorCor, produto);
 }
 
@@ -707,12 +708,12 @@ function closeIGPopup() {
 }
 
 // Configura o tempo de espera (10000 ms = 10 segundos)
-window.onload = function() {
-    setTimeout(showIGPopup, 10000); 
+window.onload = function () {
+    setTimeout(showIGPopup, 10000);
 };
 
 // Fecha ao clicar fora do card branco
-window.onclick = function(event) {
+window.onclick = function (event) {
     const popup = document.getElementById('instagram-popup');
     if (event.target == popup) {
         closeIGPopup();

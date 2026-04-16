@@ -833,7 +833,7 @@ function renderizarCodigosBarras(containerId) {
                 fontSize: 12,
                 fontOptions: "bold",
                 margin: 0,
-                textMargin: 4
+                textMargin: 11
             });
         } catch (e) {
             console.error("Erro ao gerar código para: " + codigo, e);
