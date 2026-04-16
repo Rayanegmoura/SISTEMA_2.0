@@ -4,9 +4,11 @@ const path = require('path');
 const multer = require('multer');
 const { v4: uuidv4 } = require('uuid');
 const cors = require('cors');
-
 const app = express();
 const PORT = 3000;
+const simpleGit = require('simple-git');
+const git = simpleGit();
+let commitRodando = false;
 
 // Middleware
 app.use(cors());
@@ -64,6 +66,49 @@ function salvarProdutos(dados) {
         fs.writeFileSync(produtosPath, JSON.stringify(dados, null, 2));
     } catch (err) {
         console.error('Erro ao salvar produtos.json:', err);
+    }
+}
+
+// 🔥 COMMIT INTELIGENTE POR TIPO
+async function commitInteligente(tipo, detalhes, idRef) {
+    if (commitRodando) {
+        console.log('⏳ Commit em andamento...');
+        return;
+    }
+    commitRodando = true;
+
+    try {
+        console.log(`🚀 ${tipo}: ${detalhes}`);
+        await git.add('.');
+
+        const timestamp = new Date().toLocaleString('pt-BR');
+        const emoji = {
+            'PRODUTO': '✏️',
+            'FORNECEDOR': '🏢',
+            'CLIENTE': '👤',
+            'PEDIDO': '📦',
+            'VENDA': '🛒',
+            'FUNCIONARIO': '👨‍💼',
+            'META': '🎯',
+            'ESTOQUE': '📊',
+            'CONFIG': '⚙️'
+        }[tipo] || '🔧';
+
+        const mensagem = `[${emoji} ${tipo}] ${detalhes} #${idRef.slice(0, 8)} - ${timestamp}`;
+        await git.commit(mensagem);
+        await git.push();
+
+        console.log(`✅ COMMIT: "${mensagem}"`);
+        const ultimoCommit = await git.log({ n: 1 });
+        const hash = ultimoCommit.latest?.hash || 'sem-hash';
+        console.log(`📤 GitHub: https://github.com/Rayanegmoura/SISTEMA_2.0/commit/${hash}`);
+
+    } catch (error) {
+        if (!error.message.includes('nothing to commit')) {
+            console.log('⚠️ Sem internet, salvou local');
+        }
+    } finally {
+        commitRodando = false;
     }
 }
 
@@ -132,7 +177,7 @@ function mapearTagsParaNomes(tagsIds, dados) {
 // Endpoint GET /dados-iniciais
 app.get('/dados-iniciais', (req, res) => {
     const dados = lerProdutos();
-    
+
     const dadosFornecedores = lerFornecedores();
 
     res.json({
@@ -140,7 +185,7 @@ app.get('/dados-iniciais', (req, res) => {
         cores: dados.cores || [],
         tamanhos: dados.tamanhos || [],
         tags: dados.tags || [],
-        fornecedores: dadosFornecedores.fornecedores || [], 
+        fornecedores: dadosFornecedores.fornecedores || [],
         redes_sociais: dados.redes_sociais || [],
         status_produto: dados.status_produto || []
     });
@@ -207,6 +252,10 @@ app.post('/adicionar-produto', upload.array('fotos', 10), (req, res) => {
     dados.produtos.push(novoProduto);
     salvarProdutos(dados);
 
+    // 🔥 COMMIT AUTOMÁTICO
+    const idRef = id;
+    commitInteligente('PRODUTO', `Criou: ${produtoData.nome}`, idRef);
+
     res.json({ sucesso: true, sku: skuBase, id: id });
 });
 
@@ -258,6 +307,10 @@ app.post('/atualizar-produto', upload.array('fotos', 10), (req, res) => {
     };
 
     salvarProdutos(dados);
+
+    // 🔥 COMMIT AUTOMÁTICO
+    commitInteligente('PRODUTO', `Editou: ${produtoData.nome}`, produtoData.id);
+
     res.json({ sucesso: true });
 });
 
@@ -335,6 +388,9 @@ app.delete('/deletar-produto/:id', (req, res) => {
     // Salva o JSON atualizado
     salvarProdutos(dados);
 
+    // 🔥 COMMIT AUTOMÁTICO
+    commitInteligente('PRODUTO', `Deletou: ${dados.produtos[index].nome}`, id);
+
     res.json({ sucesso: true, mensagem: "Produto e imagens removidos com sucesso!" });
 });
 
@@ -395,7 +451,11 @@ app.post('/adicionar-fornecedor', (req, res) => {
 
         dados.fornecedores.push(novoFornecedor);
         salvarFornecedores(dados);
+
+        commitInteligente('FORNECEDOR', `Novo: ${novoFornecedor.nome}`, novoFornecedor.id);
+
         res.json({ sucesso: true, fornecedor: novoFornecedor });
+
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: "Erro ao salvar fornecedor" });
     }
@@ -416,6 +476,9 @@ app.delete('/excluir-fornecedor/:id', (req, res) => {
         }
 
         salvarFornecedores(dados);
+
+        commitInteligente('FORNECEDOR', `Removeu: ${dados.fornecedores.find(f => String(f.id) === String(idParaRemover))?.nome || 'ID ' + idParaRemover}`, idParaRemover);
+
         res.json({ sucesso: true });
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: "Erro ao excluir" });
@@ -439,6 +502,8 @@ app.put('/editar-fornecedor/:id', (req, res) => {
                 id: idParaEditar
             };
             salvarFornecedores(dados);
+
+            commitInteligente('FORNECEDOR', `Editou: ${dados.fornecedores[index].nome}`, idParaEditar);
             res.json({ sucesso: true });
         } else {
             res.status(404).json({ sucesso: false, erro: "Fornecedor não encontrado para edição" });
@@ -517,6 +582,9 @@ app.post('/adicionar-cliente', (req, res) => {
 
         dados.clientes.push(novoCliente);
         salvarClientes(dados);
+
+        commitInteligente('CLIENTE', `Novo: ${novoCliente.nome}`, novoCliente.id);
+
         res.json({ sucesso: true, cliente: novoCliente });
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: "Erro ao salvar cliente" });
@@ -537,6 +605,9 @@ app.delete('/excluir-cliente/:id', (req, res) => {
         }
 
         salvarClientes(dados);
+
+        commitInteligente('CLIENTE', `Removeu cliente ID: ${idParaRemover}`, idParaRemover);
+
         res.json({ sucesso: true });
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: "Erro ao excluir" });
@@ -559,6 +630,9 @@ app.put('/editar-cliente/:id', (req, res) => {
                 id: idParaEditar
             };
             salvarClientes(dados);
+
+            commitInteligente('CLIENTE', `Editou: ${dados.clientes[index].nome}`, idParaEditar);
+
             res.json({ sucesso: true });
         } else {
             res.status(404).json({ sucesso: false, erro: "Cliente não encontrado para edição" });
@@ -650,6 +724,9 @@ app.post('/pedidos', (req, res) => {
 
         dados.pedidos.push(novoPedido);
         salvarPedidos(dados);
+
+        commitInteligente('PEDIDO', `Novo pedido #${novoPedido.id.slice(0, 8)}`, novoPedido.id);
+
         res.json({ sucesso: true, pedido: novoPedido });
     } catch (err) {
         console.error('Erro ao processar POST /pedidos:', err);
@@ -675,27 +752,27 @@ app.post('/pedidos/atualizar-status/:id', (req, res) => {
         if (index !== -1) {
             const pedido = dadosPedidos.pedidos[index];
             const statusAntigoPag = pedido.statusPagamento;
-            
+
             console.log("Status Antigo:", statusAntigoPag);
 
             // LÓGICA DE ESTOQUE: Só age se o status de pagamento mudou
             if (String(statusAntigoPag) !== String(novoStatusPag)) {
-                
+
                 console.log("Mudou! Processando estoque...");
-                
+
                 pedido.itens.forEach(itemPedido => {
                     console.log("Item:", itemPedido);
-                    
+
                     const produto = dadosProdutos.produtos.find(p => String(p.id) === String(itemPedido.produtoId));
-                    
+
                     if (produto) {
                         console.log("Produto encontrado:", produto.nome);
-                        
+
                         // Se mudou para "Pago", retira do estoque
                         if (novoStatusPag === "Pago") {
                             console.log(`>> RETIRANDO ${itemPedido.quantidade} unidades`);
                             alterarEstoque(produto, itemPedido, "subtrair");
-                        } 
+                        }
                         // Se era "Pago" e mudou para qualquer outra coisa (Cancelado/Pendente), devolve
                         else if (statusAntigoPag === "Pago") {
                             console.log(`>> DEVOLVENDO ${itemPedido.quantidade} unidades`);
@@ -705,7 +782,7 @@ app.post('/pedidos/atualizar-status/:id', (req, res) => {
                         console.log(">> PRODUTO NÃO ENCONTRADO NO ESTOQUE!");
                     }
                 });
-                
+
                 salvarProdutos(dadosProdutos);
             }
 
@@ -714,6 +791,9 @@ app.post('/pedidos/atualizar-status/:id', (req, res) => {
             pedido.status = novoStatusLog;
 
             salvarPedidos(dadosPedidos);
+
+            commitInteligente('PEDIDO', `Status: ${novoStatusLog} (${novoStatusPag})`, id);
+
             res.json({ sucesso: true });
         } else {
             res.status(404).json({ sucesso: false, erro: "Pedido não encontrado" });
@@ -734,7 +814,7 @@ function alterarEstoque(produto, itemPedido, operacao) {
     if (produto.variacoes && produto.variacoes.length > 0 && skuAlvo) {
         const vIdx = produto.variacoes.findIndex(v => String(v.sku_variacao) === String(skuAlvo));
         console.log("Índice variação encontrada:", vIdx);
-        
+
         if (vIdx !== -1) {
             if (operacao === "subtrair") {
                 produto.variacoes[vIdx].estoque = (parseInt(produto.variacoes[vIdx].estoque) || 0) - qtd;
@@ -891,7 +971,7 @@ app.get('/config-pdv', (req, res) => {
 
 app.get('/vendas-pdv', (req, res) => {
     const dadosPdv = lerPdv();
-    res.json(dadosPdv); 
+    res.json(dadosPdv);
 });
 
 // POST /finalizar-venda-pdv: VERSÃO ATUALIZADA COM FUNCIONÁRIO E DESCONTO
@@ -899,7 +979,7 @@ app.post('/finalizar-venda-pdv', (req, res) => {
     try {
         const dadosPdv = lerPdv();
         const dadosProdutos = lerProdutos();
-        const venda = req.body; 
+        const venda = req.body;
 
         // 1. Criar o objeto da venda
         const novaVenda = {
@@ -917,9 +997,9 @@ app.post('/finalizar-venda-pdv', (req, res) => {
         // 2. Lógica de Baixa de Estoque
         venda.itens.forEach(itemVenda => {
             const produto = dadosProdutos.produtos.find(p => String(p.id) === String(itemVenda.produtoId));
-            
+
             if (produto) {
-                
+
                 const skuAlvo = itemVenda.sku_variacao;
                 const qtd = parseInt(itemVenda.quantidade);
 
@@ -929,21 +1009,23 @@ app.post('/finalizar-venda-pdv', (req, res) => {
                         produto.variacoes[vIdx].estoque = (parseInt(produto.variacoes[vIdx].estoque) || 0) - qtd;
                     }
                 }
-                
+
                 produto.atualizado_em = new Date().toISOString();
             }
         });
 
         // 3. Salvar
         dadosPdv.vendas.push(novaVenda);
-        
+
         salvarPdv(dadosPdv);
         salvarProdutos(dadosProdutos);
 
-        res.json({ 
-            sucesso: true, 
+        commitInteligente('VENDA', `PDV R$ ${(venda.total || 0).toLocaleString('pt-BR')}`, novaVenda.id);
+
+        res.json({
+            sucesso: true,
             mensagem: "Venda finalizada!",
-            vendaId: novaVenda.id 
+            vendaId: novaVenda.id
         });
 
     } catch (err) {
@@ -1011,7 +1093,7 @@ function inicializarFuncionarios() {
             }
         ]
     };
-    
+
     try {
         if (!fs.existsSync(funcionariosPath)) {
             console.log('📁 Criando funcionarios.json...');
@@ -1028,14 +1110,14 @@ function lerFuncionarios() {
     try {
         // Inicializa o arquivo se não existir
         inicializarFuncionarios();
-        
+
         if (!fs.existsSync(funcionariosPath)) {
             return { funcionarios: [], departamentos: [], status_funcionario: [], cargos: [] };
         }
-        
+
         const data = fs.readFileSync(funcionariosPath, 'utf8');
         const parsed = JSON.parse(data);
-        
+
         // Garante que todas as propriedades existam
         return {
             funcionarios: parsed.funcionarios || [],
@@ -1069,10 +1151,10 @@ app.get('/stats-funcionarios', (req, res) => {
     try {
         const dados = lerFuncionarios();
         const funcionarios = dados.funcionarios || [];
-        
+
         const totalFuncionarios = funcionarios.length;
         const ativos = funcionarios.filter(f => f.status === 'ativo').length;
-        const performanceMedia = funcionarios.length > 0 
+        const performanceMedia = funcionarios.length > 0
             ? (funcionarios.reduce((sum, f) => sum + (f.performancePercentual || 0), 0) / totalFuncionarios).toFixed(1)
             : 0;
         const comissoesTotais = funcionarios.reduce((sum, f) => sum + (f.comissao || 0), 0);
@@ -1117,6 +1199,9 @@ app.post('/adicionar-funcionario', (req, res) => {
 
         dados.funcionarios.push(novoFuncionario);
         salvarFuncionarios(dados);
+
+        commitInteligente('FUNCIONARIO', `Contratou: ${novoFuncionario.nome}`, novoFuncionario.id);
+
         res.json({ sucesso: true, funcionario: novoFuncionario });
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: "Erro ao salvar funcionário" });
@@ -1137,6 +1222,9 @@ app.delete('/excluir-funcionario/:id', (req, res) => {
         }
 
         salvarFuncionarios(dados);
+
+        commitInteligente('FUNCIONARIO', `Demitiu ID: ${idParaRemover}`, idParaRemover);
+
         res.json({ sucesso: true });
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: "Erro ao excluir" });
@@ -1159,6 +1247,9 @@ app.put('/editar-funcionario/:id', (req, res) => {
                 id: idParaEditar
             };
             salvarFuncionarios(dados);
+
+            commitInteligente('FUNCIONARIO', `Editou: ${dados.funcionarios[index].nome}`, idParaEditar);
+
             res.json({ sucesso: true });
         } else {
             res.status(404).json({ sucesso: false, erro: "Funcionário não encontrado para edição" });
@@ -1313,7 +1404,7 @@ app.post('/adicionar-meta', (req, res) => {
 
         // Gera ID único sequencial
         const proximoId = String(dados.metas.length + 1);
-        
+
         const metaCompleta = {
             id: proximoId,
             icone: novaMeta.icone || "bi-target",
@@ -1333,6 +1424,9 @@ app.post('/adicionar-meta', (req, res) => {
         dados.estatisticas.performanceMedia = dados.metas.reduce((sum, m) => sum + m.progresso, 0) / dados.metas.length || 0;
 
         salvarMetas(dados);
+
+        commitInteligente('META', `Nova meta: ${metaCompleta.titulo}`, metaCompleta.id);
+
         res.json({ sucesso: true, meta: metaCompleta });
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: "Erro ao adicionar meta" });
@@ -1357,6 +1451,9 @@ app.put('/editar-meta/:id', (req, res) => {
             dados.estatisticas.performanceMedia = dados.metas.reduce((sum, m) => sum + m.progresso, 0) / dados.metas.length || 0;
 
             salvarMetas(dados);
+
+            commitInteligente('META', `Editou meta ID: ${id}`, id);
+
             res.json({ sucesso: true });
         } else {
             res.status(404).json({ sucesso: false, erro: "Meta não encontrada" });
@@ -1384,6 +1481,9 @@ app.delete('/excluir-meta/:id', (req, res) => {
         dados.estatisticas.performanceMedia = dados.metas.reduce((sum, m) => sum + m.progresso, 0) / dados.metas.length || 0;
 
         salvarMetas(dados);
+
+        commitInteligente('META', `Removeu meta ID: ${id}`, id);
+
         res.json({ sucesso: true });
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: "Erro ao excluir meta" });
@@ -1395,7 +1495,7 @@ app.get('/stats-funcionarios-integrado', (req, res) => {
     try {
         const dadosMetas = lerMetas();
         const dadosFuncionarios = lerFuncionarios();
-        
+
         // Ordena funcionários por performance (do maior para menor)
         const ranking = dadosFuncionarios.funcionarios
             ?.filter(f => f.status === 'ativo')
