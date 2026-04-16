@@ -1,9 +1,9 @@
 {
-  "site_em_manutencao": false,
+  "site_em_manutencao": true,
   "modo_vip": false,
-  "senha_vip": "CLIENTEVIP2026",
   "vip_comeca_em": "2026-03-10T00:00",
   "vip_expira_em": "2026-03-10T12:00",
-  "lucro_padrao_percentual": 100,
-  "mensagem_alerta": "COLEÇÃO NOVA DISPONIVEL AGORA "
+  "exibir_alerta": false,
+  "mensagem_alerta": "COLEÇÃO NOVA DISPONIVEL AGORA ",
+  "senha_vip": "CLIENTEVIP2026"
 }

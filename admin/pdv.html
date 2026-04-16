@@ -33,6 +33,60 @@
         </div>
 
         <div class="pdv-side">
+            <!-- Campo Funcionário 
+            <div class="card-right funcionario-section">
+                <label style="font-size: 12px; color: var(--text-sub); margin-bottom: 5px; display: block;">
+                    <i class="bi bi-person-badge"></i> Funcionário:
+                </label>
+                <select id="select-funcionario"
+                    style="width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: white; font-size: 14px;">
+                    <option value="">Selecione o funcionário...</option>
+                </select>
+            </div>-->
+ 
+            <div class="card-right cliente-section">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                    <label style="font-size: 12px; color: var(--text-sub);">
+                        <i class="bi bi-person"></i> Cliente:
+                    </label>
+                    <button id="btn-novo-cliente" onclick="toggleClienteForm()"
+                        style="background: none; border: none; color: var(--primary); font-size: 16px; cursor: pointer;">
+                        <i class="bi bi-plus-circle"></i>
+                    </button>
+                </div>
+
+             
+                <div id="cliente-existente" style="display: block;">
+                    <select id="select-cliente"
+                        style="width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: white; font-size: 14px;">
+                        <option value="">Cliente avulso (sem cadastro)</option>
+                    </select>
+                </div> 
+
+                <div id="form-novo-cliente"
+                    style="display: none; margin-top: 10px; padding: 12px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border);">
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <input type="text" id="cliente-nome" placeholder="Nome completo"
+                            style="flex: 1; min-width: 150px; padding: 8px; border: 1px solid var(--border); border-radius: 6px;">
+                        <input type="tel" id="cliente-telefone" placeholder="(11) 99999-9999"
+                            style="flex: 1; min-width: 140px; padding: 8px; border: 1px solid var(--border); border-radius: 6px;">
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 8px;">
+                        <button onclick="salvarNovoCliente()" class="btn-finish"
+                            style="flex: 1; padding: 8px; font-size: 12px;">
+                            <i class="bi bi-check-lg"></i> Salvar Cliente
+                        </button>
+                        <button onclick="cancelarNovoCliente()"
+                            style="flex: 1; padding: 8px; background: var(--danger); color: white; border: none; border-radius: 6px; font-size: 12px; cursor: pointer;">
+                            <i class="bi bi-x-lg"></i> Cancelar
+                        </button>
+                    </div>
+                </div>
+
+                <small id="cliente-info"
+                    style="display: block; margin-top: 8px; font-size: 11px; color: var(--success); text-align: center;"></small> 
+            </div> 
+
             <div class="card-right cart-container">
                 <div class="cart-header">
                     <strong style="font-size: 16px;"><i class="bi bi-cart2"></i> Carrinho</strong>
@@ -40,15 +94,27 @@
                 </div>
 
                 <div id="cart-items">
-                    <div class="cart-item">
+                    <div class="cart-item"></div>
+                </div>
 
+                <!-- Campo Desconto -->
+                <div class="desconto-section"
+                    style="margin: 15px 0; padding: 12px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border);">
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <label style="font-size: 13px; color: var(--text-sub); min-width: 60px;">
+                            <i class="bi bi-tag-fill"></i> Desconto:
+                        </label>
+                        <input type="number" id="input-desconto" placeholder="0,00"
+                            style="flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; text-align: right; font-weight: 600;"
+                            oninput="calcularTotalComDesconto()" step="0.01" min="0">
+                        <span style="font-size: 12px; color: var(--text-sub);">R$</span>
                     </div>
                 </div>
 
                 <div class="cart-footer">
                     <div class="row-total"><span>Subtotal:</span><strong id="subtotal-valor">R$ 0,00</strong></div>
-                    <div class="row-total" style="color: var(--success);"><span>Descontos:</span><strong>- R$
-                            0,00</strong></div>
+                    <div class="row-total" style="color: var(--danger);"><span>Desconto:</span><strong
+                            id="desconto-valor">- R$ 0,00</strong></div>
                     <div class="row-total final-price"><span>Total:</span><span id="total-valor">R$ 0,00</span></div>
                 </div>
             </div>
@@ -74,7 +140,7 @@
                     </div>
 
                     <div id="area-troco"
-                        style="margin-top: 15px; background: #f1f5f9; padding: 15px; border-radius: 12px; border: 1px solid var(--border);">
+                        style="display: none; margin-top: 15px; background: #f1f5f9; padding: 15px; border-radius: 12px; border: 1px solid var(--border);">
                         <div
                             style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                             <span style="font-size: 12px; font-weight: 600;">Valor Recebido:</span>
@@ -83,7 +149,7 @@
                                 oninput="calcularTroco()">
                         </div>
                         <div
-                            style="display: flex; justify-content: space-between; align-items: center; color: var(--danger);">
+                            style="display: flex; justify-content: space-between; align-items: center; color: var(--success);">
                             <span style="font-size: 12px; font-weight: 600;">Troco:</span>
                             <strong id="valor-troco" style="font-size: 16px;">R$ 0,00</strong>
                         </div>
@@ -111,22 +177,32 @@
         </div>
     </main>
 
+    <!-- Modal Vendas por Data -->
     <div id="modal-historico" class="modal-pdv" style="display:none;">
-    <div class="modal-content" style="max-width: 500px; width: 90%;">
-        <div class="modal-header">
-            <h2><i class="bi bi-clock-history"></i> Vendas de Hoje</h2>
-            <button onclick="fecharModalHistorico()" class="btn-close-modal">&times;</button>
-        </div>
-        <div id="lista-vendas-dia" style="max-height: 400px; overflow-y: auto; margin-top: 15px;">
-            <p style="text-align: center; color: #666; padding: 20px;">Carregando vendas...</p>
-        </div>
-        <div class="modal-footer" style="margin-top: 20px; text-align: right;">
-            <button onclick="fecharModalHistorico()" class="btn-finish" style="background: var(--text-sub); width: auto; padding: 10px 20px;">
-                Fechar
-            </button>
+        <div class="modal-content" style="max-width: 600px; width: 90%;">
+            <div class="modal-header">
+                <h2><i class="bi bi-calendar3"></i> Histórico de Vendas</h2>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="date" id="filtro-data"
+                        style="padding: 8px; border: 1px solid var(--border); border-radius: 6px;">
+                    <button onclick="filtrarVendasPorData()" class="btn-finish"
+                        style="padding: 8px 16px; font-size: 12px;">
+                        <i class="bi bi-funnel"></i> Filtrar
+                    </button>
+                    <button onclick="fecharModalHistorico()" class="btn-close-modal">&times;</button>
+                </div>
+            </div>
+            <div id="lista-vendas-dia" style="max-height: 500px; overflow-y: auto; margin-top: 15px;">
+                <p style="text-align: center; color: #666; padding: 20px;">Carregando vendas...</p>
+            </div>
+            <div class="modal-footer" style="margin-top: 20px; text-align: right;">
+                <button onclick="fecharModalHistorico()" class="btn-finish"
+                    style="background: var(--text-sub); width: auto; padding: 10px 20px;">
+                    Fechar
+                </button>
+            </div>
         </div>
     </div>
-</div>
 
     <div id="modal-variacoes" class="modal-pdv" style="display:none;">
         <div class="modal-content">

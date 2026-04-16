@@ -448,7 +448,7 @@
       "sku": "MOP0001",
       "preco_compra": 15,
       "preco": 39.9,
-      "preco_promocional": 0,
+      "preco_promocional": 24.9,
       "tags": [
         "Moda Praia"
       ],
@@ -572,7 +572,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:10:22.753Z",
-      "atualizado_em": "2026-02-07T19:22:45.267Z"
+      "atualizado_em": "2026-04-01T18:53:59.078Z"
     },
     {
       "id": "c3bd01aa-1a25-4d54-be20-c7bd9807dbbb",
@@ -583,7 +583,7 @@
       "sku": "MOP0002",
       "preco_compra": 15,
       "preco": 39.9,
-      "preco_promocional": 0,
+      "preco_promocional": 24.9,
       "tags": [
         "Moda Praia"
       ],
@@ -599,7 +599,7 @@
         {
           "cor": "AZUL MARINHO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0002AZMG"
         },
         {
@@ -717,7 +717,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:31:35.201Z",
-      "atualizado_em": "2026-02-07T18:34:29.329Z"
+      "atualizado_em": "2026-04-01T18:54:08.090Z"
     },
     {
       "id": "8a078a5e-1ee9-4564-929a-947d947fb717",
@@ -728,7 +728,7 @@
       "sku": "MOP0003",
       "preco_compra": 40,
       "preco": 79.9,
-      "preco_promocional": 0,
+      "preco_promocional": 54.9,
       "tags": [
         "Moda Praia"
       ],
@@ -844,7 +844,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:39:52.399Z",
-      "atualizado_em": "2026-02-07T18:00:26.985Z"
+      "atualizado_em": "2026-04-01T18:54:29.186Z"
     },
     {
       "id": "1f42636a-fd79-4f3f-84c8-2e7028599030",
@@ -983,7 +983,7 @@
       "sku": "BOD0002",
       "preco_compra": 27,
       "preco": 54.9,
-      "preco_promocional": 0,
+      "preco_promocional": 44.9,
       "tags": [],
       "fornecedor": "",
       "descricao": "O clássico indispensável que se transforma com você. O Body Multiformas é a peça-chave para quem busca versatilidade e estilo em uma única peça. Desenvolvido em poliamida de alta tecnologia, ele oferece um toque gelado, compressão na medida certa e o ajuste ideal para valorizar a silhueta.\n\nAs alças longas permitem diversas amarrações (frente única, cruzado, decote em V, entre outros), adaptando-se do look casual ao evento sofisticado em segundos.\n\nDiferenciais do nosso modelo:\n\nTecido Poliamida: Alta durabilidade, não desbota e não marca.\n\nCom Bojo Integrado: Garante sustentação e segurança para os seios.\n\nFecho Inferior: Praticidade total para o dia a dia.\n\nModelagem Inteligente: Modela a cintura e valoriza o busto.\n\nFicha Técnica:\n\nTamanhos: ÚNICO\n\nMaterial: Poliamida com Elastano",
@@ -1029,7 +1029,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T02:58:01.526Z",
-      "atualizado_em": "2026-01-30T02:58:01.526Z"
+      "atualizado_em": "2026-04-10T17:44:19.588Z"
     },
     {
       "id": "c7150aad-1efa-4cfb-8fba-4a1e478dde19",
@@ -1040,7 +1040,7 @@
       "sku": "BOD0003",
       "preco_compra": 27,
       "preco": 54.9,
-      "preco_promocional": 0,
+      "preco_promocional": 44.9,
       "tags": [
         ""
       ],
@@ -1088,7 +1088,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T03:01:04.735Z",
-      "atualizado_em": "2026-02-07T18:09:53.371Z"
+      "atualizado_em": "2026-04-10T17:44:30.346Z"
     },
     {
       "id": "26cc3712-32fe-4abf-b54e-bcb627f5ef7e",
@@ -1099,7 +1099,7 @@
       "sku": "BOD0004",
       "preco_compra": 27,
       "preco": 54.9,
-      "preco_promocional": 0,
+      "preco_promocional": 44.9,
       "tags": [
         ""
       ],
@@ -1147,7 +1147,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T03:02:52.283Z",
-      "atualizado_em": "2026-02-07T18:12:05.358Z"
+      "atualizado_em": "2026-04-10T17:44:51.612Z"
     },
     {
       "id": "56122e83-c2b7-47ee-89ae-bfebe1b28f40",
@@ -2239,9 +2239,7 @@
       "preco_compra": 15,
       "preco": 39.9,
       "preco_promocional": 0,
-      "tags": [
-        "Novo"
-      ],
+      "tags": [],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -2311,7 +2309,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:17:37.700Z",
-      "atualizado_em": "2026-03-07T19:43:31.035Z"
+      "atualizado_em": "2026-04-09T20:14:49.045Z"
     },
     {
       "id": "d77639b6-3ccd-4880-abba-8d184ea31f66",
@@ -2368,7 +2366,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0002BRU"
         }
       ],
@@ -2395,7 +2393,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:23:29.685Z",
-      "atualizado_em": "2026-02-11T16:36:32.060Z"
+      "atualizado_em": "2026-03-30T22:08:11.940Z"
     },
     {
       "id": "a7457f8e-b793-43ad-8395-cf847a9a3583",
@@ -2639,7 +2637,7 @@
       "preco": 39.9,
       "preco_promocional": 0,
       "tags": [
-        "Novo"
+        "Sem Tag"
       ],
       "fornecedor": "",
       "descricao": "",
@@ -2671,7 +2669,7 @@
         {
           "cor": "PINK",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0006PKU"
         },
         {
@@ -2709,7 +2707,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T18:59:05.406Z",
-      "atualizado_em": "2026-03-07T19:51:43.858Z"
+      "atualizado_em": "2026-04-09T20:14:57.599Z"
     },
     {
       "id": "9c9cb3d5-8e84-46ae-9b19-68ecc6abaf87",
@@ -2722,7 +2720,7 @@
       "preco": 39.9,
       "preco_promocional": 0,
       "tags": [
-        "Novo"
+        "Sem Tag"
       ],
       "fornecedor": "",
       "descricao": "",
@@ -2748,7 +2746,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0007OFWU"
         },
         {
@@ -2778,7 +2776,7 @@
         {
           "cor": "VERDE BANDEIRA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0007VDBU"
         }
       ],
@@ -2804,7 +2802,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:04:17.385Z",
-      "atualizado_em": "2026-03-07T19:49:39.226Z"
+      "atualizado_em": "2026-04-10T16:57:40.032Z"
     },
     {
       "id": "c53c92d7-3a6e-4cd0-a6bc-97adf765a979",
@@ -2894,9 +2892,7 @@
       "preco_compra": 15,
       "preco": 39.9,
       "preco_promocional": 0,
-      "tags": [
-        "Novo"
-      ],
+      "tags": [],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -2971,7 +2967,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:08:45.747Z",
-      "atualizado_em": "2026-03-07T20:05:54.116Z"
+      "atualizado_em": "2026-04-09T20:15:50.245Z"
     },
     {
       "id": "4542fcce-0bc2-4e4b-89ec-72772275790e",
@@ -3857,7 +3853,7 @@
         {
           "cor": "JEANS GRAFITE",
           "tamanho": "42",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAI0001JNG42"
         },
         {
@@ -3889,7 +3885,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:11:37.775Z",
-      "atualizado_em": "2026-02-08T03:11:37.775Z"
+      "atualizado_em": "2026-04-16T01:31:16.605Z"
     },
     {
       "id": "45bb69f2-e981-47a3-a54e-e2735c68f866",
@@ -4628,7 +4624,7 @@
       "preco": 39.9,
       "preco_promocional": 0,
       "tags": [
-        "Novo"
+        "Sem Tag"
       ],
       "fornecedor": "",
       "descricao": "",
@@ -4666,7 +4662,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0015NDU"
         },
         {
@@ -4705,7 +4701,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-09T20:47:36.348Z",
-      "atualizado_em": "2026-03-07T23:33:04.562Z"
+      "atualizado_em": "2026-04-12T19:29:36.713Z"
     },
     {
       "id": "29db9cc8-b09c-4ad0-93a6-0dd25ae0a8f3",
@@ -6975,7 +6971,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MAC0002VMU"
         },
         {
@@ -7013,7 +7009,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:33:32.040Z",
-      "atualizado_em": "2026-02-28T01:12:24.526Z"
+      "atualizado_em": "2026-03-19T14:22:07.914Z"
     },
     {
       "id": "32ef8646-5982-4011-8b68-f60e89087c53",
@@ -7484,7 +7480,7 @@
       "sku": "CRO0019",
       "preco_compra": 18,
       "preco": 49.9,
-      "preco_promocional": 0,
+      "preco_promocional": 34.9,
       "tags": [
         ""
       ],
@@ -7494,7 +7490,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0019PRU"
         },
         {
@@ -7529,7 +7525,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-28T02:16:44.490Z",
-      "atualizado_em": "2026-02-28T02:17:18.605Z"
+      "atualizado_em": "2026-03-21T17:28:50.361Z"
     },
     {
       "id": "ed2bcb92-5e1c-4af8-8c2c-975b0ed63f18",
@@ -8200,7 +8196,7 @@
       "subcategoria": "",
       "sku": "VEC0009",
       "preco_compra": 40,
-      "preco": 109.9,
+      "preco": 99.9,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -8217,7 +8213,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0009MRU"
         },
         {
@@ -8257,7 +8253,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T19:27:50.543Z",
-      "atualizado_em": "2026-03-05T19:27:50.544Z"
+      "atualizado_em": "2026-04-11T18:45:44.573Z"
     },
     {
       "id": "9031c0f5-9250-48b9-a539-0f414f438d36",
@@ -8267,7 +8263,7 @@
       "subcategoria": "",
       "sku": "VEC0010",
       "preco_compra": 40,
-      "preco": 109.9,
+      "preco": 99.9,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -8323,7 +8319,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T19:51:17.660Z",
-      "atualizado_em": "2026-03-05T19:51:17.660Z"
+      "atualizado_em": "2026-04-11T18:45:59.917Z"
     },
     {
       "id": "92f8d19e-c8e4-463a-96b3-e99206915c1a",
@@ -8333,10 +8329,10 @@
       "subcategoria": "",
       "sku": "VEC0011",
       "preco_compra": 40,
-      "preco": 109.9,
+      "preco": 99.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        ""
       ],
       "fornecedor": "9b122e02-a271-40c4-8400-17179eebf277",
       "descricao": "",
@@ -8382,7 +8378,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T20:05:23.487Z",
-      "atualizado_em": "2026-03-07T18:29:26.362Z"
+      "atualizado_em": "2026-04-10T17:01:50.126Z"
     },
     {
       "id": "4fbdfbde-6323-48a4-9dc9-b23f333dde85",
@@ -8395,7 +8391,7 @@
       "preco": 79.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "05fe25a9-1a43-4b0d-a473-0706fc6fbc00",
       "descricao": "",
@@ -8448,7 +8444,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T03:14:12.077Z",
-      "atualizado_em": "2026-03-07T18:29:41.047Z"
+      "atualizado_em": "2026-04-09T20:13:52.675Z"
     },
     {
       "id": "4c451391-3ee8-4457-9b7a-cbbbfc7c399c",
@@ -8461,7 +8457,7 @@
       "preco": 44.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "83e93ead-0cb3-4429-8292-eec3ba1a8203",
       "descricao": "",
@@ -8532,7 +8528,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T17:31:56.512Z",
-      "atualizado_em": "2026-03-07T18:29:54.832Z"
+      "atualizado_em": "2026-04-09T20:13:46.898Z"
     },
     {
       "id": "3a6b2c7e-1ef7-4658-b624-49b0fc603bb7",
@@ -8545,7 +8541,7 @@
       "preco": 129.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "3485d8ac-fccd-4071-8ccd-c9e89e6231d2",
       "descricao": "",
@@ -8559,7 +8555,7 @@
         {
           "cor": "VERDE CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0012VDCU"
         },
         {
@@ -8571,7 +8567,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0012NDU"
         }
       ],
@@ -8598,7 +8594,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T17:57:51.066Z",
-      "atualizado_em": "2026-03-07T17:57:51.066Z"
+      "atualizado_em": "2026-04-09T20:13:42.831Z"
     },
     {
       "id": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
@@ -8611,7 +8607,7 @@
       "preco": 54.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "3f48bf0f-47ed-4694-b591-c111407729fd",
       "descricao": "",
@@ -8619,25 +8615,25 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0002NDU"
         },
         {
           "cor": "VERDE CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0002VDCU"
         },
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0002MRU"
         },
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0002RSCU"
         },
         {
@@ -8676,7 +8672,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:31:45.480Z",
-      "atualizado_em": "2026-03-10T18:51:55.148Z"
+      "atualizado_em": "2026-04-16T01:31:16.605Z"
     },
     {
       "id": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
@@ -8689,7 +8685,7 @@
       "preco": 64.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "51bcc8e7-4e29-4819-810d-2d30912a0aa1",
       "descricao": "",
@@ -8733,13 +8729,13 @@
         {
           "cor": "BRANCO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011BRG"
         },
         {
           "cor": "BRANCO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011BRGG"
         },
         {
@@ -8751,7 +8747,7 @@
         {
           "cor": "PRETO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011PRM"
         },
         {
@@ -8763,13 +8759,13 @@
         {
           "cor": "PRETO",
           "tamanho": "GG",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHO0011PRGG"
         },
         {
           "cor": "NUDE",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011NDP"
         },
         {
@@ -8839,7 +8835,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:58:24.855Z",
-      "atualizado_em": "2026-03-10T18:51:55.148Z"
+      "atualizado_em": "2026-04-09T20:13:34.204Z"
     },
     {
       "id": "ff31249b-b34e-4289-ad01-e9fa8c42abc9",
@@ -8849,10 +8845,10 @@
       "subcategoria": "",
       "sku": "VEL0005",
       "preco_compra": 60,
-      "preco": 149.9,
+      "preco": 139.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        ""
       ],
       "fornecedor": "b9f51aff-e1df-43a0-ad27-441c8cd6051f",
       "descricao": "",
@@ -8892,7 +8888,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T20:44:10.084Z",
-      "atualizado_em": "2026-03-07T20:44:10.084Z"
+      "atualizado_em": "2026-03-19T17:27:10.964Z"
     },
     {
       "id": "73a31c32-0148-443e-a35c-09037593028b",
@@ -8905,7 +8901,7 @@
       "preco": 34.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "3685fa56-5f43-4fc5-a56e-90ac7a1ae287",
       "descricao": "",
@@ -8953,7 +8949,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T20:59:56.062Z",
-      "atualizado_em": "2026-03-07T20:59:56.062Z"
+      "atualizado_em": "2026-04-09T20:13:29.974Z"
     },
     {
       "id": "9d765949-d070-414b-81fe-f71150decbc2",
@@ -8966,7 +8962,7 @@
       "preco": 34.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "3685fa56-5f43-4fc5-a56e-90ac7a1ae287",
       "descricao": "",
@@ -8980,7 +8976,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0029MRU"
         },
         {
@@ -9014,7 +9010,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:02:47.734Z",
-      "atualizado_em": "2026-03-07T21:02:47.734Z"
+      "atualizado_em": "2026-04-09T20:13:25.126Z"
     },
     {
       "id": "e88fd9b4-8462-4aa9-983a-f2ddf020ef1b",
@@ -9027,7 +9023,7 @@
       "preco": 34.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "3685fa56-5f43-4fc5-a56e-90ac7a1ae287",
       "descricao": "",
@@ -9035,7 +9031,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 0,
           "sku_variacao": "CRO0030PRU"
         },
         {
@@ -9079,7 +9075,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:09:30.559Z",
-      "atualizado_em": "2026-03-07T21:09:30.559Z"
+      "atualizado_em": "2026-04-16T01:31:16.605Z"
     },
     {
       "id": "dcbe77e9-3dd4-4f9d-a538-335b4319ed2f",
@@ -9092,7 +9088,7 @@
       "preco": 54.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "83af8a49-597a-442e-8a79-0b26dcd7532d",
       "descricao": "",
@@ -9106,7 +9102,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0003MRU"
         },
         {
@@ -9118,7 +9114,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0003NDU"
         },
         {
@@ -9156,7 +9152,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:26:19.208Z",
-      "atualizado_em": "2026-03-07T23:44:12.490Z"
+      "atualizado_em": "2026-04-09T20:13:16.327Z"
     },
     {
       "id": "c9c8e2bf-4fc6-457e-a092-4849809dfc0e",
@@ -9225,7 +9221,7 @@
         {
           "cor": "NUDE",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0008NDG"
         }
       ],
@@ -9252,7 +9248,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:45:13.613Z",
-      "atualizado_em": "2026-03-07T21:45:13.613Z"
+      "atualizado_em": "2026-04-16T01:31:16.605Z"
     },
     {
       "id": "305e5ab2-4959-403a-b7e9-e74978a9b464",
@@ -9265,7 +9261,7 @@
       "preco": 54.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "a975da89-f5ee-463b-a87d-4b4daf45c0df",
       "descricao": "",
@@ -9279,7 +9275,7 @@
         {
           "cor": "VERDE CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0004VDCU"
         },
         {
@@ -9325,7 +9321,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T23:00:15.419Z",
-      "atualizado_em": "2026-03-07T23:00:15.419Z"
+      "atualizado_em": "2026-04-09T20:13:11.580Z"
     },
     {
       "id": "172a5cb6-3c58-4922-8fce-d0c589f2c38e",
@@ -9338,7 +9334,7 @@
       "preco": 44.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "1ffbf88e-1ae7-486e-a81c-0cec511cbff5",
       "descricao": "",
@@ -9346,7 +9342,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0031ARMU"
         },
         {
@@ -9376,19 +9372,19 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0031MRU"
         },
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0031PRU"
         },
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0031BRU"
         }
       ],
@@ -9414,7 +9410,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T23:15:02.814Z",
-      "atualizado_em": "2026-03-07T23:15:02.814Z"
+      "atualizado_em": "2026-04-09T20:13:02.099Z"
     },
     {
       "id": "d8462af9-1454-49bb-b9e7-2b30a9559ca8",
@@ -9427,7 +9423,7 @@
       "preco": 119.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "21cf77e6-a174-4e1e-883c-b1936c800f85",
       "descricao": "",
@@ -9447,7 +9443,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0006AZCU"
         }
       ],
@@ -9475,7 +9471,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T23:46:06.124Z",
-      "atualizado_em": "2026-03-07T23:46:06.124Z"
+      "atualizado_em": "2026-04-09T20:12:57.715Z"
     },
     {
       "id": "48364d24-ca80-4c40-a358-02297f0c17b5",
@@ -9488,7 +9484,7 @@
       "preco": 39.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "",
       "descricao": "",
@@ -9496,7 +9492,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 0,
           "sku_variacao": "BOD0006PRU"
         },
         {
@@ -9529,7 +9525,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:02:51.489Z",
-      "atualizado_em": "2026-03-08T00:02:51.489Z"
+      "atualizado_em": "2026-04-09T20:14:30.274Z"
     },
     {
       "id": "f8062748-33a4-4b48-bd1e-c022459829a1",
@@ -9542,7 +9538,7 @@
       "preco": 39.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "9529fead-382b-4b5d-ae53-9bd895e8580f",
       "descricao": "",
@@ -9594,7 +9590,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:24:44.507Z",
-      "atualizado_em": "2026-03-08T00:24:44.507Z"
+      "atualizado_em": "2026-04-09T20:12:53.036Z"
     },
     {
       "id": "5ce77263-b30a-41c5-8500-b725e2640cc2",
@@ -9607,7 +9603,7 @@
       "preco": 39.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "9529fead-382b-4b5d-ae53-9bd895e8580f",
       "descricao": "",
@@ -9627,7 +9623,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0006AZU"
         },
         {
@@ -9645,7 +9641,7 @@
         {
           "cor": "VERDE MENTA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0006VDMU"
         },
         {
@@ -9683,7 +9679,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:27:53.535Z",
-      "atualizado_em": "2026-03-08T00:27:53.535Z"
+      "atualizado_em": "2026-04-09T20:12:47.921Z"
     },
     {
       "id": "b0c96b47-f2d5-42d5-8d1f-c0fc6f512a6e",
@@ -9696,7 +9692,7 @@
       "preco": 149.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "6f8da966-edfa-408c-8eb2-ef428fa4b721",
       "descricao": "",
@@ -9704,7 +9700,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0007ARMU"
         },
         {
@@ -9716,7 +9712,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0007AZCU"
         }
       ],
@@ -9729,8 +9725,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1774373659007-IMG_0191.jpg",
+      "imagens": [
+        "uploads/produtos/1774373659007-IMG_0191.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -9740,7 +9738,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:51:58.791Z",
-      "atualizado_em": "2026-03-08T00:51:58.791Z"
+      "atualizado_em": "2026-04-09T20:12:43.371Z"
     },
     {
       "id": "30500d02-38dc-4400-8117-5cc687893561",
@@ -9753,7 +9751,7 @@
       "preco": 44.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "1f6b14c6-0874-4d0a-a705-84706ebcfc47",
       "descricao": "",
@@ -9779,13 +9777,13 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0032NDU"
         },
         {
           "cor": "VERDE MENTA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0032VDMU"
         },
         {
@@ -9823,7 +9821,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:01:17.606Z",
-      "atualizado_em": "2026-03-08T01:51:42.775Z"
+      "atualizado_em": "2026-04-09T20:12:33.099Z"
     },
     {
       "id": "c2e35a78-aa29-4538-992a-5006ba12f3d9",
@@ -9836,7 +9834,7 @@
       "preco": 44.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "1f6b14c6-0874-4d0a-a705-84706ebcfc47",
       "descricao": "",
@@ -9850,7 +9848,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0033BRU"
         },
         {
@@ -9894,7 +9892,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:03:30.686Z",
-      "atualizado_em": "2026-03-08T01:03:30.686Z"
+      "atualizado_em": "2026-04-16T01:31:16.605Z"
     },
     {
       "id": "19e81e79-ef75-4f97-a20c-8dbf877b722f",
@@ -9904,10 +9902,10 @@
       "subcategoria": "",
       "sku": "VEL0008",
       "preco_compra": 55,
-      "preco": 139.9,
+      "preco": 129.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "4ca15ef4-1839-4bf7-9a49-bf9737c3089b",
       "descricao": "",
@@ -9915,7 +9913,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0008AZU"
         },
         {
@@ -9953,7 +9951,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:19:31.705Z",
-      "atualizado_em": "2026-03-08T01:19:31.705Z"
+      "atualizado_em": "2026-04-09T20:12:21.086Z"
     },
     {
       "id": "d8c2defd-3480-45af-97d6-b7c3acd97f0d",
@@ -10012,7 +10010,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:34:09.413Z",
-      "atualizado_em": "2026-03-08T01:52:26.256Z"
+      "atualizado_em": "2026-04-11T18:45:26.769Z"
     },
     {
       "id": "488cbc98-7d21-4c31-88f7-efb8559abef3",
@@ -10033,7 +10031,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0007OFWU"
         },
         {
@@ -10088,7 +10086,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:42:55.302Z",
-      "atualizado_em": "2026-03-08T01:52:41.909Z"
+      "atualizado_em": "2026-04-11T18:45:10.977Z"
     },
     {
       "id": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
@@ -10109,13 +10107,13 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0013AZCU"
         },
         {
           "cor": "VERDE CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0013VDCU"
         },
         {
@@ -10155,7 +10153,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:59:02.729Z",
-      "atualizado_em": "2026-03-09T23:17:28.347Z"
+      "atualizado_em": "2026-03-15T20:43:29.576Z"
     },
     {
       "id": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
@@ -10168,7 +10166,7 @@
       "preco": 74.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        "Sem Tag"
       ],
       "fornecedor": "25b82a4a-788b-4872-906e-d9ed12eb867c",
       "descricao": "",
@@ -10182,13 +10180,13 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 0,
           "sku_variacao": "SAM0002PRU"
         },
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 0,
           "sku_variacao": "SAM0002MRU"
         },
         {
@@ -10206,7 +10204,7 @@
         {
           "cor": "ROSA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0002RSU"
         },
         {
@@ -10238,7 +10236,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-03-08T02:11:33.173Z"
+      "atualizado_em": "2026-04-16T01:31:16.605Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -10290,6 +10288,187 @@
       "observacoes": "",
       "criado_em": "2026-03-08T02:32:16.326Z",
       "atualizado_em": "2026-03-08T02:32:16.326Z"
+    },
+    {
+      "id": "c3d33421-c1cc-481c-87d6-4cd70a8f04b0",
+      "nome": "Cropped Poliamida",
+      "colecao": "Coleção Abril",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0034",
+      "preco_compra": 25,
+      "preco": 64.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "86b13d6f-bb75-4441-81af-2a5efe77153a",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0034MRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0034PRU"
+        },
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0034OFWU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1776358152964-Gemini_Generated_Image_7c3lku7c3lku7c3l.jpg",
+      "imagens": [
+        "uploads/produtos/1776358152964-Gemini_Generated_Image_7c3lku7c3lku7c3l.jpg",
+        "uploads/produtos/1776358152973-IMG_0437.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-04-10T17:37:47.937Z",
+      "atualizado_em": "2026-04-16T16:49:50.827Z"
+    },
+    {
+      "id": "6b1568a6-daf2-4389-bc30-b7eb33b1b5fb",
+      "nome": "Body Poliamida",
+      "colecao": "Coleção Abril",
+      "categoria_id": "BOD",
+      "subcategoria": "",
+      "sku": "BOD0008",
+      "preco_compra": 30,
+      "preco": 79.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "86b13d6f-bb75-4441-81af-2a5efe77153a",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BOD0008OFWU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0008PRU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BOD0008MRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1776358086862-IMG_0442.jpg",
+      "imagens": [
+        "uploads/produtos/1776358086862-IMG_0442.jpg",
+        "uploads/produtos/1776358086873-IMG_0443.jpg",
+        "uploads/produtos/1776358086883-IMG_0441.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-04-10T17:41:46.199Z",
+      "atualizado_em": "2026-04-16T16:48:46.026Z"
+    },
+    {
+      "id": "0ec49e89-b8df-4402-bc0f-45f790916025",
+      "nome": "Body Poliamida",
+      "colecao": "Coleção Abril",
+      "categoria_id": "BOD",
+      "subcategoria": "",
+      "sku": "BOD0009",
+      "preco_compra": 35,
+      "preco": 79.9,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "86b13d6f-bb75-4441-81af-2a5efe77153a",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0009OFWU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0009PRU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0009MRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1776357998853-IMG_0438.jpg",
+      "imagens": [
+        "uploads/produtos/1776357998853-IMG_0438.jpg",
+        "uploads/produtos/1776357998856-IMG_0440.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-04-10T17:43:37.622Z",
+      "atualizado_em": "2026-04-16T16:47:35.227Z"
     }
   ]
 }

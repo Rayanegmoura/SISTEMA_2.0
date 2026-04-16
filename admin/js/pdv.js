@@ -1,36 +1,54 @@
 let produtosData = [];
 let carrinho = [];
 let formaPagamentoSelecionada = 'dinheiro';
+let subtotalCarrinho = 0;
+let descontoAplicado = 0;
+let clienteSelecionado = null; // {id, nome, telefone}
+let clientesData = [];
+let mostrandoFormCliente = false;
 
 // Inicialização
-document.addEventListener('DOMContentLoaded', () => {
-    carregarProdutos();
-    carregarFormasPagamento();
+document.addEventListener('DOMContentLoaded', async function() {
+    await Promise.all([
+        carregarProdutos(),
+        carregarClientes(),
+        carregarFormasPagamento()
+    ]);
     configurarBusca();
     atualizarResumoDiario();
+    
+    // Hotkeys
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'F2') {
+            e.preventDefault();
+            document.getElementById('input-busca').focus();
+        } else if (e.key === 'F5') {
+            e.preventDefault();
+            finalizarVenda();
+        }
+    });
 });
 
-// Carrega produtos do produtos.json (via servidor)
+// Carrega produtos
 async function carregarProdutos() {
     try {
         const response = await fetch('http://localhost:3000/produtos');
         const dados = await response.json();
-        produtosData = dados.produtos;
+        produtosData = dados.produtos || [];
         renderizarGradeProdutos(produtosData);
     } catch (err) {
         console.error("Erro ao carregar produtos:", err);
     }
 }
 
-// Renderiza os produtos na tela principal
+// Renderiza produtos
 function renderizarGradeProdutos(lista) {
     const grid = document.querySelector('.products-grid');
+    if (!grid) return;
 
-    const temEstoque = (p) => {
-        return p.variacoes.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) > 0;
-    };
+    const temEstoque = (p) => p.variacoes.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) > 0;
 
-    const listaOrdenada = [...lista].sort((a, b) => {
+    const listaOrdenada = [...(lista || [])].sort((a, b) => {
         const estoqueA = temEstoque(a);
         const estoqueB = temEstoque(b);
         const pausadoA = a.status_produto === 'status_pausado';
@@ -46,10 +64,7 @@ function renderizarGradeProdutos(lista) {
     grid.innerHTML = listaOrdenada.map(p => {
         const esgotado = !temEstoque(p);
         const pausado = p.status_produto === 'status_pausado';
-        
-        const estiloEsgotado = esgotado 
-            ? 'filter: grayscale(1); opacity: 0.4; cursor: not-allowed;' 
-            : 'cursor: pointer;';
+        const estiloEsgotado = esgotado ? 'filter: grayscale(1); opacity: 0.4; cursor: not-allowed;' : 'cursor: pointer;';
         
         let badge = '';
         if (esgotado) {
@@ -62,24 +77,19 @@ function renderizarGradeProdutos(lista) {
             <div class="product-card" 
                  onclick="${esgotado ? '' : `abrirVariacoes('${p.id}')`}" 
                  style="position: relative; transition: all 0.2s; ${estiloEsgotado}">
-                
                 ${badge}
-
                 <div class="product-img" style="position: relative; overflow: hidden;">
                     <span style="position: absolute; bottom: 8px; left: 8px; background: rgba(255,255,255,0.8); color: #64748b; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: bold; letter-spacing: 0.5px; z-index: 10;">
-                        ${p.sku}
+                        ${p.sku || 'N/A'}
                     </span>
-                    
                     <img src="http://localhost:3000/${p.imagem_principal || 'admin/img/sem-foto.jpg'}" alt="${p.nome}" style="display: block; width: 100%;">
                 </div>
-                
                 <div class="product-info" style="display: flex; flex-direction: column; gap: 2px; padding: 10px; text-align: center;">
-                    <strong class="product-name" style="font-size: 14px; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;">
+                    <strong class="product-name" style="font-size: 14px; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                         ${p.nome}
                     </strong>
-                    
                     <span class="product-price" style="font-size: 15px; color: #10b981; font-weight: 700;">
-                        R$ ${parseFloat(p.preco).toFixed(2).replace('.', ',')}
+                        R$ ${parseFloat(p.preco || 0).toFixed(2).replace('.', ',')}
                     </span>
                 </div>
             </div>
@@ -87,76 +97,95 @@ function renderizarGradeProdutos(lista) {
     }).join('');
 }
 
-// Abre modal para escolher Cor/Tamanho antes de adicionar ao carrinho
+// Modal variações
 function abrirVariacoes(produtoId) {
     const produto = produtosData.find(p => p.id === produtoId);
+    if (!produto) return;
+
     const modal = document.getElementById('modal-variacoes');
     const container = document.getElementById('variacoes-container');
     document.getElementById('modal-titulo').innerText = produto.nome;
 
-    container.innerHTML = produto.variacoes.map(v => `
-        <div class="variacao-item ${v.estoque <= 0 ? 'sem-estoque' : ''}" 
-             onclick="${v.estoque > 0 ? `adicionarAoCarrinho('${produto.id}', '${v.sku_variacao}')` : ''}">
-            <span>${v.cor} - ${v.tamanho}</span>
-            <small>Estoque: ${v.estoque}</small>
-        </div>
-    `).join('');
+    container.innerHTML = (produto.variacoes || []).map(v => {
+        const estoque = parseInt(v.estoque || 0);
+        return `
+            <div class="variacao-item ${estoque <= 0 ? 'sem-estoque' : ''}" 
+                 onclick="${estoque > 0 ? `adicionarAoCarrinho('${produto.id}', '${v.sku_variacao}')` : ''}"
+                 style="cursor: ${estoque > 0 ? 'pointer' : 'not-allowed'}; opacity: ${estoque > 0 ? '1' : '0.5'};">
+                <span>${v.cor || ''} - ${v.tamanho || ''}</span>
+                <small>Estoque: ${estoque}</small>
+            </div>
+        `;
+    }).join('');
 
     modal.style.display = 'flex';
 }
 
 function adicionarAoCarrinho(produtoId, skuVariacao) {
     const produto = produtosData.find(p => p.id === produtoId);
-    const variacao = produto.variacoes.find(v => v.sku_variacao === skuVariacao);
+    const variacao = produto?.variacoes?.find(v => v.sku_variacao === skuVariacao);
+    
+    if (!produto || !variacao) {
+        alert("Produto não encontrado!");
+        return;
+    }
 
     const itemExistente = carrinho.find(item => item.sku_variacao === skuVariacao);
+    const estoqueDisponivel = parseInt(variacao.estoque || 0);
 
     if (itemExistente) {
-        if (itemExistente.quantidade < variacao.estoque) {
+        if (itemExistente.quantidade < estoqueDisponivel) {
             itemExistente.quantidade++;
         } else {
             alert("Limite de estoque atingido!");
+            return;
         }
     } else {
-        carrinho.push({
+        // ✅ NOVO PRODUTO: ADICIONA NO INÍCIO DO ARRAY (vai ficar no TOPO)
+        const novoItem = {
             produtoId: produto.id,
             nome: produto.nome,
             sku_variacao: skuVariacao,
-            variacaoInfo: `${variacao.cor} / ${variacao.tamanho}`,
-            preco: parseFloat(produto.preco),
+            variacaoInfo: `${variacao.cor || ''} / ${variacao.tamanho || ''}`,
+            preco: parseFloat(produto.preco || 0),
             quantidade: 1
-        });
+        };
+        
+        // ✅ INSERE NO INÍCIO (unshift) ao invés de adicionar no final (push)
+        carrinho.unshift(novoItem);
     }
 
     fecharModal();
     atualizarCarrinho();
+    reproduzirSomSucesso();
 }
 
 function atualizarCarrinho() {
     const container = document.getElementById('cart-items');
     const badge = document.querySelector('.badge-cart');
-    let total = 0;
-
-    // Atualiza o contador no topo
+    
+    if (!container || !badge) return;
+    
+    subtotalCarrinho = carrinho.reduce((acc, item) => acc + (item.preco * item.quantidade), 0);
+    
     const totalItens = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
     badge.innerText = `${totalItens} ${totalItens === 1 ? 'Item' : 'Itens'}`;
 
     if (carrinho.length === 0) {
         container.innerHTML = '<div style="text-align:center; padding:20px; color:#94a3b8;">Carrinho vazio</div>';
     } else {
+        // ✅ GERA HTML NA ORDEM DO ARRAY (mais recente primeiro)
         container.innerHTML = carrinho.map((item, index) => {
             const valorItem = item.preco * item.quantidade;
-            total += valorItem;
-
             return `
-                <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f5f9;">
+                <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9;">
                     <div style="flex: 1;">
                         <strong style="display: block; font-size: 14px; color: #1e293b;">${item.nome}</strong>
                         <small style="color: #64748b;">${item.variacaoInfo} (x${item.quantidade})</small>
                     </div>
                     <div style="text-align: right; min-width: 80px;">
                         <strong style="display: block; font-size: 14px; color: #1e293b;">R$ ${valorItem.toFixed(2).replace('.', ',')}</strong>
-                        <button onclick="removerItem(${index})" style="background: none; border: none; color: #ef4444; cursor: pointer; padding: 4px;">
+                        <button onclick="removerItem(${index})" style="background: none; border: none; color: #ef4444; cursor: pointer; padding: 4px; font-size: 16px;">
                             <i class="bi bi-trash"></i>
                         </button>
                     </div>
@@ -165,93 +194,251 @@ function atualizarCarrinho() {
         }).join('');
     }
 
-    // Atualiza os valores financeiros
-    const totalFormatado = `R$ ${total.toFixed(2).replace('.', ',')}`;
-    document.getElementById('subtotal-valor').innerText = totalFormatado;
-    document.getElementById('total-valor').innerText = totalFormatado;
-
-    // Chama o cálculo de troco sempre que o total mudar
-    if (typeof calcularTroco === "function") {
-        calcularTroco();
-    }
+    calcularTotalComDesconto();
+    calcularTroco();
 }
 
-async function carregarFormasPagamento() {
-    try {
-        const response = await fetch('http://localhost:3000/config-pdv');
-        const dados = await response.json();
-        const container = document.getElementById('pagamento-options');
+function calcularTotalComDesconto() {
+    const inputDesconto = document.getElementById('input-desconto');
+    if (!inputDesconto) return;
+    
+    descontoAplicado = parseFloat(inputDesconto.value) || 0;
+    const totalComDesconto = Math.max(0, subtotalCarrinho - descontoAplicado);
+    
+    const subtotalFormatado = `R$ ${subtotalCarrinho.toFixed(2).replace('.', ',')}`;
+    const descontoFormatado = `R$ ${descontoAplicado.toFixed(2).replace('.', ',')}`;
+    const totalFormatado = `R$ ${totalComDesconto.toFixed(2).replace('.', ',')}`;
+    
+    const subtotalEl = document.getElementById('subtotal-valor');
+    const descontoEl = document.getElementById('desconto-valor');
+    const totalEl = document.getElementById('total-valor');
+    
+    if (subtotalEl) subtotalEl.innerText = subtotalFormatado;
+    if (descontoEl) descontoEl.innerText = `- ${descontoFormatado}`;
+    if (totalEl) totalEl.innerText = totalFormatado;
+}
 
-        // Mapeamento de ícones por ID (conforme seu vendas_pdv.json)
-        const icones = {
-            "dinheiro": "bi-cash-stack",
-            "pix": "bi-qr-code",
-            "cartao_credito": "bi-credit-card",
-            "cartao_debito": "bi-credit-card-2-front",
-            "outros": "bi-plus-circle"
-        };
+function carregarFormasPagamento() {
+    fetch('http://localhost:3000/config-pdv')
+        .then(res => res.json())
+        .then(dados => {
+            const container = document.getElementById('pagamento-options');
+            if (!container || !dados.formaPagamento) return;
 
-        if (dados.formaPagamento) {
+            const icones = {
+                "dinheiro": "bi-cash-stack",
+                "pix": "bi-qr-code",
+                "cartao_credito": "bi-credit-card",
+                "cartao_debito": "bi-credit-card-2-front"
+            };
+
             container.innerHTML = dados.formaPagamento.map((forma, index) => {
-                // Seleciona o ícone do mapa acima ou usa um padrão
                 const iconeClasse = icones[forma.id] || "bi-wallet2";
-
-                // A primeira opção (index 0) começa com a classe 'active'
                 return `
                     <div class="pay-option ${index === 0 ? 'active' : ''}" 
                          data-tipo="${forma.id}" 
                          onclick="selecionarPagamento('${forma.id}')">
-                        <i class="bi ${iconeClasse}"></i>
-                        ${forma.nome}
+                        <i class="bi ${iconeClasse}"></i> ${forma.nome}
                     </div>
                 `;
             }).join('');
 
-            // Define a forma inicial no estado global do sistema
             if (dados.formaPagamento.length > 0) {
                 formaPagamentoSelecionada = dados.formaPagamento[0].id;
             }
-        }
-    } catch (err) {
-        console.error("Erro ao buscar formas de pagamento do servidor:", err);
-    }
+        })
+        .catch(err => console.error("Erro formas pagamento:", err));
 }
 
 function selecionarPagamento(tipo) {
     formaPagamentoSelecionada = tipo;
-
-    // 1. Atualiza o visual dos botões
     document.querySelectorAll('.pay-option').forEach(opt => opt.classList.remove('active'));
     const botaoClicado = document.querySelector(`[data-tipo="${tipo}"]`);
     if (botaoClicado) botaoClicado.classList.add('active');
 
-    // 2. Lógica inteligente para o campo de Troco
     const areaTroco = document.getElementById('area-troco');
-    if (tipo === 'dinheiro') {
-        areaTroco.style.display = 'block'; // Mostra para dinheiro
-    } else {
-        areaTroco.style.display = 'none';  // Esconde para Cartão/Pix
-        document.getElementById('valor-recebido').value = '';
+    if (areaTroco) {
+        // ✅ MOSTRA/ESCONDE o campo de troco APENAS para DINHEIRO
+        if (tipo === 'dinheiro') {
+            areaTroco.style.display = 'block';
+            // Foca no campo de valor recebido quando mostrar
+            setTimeout(() => {
+                document.getElementById('valor-recebido').focus();
+            }, 100);
+        } else {
+            areaTroco.style.display = 'none';
+            document.getElementById('valor-recebido').value = '';
+            document.getElementById('valor-troco').innerText = 'R$ 0,00';
+        }
     }
 }
 
 function calcularTroco() {
-    const total = parseFloat(document.getElementById('total-valor').innerText.replace('R$ ', '').replace(',', '.'));
-    const recebido = parseFloat(document.getElementById('valor-recebido').value) || 0;
+    const totalEl = document.getElementById('total-valor');
+    const trocoEl = document.getElementById('valor-troco');
+    const recebidoEl = document.getElementById('valor-recebido');
+    
+    if (!totalEl || !trocoEl || !recebidoEl) return;
+    
+    const total = parseFloat(totalEl.innerText.replace('R$ ', '').replace(',', '.')) || 0;
+    const recebido = parseFloat(recebidoEl.value) || 0;
     const troco = recebido - total;
+    
+    trocoEl.innerText = `R$ ${Math.max(0, troco).toFixed(2).replace('.', ',')}`;
+}
 
-    document.getElementById('valor-troco').innerText = `R$ ${troco > 0 ? troco.toFixed(2).replace('.', ',') : '0,00'}`;
+// Carrega clientes
+async function carregarClientes() {
+    try {
+        const response = await fetch('http://localhost:3000/clientes');
+        clientesData = await response.json();
+        atualizarSelectCliente();
+    } catch (err) {
+        console.error("Erro ao carregar clientes:", err);
+    }
+}
+
+// Atualiza select de clientes
+function atualizarSelectCliente() {
+    const select = document.getElementById('select-cliente');
+    if (!select) return;
+    
+    select.innerHTML = '<option value="">Cliente avulso (sem cadastro)</option>';
+    
+    (clientesData.clientes || []).forEach(cliente => {
+        const option = document.createElement('option');
+        option.value = cliente.id;
+        option.textContent = `${cliente.nome} ${cliente.telefone ? `(${cliente.telefone})` : ''}`;
+        option.dataset.telefone = cliente.telefone || '';
+        select.appendChild(option);
+    });
+    
+    select.onchange = function(e) {
+        const id = e.target.value;
+        if (id) {
+            const cliente = clientesData.clientes.find(c => c.id === id);
+            clienteSelecionado = cliente ? {id: cliente.id, nome: cliente.nome, telefone: cliente.telefone} : null;
+            atualizarInfoCliente();
+        } else {
+            clienteSelecionado = null;
+            atualizarInfoCliente();
+        }
+    };
+}
+
+// Toggle form novo cliente
+function toggleClienteForm() {
+    const form = document.getElementById('form-novo-cliente');
+    const existente = document.getElementById('cliente-existente');
+    const btn = document.getElementById('btn-novo-cliente');
+    
+    if (mostrandoFormCliente) {
+        // Esconder form
+        form.style.display = 'none';
+        existente.style.display = 'block';
+        btn.innerHTML = '<i class="bi bi-plus-circle"></i>';
+        mostrandoFormCliente = false;
+    } else {
+        // Mostrar form
+        form.style.display = 'block';
+        existente.style.display = 'none';
+        btn.innerHTML = '<i class="bi bi-x-circle"></i>';
+        document.getElementById('cliente-nome').focus();
+        mostrandoFormCliente = true;
+    }
+}
+
+// Salva novo cliente
+async function salvarNovoCliente() {
+    const nome = document.getElementById('cliente-nome').value.trim();
+    const telefone = document.getElementById('cliente-telefone').value.trim();
+    
+    if (!nome) {
+        alert("Nome do cliente é obrigatório!");
+        document.getElementById('cliente-nome').focus();
+        return;
+    }
+    
+    try {
+        const novoCliente = {
+            nome: nome,
+            telefone: telefone,
+            email: "",
+            endereco: "",
+            dataNascimento: "",
+            vip: 0,
+            totalComprado: 0,
+            ultimaCompra: new Date().toISOString().split('T')[0],
+            statusId: 1
+        };
+
+        const response = await fetch('http://localhost:3000/adicionar-cliente', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(novoCliente)
+        });
+
+        const result = await response.json();
+        if (result.sucesso) {
+            clienteSelecionado = {id: result.cliente.id, nome: result.cliente.nome, telefone: result.cliente.telefone};
+            alert(`✅ Cliente "${nome}" cadastrado com sucesso!`);
+            
+            // Recarrega clientes e fecha form
+            await carregarClientes();
+            toggleClienteForm();
+            limparFormCliente();
+            atualizarInfoCliente();
+        }
+    } catch (err) {
+        alert("Erro ao salvar cliente!");
+        console.error(err);
+    }
+}
+
+// Cancela novo cliente
+function cancelarNovoCliente() {
+    toggleClienteForm();
+    limparFormCliente();
+}
+
+// Limpa form cliente
+function limparFormCliente() {
+    document.getElementById('cliente-nome').value = '';
+    document.getElementById('cliente-telefone').value = '';
+}
+
+// Atualiza info do cliente selecionado
+function atualizarInfoCliente() {
+    const infoEl = document.getElementById('cliente-info');
+    if (!infoEl) return;
+    
+    if (clienteSelecionado) {
+        infoEl.innerHTML = `👤 ${clienteSelecionado.nome}${clienteSelecionado.telefone ? ` | 📱 ${clienteSelecionado.telefone}` : ''}`;
+        infoEl.style.color = 'var(--success)';
+    } else {
+        infoEl.innerHTML = 'Cliente avulso - sem cadastro';
+        infoEl.style.color = '#94a3b8';
+    }
 }
 
 async function finalizarVenda() {
     if (carrinho.length === 0) return alert("Carrinho vazio!");
 
-    const total = parseFloat(document.getElementById('total-valor').innerText.replace('R$ ', '').replace(',', '.'));
+    const total = parseFloat(document.getElementById('total-valor').innerText.replace('R$ ', '').replace(',', '.')) || 0;
+    const recebido = parseFloat(document.getElementById('valor-recebido')?.value || 0) || 0;
+    const troco = recebido - total;
 
     const venda = {
         itens: carrinho,
+        subtotal: subtotalCarrinho,
+        desconto: descontoAplicado,
         total: total,
         formaPagamento: formaPagamentoSelecionada,
+        clienteId: clienteSelecionado?.id || null,
+        clienteNome: clienteSelecionado?.nome || null,
+        clienteTelefone: clienteSelecionado?.telefone || null,
+        valorRecebido: recebido,
+        troco: troco,
         data: new Date().toISOString()
     };
 
@@ -263,16 +450,26 @@ async function finalizarVenda() {
         });
 
         const result = await response.json();
-
         if (result.sucesso) {
-            alert("Venda realizada com sucesso!");
+            const clienteTexto = clienteSelecionado ? `👤 ${clienteSelecionado.nome}` : '👤 Avulso';
+            alert(`✅ Venda #${result.vendaId.slice(-6).toUpperCase()} realizada!\n💰 Total: R$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`);
+            
+            // Limpa tudo
             carrinho = [];
+            clienteSelecionado = null;
+            document.getElementById('input-desconto').value = '';
+            document.getElementById('valor-recebido').value = '';
+            document.getElementById('select-cliente').value = '';
+            atualizarInfoCliente();
+            
             atualizarCarrinho();
-            carregarProdutos(); // Atualiza estoque visualmente
-            atualizarResumoDiario(); // Atualiza o painel de "Vendas Hoje" imediatamente
+            carregarProdutos();
+            atualizarResumoDiario();
+            carregarClientes(); // Atualiza lista de clientes
         }
     } catch (err) {
-        alert("Erro ao finalizar venda.");
+        alert("Erro de conexão!");
+        console.error(err);
     }
 }
 
@@ -281,162 +478,207 @@ function fecharModal() {
 }
 
 function removerItem(index) {
-    carrinho.splice(index, 1);
-    atualizarCarrinho();
+    if (carrinho[index]) {
+        carrinho.splice(index, 1);
+        atualizarCarrinho();
+    }
 }
 
 function configurarBusca() {
     const inputBusca = document.getElementById('input-busca');
+    if (!inputBusca) return;
 
-    inputBusca.addEventListener('input', (e) => {
+    inputBusca.addEventListener('input', function(e) {
         const termo = e.target.value.toLowerCase().trim();
         const filtrados = produtosData.filter(p => {
             const nomeMatch = p.nome.toLowerCase().includes(termo);
-            const skuBaseMatch = p.sku.toLowerCase().includes(termo);
-            const skuVariacaoMatch = p.variacoes && p.variacoes.some(v => 
-                v.sku_variacao && v.sku_variacao.toLowerCase().includes(termo)
-            );
+            const skuBaseMatch = (p.sku || '').toLowerCase().includes(termo);
+            const skuVariacaoMatch = p.variacoes?.some(v => (v.sku_variacao || '').toLowerCase().includes(termo));
             return nomeMatch || skuBaseMatch || skuVariacaoMatch;
         });
         renderizarGradeProdutos(filtrados);
     });
 
-    // LÓGICA PARA LEITOR DE CÓDIGO DE BARRAS (ENTER)
-   inputBusca.addEventListener('keydown', (e) => {
+    inputBusca.addEventListener('keydown', function(e) {
         if (e.key === 'Enter') {
+            e.preventDefault();
             const termo = e.target.value.toLowerCase().trim();
             
-            let produtoIdAchado = null;
-            let skuVariacaoAchado = null;
-            let estoqueDisponivel = 0;
-
-            // Busca nas variações para encontrar os IDs corretos
             for (const p of produtosData) {
-                const v = p.variacoes.find(v => v.sku_variacao && v.sku_variacao.toLowerCase() === termo);
+                const v = p.variacoes?.find(v => (v.sku_variacao || '').toLowerCase() === termo);
                 if (v) {
-                    produtoIdAchado = p.id;
-                    skuVariacaoAchado = v.sku_variacao;
-                    estoqueDisponivel = parseInt(v.estoque) || 0;
-                    break;
+                    adicionarAoCarrinho(p.id, v.sku_variacao);
+                    e.target.value = '';
+                    renderizarGradeProdutos(produtosData);
+                    return;
                 }
             }
-
-            if (produtoIdAchado && skuVariacaoAchado) {
-                if (estoqueDisponivel > 0) {
-                    // Chamar passando exatamente o que a sua função espera: (string, string)
-                    adicionarAoCarrinho(produtoIdAchado, skuVariacaoAchado);
-                    
-                    // Som de Sucesso
-                    reproduzirSomSucesso();
-                    
-                    e.target.value = '';
-                    renderizarGradeProdutos(produtosData); 
-                } else {
-                    alert("Produto esgotado!");
-                    e.target.value = '';
-                }
-            } else {
-                console.warn("Código não encontrado:", termo);
-            }
+            alert("Produto não encontrado!");
+            e.target.value = '';
         }
     });
 }
 
 function reproduzirSomSucesso() {
-    const context = new (window.AudioContext || window.webkitAudioContext)();
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
+    try {
+        const context = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
 
-    oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(880, context.currentTime); // Tom agudo
-    
-    gain.gain.setValueAtTime(0.1, context.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.1);
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(880, context.currentTime);
+        
+        gain.gain.setValueAtTime(0.1, context.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.1);
 
-    oscillator.connect(gain);
-    gain.connect(context.destination);
-
-    oscillator.start();
-    oscillator.stop(context.currentTime + 0.1);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start();
+        oscillator.stop(context.currentTime + 0.1);
+    } catch (e) {
+        // Ignora erro de áudio
+    }
 }
 
-// Função para atualizar os números do dashboard no topo
 async function atualizarResumoDiario() {
     try {
-        const response = await fetch('http://localhost:3000/vendas-pdv'); // Rota que lê vendas_pdv.json
-        const vendas = await response.json();
+        const response = await fetch('http://localhost:3000/vendas-pdv');
+        const vendasData = await response.json();
+        const vendas = vendasData.vendas || [];
 
         const hoje = new Date().toISOString().split('T')[0];
-
-        // Filtra apenas vendas de hoje
         const vendasHoje = vendas.filter(v => v.data.startsWith(hoje));
 
-        const totalDinheiro = vendasHoje.reduce((acc, v) => acc + parseFloat(v.total), 0);
+        const totalDinheiro = vendasHoje.reduce((acc, v) => acc + parseFloat(v.total || 0), 0);
 
-        // Atualiza o HTML
-        document.getElementById('resumo-total-hoje').innerText = `R$ ${totalDinheiro.toFixed(2).replace('.', ',')}`;
-        document.getElementById('resumo-qtd-hoje').innerText = `+ ${vendasHoje.length} pedidos realizados`;
+        const totalEl = document.getElementById('resumo-total-hoje');
+        const qtdEl = document.getElementById('resumo-qtd-hoje');
+        
+        if (totalEl) totalEl.innerText = `R$ ${totalDinheiro.toFixed(2).replace('.', ',')}`;
+        if (qtdEl) qtdEl.innerText = `${vendasHoje.length} pedidos realizados`;
     } catch (err) {
         console.error("Erro ao atualizar resumo:", err);
     }
 }
 
-// Função para abrir o modal e listar as vendas
+// Modal histórico de vendas
 async function abrirModalHistorico() {
     const modal = document.getElementById('modal-historico');
     const listaVendas = document.getElementById('lista-vendas-dia');
     
+    if (!modal || !listaVendas) return;
+    
     try {
-        // 1. Busca as vendas e as configurações (para pegar os nomes das formas de pgto)
         const [resVendas, resConfig] = await Promise.all([
-            fetch('http://localhost:3000/vendas-pdv'),
-            fetch('http://localhost:3000/config-pdv')
+            fetch('http://localhost:3000/vendas-pdv').catch(() => ({json: () => ({vendas: []})})),
+            fetch('http://localhost:3000/config-pdv').catch(() => ({json: () => ({formaPagamento: []})}))
         ]);
         
-        const vendas = await resVendas.json();
+        const vendasData = await resVendas.json();
         const config = await resConfig.json();
+        
+        const vendas = vendasData.vendas || [];
         const formasPagamento = config.formaPagamento || [];
 
-        const hoje = new Date().toISOString().split('T')[0];
-        const vendasHoje = vendas.filter(v => v.data.startsWith(hoje)).reverse();
+        // Agrupa por data
+        const vendasPorData = {};
+        vendas.forEach(venda => {
+            const dataFormatada = new Date(venda.data).toLocaleDateString('pt-BR');
+            if (!vendasPorData[dataFormatada]) vendasPorData[dataFormatada] = [];
+            vendasPorData[dataFormatada].push(venda);
+        });
 
-        listaVendas.innerHTML = vendasHoje.map(v => {
-            // 2. Encontra o nome da forma de pagamento baseado no ID salvo na venda
-            const formaEncontrada = formasPagamento.find(f => f.id === v.formaPagamento);
-            const nomeExibicao = formaEncontrada ? formaEncontrada.nome : (v.formaPagamento || 'N/A');
+        const datasOrdenadas = Object.keys(vendasPorData).sort((a, b) => new Date(b) - new Date(a));
 
-            const htmlProdutos = v.itens.map(item => `
-                <div style="font-size: 12px; color: #555; padding-left: 10px; border-left: 2px solid #ddd; margin: 4px 0;">
-                    ${item.quantidade}x ${item.nome} (${item.variacaoInfo}) - R$ ${(item.preco * item.quantidade).toFixed(2).replace('.', ',')}
-                </div>
-            `).join('');
-
-            return `
-                <div class="item-venda-historico" style="border-bottom: 1px solid #eee; padding: 15px 10px;">
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
-                        <div>
-                            <strong style="color: var(--primary);">#${v.id.toString().slice(-4)}</strong> 
-                            <span style="font-size: 12px; color: #999; margin-left: 5px;">${new Date(v.data).toLocaleTimeString()}</span><br>
-                            <small style="background: #e2e8f0; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #475569; text-transform: uppercase; font-size: 10px;">
-                                <i class="bi bi-credit-card-2-back"></i> ${nomeExibicao}
-                            </small>
+        let html = '';
+        if (datasOrdenadas.length === 0) {
+            html = '<p style="text-align:center; padding:40px; color:#94a3b8;"><i class="bi bi-inbox" style="font-size:48px; display:block; margin-bottom:15px; opacity:0.5;"></i>Nenhuma venda encontrada</p>';
+        } else {
+            datasOrdenadas.forEach(data => {
+                const vendasDia = vendasPorData[data];
+                const totalDia = vendasDia.reduce((acc, v) => acc + parseFloat(v.total || 0), 0);
+                
+                html += `
+                    <div style="margin-bottom: 25px;">
+                        <div style="background: linear-gradient(90deg, #3b82f6, #10b981); color: white; padding: 12px 15px; border-radius: 12px; margin-bottom: 15px; font-weight: 600; font-size: 14px;">
+                            📅 ${data} 
+                            <span style="float: right; font-size: 16px;">R$ ${totalDia.toFixed(2).replace('.', ',')}</span>
+                            <div style="font-size: 11px; opacity: 0.9; margin-top: 4px;">${vendasDia.length} venda${vendasDia.length === 1 ? '' : 's'}</div>
                         </div>
-                        <div style="text-align: right;">
-                            <strong style="color: var(--success); font-size: 16px;">R$ ${parseFloat(v.total).toFixed(2).replace('.', ',')}</strong>
-                        </div>
-                    </div>
-                    <div class="detalhe-produtos">${htmlProdutos}</div>
-                </div>
-            `;
-        }).join('') || '<p style="padding: 20px; text-align:center;">Nenhuma venda realizada hoje.</p>';
+                `;
 
+                // Ordena por horário (mais recente primeiro)
+                vendasDia.sort((a, b) => new Date(b.data) - new Date(a.data)).forEach(v => {
+                    const formaEncontrada = formasPagamento.find(f => f.id === v.formaPagamento);
+                    const nomeForma = formaEncontrada ? formaEncontrada.nome : v.formaPagamento || 'N/A';
+                    
+                    const nomeFuncionario = funcionario ? funcionario.nome : 'N/A';
+
+                    const descontoTexto = v.desconto > 0 ? ` - Desconto: R$ ${v.desconto.toFixed(2).replace('.', ',')}` : '';
+
+                    html += `
+                        <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; margin-bottom: 10px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                                <div>
+                                    <strong style="color: #3b82f6;">#${(v.id || '').slice(-6).toUpperCase()}</strong>
+                                    <span style="font-size: 12px; color: #999; margin-left: 8px;">
+                                        ${new Date(v.data).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})}
+                                    </span>
+                                    <div style="margin-top: 4px; font-size: 12px;">
+                                        <span style="background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; display: inline-block; margin-right: 6px;">
+                                            👤 ${nomeFuncionario}
+                                        </span>
+                                        <span style="background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">
+                                            💳 ${nomeForma}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div style="text-align: right;">
+                                    ${v.desconto > 0 ? `<div style="font-size: 12px; color: #ef4444; margin-bottom: 2px;">-${v.desconto.toFixed(2).replace('.', ',')}</div>` : ''}
+                                    <strong style="color: #10b981; font-size: 18px;">R$ ${parseFloat(v.total || 0).toFixed(2).replace('.', ',')}</strong>
+                                </div>
+                            </div>
+                            <div style="font-size: 12px; color: #64748b; padding-left: 10px; border-left: 3px solid #e2e8f0;">
+                                ${v.itens && v.itens.length > 0 ? 
+                                    v.itens.map(item => 
+                                        `${item.quantidade || 1}x ${item.nome?.substring(0, 30) || ''}${item.nome?.length > 30 ? '...' : ''}`
+                                    ).join(', ') : 'Itens não disponíveis'
+                                }
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            });
+        }
+
+        listaVendas.innerHTML = html;
+
+        // Data de hoje no filtro
+        const filtroData = document.getElementById('filtro-data');
+        if (filtroData) filtroData.value = new Date().toISOString().split('T')[0];
+        
         modal.style.display = 'flex';
     } catch (err) {
         console.error("Erro ao carregar histórico:", err);
+        listaVendas.innerHTML = '<p style="text-align:center; color:#ef4444; padding:20px;">Erro ao carregar vendas</p>';
+        modal.style.display = 'flex';
     }
 }
 
-function fecharModalHistorico() {
-    document.getElementById('modal-historico').style.display = 'none';
+function filtrarVendasPorData() {
+    // Recarrega modal com filtro de data (simples recarregamento por enquanto)
+    abrirModalHistorico();
 }
 
+function fecharModalHistorico() {
+    const modal = document.getElementById('modal-historico');
+    if (modal) modal.style.display = 'none';
+}
+
+// Funções globais para onclick dos botões HTML
+window.selecionarPagamento = selecionarPagamento;
+window.finalizarVenda = finalizarVenda;
+window.abrirModalHistorico = abrirModalHistorico;
+window.fecharModalHistorico = fecharModalHistorico;
+window.fecharModal = fecharModal;

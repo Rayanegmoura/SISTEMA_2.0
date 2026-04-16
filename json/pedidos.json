@@ -1,4 +1,18 @@
 {
+  "status_pagamento": [
+    {
+      "id": "Pendente",
+      "nome": "Aguardando Pagamento"
+    },
+    {
+      "id": "Pago",
+      "nome": "Pagamento Confirmado"
+    },
+    {
+      "id": "Cancelado",
+      "nome": "Pagamento Cancelado"
+    }
+  ],
   "status_pedido": [
     {
       "id": "confirmado",
@@ -51,196 +65,8 @@
     {
       "id": "boleto",
       "nome": "Boleto"
-    },
-    {
-      "id": "dinheiro",
-      "nome": "Dinheiro"
     }
   ],
   "pedidos": [
-    {
-      "id": "07dd6cc8-96c7-4b04-85d6-5b3405be21d0",
-      "clienteId": "c5e9a574-121a-4090-b519-3c2f388e6fde",
-      "data": "2026-02-13",
-      "vendedor": "ER Fashion - Matriz",
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "skuVariacao": "CAR0002VMU",
-          "precoUnitario": 24.9,
-          "quantidade": 4
-        }
-      ],
-      "subtotal": 99.6,
-      "frete": 10,
-      "cupom": "",
-      "desconto": 10,
-      "total": 99.6,
-      "tipoEnvio": "uber_flash",
-      "formaPagamento": "pix",
-      "statusPagamento": "Cancelado",
-      "status": "pendente"
-    },
-    {
-      "id": "c13155d0-27cc-4b37-89aa-4e52dd8be344",
-      "clienteId": "c5e9a574-121a-4090-b519-3c2f388e6fde",
-      "data": "2026-02-18",
-      "vendedor": "ER Fashion - Matriz",
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "skuVariacao": "CAR0002VMU",
-          "precoUnitario": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 24.9,
-      "frete": 20,
-      "cupom": "",
-      "desconto": 5,
-      "total": 39.9,
-      "tipoEnvio": "uber_flash",
-      "formaPagamento": "pix",
-      "statusPagamento": "Pago",
-      "status": "confirmado"
-    },
-    {
-      "id": "7f8ed41e-1275-40fe-bd16-18c1a138b05b",
-      "clienteId": "c5e9a574-121a-4090-b519-3c2f388e6fde",
-      "data": "2026-02-18",
-      "vendedor": "ER Fashion - Matriz",
-      "itens": [
-        {
-          "produtoId": "fcd8ca3d-60b2-4a3f-a8f8-6241decf9dc4",
-          "skuVariacao": "CAR0003DRU",
-          "precoUnitario": 9.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 9.9,
-      "frete": 0,
-      "cupom": "",
-      "desconto": 0,
-      "total": 9.9,
-      "tipoEnvio": "uber_flash",
-      "formaPagamento": "pix",
-      "statusPagamento": "Pago",
-      "status": "pendente"
-    },
-    {
-      "id": "10a2d14f-8d3f-480e-8692-c0cd7b4963cc",
-      "clienteId": "c5e9a574-121a-4090-b519-3c2f388e6fde",
-      "data": "2026-02-19",
-      "vendedor": "ER Fashion - Matriz",
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "skuVariacao": "CAR0002BRU",
-          "precoUnitario": 24.9,
-          "quantidade": 2
-        }
-      ],
-      "subtotal": 49.8,
-      "frete": 0,
-      "cupom": "",
-      "desconto": 0,
-      "total": 49.8,
-      "tipoEnvio": "retirada_loja",
-      "formaPagamento": "cartao_debito",
-      "statusPagamento": "Pago",
-      "status": "confirmado"
-    },
-    {
-      "id": "82b5e8f2-13a4-43de-a037-d921ef3fa183",
-      "clienteId": "c5e9a574-121a-4090-b519-3c2f388e6fde",
-      "data": "2026-02-19",
-      "vendedor": "ER Fashion - Matriz",
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "skuVariacao": "CAR0002BRU",
-          "precoUnitario": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 24.9,
-      "frete": 0,
-      "cupom": "",
-      "desconto": 0,
-      "total": 24.9,
-      "tipoEnvio": "sedex",
-      "formaPagamento": "cartao_debito",
-      "statusPagamento": "Pago",
-      "status": "confirmado"
-    },
-    {
-      "id": "c0360838-f63d-4a3c-84d0-b49234b8b199",
-      "clienteId": "c5e9a574-121a-4090-b519-3c2f388e6fde",
-      "data": "2026-02-19",
-      "vendedor": "ER Fashion - Matriz",
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "sku_variacao": "",
-          "precoUnitario": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 24.9,
-      "frete": 0,
-      "cupom": "",
-      "desconto": 0,
-      "total": 24.9,
-      "tipoEnvio": "uber_flash",
-      "formaPagamento": "cartao_debito",
-      "statusPagamento": "Pago",
-      "status": "confirmado"
-    },
-    {
-      "id": "805f5981-8182-4319-b861-1c0d756d886f",
-      "clienteId": "c5e9a574-121a-4090-b519-3c2f388e6fde",
-      "data": "2026-02-20",
-      "vendedor": "ER Fashion - Matriz",
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "sku_variacao": "CAR0002BRU",
-          "precoUnitario": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 24.9,
-      "frete": 0,
-      "cupom": "",
-      "desconto": 0,
-      "total": 24.9,
-      "tipoEnvio": "retirada_loja",
-      "formaPagamento": "cartao_credito",
-      "statusPagamento": "Cancelado",
-      "status": "pendente"
-    },
-    {
-      "id": "35a2e2be-e17b-4712-b446-ae5ff7d31163",
-      "clienteId": "c5e9a574-121a-4090-b519-3c2f388e6fde",
-      "data": "2026-02-20",
-      "vendedor": "ER Fashion - Matriz",
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "sku_variacao": "CAR0002PRU",
-          "precoUnitario": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 24.9,
-      "frete": 0,
-      "cupom": "",
-      "desconto": 0,
-      "total": 24.9,
-      "tipoEnvio": "uber_flash",
-      "formaPagamento": "pix",
-      "statusPagamento": "Cancelado",
-      "status": "pendente"
-    }
   ]
 }

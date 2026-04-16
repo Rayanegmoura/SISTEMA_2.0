@@ -19,140 +19,6 @@
   ],
   "vendas": [
     {
-      "id": "d891b57d-483d-43c9-a2ba-f31095fd19de",
-      "data": "2026-02-19T16:23:35.772Z",
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "nome": "Saia de Tule",
-          "sku_variacao": "CAR0002VMU",
-          "variacaoInfo": "VERMELHO / ÚNICO",
-          "preco": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "total": 24.9,
-      "formaPagamento": "dinheiro"
-    },
-    {
-      "id": "472ca49e-5436-4a85-8464-69f96658fe13",
-      "data": "2026-02-19T16:28:46.411Z",
-      "itens": [
-        {
-          "produtoId": "fcd8ca3d-60b2-4a3f-a8f8-6241decf9dc4",
-          "nome": "Saia Metalizada",
-          "sku_variacao": "CAR0003DRU",
-          "variacaoInfo": "DOURADO / ÚNICO",
-          "preco": 9.9,
-          "quantidade": 1
-        }
-      ],
-      "total": 9.9,
-      "formaPagamento": "dinheiro"
-    },
-    {
-      "id": "c2a8fbc2-5c5d-4c5f-9158-e801a2e35592",
-      "data": "2026-02-19T16:43:20.009Z",
-      "itens": [
-        {
-          "produtoId": "4545eaa6-25b0-4389-a854-cdebebe09dbe",
-          "nome": "Vestido Arrastão",
-          "sku_variacao": "CAR0001PRU",
-          "variacaoInfo": "PRETO / ÚNICO",
-          "preco": 34.9,
-          "quantidade": 1
-        }
-      ],
-      "desconto": 0,
-      "total": 34.9,
-      "formaPagamento": "pix"
-    },
-    {
-      "id": "36b2ce27-7fe8-41b2-88c1-9da24acbc2ae",
-      "data": "2026-02-19T16:43:43.178Z",
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "nome": "Saia de Tule",
-          "sku_variacao": "CAR0002BRU",
-          "variacaoInfo": "BRANCO / ÚNICO",
-          "preco": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "desconto": 0,
-      "total": 24.9,
-      "formaPagamento": "cartao_debito"
-    },
-    {
-      "id": "8fd4571d-22fb-47da-82d5-054c42de0a1c",
-      "data": "2026-02-19T16:48:31.641Z",
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "nome": "Saia de Tule",
-          "sku_variacao": "CAR0002PRU",
-          "variacaoInfo": "PRETO / ÚNICO",
-          "preco": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "desconto": 0,
-      "total": 24.9,
-      "formaPagamento": "cartao_credito"
-    },
-    {
-      "id": "e050c7db-6125-4aea-bc36-b4f6b4b95bd9",
-      "data": "2026-02-19T16:59:50.013Z",
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "nome": "Saia de Tule",
-          "sku_variacao": "CAR0002PRU",
-          "variacaoInfo": "PRETO / ÚNICO",
-          "preco": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "desconto": 0,
-      "total": 24.9,
-      "formaPagamento": "cartao_credito"
-    },
-    {
-      "id": "078a3915-9d5b-420c-a2ba-8119314c6456",
-      "data": "2026-02-19T18:17:15.220Z",
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "nome": "Saia de Tule",
-          "sku_variacao": "CAR0002BRU",
-          "variacaoInfo": "BRANCO / ÚNICO",
-          "preco": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "desconto": 0,
-      "total": 24.9,
-      "formaPagamento": "cartao_credito"
-    },
-    {
-      "id": "b7e58062-31b7-4d1b-b4c1-c530d2ea0776",
-      "data": "2026-02-19T22:57:34.832Z",
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "nome": "Saia de Tule",
-          "sku_variacao": "CAR0002BRU",
-          "variacaoInfo": "BRANCO / ÚNICO",
-          "preco": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "desconto": 0,
-      "total": 24.9,
-      "formaPagamento": "dinheiro"
-    },
-    {
       "id": "0ae1435c-955f-4e64-98cd-830c4a9b3fe3",
       "data": "2026-03-05T14:17:42.634Z",
       "itens": [
@@ -276,6 +142,855 @@
       "desconto": 0,
       "total": 84.9,
       "formaPagamento": "pix"
+    },
+    {
+      "id": "703f934d-04e0-4383-830c-28b642812d5c",
+      "data": "2026-03-10T18:49:49.850Z",
+      "itens": [
+        {
+          "produtoId": "d8c2defd-3480-45af-97d6-b7c3acd97f0d",
+          "nome": "Body Poliamida ",
+          "sku_variacao": "BOD0007OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 79.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
+          "nome": "Short Social",
+          "sku_variacao": "SHO0011NDG",
+          "variacaoInfo": "NUDE / G",
+          "preco": 64.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 144.8,
+      "formaPagamento": "pix"
+    },
+    {
+      "id": "6427a64d-c64b-45d1-8355-b650996cfb46",
+      "data": "2026-03-10T18:50:23.910Z",
+      "itens": [
+        {
+          "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
+          "nome": "Vestido Midi Canelado",
+          "sku_variacao": "VEM0013MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 89.9,
+      "formaPagamento": "cartao_credito"
+    },
+    {
+      "id": "394578b1-886b-41e3-8b0e-15ab136f6f26",
+      "data": "2026-03-10T18:51:55.148Z",
+      "itens": [
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0002BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
+          "nome": "Short Social",
+          "sku_variacao": "SHO0011AZCM",
+          "variacaoInfo": "AZUL CLARO / M",
+          "preco": 64.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 119.8,
+      "formaPagamento": "dinheiro"
+    },
+    {
+      "id": "b0b393a8-7e00-4bbe-9ab3-9c714a4ba52a",
+      "data": "2026-03-13T03:39:44.456Z",
+      "itens": [
+        {
+          "produtoId": "172a5cb6-3c58-4922-8fce-d0c589f2c38e",
+          "nome": "Cropped Bata",
+          "sku_variacao": "CRO0031MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
+          "nome": "Short Social",
+          "sku_variacao": "SHO0011BRGG",
+          "variacaoInfo": "BRANCO / GG",
+          "preco": 64.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
+          "nome": "Vestido Midi Canelado",
+          "sku_variacao": "VEM0013VDCU",
+          "variacaoInfo": "VERDE CLARO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "172a5cb6-3c58-4922-8fce-d0c589f2c38e",
+          "nome": "Cropped Bata",
+          "sku_variacao": "CRO0031PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0002MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 299.5,
+      "formaPagamento": "pix"
+    },
+    {
+      "id": "0e48b4ce-e748-4627-8ef7-129f580616ac",
+      "data": "2026-03-14T20:43:29.531Z",
+      "itens": [
+        {
+          "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
+          "nome": "Vestido Midi Canelado",
+          "sku_variacao": "VEM0013AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 89.9,
+      "formaPagamento": "pix"
+    },
+    {
+      "id": "656e8b21-d14b-4646-9b4d-c3c644145511",
+      "data": "2026-03-14T20:43:50.004Z",
+      "itens": [
+        {
+          "produtoId": "9d765949-d070-414b-81fe-f71150decbc2",
+          "nome": "Cropped OverSized",
+          "sku_variacao": "CRO0029MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 34.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 34.9,
+      "formaPagamento": "pix"
+    },
+    {
+      "id": "61ad3ef7-67e0-4673-b086-a10b280ecf13",
+      "data": "2026-03-14T20:44:42.223Z",
+      "itens": [
+        {
+          "produtoId": "30500d02-38dc-4400-8117-5cc687893561",
+          "nome": "Cropped Scuba",
+          "sku_variacao": "CRO0032NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
+          "nome": "Short Social",
+          "sku_variacao": "SHO0011PRM",
+          "variacaoInfo": "PRETO / M",
+          "preco": 64.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 109.8,
+      "formaPagamento": "pix"
+    },
+    {
+      "id": "5b71f3c1-3c94-4b28-9e94-5588dc0aeef3",
+      "data": "2026-03-14T20:45:31.107Z",
+      "itens": [
+        {
+          "produtoId": "172a5cb6-3c58-4922-8fce-d0c589f2c38e",
+          "nome": "Cropped Bata",
+          "sku_variacao": "CRO0031ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        }
+      ],
+      "desconto": 0,
+      "total": 44.9,
+      "formaPagamento": "pix"
+    },
+    {
+      "id": "c9fc110b-1a3f-4fa3-aec8-de63831834de",
+      "data": "2026-03-16T15:10:07.229Z",
+      "funcionarioId": "3",
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 74.9,
+      "desconto": 0,
+      "total": 74.9,
+      "formaPagamento": "pix",
+      "valorRecebido": 0,
+      "troco": -74.9
+    },
+    {
+      "id": "b9337196-2242-4324-94d5-5682830972ea",
+      "data": "2026-03-18T14:22:07.836Z",
+      "itens": [
+        {
+          "produtoId": "1670aded-1996-41b2-ac08-c88139b0327b",
+          "nome": "Macaquinho",
+          "sku_variacao": "MAC0002VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 79.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 79.9,
+      "desconto": 0,
+      "total": 79.9,
+      "formaPagamento": "cartao_credito",
+      "valorRecebido": 0,
+      "troco": -79.9
+    },
+    {
+      "id": "ece954f4-3742-480a-9acf-6ef1d30428f8",
+      "data": "2026-03-19T15:26:55.141Z",
+      "itens": [
+        {
+          "produtoId": "5ce77263-b30a-41c5-8500-b725e2640cc2",
+          "nome": "Blusa Lastex",
+          "sku_variacao": "BLU0006VDMU",
+          "variacaoInfo": "VERDE MENTA / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 39.9,
+      "desconto": 0,
+      "total": 39.9,
+      "formaPagamento": "pix",
+      "valorRecebido": 0,
+      "troco": -39.9
+    },
+    {
+      "id": "78cf59ab-479e-4a2a-8e0e-e56ff2adc2e4",
+      "data": "2026-03-21T17:15:10.626Z",
+      "itens": [
+        {
+          "produtoId": "4ff9b8be-d02a-4154-8167-35b3be1ec0ee",
+          "nome": "Vestido Tricot Modal ",
+          "sku_variacao": "VEC0009MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 109.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 109.9,
+      "desconto": 0,
+      "total": 109.9,
+      "formaPagamento": "pix",
+      "valorRecebido": 0,
+      "troco": -109.9
+    },
+    {
+      "id": "8567f707-c5fa-4a68-be27-7a71115b9e80",
+      "data": "2026-03-21T17:19:59.000Z",
+      "itens": [
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0002VDCU",
+          "variacaoInfo": "VERDE CLARO / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
+          "nome": "Short Social",
+          "sku_variacao": "SHO0011BRG",
+          "variacaoInfo": "BRANCO / G",
+          "preco": 64.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 119.80000000000001,
+      "desconto": 0,
+      "total": 119.8,
+      "formaPagamento": "pix",
+      "valorRecebido": 0,
+      "troco": -119.8
+    },
+    {
+      "id": "75315d43-b21d-4e8a-9b26-daa376ad3915",
+      "data": "2026-03-21T17:28:50.361Z",
+      "itens": [
+        {
+          "produtoId": "41ed1fcd-6cc3-4370-aec6-ea9dfc636d20",
+          "nome": "Cropped OverSized",
+          "sku_variacao": "CRO0019PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 49.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
+          "nome": "Short Social",
+          "sku_variacao": "SHO0011PRGG",
+          "variacaoInfo": "PRETO / GG",
+          "preco": 64.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 114.80000000000001,
+      "desconto": 15,
+      "total": 99.8,
+      "formaPagamento": "cartao_credito",
+      "valorRecebido": 0,
+      "troco": -99.8
+    },
+    {
+      "id": "e90aaf3d-105f-47cc-9b01-4eacfd105588",
+      "data": "2026-03-21T20:40:00.892Z",
+      "itens": [
+        {
+          "produtoId": "dcbe77e9-3dd4-4f9d-a538-335b4319ed2f",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0003NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "30500d02-38dc-4400-8117-5cc687893561",
+          "nome": "Cropped Scuba",
+          "sku_variacao": "CRO0032VDMU",
+          "variacaoInfo": "VERDE MENTA / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 99.8,
+      "desconto": 0,
+      "total": 99.8,
+      "formaPagamento": "cartao_credito",
+      "valorRecebido": 0,
+      "troco": -99.8
+    },
+    {
+      "id": "232f2fe3-ca1e-4e00-a6b9-7cc0eb0a9b6a",
+      "data": "2026-03-21T20:40:29.047Z",
+      "itens": [
+        {
+          "produtoId": "48364d24-ca80-4c40-a358-02297f0c17b5",
+          "nome": "Body Tule",
+          "sku_variacao": "BOD0006PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 2
+        }
+      ],
+      "subtotal": 79.8,
+      "desconto": 0,
+      "total": 79.8,
+      "formaPagamento": "pix",
+      "valorRecebido": 0,
+      "troco": -79.8
+    },
+    {
+      "id": "94d0a0dd-d21a-482c-a30a-19e1752f5c9e",
+      "data": "2026-03-24T13:58:51.354Z",
+      "itens": [
+        {
+          "produtoId": "b0c96b47-f2d5-42d5-8d1f-c0fc6f512a6e",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0007AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 149.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 149.9,
+      "desconto": 0,
+      "total": 149.9,
+      "formaPagamento": "cartao_credito",
+      "valorRecebido": 0,
+      "troco": -149.9
+    },
+    {
+      "id": "ddacb310-24e8-46bf-bd1d-6ac2a4298513",
+      "data": "2026-03-24T16:30:21.822Z",
+      "itens": [
+        {
+          "produtoId": "488cbc98-7d21-4c31-88f7-efb8559abef3",
+          "nome": "Blusa Tule",
+          "sku_variacao": "BLU0007OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 49.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 49.9,
+      "desconto": 0,
+      "total": 49.9,
+      "formaPagamento": "pix",
+      "valorRecebido": 0,
+      "troco": -49.9
+    },
+    {
+      "id": "679214ca-ac15-4147-8a23-de4e59c4f291",
+      "data": "2026-03-26T16:14:56.931Z",
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002RSU",
+          "variacaoInfo": "ROSA / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "f704b43a-31f5-43f0-a111-a8304ae31189",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0006PKU",
+          "variacaoInfo": "PINK / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 114.80000000000001,
+      "desconto": 0,
+      "total": 114.8,
+      "formaPagamento": "pix",
+      "valorRecebido": 0,
+      "troco": -114.8
+    },
+    {
+      "id": "1414f272-bb47-423f-891c-ca56a4509a12",
+      "data": "2026-03-26T17:31:54.798Z",
+      "itens": [
+        {
+          "produtoId": "e88fd9b4-8462-4aa9-983a-f2ddf020ef1b",
+          "nome": "Cropped OverSized Adidas",
+          "sku_variacao": "CRO0030PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 34.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 34.9,
+      "desconto": 0,
+      "total": 34.9,
+      "formaPagamento": "pix",
+      "valorRecebido": 0,
+      "troco": -34.9
+    },
+    {
+      "id": "428fe052-7e10-41c5-b6c8-e6d6a2ee8234",
+      "data": "2026-03-28T17:58:31.371Z",
+      "itens": [
+        {
+          "produtoId": "172a5cb6-3c58-4922-8fce-d0c589f2c38e",
+          "nome": "Cropped Bata",
+          "sku_variacao": "CRO0031BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 44.9,
+      "desconto": 0,
+      "total": 44.9,
+      "formaPagamento": "pix",
+      "valorRecebido": 0,
+      "troco": -44.9
+    },
+    {
+      "id": "1d1a4348-9258-4fdd-8266-16f514648878",
+      "data": "2026-03-30T22:07:05.054Z",
+      "itens": [
+        {
+          "produtoId": "53c17afb-1a3e-4fe3-a181-a0a779ac2c82",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0015NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
+          "nome": "Short Social",
+          "sku_variacao": "SHO0011NDP",
+          "variacaoInfo": "NUDE / P",
+          "preco": 64.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 104.80000000000001,
+      "desconto": 0,
+      "total": 104.8,
+      "formaPagamento": "cartao_credito",
+      "valorRecebido": 0,
+      "troco": -104.8
+    },
+    {
+      "id": "6cd24c7e-90d1-4ee4-9ad4-26bada87860d",
+      "data": "2026-03-30T22:07:49.108Z",
+      "itens": [
+        {
+          "produtoId": "c3bd01aa-1a25-4d54-be20-c7bd9807dbbb",
+          "nome": "Biquíni Asa Delta",
+          "sku_variacao": "MOP0002AZMG",
+          "variacaoInfo": "AZUL MARINHO / G",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 39.9,
+      "desconto": 0,
+      "total": 39.9,
+      "formaPagamento": "cartao_credito",
+      "valorRecebido": 0,
+      "troco": -39.9
+    },
+    {
+      "id": "07baf344-8fad-407c-b47d-b98da75fc223",
+      "data": "2026-03-30T22:08:11.940Z",
+      "itens": [
+        {
+          "produtoId": "d77639b6-3ccd-4880-abba-8d184ea31f66",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0002BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 39.9,
+      "desconto": 0,
+      "total": 39.9,
+      "formaPagamento": "dinheiro",
+      "valorRecebido": 0,
+      "troco": -39.9
+    },
+    {
+      "id": "285e08da-008d-4902-8bfa-fbfd942b73e0",
+      "data": "2026-04-01T18:48:41.838Z",
+      "itens": [
+        {
+          "produtoId": "305e5ab2-4959-403a-b7e9-e74978a9b464",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0004VDCU",
+          "variacaoInfo": "VERDE CLARO / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 54.9,
+      "desconto": 0,
+      "total": 54.9,
+      "formaPagamento": "dinheiro",
+      "valorRecebido": 0,
+      "troco": -54.9
+    },
+    {
+      "id": "355da145-9824-4386-a47a-e22a61a9d229",
+      "data": "2026-04-01T18:51:51.336Z",
+      "itens": [
+        {
+          "produtoId": "b0c96b47-f2d5-42d5-8d1f-c0fc6f512a6e",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0007ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 149.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 149.9,
+      "desconto": 0,
+      "total": 149.9,
+      "formaPagamento": "pix",
+      "valorRecebido": 0,
+      "troco": -149.9
+    },
+    {
+      "id": "9da5f0e9-7045-4b1d-9a71-ece01b9bf204",
+      "data": "2026-04-01T18:52:47.096Z",
+      "itens": [
+        {
+          "produtoId": "19e81e79-ef75-4f97-a20c-8dbf877b722f",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0008AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 129.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 129.9,
+      "desconto": 0,
+      "total": 129.9,
+      "formaPagamento": "cartao_credito",
+      "valorRecebido": 0,
+      "troco": -129.9
+    },
+    {
+      "id": "6ceb0ca6-7ffc-4239-93fb-6d4cef153868",
+      "data": "2026-04-01T20:00:43.847Z",
+      "itens": [
+        {
+          "produtoId": "3a6b2c7e-1ef7-4658-b624-49b0fc603bb7",
+          "nome": "Vestido Tricot Modal ",
+          "sku_variacao": "VEM0012VDCU",
+          "variacaoInfo": "VERDE CLARO / ÚNICO",
+          "preco": 129.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 129.9,
+      "desconto": 0,
+      "total": 129.9,
+      "formaPagamento": "pix",
+      "valorRecebido": 0,
+      "troco": -129.9
+    },
+    {
+      "id": "20940d9d-25df-4486-be87-bba5776cb907",
+      "data": "2026-04-01T20:56:39.648Z",
+      "itens": [
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0002NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 54.9,
+      "desconto": 0,
+      "total": 54.9,
+      "formaPagamento": "dinheiro",
+      "valorRecebido": 70,
+      "troco": 15.100000000000001
+    },
+    {
+      "id": "7c04af36-196d-4488-a019-9561d6ea8d65",
+      "data": "2026-04-04T17:18:20.592Z",
+      "itens": [
+        {
+          "produtoId": "9c9cb3d5-8e84-46ae-9b19-68ecc6abaf87",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0007VDBU",
+          "variacaoInfo": "VERDE BANDEIRA / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 39.9,
+      "desconto": 0,
+      "total": 39.9,
+      "formaPagamento": "pix",
+      "valorRecebido": 0,
+      "troco": -39.9
+    },
+    {
+      "id": "244161a7-ca79-4fef-887b-fad4d508b0ed",
+      "data": "2026-04-04T17:19:29.846Z",
+      "itens": [
+        {
+          "produtoId": "dcbe77e9-3dd4-4f9d-a538-335b4319ed2f",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0003MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "5ce77263-b30a-41c5-8500-b725e2640cc2",
+          "nome": "Blusa Lastex",
+          "sku_variacao": "BLU0006AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 94.8,
+      "desconto": 0,
+      "total": 94.8,
+      "formaPagamento": "cartao_debito",
+      "valorRecebido": 0,
+      "troco": -94.8
+    },
+    {
+      "id": "1c9bab08-47f5-4712-b125-cb00ea7e5568",
+      "data": "2026-04-04T23:09:11.190Z",
+      "itens": [
+        {
+          "produtoId": "3a6b2c7e-1ef7-4658-b624-49b0fc603bb7",
+          "nome": "Vestido Tricot Modal ",
+          "sku_variacao": "VEM0012NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 129.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 129.9,
+      "desconto": 0,
+      "total": 129.9,
+      "formaPagamento": "dinheiro",
+      "valorRecebido": 0,
+      "troco": -129.9
+    },
+    {
+      "id": "751867e9-f8e1-48bd-9fa1-b668cc63e559",
+      "data": "2026-04-07T14:42:01.150Z",
+      "itens": [
+        {
+          "produtoId": "d8462af9-1454-49bb-b9e7-2b30a9559ca8",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0006AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 119.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 119.9,
+      "desconto": 0,
+      "total": 119.9,
+      "formaPagamento": "pix",
+      "valorRecebido": 0,
+      "troco": -119.9
+    },
+    {
+      "id": "fcf21c6b-3b43-4a55-a25e-a70df9b887f7",
+      "data": "2026-04-09T01:02:25.414Z",
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 74.9,
+      "desconto": 0,
+      "total": 74.9,
+      "formaPagamento": "cartao_credito",
+      "valorRecebido": 0,
+      "troco": -74.9
+    },
+    {
+      "id": "ffb9f275-a458-4448-a745-fdb6dfde6788",
+      "data": "2026-04-10T16:57:40.029Z",
+      "itens": [
+        {
+          "produtoId": "9c9cb3d5-8e84-46ae-9b19-68ecc6abaf87",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0007OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 39.9,
+      "desconto": 0,
+      "total": 39.9,
+      "formaPagamento": "cartao_credito",
+      "valorRecebido": 0,
+      "troco": -39.9
+    },
+    {
+      "id": "c0142dff-edb1-4135-b40f-f9ccbf16e3e7",
+      "data": "2026-04-16T01:31:16.604Z",
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "c9c8e2bf-4fc6-457e-a092-4849809dfc0e",
+          "nome": "Short Saia Alfaiataria",
+          "sku_variacao": "SHS0008NDG",
+          "variacaoInfo": "NUDE / G",
+          "preco": 59.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "c2e35a78-aa29-4538-992a-5006ba12f3d9",
+          "nome": "Cropped Scuba",
+          "sku_variacao": "CRO0033BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "a1985ec2-9f26-4b58-85bd-9bc49ee3b8f0",
+          "nome": "Saia Jeans",
+          "sku_variacao": "SAI0001JNG42",
+          "variacaoInfo": "JEANS GRAFITE / 42",
+          "preco": 99.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "e88fd9b4-8462-4aa9-983a-f2ddf020ef1b",
+          "nome": "Cropped OverSized Adidas",
+          "sku_variacao": "CRO0030PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 34.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0002RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 444.29999999999995,
+      "desconto": 0,
+      "total": 444.3,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -444.3
     }
   ]
 }

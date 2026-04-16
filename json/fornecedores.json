@@ -333,6 +333,19 @@
       "ultima-compra": "07/03/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "86b13d6f-bb75-4441-81af-2a5efe77153a",
+      "nome": "Dafne Confecções",
+      "telefone": "11942342181",
+      "celular": "",
+      "localizacao": "Brás - São Paulo",
+      "instagram": "dafne_confeccoes",
+      "produto_principal": "Body - Croppep Poliamida",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "10/04/2026",
+      "avaliacao": "4.7",
+      "status": "status_confiavel"
     }
   ]
 }

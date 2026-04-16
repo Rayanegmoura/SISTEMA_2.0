@@ -894,11 +894,11 @@ app.get('/vendas-pdv', (req, res) => {
     res.json(dadosPdv); 
 });
 
-// POST /finalizar-venda-pdv: O coração do PDV
+// POST /finalizar-venda-pdv: VERSÃO ATUALIZADA COM FUNCIONÁRIO E DESCONTO
 app.post('/finalizar-venda-pdv', (req, res) => {
     try {
         const dadosPdv = lerPdv();
-        const dadosProdutos = lerProdutos(); // Para baixar o estoque
+        const dadosProdutos = lerProdutos();
         const venda = req.body; 
 
         // 1. Criar o objeto da venda
@@ -914,12 +914,12 @@ app.post('/finalizar-venda-pdv', (req, res) => {
             troco: venda.troco
         };
 
-        // 2. Lógica de Baixa de Estoque em tempo real
+        // 2. Lógica de Baixa de Estoque
         venda.itens.forEach(itemVenda => {
             const produto = dadosProdutos.produtos.find(p => String(p.id) === String(itemVenda.produtoId));
             
             if (produto) {
-                // Reutilizando sua lógica de estoque existente no server
+                
                 const skuAlvo = itemVenda.sku_variacao;
                 const qtd = parseInt(itemVenda.quantidade);
 
@@ -928,17 +928,13 @@ app.post('/finalizar-venda-pdv', (req, res) => {
                     if (vIdx !== -1) {
                         produto.variacoes[vIdx].estoque = (parseInt(produto.variacoes[vIdx].estoque) || 0) - qtd;
                     }
-                } else {
-                    // Produto sem variações
-                    produto.estoque = (parseInt(produto.estoque) || 0) - qtd;
                 }
                 
-                // Atualiza data de modificação do produto
                 produto.atualizado_em = new Date().toISOString();
             }
         });
 
-        // 3. Salvar nos dois arquivos
+        // 3. Salvar
         dadosPdv.vendas.push(novaVenda);
         
         salvarPdv(dadosPdv);
@@ -946,13 +942,13 @@ app.post('/finalizar-venda-pdv', (req, res) => {
 
         res.json({ 
             sucesso: true, 
-            mensagem: "Venda finalizada e estoque atualizado!",
+            mensagem: "Venda finalizada!",
             vendaId: novaVenda.id 
         });
 
     } catch (err) {
-        console.error("Erro ao processar venda PDV:", err);
-        res.status(500).json({ sucesso: false, erro: "Erro interno ao processar venda" });
+        console.error("Erro PDV:", err);
+        res.status(500).json({ sucesso: false, erro: "Erro ao processar venda" });
     }
 });
 
