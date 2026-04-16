@@ -617,7 +617,7 @@
         {
           "cor": "VERDE MENTA",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0002VDMG"
         },
         {
@@ -717,7 +717,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:31:35.201Z",
-      "atualizado_em": "2026-04-01T18:54:08.090Z"
+      "atualizado_em": "2026-04-16T22:44:47.309Z"
     },
     {
       "id": "8a078a5e-1ee9-4564-929a-947d947fb717",
