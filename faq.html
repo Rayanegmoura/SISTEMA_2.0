@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Conheça nossa Loja Física | ER Fashion</title>
+    <title>Central de Atendimento | ER Fashion</title>
 
     <!--fonts google-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,17 +137,6 @@
             font-weight: bold;
         }
 
-        /* AJUDA */
-        .duvidas-ajuda {
-            background: #1a1a1a;
-            color: #fff;
-            border-radius: 30px;
-            padding: 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
         .ajuda-horario {
             margin-top: 15px;
             color: #d4a373;
@@ -162,8 +151,6 @@
             text-decoration: none;
             font-weight: bold;
         }
-
-        /* --- RESPONSIVIDADE --- */
 
         @media (max-width: 992px) {
             .duvidas-hero h1 {
@@ -245,6 +232,89 @@
                 justify-content: center;
                 gap: 20px;
             }
+
+            /* FORMULÁRIO DE AJUDA CLARO */
+            .ajuda-formulario {
+                background: #ffffff;
+                /* Fundo Branco */
+                padding: 30px;
+                border-radius: 20px;
+                border: 1px solid #eee;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+                /* Sombra leve */
+            }
+
+            .ajuda-formulario h3 {
+                margin-bottom: 25px;
+                font-size: 1.8rem;
+                color: #d4a373;
+                /* Dourado da marca */
+                text-align: center;
+            }
+
+            .grupo-input {
+                margin-bottom: 20px;
+                text-align: left;
+            }
+
+            .grupo-input label {
+                display: block;
+                margin-bottom: 8px;
+                font-size: 0.9rem;
+                color: #888;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            /* Inputs claros com borda fina */
+            .grupo-input input,
+            .grupo-input select,
+            .grupo-input textarea {
+                width: 100%;
+                padding: 14px;
+                border-radius: 12px;
+                border: 1px solid #ddd;
+                background: #f9f9f9;
+                /* Cinza bem clarinho */
+                color: #333;
+                font-family: 'Zain', sans-serif;
+                font-size: 1.1rem;
+                transition: 0.3s;
+            }
+
+            /* Efeito ao clicar no campo */
+            .grupo-input input:focus,
+            .grupo-input select:focus,
+            .grupo-input textarea:focus {
+                outline: none;
+                border-color: #d4a373;
+                background: #fff;
+                box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.1);
+            }
+
+            .btn-enviar-ajuda {
+                width: 100%;
+                background: #d4a373;
+                color: #fff;
+                padding: 18px;
+                border: none;
+                border-radius: 50px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: 0.3s;
+                font-size: 1.2rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .btn-enviar-ajuda:hover {
+                background: #b88b5c;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(212, 163, 115, 0.3);
+
+            }
+
         }
     </style>
 
@@ -602,20 +672,34 @@
 
         <!-- AJUDA -->
         <section class="duvidas-ajuda">
-            <div class="ajuda-texto">
-                <h2>Ficou com alguma dúvida?</h2>
-                <p>Nosso atendimento é humanizado e feito diretamente pelo WhatsApp.</p>
+            <div class="ajuda-formulario">
+                    <h3>Ficha de Atendimento</h3>
+                    <form id="form-ajuda">
+                        <div class="grupo-input">
+                            <label>Nome Completo</label>
+                            <input type="text" id="nome-ajuda" placeholder="Digite seu nome" required>
+                        </div>
 
-                <div class="ajuda-horario">
-                    <i class="bi bi-clock"></i>
-                    Segunda a sábado — 10h às 19h
-                </div>
-            </div>
+                        <div class="grupo-input">
+                            <label>Assunto Principal</label>
+                            <select id="assunto-ajuda" required>
+                                <option value="" disabled selected>Selecione o motivo</option>
+                                <option value="Dúvida sobre Entrega">Dúvida sobre Entrega / Frete</option>
+                                <option value="Troca ou Devolução">Troca ou Devolução</option>
+                                <option value="Problemas com o Pedido">Problemas com o Pedido</option>
+                                <option value="Dúvida Técnica (Site)">Dúvida Técnica (Site/Acesso)</option>
+                                <option value="Outras Informações">Outras Informações</option>
+                            </select>
+                        </div>
 
-            <a href="https://wa.me/5521987209252" class="btn-whatsapp-ajuda">
-                <i class="bi bi-whatsapp"></i>
-                Falar no WhatsApp
-            </a>
+                        <div class="grupo-input">
+                            <label>Relato Detalhado</label>
+                            <textarea id="msg-ajuda" rows="4" placeholder="Como podemos te ajudar?" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-enviar-ajuda">Gerar Ficha no WhatsApp</button>
+                    </form>
+
         </section>
 
         </div>
@@ -629,6 +713,40 @@
                     resposta.style.display === "block" ? "none" : "block";
             });
         });
+
+        document.getElementById('form-ajuda').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const numeroWhats = "5521987209252";
+    const nome = document.getElementById('nome-ajuda').value.toUpperCase();
+    const assunto = document.getElementById('assunto-ajuda').value.toUpperCase();
+    const msg = document.getElementById('msg-ajuda').value;
+    
+    // Obter data e hora atual para o protocolo
+    const data = new Date().toLocaleDateString('pt-BR');
+    const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+    // Montando a Ficha de Atendimento (Estilo parecido com o do Pedido)
+    let texto = `🛠️ *CENTRAL DE AJUDA - ER FASHION* 🛠️\n`;
+    texto += `------------------------------------------\n`;
+    texto += `👤 *CLIENTE:* ${nome}\n`;
+    texto += `📅 *DATA:* ${data} às ${hora}\n`;
+    texto += `------------------------------------------\n\n`;
+    
+    texto += `📌 *ASSUNTO:* ${assunto}\n\n`;
+    
+    texto += `📝 *DESCRIÇÃO DO CASO:*\n`;
+    texto += `"${msg}"\n\n`;
+    
+    texto += `------------------------------------------\n`;
+    texto += `⚠️ _Aguardando análise da equipe ER Fashion_`;
+
+    // Encode e redirecionamento
+    const msgFinal = encodeURIComponent(texto);
+    const url = `https://api.whatsapp.com/send?phone=${numeroWhats}&text=${msgFinal}`;
+    
+    window.open(url, '_blank');
+});
     </script>
 
     <footer class="footer-erfashion">
