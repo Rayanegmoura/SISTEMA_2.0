@@ -343,6 +343,48 @@
 <!-- Área Oculta para Impressão -->
 <div id="area-impressao" style="display: none;"></div>
 
+<!-- Modal para Editar Tags do Produto -->
+<div class="modal fade" id="modalTags" tabindex="-1" aria-labelledby="modalTagsLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTagsLabel">Editar Tags do Produto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="produtoNomeTags" class="mb-3 fw-bold">Carregando...</p>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Tags Disponíveis:</label>
+                    <div id="listaTagsDisponiveis" class="d-flex flex-wrap gap-2 p-2 border rounded bg-light" style="max-height: 200px; overflow-y: auto;">
+                        <!-- Tags serão carregadas aqui -->
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Tags Atuais do Produto:</label>
+                    <div id="tagsAtuaisContainer" class="d-flex flex-wrap gap-2 p-2 border rounded bg-light">
+                        <!-- Tags atuais serão mostradas aqui -->
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" class="form-control" id="novaTagInput" placeholder="Digite uma nova tag...">
+                    <button class="btn btn-outline-primary" type="button" onclick="adicionarNovaTag()">
+                        <i class="bi bi-plus"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="salvarTags()">
+                    <i class="bi bi-check-lg"></i> Salvar Tags
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 </body>
 
-</html>
+</html> 

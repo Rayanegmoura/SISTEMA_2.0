@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista VIP Exclusiva | ER Fashion</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zain:wght@200;300;400;700&display=swap" rel="stylesheet">
@@ -24,7 +25,7 @@
             --bg-offwhite: #fdfdfd;
         }
 
-         * {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -51,7 +52,7 @@
     overflow: hidden;
 }
 
-       /* Elementos decorativos flutuantes (opcional) */
+/* Elementos decorativos flutuantes (opcional) */
 .hero::after {
     content: 'VIP';
     position: absolute;
@@ -65,7 +66,7 @@
     pointer-events: none;
 }
 
-        .hero-content {
+.hero-content {
     max-width: 800px;
     text-align: center;
     z-index: 2;
@@ -319,7 +320,19 @@
     }
 }
     </style>
+<!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9QX4QR132E">
+    </script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-9QX4QR132E');
+    </script>
+
 </head>
+
 <body>
 
     <section class="hero">
@@ -335,9 +348,10 @@
         </div>
     </section>
 
-    <section id="como-funciona" class="section-padding">
-        <h2 class="section-title">Como funciona a Lista VIP?</h2>
-        <div class="steps-container">
+    <section id="como-funciona" class="section-padding container">
+        <span class="section-tag">O Processo</span>
+        <h2 class="section-title">Como funciona?</h2>
+        <div class="steps-grid">
             <div class="step-card">
                 <i class="bi bi-clock-history"></i>
                 <h3>Acesso Antecipado</h3>
@@ -375,7 +389,7 @@
     </section>
 
     <section class="section-padding cta-section">
-       <div class="container">
+        <div class="container">
             <span class="section-tag">O Convite</span>
             <h2 style="font-size: 2.5rem; text-transform: uppercase; margin-bottom: 35px; font-weight: 300;">
                 Pronta para esse <b>privilégio?</b>
@@ -392,4 +406,5 @@
     </footer>
 
 </body>
+
 </html>

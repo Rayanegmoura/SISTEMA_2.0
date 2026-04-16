@@ -371,4 +371,4 @@ async function salvarProduto() {
             window.location.href = 'lista-produtos.html';
         } else { alert("Erro: " + info.erro); }
     } catch (err) { alert("Erro ao salvar."); }
-}
+} 

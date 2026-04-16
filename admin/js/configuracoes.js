@@ -53,4 +53,4 @@ function toggleSenha() {
     }
 }
 
-window.onload = carregarConfiguracoes;
+window.onload = carregarConfiguracoes; 

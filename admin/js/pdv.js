@@ -681,4 +681,4 @@ window.selecionarPagamento = selecionarPagamento;
 window.finalizarVenda = finalizarVenda;
 window.abrirModalHistorico = abrirModalHistorico;
 window.fecharModalHistorico = fecharModalHistorico;
-window.fecharModal = fecharModal;
+window.fecharModal = fecharModal; 

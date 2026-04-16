@@ -28,4 +28,4 @@ async function carregarMenu() {
 }
 
 // Inicia a carga
-document.addEventListener('DOMContentLoaded', carregarMenu);
+document.addEventListener('DOMContentLoaded', carregarMenu); 

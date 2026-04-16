@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✅ Pedido Recebido! - ER Fashion</title>
+    <meta name="description" content="Seu pedido foi enviado com sucesso para WhatsApp! Recebemos sua solicitação e entraremos em contato em breve.">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    
+    <!-- PIXEL GOOGLE ADS -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-SEU-ID-AQUI"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-SEU-ID-AQUI');
+      
+      gtag('event', 'conversion', {
+          'send_to': 'AW-SEU-ID-AQUI/SEU-LABEL-AQUI',
+          'value': 1.0,
+          'currency': 'BRL',
+          'transaction_id': 'pedido_' + Date.now()
+      });
+    </script>
+    
+    <!-- FONTES EXATAS DA VIP -->
+    <link href="https://fonts.googleapis.com/css2?family=Zain:wght@200;300;400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        :root {
+            --primary-pink: #F6B7B7;
+            --soft-gold: #D6B96E;
+            --deep-gray: #202020;
+            --text-light: #7a7a7a;
+            --bg-offwhite: #F7F2EB;
+            --whatsapp-green: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Zain', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary-pink) 0%, #f9dcdc 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--deep-gray);
+        }
+
+        .main-container {
+            max-width: 500px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* ESTADO 1: PERGUNTA INICIAL */
+        .state-pergunta { animation: slideUp 0.8s ease-out; }
+        .state-pergunta.hidden { display: none; }
+
+        /* ESTADO 2: SUCESSO (SIM) */
+        .state-sucesso { display: none; animation: slideUp 0.6s ease-out; }
+        .state-sucesso.active { display: block; }
+
+        /* ESTADO 3: NÃO ENVIADO */
+        .state-nao-enviado { display: none; animation: slideUp 0.6s ease-out; }
+        .state-nao-enviado.active { display: block; }
+
+        /* CARD COMUM */
+        .confirm-card {
+            background: #fff;
+            border-radius: 25px;
+            box-shadow: 0 25px 60px rgba(168, 132, 66, 0.25);
+            text-align: center;
+            padding: 50px 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .confirm-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 6px;
+            background: linear-gradient(90deg, var(--soft-gold), var(--primary-pink));
+        }
+
+        .check-icon {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, var(--soft-gold), #E0C485);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            box-shadow: 0 15px 40px rgba(214, 185, 110, 0.4);
+            border: 4px solid #fff;
+            animation: checkBounce 1.2s ease-out;
+        }
+
+        .check-icon svg { width: 55px; height: 55px; fill: #fff; }
+
+        .confirm-card h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--primary-pink), var(--soft-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* BOTÕES DA PERGUNTA */
+        .confirm-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .btn-pergunta {
+            flex: 1;
+            padding: 18px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-sim {
+            background: linear-gradient(90deg, var(--whatsapp-green), #1ebe5d);
+            color: white;
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-sim:hover { transform: translateY(-3px); box-shadow: 0 18px 45px rgba(37, 211, 102, 0.6); }
+
+        .btn-nao {
+            background: linear-gradient(90deg, var(--soft-gold), #E0C485);
+            color: var(--deep-gray);
+            border: 2px solid var(--soft-gold);
+            box-shadow: 0 12px 35px rgba(214, 185, 110, 0.4);
+        }
+
+        .btn-nao:hover { transform: translateY(-3px); box-shadow: 0 18px 45px rgba(214, 185, 110, 0.6); }
+
+        /* ESTILOS DOS ESTADOS ESPECÍFICOS */
+        .confirm-subtitle { font-size: 18px; color: var(--deep-gray); line-height: 1.6; margin-bottom: 25px; }
+        .whatsapp-info { background: linear-gradient(135deg, #25D366, #1ebe5d); color: white; padding: 20px 25px; border-radius: 20px; margin: 25px 0; font-size: 16px; font-weight: 500; box-shadow: 0 12px 35px rgba(37, 211, 102, 0.3); }
+        .btn-whatsapp { display: block; background: linear-gradient(90deg, var(--soft-gold), #E0C485); color: var(--deep-gray); padding: 18px 35px; border-radius: 50px; text-decoration: none; font-size: 17px; font-weight: 700; box-shadow: 0 12px 35px rgba(214, 185, 110, 0.5); transition: all 0.3s cubic-bezier(0.4,0,0.2,1); text-transform: uppercase; letter-spacing: 1px; border: 2px solid var(--soft-gold); width: 100%; margin-top: 15px; }
+        .btn-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 18px 45px rgba(214, 185, 110, 0.7); color: #fff; }
+
+        /* CARD VIP */
+        .vip-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out 0.3s both;
+            transform: translateY(20px);
+        }
+
+        .vip-card::before {
+            content: 'VIP';
+            position: absolute;
+            font-size: 8rem;
+            font-weight: 700;
+            color: rgba(246, 183, 183, 0.08);
+            top: 20%;
+            right: -20%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .vip-content { position: relative; z-index: 2; }
+        .vip-tag { display: inline-block; text-transform: uppercase; letter-spacing: 3px; font-size: 0.75rem; color: var(--soft-gold); margin-bottom: 15px; font-weight: 700; }
+        .vip-title { font-size: 2.2rem; font-weight: 300; margin-bottom: 15px; text-transform: uppercase; letter-spacing: -0.5px; }
+        .vip-title b { font-weight: 700; color: var(--primary-pink); }
+        .vip-text { font-size: 1.1rem; color: var(--text-light); margin-bottom: 25px; line-height: 1.4; }
+        .btn-vip { display: inline-flex; align-items: center; gap: 12px; background: var(--deep-gray); color: #fff; padding: 16px 30px; border-radius: 50px; font-size: 15px; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .btn-vip:hover { background: var(--primary-pink); transform: translateY(-2px); box-shadow: 0 15px 40px rgba(246, 183, 183, 0.4); color: #fff; }
+
+        .back-home { color: var(--primary-pink); text-decoration: none; font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; transition: 0.3s; align-self: center; }
+        .back-home:hover { color: var(--soft-gold); }
+
+        @keyframes checkBounce { 0% { transform: scale(0); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 480px) {
+            .confirm-buttons { flex-direction: column; gap: 12px; }
+            .btn-pergunta { min-width: 100%; }
+            .confirm-card, .vip-card { padding: 35px 25px; border-radius: 20px; }
+            .vip-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- ESTADO 1: PERGUNTA INICIAL (VISIBLE POR PADRÃO) -->
+        <div class="confirm-card state-pergunta">
+            <div class="check-icon">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            
+            <h1>WhatsApp aberto!</h1>
+            <p class="confirm-subtitle" style="font-size: 18px;">
+                Você <strong>concluiu o pedido</strong> no WhatsApp?
+            </p>
+
+            <div class="confirm-buttons">
+                <button class="btn-pergunta btn-sim" onclick="irParaSucesso()">
+                    ✅ Sim, concluí!
+                </button>
+                <button class="btn-pergunta btn-nao" onclick="irParaNaoEnviado()">
+                    ❌ Não concluí
+                </button>
+            </div>
+
+            <p style="font-size: 14px; color: #999; line-height: 1.4;">
+                Se não concluiu, podemos reenviar seu carrinho completo
+            </p>
+        </div>
+
+        <!-- ESTADO 2: SUCESSO (SIM) -->
+        <div class="confirm-card state-sucesso">
+            <div class="check-icon">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            
+            <h1>Pedido Recebido!</h1>
+            <p class="confirm-subtitle">
+                Seu pedido foi enviado com sucesso!<br>
+                <strong>Em breve responderemos no WhatsApp</strong>
+            </p>
+            
+            <div class="whatsapp-info">
+                📱 Analisando seu pedido...<br>
+                <strong>Resposta em alguns minutos!</strong>
+            </div>
+            
+            <a href="https://wa.me/5521987209252?text=Oi%20vim%20da%20página%20de%20confirmação" class="btn-whatsapp" target="_blank">
+                📲 Abrir WhatsApp
+            </a>
+        </div>
+
+        <!-- ESTADO 3: NÃO ENVIADO -->
+        <div class="confirm-card state-nao-enviado">
+            <div class="check-icon">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+
+            <h1 id="main-title">Pedido Gerado!</h1>
+            
+            <p id="instruction-text" style="color: var(--text-light); line-height: 1.4;">
+                Seu carrinho foi salvo, mas você ainda <strong>precisa enviar</strong> a mensagem para nossa equipe.
+            </p>
+
+            <div id="status-box" class="whatsapp-info" style="background: #fff3e0; color: #e65100; border: 1px dashed #ffb74d;">
+                <span id="status-text">⚠️ Aguardando envio no WhatsApp...</span>
+            </div>
+
+            <button class="btn-whatsapp" id="btn-main" onclick="reenviarWhatsApp()">
+                📲 ENVIAR PEDIDO AGORA
+            </button>
+
+            <p style="font-size: 13px; color: #999; margin-top: 15px;">
+                Se o WhatsApp não abrir, clique no botão acima para tentar novamente.
+            </p>
+        </div>
+
+        <!-- CARD VIP (COMUM A TODOS) -->
+        <div class="vip-card">
+            <div class="vip-content">
+                <span class="vip-tag">Privilégio Exclusivo</span>
+                <h2 class="vip-title">Já faz parte da <b>LISTA VIP?</b></h2>
+                <p class="vip-text">Receba acesso antecipado às coleções, mimos e atendimento personalizado.</p>
+                <a href="https://wa.me/5521987209252?text=Quero%20fazer%20parte%20da%20Lista%20VIP%20ER%20Fashion" class="btn-vip" target="_blank">
+                    Entrar na Lista VIP <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- LINK HOME (COMUM) -->
+        <a href="index.html" class="back-home">
+            <i class="bi bi-arrow-left"></i> Voltar para Loja
+        </a>
+    </div>
+
+    <script>
+        const TELEFONE_LOJA = "5521987209252";
+        let carrinhoRecuperado = [];
+
+        // RECUPERA CARRINHO DO SESSIONSTORAGE (seu nome exato)
+        function recuperarCarrinho() {
+            try {
+                const carrinhoJSON = sessionStorage.getItem('carrinho_erfashion');
+                if (carrinhoJSON) {
+                    carrinhoRecuperado = JSON.parse(carrinhoJSON);
+                    return gerarMensagemCarrinho(carrinhoRecuperado);
+                }
+            } catch (e) {
+                console.error('Erro ao recuperar carrinho:', e);
+            }
+            return encodeURIComponent("Olá! Gostaria de concluir meu pedido que fiz no catálogo ER Fashion.");
+        }
+
+        // GERA A MESMA MENSAGEM do seu JavaScript
+        function gerarMensagemCarrinho(carrinho) {
+            let texto = "✨ *NOVO PEDIDO - ER FASHION* ✨\n-----------------------------------\n";
+            let total = 0;
+            
+            carrinho.forEach((item, i) => {
+                const precoEfetivo = item.preco_promocional || item.preco;
+                const precoFormatado = precoEfetivo.toFixed(2).replace('.', ',');
+                const detalhesVariacao = (item.corSelecionada && item.tamanhoSelecionado)                 ? `\n🎨 Cor: ${item.corSelecionada} | 📏 Tam: ${item.tamanhoSelecionado}` : '';
+
+                texto += `*${i + 1}. ${item.nome.toUpperCase()}*${detalhesVariacao}\n`;
+                texto += `💰 Preço: R$ ${precoFormatado}\n------------------------------------------\n`;
+                total += precoEfetivo;
+            });
+
+            const totalFinal = total.toFixed(2).replace('.', ',');
+            texto += `\n🛍️ *RESUMO DO PEDIDO*\n🔢 Quantidade: ${carrinho.length} itens\n\n💳 *TOTAL: R$ ${totalFinal}*`;
+            return encodeURIComponent(texto);
+        }
+
+        // MUDA PARA ESTADO SUCESSO (SIM)
+        function irParaSucesso() {
+            document.querySelector('.state-pergunta').classList.add('hidden');
+            document.querySelector('.state-sucesso').classList.add('active');
+            // Limpa carrinho
+            sessionStorage.removeItem('carrinho_erfashion');
+        }
+
+        // MUDA PARA ESTADO NÃO ENVIADO
+        function irParaNaoEnviado() {
+            document.querySelector('.state-pergunta').classList.add('hidden');
+            document.querySelector('.state-nao-enviado').classList.add('active');
+        }
+
+        // REENVIAR WHATSAPP (ESTADO NÃO ENVIADO)
+        function reenviarWhatsApp() {
+            const mensagem = recuperarCarrinho();
+            const url = `https://wa.me/${TELEFONE_LOJA}?text=${mensagem}`;
+            window.open(url, '_blank');
+
+            // Muda visual para confirmar envio
+            const statusBox = document.getElementById('status-box');
+            const statusText = document.getElementById('status-text');
+            const btn = document.getElementById('btn-main');
+            const title = document.getElementById('main-title');
+
+            statusBox.style.background = "#e8f5e9";
+            statusBox.style.color = "#2e7d32";
+            statusBox.style.border = "1px solid #2e7d32";
+            statusText.innerHTML = "✅ Carrinho reenviado com sucesso!";
+            
+            btn.innerHTML = "📲 REENVIAR NOVAMENTE";
+            btn.style.background = "linear-gradient(90deg, #25D366, #1ebe5d)";
+            btn.style.borderColor = "#1ebe5d";
+            btn.style.color = "#fff";
+
+            title.innerText = "Tudo Certo!";
+            
+            // Limpa carrinho após sucesso
+            setTimeout(() => {
+                sessionStorage.removeItem('carrinho_erfashion');
+            }, 2000);
+        }
+
+        // INICIALIZAÇÃO
+        window.addEventListener('load', function() {
+            const carrinhoJSON = sessionStorage.getItem('carrinho_erfashion');
+            if (!carrinhoJSON) {
+                // Sem carrinho, volta pra loja
+                setTimeout(() => window.location.href = 'index.html', 1500);
+            }
+        });
+    </script>
+</body>
+</html>

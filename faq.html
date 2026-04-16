@@ -30,7 +30,7 @@
 
     <!--js-->
     <script src="js/script.js" defer></script>
-
+    <script src="js/acessibilidade.js" defer></script>
     <!--js-->
 
     <style>
@@ -152,6 +152,8 @@
             font-weight: bold;
         }
 
+        /* --- RESPONSIVIDADE --- */
+
         @media (max-width: 992px) {
             .duvidas-hero h1 {
                 font-size: 2.5rem;
@@ -232,91 +234,96 @@
                 justify-content: center;
                 gap: 20px;
             }
-
-            /* FORMULÁRIO DE AJUDA CLARO */
-            .ajuda-formulario {
-                background: #ffffff;
-                /* Fundo Branco */
-                padding: 30px;
-                border-radius: 20px;
-                border: 1px solid #eee;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-                /* Sombra leve */
-            }
-
-            .ajuda-formulario h3 {
-                margin-bottom: 25px;
-                font-size: 1.8rem;
-                color: #d4a373;
-                /* Dourado da marca */
-                text-align: center;
-            }
-
-            .grupo-input {
-                margin-bottom: 20px;
-                text-align: left;
-            }
-
-            .grupo-input label {
-                display: block;
-                margin-bottom: 8px;
-                font-size: 0.9rem;
-                color: #888;
-                font-weight: bold;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-            }
-
-            /* Inputs claros com borda fina */
-            .grupo-input input,
-            .grupo-input select,
-            .grupo-input textarea {
-                width: 100%;
-                padding: 14px;
-                border-radius: 12px;
-                border: 1px solid #ddd;
-                background: #f9f9f9;
-                /* Cinza bem clarinho */
-                color: #333;
-                font-family: 'Zain', sans-serif;
-                font-size: 1.1rem;
-                transition: 0.3s;
-            }
-
-            /* Efeito ao clicar no campo */
-            .grupo-input input:focus,
-            .grupo-input select:focus,
-            .grupo-input textarea:focus {
-                outline: none;
-                border-color: #d4a373;
-                background: #fff;
-                box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.1);
-            }
-
-            .btn-enviar-ajuda {
-                width: 100%;
-                background: #d4a373;
-                color: #fff;
-                padding: 18px;
-                border: none;
-                border-radius: 50px;
-                font-weight: bold;
-                cursor: pointer;
-                transition: 0.3s;
-                font-size: 1.2rem;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-            }
-
-            .btn-enviar-ajuda:hover {
-                background: #b88b5c;
-                transform: translateY(-2px);
-                box-shadow: 0 5px 15px rgba(212, 163, 115, 0.3);
-
-            }
-
         }
+
+        /* FORMULÁRIO DE AJUDA CLARO */
+.ajuda-formulario {
+    background: #ffffff; /* Fundo Branco */
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #eee;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Sombra leve */
+}
+
+.ajuda-formulario h3 {
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    color: #d4a373; /* Dourado da marca */
+    text-align: center;
+}
+
+.grupo-input {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.grupo-input label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #888;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Inputs claros com borda fina */
+.grupo-input input, 
+.grupo-input select,
+.grupo-input textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    background: #f9f9f9; /* Cinza bem clarinho */
+    color: #333;
+    font-family: 'Zain', sans-serif;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+/* Efeito ao clicar no campo */
+.grupo-input input:focus, 
+.grupo-input select:focus, 
+.grupo-input textarea:focus {
+    outline: none;
+    border-color: #d4a373;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.1);
+}
+
+.btn-enviar-ajuda {
+    width: 100%;
+    background: #d4a373;
+    color: #fff;
+    padding: 18px;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-enviar-ajuda:hover {
+    background: #b88b5c;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 163, 115, 0.3);
+}
     </style>
+
+<!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9QX4QR132E">
+    </script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-9QX4QR132E');
+    </script>
 
 </head>
 
@@ -509,170 +516,174 @@
 
                 <h2 class="faq-titulo">Entregas e Envios</h2>
 
+                <div class="faq-bloco">
+                    <button class="faq-pergunta">
+                        Como funciona o frete e entrega?
+                        <span>+</span>
+                    </button>
+
+                    <div class="faq-resposta">
+                        Enviamos via Correios, transportadora ou Uber Flash no RJ. O prazo de postagem é de até 3 dias
+                        úteis.
+                        Também é possível retirar sem custo em nossa loja em Bangu.
+                    </div>
+                </div>
+
+                <div class="faq-bloco">
+                    <button class="faq-pergunta">
+                        Posso retirar meu pedido na loja física?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-resposta">
+                        Sim! Você pode retirar seu pedido sem custo em nossa loja em <strong>Bangu</strong>. Após a
+                        confirmação do pagamento, seu pedido ficará disponivel para a retirada. Enviamos o endereço
+                        completo e o horário de funcionamento para você.
+                    </div>
+                </div>
+
+                <div class="faq-bloco">
+                    <button class="faq-pergunta">
+                        Posso solicitar Uber Flash ou 99 para retirar?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-resposta">
+                        Sim! Se você é do Rio de Janeiro, pode solicitar a retirada por <strong>Uber Flash ou 99
+                            Entrega</strong> por sua conta.
+                        Basta realizar o pedido no site, finalizar o pagamento pelo WhatsApp e, assim que avisarmos que
+                        seu pacote está pronto, você solicita a coleta no seu aplicativo informando o nosso endereço.
+                    </div>
+                </div>
+
+                <div class="faq-bloco">
+                    <button class="faq-pergunta">
+                        O que preciso enviar para o motorista retirar?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-resposta">
+                        Ao solicitar o Uber/99, informe o nome completo de quem realizou a compra e o número do pedido.
+                        Assim que o motorista chegar, confirmaremos os dados antes de entregar o pacote para garantir a
+                        segurança da sua compra.
+                    </div>
+                </div>
+
+                <div class="faq-bloco">
+                    <button class="faq-pergunta">
+                        Como funciona o envio pelos Correios e Transportadoras?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-resposta">
+                        Enviamos para todo o Brasil via Mini Envios, PAC ou SEDEX. O prazo de postagem nos Correios é de
+                        até <strong>3 dias úteis</strong> após a confirmação do pagamento. Assim que postado, enviamos o
+                        código de rastreio para você acompanhar.
+                    </div>
+                </div>
+
+                <div class="faq-bloco">
+                    <button class="faq-pergunta">
+                        Qual o prazo total para eu receber meu pedido?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-resposta">
+                        O prazo total é a soma do tempo de separação + o prazo de entrega da transportadora ou Correios.
+                        No WhatsApp, simulamos o prazo exato para o seu CEP antes de você finalizar a compra.
+                    </div>
+                </div>
+
+                <h2 class="faq-titulo">Trocas e Devoluções</h2>
+
+                <div class="faq-bloco">
+                    <button class="faq-pergunta">
+                        Qual a política de troca?
+                        <span>+</span>
+                    </button>
+
+                    <div class="faq-resposta">
+                        Trocas em até 7 dias para peças sem uso e com etiqueta.
+                        Peças promocionais não possuem troca.
+                        Devoluções por arrependimento seguem o prazo legal de 7 dias corridos após o recebimento.
+                    </div>
+                </div>
+
+                <div class="faq-bloco">
+                    <button class="faq-pergunta">
+                        Qual o prazo para solicitar uma troca?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-resposta">
+                        Você pode solicitar a troca em até <strong>7 dias corridos</strong> após o recebimento do
+                        produto. A peça deve estar sem sinais de uso, sem odores e com a etiqueta original fixada.
+                    </div>
+                </div>
+
+                <div class="faq-bloco">
+                    <button class="faq-pergunta">
+                        Posso trocar peças da promoção?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-resposta">
+                        Não realizamos trocas de produtos em <strong>promoção ou liquidação</strong>. Recomendamos
+                        conferir atentamente as medidas e detalhes na descrição antes de finalizar a compra desses
+                        itens.
+                    </div>
+                </div>
+
+                <div class="faq-bloco">
+                    <button class="faq-pergunta">
+                        Como funciona a devolução por arrependimento?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-resposta">
+                        Conforme o Código de Defesa do Consumidor, você tem até <strong>7 dias corridos</strong> após o
+                        recebimento para desistir da compra. O produto deve ser devolvido nas condições originais. O
+                        estorno será realizado após o recebimento e conferência da peça em nossa loja.
+                    </div>
+                </div>
+
+                <div class="faq-bloco">
+                    <button class="faq-pergunta">
+                        Como faço para iniciar um processo de troca?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-resposta">
+                        Basta entrar em contato pelo nosso <strong>WhatsApp</strong> informando o número do seu pedido e
+                        o motivo da troca. Nossa equipe passará as instruções de envio ou agendamento para troca
+                        presencial em Bangu.
+                    </div>
+                </div>
+
+                <div class="faq-bloco">
+                    <button class="faq-pergunta">
+                        Em caso de devolução, preciso devolver o brinde?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-resposta">
+                        Sim. Como o brinde é um mimo enviado apenas em caso de compra finalizada, se você optar pela
+                        devolução total do pedido, o brinde também deverá ser enviado de volta em perfeitas condições.
+                        Caso o brinde não seja devolvido, o valor correspondente ao item será descontado do estorno
+                        final.
+                    </div>
+                </div>
+
             </section>
 
-            <div class="faq-resposta">
-                Enviamos via Correios, transportadora ou Uber Flash no RJ. O prazo de postagem é de até 3 dias
-                úteis.
-                Também é possível retirar sem custo em nossa loja em Bangu.
-            </div>
-        </div>
-
-        <div class="faq-bloco">
-            <button class="faq-pergunta">
-                Posso retirar meu pedido na loja física?
-                <span>+</span>
-            </button>
-            <div class="faq-resposta">
-                Sim! Você pode retirar seu pedido sem custo em nossa loja em <strong>Bangu</strong>. Após a
-                confirmação do pagamento, seu pedido ficará disponivel para a retirada. Enviamos o endereço
-                completo e o horário de funcionamento para você.
-            </div>
-        </div>
-
-        <div class="faq-bloco">
-            <button class="faq-pergunta">
-                Posso solicitar Uber Flash ou 99 para retirar?
-                <span>+</span>
-            </button>
-            <div class="faq-resposta">
-                Sim! Se você é do Rio de Janeiro, pode solicitar a retirada por <strong>Uber Flash ou 99
-                    Entrega</strong> por sua conta.
-                Basta realizar o pedido no site, finalizar o pagamento pelo WhatsApp e, assim que avisarmos que
-                seu pacote está pronto, você solicita a coleta no seu aplicativo informando o nosso endereço.
-            </div>
-        </div>
-
-        <div class="faq-bloco">
-            <button class="faq-pergunta">
-                O que preciso enviar para o motorista retirar?
-                <span>+</span>
-            </button>
-            <div class="faq-resposta">
-                Ao solicitar o Uber/99, informe o nome completo de quem realizou a compra e o número do pedido.
-                Assim que o motorista chegar, confirmaremos os dados antes de entregar o pacote para garantir a
-                segurança da sua compra.
-            </div>
-        </div>
-
-        <div class="faq-bloco">
-            <button class="faq-pergunta">
-                Como funciona o envio pelos Correios e Transportadoras?
-                <span>+</span>
-            </button>
-            <div class="faq-resposta">
-                Enviamos para todo o Brasil via Mini Envios, PAC ou SEDEX. O prazo de postagem nos Correios é de
-                até <strong>3 dias úteis</strong> após a confirmação do pagamento. Assim que postado, enviamos o
-                código de rastreio para você acompanhar.
-            </div>
-        </div>
-
-        <div class="faq-bloco">
-            <button class="faq-pergunta">
-                Qual o prazo total para eu receber meu pedido?
-                <span>+</span>
-            </button>
-            <div class="faq-resposta">
-                O prazo total é a soma do tempo de separação + o prazo de entrega da transportadora ou Correios.
-                No WhatsApp, simulamos o prazo exato para o seu CEP antes de você finalizar a compra.
-            </div>
-        </div>
-
-        <h2 class="faq-titulo">Trocas e Devoluções</h2>
-
-        <div class="faq-bloco">
-            <button class="faq-pergunta">
-                Qual a política de troca?
-                <span>+</span>
-            </button>
-
-            <div class="faq-resposta">
-                Trocas em até 7 dias para peças sem uso e com etiqueta.
-                Peças promocionais não possuem troca.
-                Devoluções por arrependimento seguem o prazo legal de 7 dias corridos após o recebimento.
-            </div>
-        </div>
-
-        <div class="faq-bloco">
-            <button class="faq-pergunta">
-                Qual o prazo para solicitar uma troca?
-                <span>+</span>
-            </button>
-            <div class="faq-resposta">
-                Você pode solicitar a troca em até <strong>7 dias corridos</strong> após o recebimento do
-                produto. A peça deve estar sem sinais de uso, sem odores e com a etiqueta original fixada.
-            </div>
-        </div>
-
-        <div class="faq-bloco">
-            <button class="faq-pergunta">
-                Posso trocar peças da promoção?
-                <span>+</span>
-            </button>
-            <div class="faq-resposta">
-                Não realizamos trocas de produtos em <strong>promoção ou liquidação</strong>. Recomendamos
-                conferir atentamente as medidas e detalhes na descrição antes de finalizar a compra desses
-                itens.
-            </div>
-        </div>
-
-        <div class="faq-bloco">
-            <button class="faq-pergunta">
-                Como funciona a devolução por arrependimento?
-                <span>+</span>
-            </button>
-            <div class="faq-resposta">
-                Conforme o Código de Defesa do Consumidor, você tem até <strong>7 dias corridos</strong> após o
-                recebimento para desistir da compra. O produto deve ser devolvido nas condições originais. O
-                estorno será realizado após o recebimento e conferência da peça em nossa loja.
-            </div>
-        </div>
-
-        <div class="faq-bloco">
-            <button class="faq-pergunta">
-                Como faço para iniciar um processo de troca?
-                <span>+</span>
-            </button>
-            <div class="faq-resposta">
-                Basta entrar em contato pelo nosso <strong>WhatsApp</strong> informando o número do seu pedido e
-                o motivo da troca. Nossa equipe passará as instruções de envio ou agendamento para troca
-                presencial em Bangu.
-            </div>
-        </div>
-
-        <div class="faq-bloco">
-            <button class="faq-pergunta">
-                Em caso de devolução, preciso devolver o brinde?
-                <span>+</span>
-            </button>
-            <div class="faq-resposta">
-                Sim. Como o brinde é um mimo enviado apenas em caso de compra finalizada, se você optar pela
-                devolução total do pedido, o brinde também deverá ser enviado de volta em perfeitas condições.
-                Caso o brinde não seja devolvido, o valor correspondente ao item será descontado do estorno
-                final.
-            </div>
-        </div>
-
-        </section>
-
-        <!-- INSTAGRAM -->
-        <section class="duvidas-instagram">
-            <div class="insta-texto">
-                <i class="bi bi-instagram"></i>
-                <div>
-                    <h3>Veja o Provador Real</h3>
-                    <p>Confira como as peças vestem no corpo e todos os detalhes.</p>
+            <!-- INSTAGRAM -->
+            <section class="duvidas-instagram">
+                <div class="insta-texto">
+                    <i class="bi bi-instagram"></i>
+                    <div>
+                        <h3>Veja o Provador Real</h3>
+                        <p>Confira como as peças vestem no corpo e todos os detalhes.</p>
+                    </div>
                 </div>
-            </div>
 
-            <a href="https://www.instagram.com/lojaerfashion" target="_blank" class="btn-insta-duvidas">
-                Ver Instagram
-            </a>
-        </section>
+                <a href="https://www.instagram.com/lojaerfashion" target="_blank" class="btn-insta-duvidas">
+                    Ver Instagram
+                </a>
+            </section>
 
-        <!-- AJUDA -->
-        <section class="duvidas-ajuda">
-            <div class="ajuda-formulario">
+            <!-- AJUDA -->
+            <section class="duvidas-ajuda">
+                <div class="ajuda-formulario">
                     <h3>Ficha de Atendimento</h3>
                     <form id="form-ajuda">
                         <div class="grupo-input">
@@ -699,10 +710,11 @@
 
                         <button type="submit" class="btn-enviar-ajuda">Gerar Ficha no WhatsApp</button>
                     </form>
-
-        </section>
+                </div>
+            </section>
 
         </div>
+
     </main>
 
     <script>

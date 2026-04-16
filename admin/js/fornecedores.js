@@ -214,4 +214,4 @@ const API_URL = 'http://localhost:3000';
             });
         }
 
-        window.onload = carregarFornecedores;
+        window.onload = carregarFornecedores; 

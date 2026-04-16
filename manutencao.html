@@ -266,7 +266,6 @@ p{
     <script>
     async function verificarStatusSite() {
         try {
-            // ALTERADO: Agora busca de configuracoes.json para maior leveza e precisão
             const resposta = await fetch('json/configuracoes.json', { cache: "no-store" });
             const dados = await resposta.json();
 
@@ -277,10 +276,6 @@ p{
                 return;
             }
 
-            // 2. Opcional: Se o modo VIP for ligado enquanto ele está na manutenção,
-            // você pode decidir se quer mandar ele para a vip.html ou deixar aqui.
-            // Pela sua lógica global, o script principal da index já fará esse trabalho.
-
         } catch (erro) {
             console.error("Erro ao verificar status:", erro);
         }
@@ -288,9 +283,6 @@ p{
 
     // Executa assim que a página carrega
     verificarStatusSite();
-
-    // Verifica automaticamente a cada 10 segundos 
-    // Assim o cliente entra na loja assim que você clicar em "Salvar" no admin
     setInterval(verificarStatusSite, 10000);
 </script>
 </body>

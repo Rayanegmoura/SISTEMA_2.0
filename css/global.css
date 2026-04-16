@@ -232,16 +232,17 @@ section.box-colecao-da-semana {
     margin-top: 30px;
 }
 
+/* CONTAINER DO PRODUTO */
 .tela-produto {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 0; 
-    margin-bottom: 30px;
-    width: 280px; 
+    width: 280px; /* Largura do card */
     background-color: transparent;
     border: none;
     box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0; /* ESSENCIAL: Garante que nada empurre a imagem para dentro */
+    margin-bottom: 30px;
 }
 
 .tela-produto img {
@@ -250,21 +251,19 @@ section.box-colecao-da-semana {
     object-fit: cover;
     border-radius: 10px;
     flex-shrink: 0;
-    margin: 12px 10px 5px 10px;
-     text-align: center;
 }
 
 .tela-produto h3 {
     font-size: 18px;
     color: #202020;
     margin: 12px 10px 5px 10px;
-    text-align: center;
+     text-align: center;
 }
 
 .tela-produto p {
     color: #D16C7C;
     font-weight: 700;
-    text-align: center;
+     text-align: center;
     margin-left: 10px;
     margin-right: 10px;
 }
@@ -1184,16 +1183,17 @@ section.box-colecao-da-semana {
     margin-right: 5px;
 }
 
-.comprar-agora button {
-    text-decoration: none;
-    color: #fff;
-}
-
 .comprar-agora:hover {
     letter-spacing: 1px;
     background: linear-gradient(90deg, #C4A65A, #D6B96E);
     color: #fff;
 }
+
+.comprar-agora button {
+    text-decoration: none;
+    color: #fff;
+}
+
 
 /* --- BOTÃO CARRINHO --- */
 .add-carrinho {
@@ -1432,6 +1432,7 @@ section.box-colecao-da-semana {
     width: 100%;
     box-sizing: border-box;
 }
+
 
 /* SELO GOOLE */
 

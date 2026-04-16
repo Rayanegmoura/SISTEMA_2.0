@@ -83,9 +83,10 @@ menu.querySelectorAll('a').forEach(link => {
 });
 
 // ==========================================
-// 2. SISTEMA DE PRODUTOS E FILTROS
+// 2. SISTEMA DE PRODUTOS E FILTROS (CORRIGIDO)
 // ==========================================
 
+let produtosOriginais = [];
 let coresDisponiveisGlobal = [];
 
 // Função para obter o preço efetivo
@@ -98,6 +99,7 @@ function gerarFiltrosDinamicos(dados) {
     const containerCores = document.getElementById('container-filtro-cores');
     const containerTam = document.getElementById('container-filtro-tamanhos');
 
+    // --- CORREÇÃO AQUI: Usando cat.id como value ---
     if (containerCat && dados.categorias) {
         containerCat.innerHTML = dados.categorias.map(cat => `
             <label><input type="checkbox" class="check-categoria" value="${cat.id}" onchange="aplicarFiltros()"> ${cat.nome}</label>
@@ -122,8 +124,8 @@ async function carregarProdutos() {
     const container = document.getElementById('container-produtos');
     if (!container) return;
 
-    // Aviso visual que está carregando
-    container.innerHTML = "<p style='text-align:center; grid-column: 1/-1;'>Carregando nossa melhor coleção...</p>";
+    // Coloca um aviso visual que está carregando (opcional)
+    container.innerHTML = "<p style='text-align:center; grid-column: 1/-1;'>Carregando nossa coleção...</p>";
 
     try {
         const [resConfig, resProdutos] = await Promise.all([
@@ -137,8 +139,12 @@ async function carregarProdutos() {
         produtosOriginais = dadosProdutos.produtos.filter(p => p.status_produto === 'status_ativo');
         coresDisponiveisGlobal = dadosProdutos.cores || [];
 
+        // Renderiza filtros e produtos
         gerarFiltrosDinamicos(dadosProdutos);
+
+        // Pequeno truque: renderiza primeiro e depois lê a URL no "fundo"
         aplicarFiltros();
+
         setTimeout(() => lerFiltrosDaURL(), 10);
 
     } catch (erro) {
@@ -149,7 +155,7 @@ async function carregarProdutos() {
 
 function aplicarFiltros() {
     const container = document.getElementById('container-produtos');
-    
+
     // Captura os filtros
     const categoriasSel = Array.from(document.querySelectorAll('.check-categoria:checked')).map(el => el.value);
     const coresSel = Array.from(document.querySelectorAll('.check-cor:checked')).map(el => el.value);
@@ -161,32 +167,34 @@ function aplicarFiltros() {
 
     let resultado = [...produtosOriginais];
 
+    // --- CORREÇÃO AQUI: Filtrando por categoria_id ---
     if (categoriasSel.length > 0) {
-         resultado = resultado.filter(p => {
+        resultado = resultado.filter(p => {
             // Verifica se o produto tem categoria_id e se está na lista selecionada
             return p.categoria_id && categoriasSel.includes(p.categoria_id);
         });
-        
+
         // Log para debug (F12 > Console)
         console.log("Filtro Categoria Ativo:", categoriasSel);
         console.log("Produtos filtrados por categoria:", resultado.length);
     }
+    // ------------------------------------------------
 
-    // Filtro por Cores
+    // Filtro por Cores (Varre variações)
     if (coresSel.length > 0) {
         resultado = resultado.filter(p =>
             p.variacoes && p.variacoes.some(v => coresSel.includes(v.cor) && parseInt(v.estoque) > 0)
         );
     }
 
-    // Filtro por Tamanhos
+    // Filtro por Tamanhos (Varre variações)
     if (tamanhosSel.length > 0) {
         resultado = resultado.filter(p =>
             p.variacoes && p.variacoes.some(v => tamanhosSel.includes(v.tamanho) && parseInt(v.estoque) > 0)
         );
     }
 
-    // 1. Filtro de categoria
+    // 1. Filtro de categoria (SUA LÓGICA ORIGINAL - TAGS)
     if (filtroTag !== "todos") {
         resultado = resultado.filter(p => {
             let tagDinamica = "";
@@ -199,7 +207,7 @@ function aplicarFiltros() {
         });
     }
 
-     // 2. Ordenação Inteligente
+    // 2. Ordenação Inteligente
     resultado.sort((a, b) => {
         if (filtroPreco === "menor") return a.preco - b.preco;
         if (filtroPreco === "maior") return b.preco - a.preco;
@@ -213,7 +221,7 @@ function aplicarFiltros() {
             if (produto.tags && produto.tags.includes("Coleção Nova")) {
                 return 1;
             }
-           if (produto.tags && produto.tags.some(tag => tag.toLowerCase() === "novo" || tag.toLowerCase() === "reposição")) {
+            if (produto.tags && produto.tags.some(tag => tag.toLowerCase() === "novo" || tag.toLowerCase() === "reposição")) {
                 return 2;
             }
             return 3;
@@ -257,7 +265,7 @@ function renderizarNoHTML(produtos) {
         }
         const tagClasse = tagTexto.toLowerCase().replace(/\s+/g, '-');
 
-        // --- 2. VARIAÇÕES E CORES (COM ORDENAÇÃO DE ESTOQUE) -
+        // --- 2. VARIAÇÕES E CORES (COM ORDENAÇÃO DE ESTOQUE) ---
         const variacoesPorCor = {};
         if (produto.variacoes && produto.variacoes.length > 0) {
             produto.variacoes.forEach(v => {
@@ -265,9 +273,11 @@ function renderizarNoHTML(produtos) {
                     variacoesPorCor[v.cor] = { tamanhos: [], temEstoque: false };
                 }
                 variacoesPorCor[v.cor].tamanhos.push({ tamanho: v.tamanho, estoque: v.estoque });
+                // Se qualquer tamanho dessa cor tiver estoque > 0, a cor é considerada disponível
                 if (parseInt(v.estoque) > 0) variacoesPorCor[v.cor].temEstoque = true;
             });
         }
+
         // ORDENAÇÃO: Cores com estoque primeiro, cores com "X" por último
         const coresDisponiveis = Object.keys(variacoesPorCor).sort((a, b) => {
             const estoqueA = variacoesPorCor[a].temEstoque ? 0 : 1;
@@ -277,22 +287,30 @@ function renderizarNoHTML(produtos) {
 
         let selecaoHTML = '';
         if (coresDisponiveis.length > 0) {
+            // Dentro do map das coresDisponiveis:
             const bolinhasCores = coresDisponiveis.map(cor => {
                 const corObj = coresDisponiveisGlobal.find(c => c.nome === cor);
                 const corHex = corObj ? corObj.hex : "#CCCCCC";
+
+                // CORREÇÃO AQUI: Verificação ultra rigorosa do estoque
                 const dadosCor = variacoesPorCor[cor];
                 const temEstoque = dadosCor.tamanhos.some(t => {
                     const qtd = parseInt(t.estoque);
                     return !isNaN(qtd) && qtd > 0;
                 });
+
                 const classeExtra = temEstoque ? '' : 'desabilitado';
                 const onclick = temEstoque ? `onclick="selecionarCor(this, ${JSON.stringify(variacoesPorCor).replace(/"/g, '&quot;')}, ${JSON.stringify(produto).replace(/"/g, '&quot;')})"` : '';
+
+                // Garante que o X apareça se temEstoque for falso
                 const xVermelho = temEstoque ? '' : '<span style="color: #bd0202; font-weight: bold; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 14px; z-index: 2;">X</span>';
                 const fundoEstilo = temEstoque ? corHex : `linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), ${corHex}`;
+
                 return `<button class="bolinha-cor ${classeExtra}" data-cor="${cor}" style="background: ${fundoEstilo}; position: relative;" ${onclick}>${xVermelho}</button>`;
             }).join('');
+
             selecaoHTML = `
-    <div class="selecao-variacao">
+                <div class="selecao-variacao">
                     <div class="cor-selecionada-nome" style="font-size: 15px; color: #555; margin-bottom: 5px; height: 18px;">Cores disponíveis:</div>
                     <div class="bolinhas-cores">${bolinhasCores}</div>
                     <div class="botoes-tamanhos"></div>
@@ -363,7 +381,6 @@ function renderizarNoHTML(produtos) {
 function selecionarCor(bolinha, variacoesPorCor, produto) {
     const card = bolinha.closest('.tela-produto');
     const corSelecionada = bolinha.getAttribute('data-cor');
-
     const labelCor = card.querySelector('.cor-selecionada-nome');
     if (labelCor) {
         labelCor.innerHTML = `Cor: <b>${corSelecionada}</b>`;
@@ -613,16 +630,17 @@ function enviarCarrinho() {
     // Tenta abrir em nova aba (mais compatível)
     window.open(url, '_blank');
 
-    // Limpeza opcional após um pequeno delay
-    setTimeout(() => {
-        if (confirm("Deseja esvaziar sua sacola para uma nova compra?")) {
-            carrinho = [];
-            sessionStorage.removeItem('carrinho_erfashion');
-            atualizarBotaoCarrinho();
-            renderizarItensCarrinho();
-            if (typeof toggleCarrinho === "function") toggleCarrinho();
-        }
-    }, 1000);
+setTimeout(() => {
+    if (confirm("Deseja esvaziar sua sacola para uma nova compra?")) {
+        carrinho = [];
+        sessionStorage.removeItem('carrinho_erfashion');
+        atualizarBotaoCarrinho();
+        renderizarItensCarrinho();
+        if (typeof toggleCarrinho === "function") toggleCarrinho();
+    }
+    // SÓ AQUI:
+    window.location.href = 'obrigado.html';
+}, 2000);
 }
 
 function enviarUmProduto(produto, card) {
@@ -659,6 +677,11 @@ function enviarUmProduto(produto, card) {
     msg += `\nImagem: ${img}`;
 
     window.open(`https://wa.me/${numeroWhats}?text=${encodeURIComponent(msg)}`, '_blank');
+
+
+setTimeout(() => {
+    window.location.href = 'obrigado.html';
+}, 2000);
 }
 
 function mostrarToast(nome) {
@@ -669,13 +692,13 @@ function mostrarToast(nome) {
     document.body.appendChild(toast);
 
     setTimeout(() => {
-        carrinho = []; // Esvazia a lista
-        sessionStorage.removeItem('carrinho_erfashion'); // Apaga do navegador (corrigido para sessionStorage)
-        atualizarBotaoCarrinho(); // Some o botão de "Ver Sacola"
-        renderizarItensCarrinho(); // Limpa a lista visual
+        carrinho = []; 
+        sessionStorage.removeItem('carrinho_erfashion');
+        atualizarBotaoCarrinho(); 
+        renderizarItensCarrinho(); 
         if (typeof toggleCarrinho === "function") {
             const lateral = document.getElementById('carrinho-lateral');
-            if (lateral.classList.contains('aberto')) toggleCarrinho(); // Fecha a lateral
+            if (lateral.classList.contains('aberto')) toggleCarrinho(); 
         }
     }, 1800000);
 }

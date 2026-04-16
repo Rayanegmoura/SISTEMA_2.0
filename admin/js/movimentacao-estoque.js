@@ -361,4 +361,4 @@ document.querySelector('.search-box input').addEventListener('input', function (
         `;
         tbody.appendChild(tr);
     });
-});
+}); 

@@ -190,4 +190,4 @@ class FuncionariosManager {
     mostrarErro(msg) { alert('❌ ' + msg); }
 }
 
-const gerenciador = new FuncionariosManager();
+const gerenciador = new FuncionariosManager(); 

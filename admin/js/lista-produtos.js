@@ -961,4 +961,4 @@ function carregarDadosSalvos() {
 }
 
 // Chame a função ao carregar a página
-window.addEventListener('load', carregarDadosSalvos);
+window.addEventListener('load', carregarDadosSalvos); 

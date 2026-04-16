@@ -255,4 +255,4 @@ const API_URL = 'http://localhost:3000';
                 console.error('Erro ao carregar status:', error);
             }
             carregarClientes();
-        };
+        }; 
