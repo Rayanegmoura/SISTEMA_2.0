@@ -57,6 +57,10 @@ function lerProdutos() {
 // Função auxiliar para salvar o JSON
 function salvarProdutos(dados) {
     try {
+        // Criar uma cópia de segurança antes de sobrescrever
+        if (fs.existsSync(produtosPath)) {
+            fs.copyFileSync(produtosPath, produtosPath + '.bak');
+        }
         fs.writeFileSync(produtosPath, JSON.stringify(dados, null, 2));
     } catch (err) {
         console.error('Erro ao salvar produtos.json:', err);

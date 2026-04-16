@@ -10,17 +10,12 @@
     <!--fonts google-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Zain&display=swap"
-        rel="preload" as="style"
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain&display=swap" rel="preload" as="style"
         onload="this.onload=null;this.rel='stylesheet'">
 
-    <!--favicon-->
-   <link rel="icon" type="image/x-icon" href="img/favicon.png">
+    <link rel="icon" type="image/x-icon" href="img/favicon.png">
 
-    <!--bootstrap icons-->
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!--css-->
     <link rel="stylesheet" href="css/global.css">
@@ -29,51 +24,155 @@
 
     <!--js-->
     <script src="js/script.js" defer></script>
-    
+
 
     <style>
+        /* --- REFORMA VISUAL MANUTENÇÃO DOS CAMPOS --- */
+        .loja-fisica-info {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Seção de Prazos */
+        .prazos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .prazo-item {
+            background: #fff;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .prazo-item i {
+            font-size: 2rem;
+            color: #d4a373;
+        }
+
+        .prazo-item h3 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1.1rem;
+        }
+
+        /* Detalhes de Apoio */
+        .detalhes-apoio {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            border-top: 1px solid #eee;
+            padding-top: 60px;
+        }
+
+        .detalhe-texto {
+            flex: 1;
+        }
+
+        .detalhe-texto h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        /* FORMULÁRIO (DESIGN AMPLIADO) */
         .troca-dinamica {
-  max-width: 700px;
-  margin: 50px auto;
-  text-align: center;
-}
+            margin: 20px 10px 60px 10px;
+            padding: 30px 15px;
+            border-radius: 20px;
+        }
 
-.tipo-compra button {
-  padding: 15px 25px;
-  margin: 10px;
-  border: none;
-  background: #000;
-  color: #fff;
-  cursor: pointer;
-  font-weight: bold;
-}
+        .form-header h2 {
+            font-size: 1.5rem;
+        }
 
-.regras-box {
-  background: #f5f5f5;
-  padding: 20px;
-  margin-top: 20px;
-  text-align: left;
-  border-radius: 8px;
-}
+        .tipo-compra {
+            flex-direction: column;
+            width: 100%;
+        }
 
-#formTroca input,
-#formTroca select {
-  width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-}
+        .tipo-compra button {
+            width: 100%;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
 
-#formTroca button {
-  margin-top: 20px;
-  padding: 15px;
-  width: 100%;
-  background: #25D366;
-  border: none;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
+        .grid-form {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .full-width {
+            grid-column: span 1;
+        }
+
+        input,
+        select,
+        textarea {
+            font-size: 1rem;
+            /* Melhora leitura no celular */
+            padding: 12px;
+        }
+
+        .regras-box {
+            padding: 15px;
+            font-size: 0.95rem;
+        }
+
+        .btn-enviar {
+            padding: 15px;
+            font-size: 1rem;
+        }
+
+        .tipo-compra button {
+            padding: 15px 25px;
+            margin: 10px;
+            border: none;
+            background: #000;
+            color: #fff;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .regras-box {
+            background: #f5f5f5;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+            border-radius: 8px;
+        }
+
+        #formTroca input,
+        #formTroca select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        #formTroca button {
+            margin-top: 20px;
+            padding: 15px;
+            width: 100%;
+            background: #25D366;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
     </style>
 
 </head>
@@ -127,7 +226,6 @@
         </nav>
     </header>
 
-    <!-- WhatsApp flutuante -->
     <div class="btn-flutuante">
         <a href="https://wa.me/5521987209252">
             <span class="balao">Comprar Agora</span>
@@ -140,151 +238,121 @@
     <main id="content">
 
         <section class="loja-fisica-banner">
-            <h1>Política de Troca e Devolução</h1>
-
-            <section class="sobre-loja">
-                <p>
-                    Na <strong>ER Fashion</strong>, nossa prioridade é que você se sinta linda e satisfeita.
-                    Se precisar trocar ou devolver um produto, criamos uma política clara para garantir que sua experiência continue sendo incrível.
-                </p>
-            </section>
-
-            <a href="https://wa.me/5521987209252" class="btn-whatsapp" target="_blank">
-                <i class="bi bi-whatsapp"></i> Iniciar Troca via WhatsApp
-            </a>
+            <h1>Trocas e Devoluções</h1>
         </section>
 
         <section class="loja-fisica-info">
-            <div class="info-card">
-                <h2><i class="bi bi-calendar-check"></i> Prazos</h2>
-                <p>
-                    <strong>Trocas:</strong> Até 30 dias corridos após o recebimento por defeito de fábrica.<br>
-                    <strong>Devoluções:</strong> Até 7 dias corridos após o recebimento (Arrependimento de compra online).
+            <div class="intro-politica">
+                <p style="text-align: center; font-size: 1.1rem; color: #555;">
+                    Na <strong>ER Fashion</strong>, nossa prioridade é que você se sinta linda e satisfeita.
+                    Se precisar trocar ou devolver um produto, criamos uma política clara para garantir que sua
+                    experiência continue sendo incrível.
                 </p>
             </div>
 
-            <div class="info-card">
-                <h2><i class="bi bi-shield-check"></i> Condições</h2>
-                <p>
-                    A peça deve estar com a etiqueta fixada, sem sinais de uso, lavagem ou odores, e preferencialmente na embalagem original.
-                </p>
+            <div class="prazos-container">
+                <div class="prazos-grid">
+                    <div class="prazo-item">
+                        <i class="bi bi-globe"></i>
+                        <h3>Compra Online</h3>
+                        <p>
+                            <strong>Trocas:</strong> 30 dias (defeito de fábrica).<br>
+                            <strong>Devolução:</strong> 7 dias (arrependimento).<br>
+                            <small>Contados a partir do recebimento.</small>
+                        </p>
+                    </div>
+                    <div class="prazo-item">
+                        <i class="bi bi-shop"></i>
+                        <h3>Loja Física</h3>
+                        <p>
+                            <strong>Trocas:</strong> 3 dias corridos.<br>
+                            <strong>Devolução:</strong> Não aplicável.<br>
+                            <small>Apenas trocas pela mesma coleção.</small>
+                        </p>
+                    </div>
+                </div>
             </div>
 
-            <div class="info-card">
-                <h2><i class="bi bi-shop"></i> Onde Trocar</h2>
-                <p>
-                    Você pode trocar diretamente em nossa <strong>Loja Física em Bangu</strong> ou via correios (frete por conta do cliente, exceto em casos de defeito).
-                </p>
+            <div class="detalhes-apoio">
+                <div class="detalhe-texto">
+                    <h3><i class="bi bi-shield-check"></i> Condições para Troca</h3>
+                    <p>
+                        A peça deve estar com a <strong>etiqueta original fixada</strong>, sem sinais de uso,
+                        lavagem ou odores.
+                        Não trocamos peças brancas, moda praia, paetês, crochê, tricot modal ou peças em promoção.
+                    </p>
+                </div>
+                <div class="detalhe-texto">
+                    <h3><i class="bi bi-truck"></i> Logística e Frete</h3>
+                    <p>
+                        Para compras online, o frete da primeira troca por tamanho é por conta do cliente.
+                        Em caso de <strong>defeito de fabricação</strong>, a ER Fashion arca com todos os custos.
+                    </p>
+                </div>
             </div>
         </section>
 
         <section class="troca-dinamica">
+            <div class="form-header">
+                <h2>Solicitar Troca ou Devolução</h2>
+                <p class="sub">Selecione o local da compra para liberar o formulário.</p>
+            </div>
+<div class="tipo-compra">
+                <button type="button" onclick="selecionarTipo('online', this)">Comprei no Site/WhatsApp</button>
+                <button type="button" onclick="selecionarTipo('fisica', this)">Comprei na Loja Física</button>
+            </div>
+            <div id="regras" class="regras-box" style="display:none;"></div>
 
-  <h2>Solicitação de Troca ou Devolução</h2>
+            <form id="formTroca" style="display:none;">
+                <div class="grid-form">
+                    <div class="input-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="nome" placeholder="Ex: Maria Silva" required>
+                    </div>
+                    <div class="input-group">
+                        <label>CPF (para localizar o pedido)</label>
+                        <input type="text" id="cpf" placeholder="000.000.000-00" required>
+                    </div>
 
-  <!-- ESCOLHA DO TIPO -->
-  <div class="tipo-compra">
-    <button onclick="selecionarTipo('online')">Compra Online</button>
-    <button onclick="selecionarTipo('fisica')">Loja Física</button>
-  </div>
+                    <div class="input-group">
+                        <label>Qual produto deseja trocar?</label>
+                        <input type="text" id="produto" placeholder="Ex: Vestido Satin Preto" required>
+                    </div>
 
-  <!-- REGRAS -->
-  <div id="regras" class="regras-box" style="display:none;"></div>
+                    <div class="input-group">
+                        <label>Motivo da Troca</label>
+                        <select id="motivo" required>
+                            <option value="">Selecione o motivo...</option>
+                            <option>Tamanho (Ficou grande/pequeno)</option>
+                            <option>Defeito de fábrica</option>
+                            <option>Recebi o produto errado</option>
+                            <option>Arrependimento (Apenas Online)</option>
+                        </select>
+                    </div>
 
-  <!-- FORMULÁRIO -->
-  <form id="formTroca" style="display:none;">
-    
-    <h3>Solicitar troca agora</h3>
+                    <div class="input-group full-width">
+                        <label>A etiqueta ainda está fixada na peça?</label>
+                        <select id="estado_produto" required>
+                            <option value="">Selecione...</option>
+                            <option>Sim, etiqueta original está fixada</option>
+                            <option>Não, a etiqueta foi removida</option>
+                        </select>
+                    </div>
 
-    <input type="text" id="nome" placeholder="Seu nome completo" required>
-    <input type="text" id="cpf" placeholder="CPF" required>
+                    <div class="input-group full-width">
+                        <label>Detalhes Adicionais</label>
+                        <textarea id="detalhes" placeholder="Conte-nos o que aconteceu com a peça..."></textarea>
+                    </div>
 
-    <select id="motivo" required>
-      <option value="">Motivo da troca</option>
-      <option>Tamanho não serviu</option>
-      <option>Produto com defeito</option>
-      <option>Não gostei</option>
-      <option>Recebi errado</option>
-      <option>Outro</option>
-    </select>
-
-    <input type="text" id="produto" placeholder="Qual produto deseja trocar?" required>
-
-    <button type="button" onclick="enviarWhats()">Enviar Solicitação</button>
-
-  </form>
-
-</section>
+                    <button type="button" onclick="enviarWhats()" class="full-width btn-enviar">
+                        <i class="bi bi-whatsapp"></i> Abrir Solicitação no WhatsApp
+                    </button>
+                </div>
+            </form>
+        </section>
+            
 
     </main>
-
-    <script>
-
-let tipoSelecionado = "";
-
-function selecionarTipo(tipo) {
-  tipoSelecionado = tipo;
-
-  const regras = document.getElementById("regras");
-  const form = document.getElementById("formTroca");
-
-  regras.style.display = "block";
-  form.style.display = "block";
-
-  if (tipo === "online") {
-    regras.innerHTML = `
-      <h4>Regras — Compra Online</h4>
-      • Troca até 30 dias após recebimento<br>
-      • Devolução por arrependimento até 7 dias<br>
-      • Frete por conta do cliente (exceto defeito)<br><br>
-
-      ❌ NÃO trocamos:<br>
-      Peças brancas, prata ou douradas, paetê, tricot modal,
-      napa, aplicações, moda praia, carnaval, peças promocionais,
-      etiqueta violada, troca da troca e roupas vermelhas em dezembro.
-    `;
-  }
-
-  if (tipo === "fisica") {
-    regras.innerHTML = `
-      <h4>Regras — Loja Física</h4>
-      • Prazo de 3 dias corridos<br>
-      • Troca somente pela mesma coleção<br><br>
-
-      ❌ NÃO trocamos:<br>
-      Peças brancas, prata ou douradas, paetê, tricot modal,
-      napa, aplicações, moda praia, carnaval, peças promocionais,
-      etiqueta violada, troca da troca e roupas vermelhas em dezembro.
-    `;
-  }
-}
-
-function enviarWhats() {
-
-  const nome = document.getElementById("nome").value;
-  const cpf = document.getElementById("cpf").value;
-  const motivo = document.getElementById("motivo").value;
-  const produto = document.getElementById("produto").value;
-
-  const numero = "5521987209252";
-
-  const mensagem = `
-📦 SOLICITAÇÃO DE TROCA — ER Fashion
-
-🛍️ Tipo de compra: ${tipoSelecionado.toUpperCase()}
-👤 Nome: ${nome}
-🪪 CPF: ${cpf}
-👗 Produto: ${produto}
-❗ Motivo: ${motivo}
-
-Aguardando orientações para a troca.
-`;
-
-  const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
-  window.open(url, "_blank");
-}
-
-</script>
 
     <footer class="footer-erfashion">
         <div class="interface">
@@ -310,15 +378,102 @@ Aguardando orientações para a troca.
                 </div>
             </div>
 
+            </div><!-- footer-top -->
+
+            <div class="footer-trust-badges">
+
+                <a href="https://g.page/r/CeE8dwcKBMunEBM/review" target="_blank" class="badge-item">
+                    <svg viewBox="0 0 48 48" width="22" height="22" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#EA4335"
+                            d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                        <path fill="#4285F4"
+                            d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                        <path fill="#FBBC05"
+                            d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                        <path fill="#34A853"
+                            d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+                    </svg>
+                    <div class="badge-text">
+                        <span>Avaliações no</span>
+                        <strong>Google ★★★★★</strong>
+                    </div>
+                </a>
+
+                <a href="https://transparencyreport.google.com/safe-browsing/search?url=ERFASHION.COM.BR&hl=pt_BR"
+                    target="_blank" class="badge-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="#4285F4">
+                        <path
+                            d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14.5l-3.5-3.5 1.41-1.41L11 13.67l4.59-4.59L17 10.5 11 16.5z" />
+                    </svg>
+                    <div class="badge-text">
+                        <span>Google Transparência</span>
+                        <strong>Site Seguro</strong>
+                    </div>
+                </a>
+
             <div class="footer-bottom">
                 <h4>© 2026 ER Fashion. Todos os direitos reservados.</h4>
-                <a href="https://wa.me/5521994590024">
+                <a
+                    href="https://wa.me/5521994590024?text=Oi%2C%20vi%20seu%20trabalho%20no%20cat%C3%A1logo%20da%20ER%20Fashion%20e%20gostaria%20de%20saber%20como%20adquirir%20um%20designer">
                     <p>Design & Desenvolvimento — <span>Rayane Gomes</span></p>
                 </a>
             </div>
 
         </div>
     </footer>
+
+    <script>
+        let tipoSelecionado = "";
+
+        function selecionarTipo(tipo, btn) {
+            tipoSelecionado = tipo;
+            const regras = document.getElementById("regras");
+            const form = document.getElementById("formTroca");
+
+            // UI dos botões
+            document.querySelectorAll('.tipo-compra button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            regras.style.display = "block";
+            form.style.display = "block";
+
+            if (tipo === "online") {
+                regras.innerHTML = `
+                    <h4>Regras — Compra Online</h4>
+                    • Troca até 30 dias após recebimento para peças com defeito<br>
+                    • Devolução por arrependimento até 7 dias<br>
+                    • Frete por conta do cliente (exceto defeito)<br><br>
+                    <strong>❌ NÃO trocamos:</strong> Peças brancas, paetê, crochê, tricot modal, moda praia, promoção ou etiqueta violada.
+                `;
+            } else {
+                regras.innerHTML = `
+                    <h4>Regras — Loja Física</h4>
+                    • Prazo de 3 dias corridos<br>
+                    • Troca somente pela mesma coleção<br><br>
+                    <strong>❌ NÃO trocamos:</strong> Peças brancas, paetê, crochê, tricot modal, moda praia, promoção ou etiqueta violada.
+                `;
+            }
+        }
+
+        function enviarWhats() {
+            const nome = document.getElementById("nome").value;
+            const cpf = document.getElementById("cpf").value;
+            const motivo = document.getElementById("motivo").value;
+            const produto = document.getElementById("produto").value;
+            const estado = document.getElementById("estado_produto").value;
+            const detalhes = document.getElementById("detalhes").value;
+
+            if(!nome || !cpf || !produto || !motivo) {
+                alert("Por favor, preencha os campos obrigatórios.");
+                return;
+            }
+
+            const mensagem = `📦 SOLICITAÇÃO DE TROCA — ER Fashion\n\n🛍️ Local: ${tipoSelecionado.toUpperCase()}\n👤 Nome: ${nome}\n🪪 CPF: ${cpf}\n👗 Produto: ${produto}\n❗ Motivo: ${motivo}\n🏷️ Etiqueta: ${estado}\n📝 Detalhes: ${detalhes}`;
+            
+            const url = `https://wa.me/5521987209252?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, "_blank");
+        }
+    </script>
 
 </body>
 

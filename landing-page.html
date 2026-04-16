@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista VIP Exclusiva | ER Fashion</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zain:wght@200;300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
+    <style>
+        :root {
+            --primary-pink: #F6B7B7;
+            /* A cor que você escolheu */
+            --soft-gold: #c5a992;
+            /* Um nude sofisticado em vez do bronze forte */
+            --deep-gray: #333333;
+            /* Cinza elegante em vez de preto puro */
+            --text-light: #7a7a7a;
+            --bg-offwhite: #fdfdfd;
+        }
+
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Zain', sans-serif;
+            background-color: var(--bg-offwhite);
+            color: var(--deep-gray);
+            overflow-x: hidden;
+        }
+
+        /* --- HERO LUXURY --- */
+        /* --- NOVA CAPA EDITORIAL --- */
+.hero {
+    height: 100vh; /* Ocupa a tela cheia para maior impacto */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    /* Gradiente que vai do rosa para um tom mais suave, criando luz */
+    background: linear-gradient(135deg, #F6B7B7 0%, #f9dcdc 100%);
+    padding: 40px;
+    overflow: hidden;
+}
+
+       /* Elementos decorativos flutuantes (opcional) */
+.hero::after {
+    content: 'VIP';
+    position: absolute;
+    font-size: 25vw;
+    font-weight: 700;
+    color: rgba(255,255,255,0.1);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+        .hero-content {
+    max-width: 800px;
+    text-align: center;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.15); /* Efeito de vidro sutil */
+    padding: 60px 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.hero-logo {
+    width: 130px; /* Logo um pouco maior */
+    margin-bottom: 20px;
+    opacity: 1;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 300;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.hero h1 b {
+    display: block; /* VIP na linha de baixo para destaque */
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+        .hero p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: rgba(0, 0, 0, 0.6);
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.1;
+        }
+
+        /* --- SEÇÕES --- */
+        .section-padding {
+            padding: 100px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.8rem;
+            color: var(--soft-gold);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            font-weight: 400;
+            color: var(--deep-gray);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step-card {
+            background: #fff;
+            padding: 45px 25px;
+            border-radius: 15px;
+            border: 1px solid #f2f2f2;
+            transition: 0.4s;
+            text-align: center;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-pink);
+        }
+
+        .step-card i {
+            font-size: 2.2rem;
+            color: var(--primary-pink);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .step-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            font-weight: 400;
+            text-transform: uppercase;
+        }
+
+        .step-card p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.2;
+        }
+
+        /* --- VANTAGENS (SOFT DARK) --- */
+        .advantages {
+            background-color: #f9f4f4;
+            border-radius: 50px 50px 0 0;
+        }
+
+        .adv-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .adv-list {
+            list-style: none;
+        }
+
+        .adv-list li {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 12px;
+            font-weight: 300;
+            color: var(--deep-gray);
+        }
+
+        .adv-list li i {
+            color: var(--primary-pink);
+            font-size: 1rem;
+        }
+
+        /* --- CTA --- */
+        .cta-section {
+            text-align: center;
+            padding-bottom: 120px;
+        }
+
+        .btn-vip {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--deep-gray);
+            color: #fff;
+            padding: 25px 50px;
+            border-radius: 100px;
+            font-size: 1.4rem;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-vip:hover {
+            background: var(--primary-pink);
+            transform: scale(1.05);
+        }
+
+        /* --- RESPONSIVIDADE MOBILE (TABLETS E CELULARES) --- */
+@media (max-width: 768px) {
+    /* Ajuste da Capa (Hero) */
+    .hero {
+        height: auto; /* Permite que o conteúdo cresça naturalmente */
+        padding: 80px 20px;
+        min-height: 90vh;
+    }
+
+    .hero::before {
+        top: 2%; left: 3%; right: 3%; bottom: 2%; /* Moldura mais fina no celular */
+    }
+
+    .hero-content {
+        padding: 40px 20px;
+    }
+
+    .hero h1 {
+        font-size: 3.2rem; /* Título mais contido para não quebrar feio */
+        line-height: 1;
+        letter-spacing: 0;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+    }
+
+    /* Ajuste da Grade de Cards (O Método) */
+    .steps-grid {
+        grid-template-columns: 1fr; /* Um card embaixo do outro */
+        gap: 20px;
+    }
+
+    .step-card {
+        padding: 35px 20px;
+    }
+
+    /* Seção de Vantagens */
+    .adv-container {
+        grid-template-columns: 1fr; /* Texto em cima, lista embaixo */
+        gap: 40px;
+        text-align: center;
+    }
+
+    .adv-list li {
+        font-size: 1.3rem;
+        justify-content: center; /* Centraliza os itens da lista no mobile */
+        text-align: left;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+    }
+
+    /* Botão CTA Mobile */
+    .btn-vip {
+        width: 100%; /* Botão ocupa a largura total para facilitar o clique */
+        justify-content: center;
+        padding: 20px;
+        font-size: 1.2rem;
+    }
+
+    /* Footer */
+    footer {
+        padding: 40px 20px;
+        letter-spacing: 2px;
+    }
+}
+
+/* Ajuste para celulares muito pequenos (iPhone SE, etc) */
+@media (max-width: 380px) {
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+    
+    .section-tag {
+        letter-spacing: 2px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <img src="img/logo-transparente.png" alt="ER Fashion" class="hero-logo">
+            <span class="section-tag" style="color: rgba(0,0,0,0.5);">Curadoria Exclusiva</span>
+            <h1>Sua Versão <b>Mais VIP.</b></h1>
+            <p>Um canal direto entre o nosso estoque e o seu closet. Sem algoritmos, apenas privilégios.</p>
+            <a href="#como-funciona" class="btn-vip"
+                style="background: rgba(255,255,255,0.2); color: #000; border: 1px solid rgba(0,0,0,0.1); backdrop-filter: blur(5px);">
+                Explorar Benefícios
+            </a>
+        </div>
+    </section>
+
+    <section id="como-funciona" class="section-padding">
+        <h2 class="section-title">Como funciona a Lista VIP?</h2>
+        <div class="steps-container">
+            <div class="step-card">
+                <i class="bi bi-clock-history"></i>
+                <h3>Acesso Antecipado</h3>
+                <p>Receba o catálogo 24h antes do lançamento oficial no Instagram.</p>
+            </div>
+            <div class="step-card">
+                <i class="bi bi-percent"></i>
+                <h3>Mimos e Ofertas</h3>
+                <p>Cupons de frete grátis, presentes exclusivos e descontos progressivos para membros.</p>
+            </div>
+            <div class="step-card">
+                <i class="bi bi-whatsapp"></i>
+                <h3>Consultora Pessoal</h3>
+                <p>Tire dúvidas sobre tamanhos e tecidos em tempo real.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding advantages">
+        <div class="container adv-container">
+            <div class="adv-text">
+                <span class="section-tag">Vantagens</span>
+                <h2 class="section-title">Por que entrar <br><span
+                        style="color: var(--primary-pink); font-weight: 700;">agora?</span></h2>
+                <p style="font-size: 1.3rem; color: var(--text-light); font-weight: 300;">O grupo é fechado para
+                    garantir que o atendimento personalizado seja mantido com excelência.</p>
+            </div>
+            <ul class="adv-list">
+                <li><i class="bi bi-check2"></i> Receber acesso antecipado a coleção nova</li>
+                <li><i class="bi bi-check2"></i> Presentes, brindes e mimos</li>
+                <li><i class="bi bi-check2"></i> Atendimento personalizado</li>
+                <li><i class="bi bi-check2"></i> Acesso a eventos exclusivos</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section-padding cta-section">
+       <div class="container">
+            <span class="section-tag">O Convite</span>
+            <h2 style="font-size: 2.5rem; text-transform: uppercase; margin-bottom: 35px; font-weight: 300;">
+                Pronta para esse <b>privilégio?</b>
+            </h2>
+            <a href="https://wa.me/5521987209252?text=Quero%20fazer%20parte%20da%20Lista%20VIP" class="btn-vip">
+                Entrar na Lista VIP <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer
+        style="padding: 50px; text-align: center; color: #aaa; font-size: 0.75rem; letter-spacing: 3px; background: #fff;">
+        © 2026 ER FASHION — Moda com propósito. Todos os direitos reservados.
+    </footer>
+
+</body>
+</html>
