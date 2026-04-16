@@ -1191,6 +1191,241 @@ app.get('/pedidos-lista', (req, res) => {
     res.json(dados.pedidos || []);
 });
 
+// ==========================================
+// ROTAS DE METAS E KPIs
+// ==========================================
+
+// Caminho do arquivo metas.json
+const metasPath = path.join(__dirname, 'json', 'metas.json');
+
+// Função auxiliar para ler Metas
+function lerMetas() {
+    try {
+        if (!fs.existsSync(metasPath)) {
+            // Cria o arquivo com dados iniciais se não existir
+            const dadosIniciais = {
+                "estatisticas": {
+                    "totalMetas": 5,
+                    "metasAtingidas": 1,
+                    "performanceMedia": 87.3,
+                    "diasRestantes": 4
+                },
+                "metas": [
+                    {
+                        "id": "1",
+                        "icone": "bi-currency-dollar",
+                        "titulo": "Meta de Receita Janeiro",
+                        "periodo": "Mensal",
+                        "equipe": "Equipe de Vendas",
+                        "progresso": 68.5,
+                        "cor": "var(--orange)",
+                        "realizado": "R$ 68.500",
+                        "meta": "R$ 100.000"
+                    },
+                    {
+                        "id": "2",
+                        "icone": "bi-cart",
+                        "titulo": "Vendas do Trimestre",
+                        "periodo": "Trimestral",
+                        "equipe": "Todos",
+                        "progresso": 71.2,
+                        "cor": "var(--orange)",
+                        "realizado": "356",
+                        "meta": "500"
+                    },
+                    {
+                        "id": "3",
+                        "icone": "bi-person-plus",
+                        "titulo": "Novos Clientes Janeiro",
+                        "periodo": "Mensal",
+                        "equipe": "Marketing",
+                        "progresso": 76.0,
+                        "cor": "var(--orange)",
+                        "realizado": "38",
+                        "meta": "50"
+                    }
+                ],
+                "ranking": [
+                    {
+                        "posicao": 1,
+                        "nome": "Carlos Santos",
+                        "performance": 129.7,
+                        "vendas": 76,
+                        "receita": "R$ 38.900"
+                    },
+                    {
+                        "posicao": 2,
+                        "nome": "Ana Silva",
+                        "performance": 91.2,
+                        "vendas": 89,
+                        "receita": "R$ 45.600"
+                    },
+                    {
+                        "posicao": 3,
+                        "nome": "Maria Costa",
+                        "performance": 108.3,
+                        "vendas": 65,
+                        "receita": "R$ 32.500"
+                    }
+                ],
+                "premioMes": {
+                    "percentual": 120,
+                    "valor": "R$ 1.000 em Bônus",
+                    "adicional": "+ Certificado de Destaque"
+                }
+            };
+            fs.writeFileSync(metasPath, JSON.stringify(dadosIniciais, null, 2));
+            return dadosIniciais;
+        }
+        const data = fs.readFileSync(metasPath, 'utf8');
+        return JSON.parse(data);
+    } catch (err) {
+        console.error('Erro ao ler metas.json:', err);
+        return {
+            estatisticas: { totalMetas: 0, metasAtingidas: 0, performanceMedia: 0, diasRestantes: 0 },
+            metas: [],
+            ranking: [],
+            premioMes: { percentual: 0, valor: "", adicional: "" }
+        };
+    }
+}
+
+// Função auxiliar para salvar Metas
+function salvarMetas(dados) {
+    try {
+        // Backup antes de salvar
+        if (fs.existsSync(metasPath)) {
+            fs.copyFileSync(metasPath, metasPath + '.bak');
+        }
+        fs.writeFileSync(metasPath, JSON.stringify(dados, null, 2));
+    } catch (err) {
+        console.error('Erro ao salvar metas.json:', err);
+    }
+}
+
+// Endpoint GET /metas - Principal endpoint para a página metas.html
+app.get('/metas', (req, res) => {
+    const dados = lerMetas();
+    res.json(dados);
+});
+
+// Endpoint POST /adicionar-meta
+app.post('/adicionar-meta', (req, res) => {
+    try {
+        const dados = lerMetas();
+        const novaMeta = req.body;
+
+        // Gera ID único sequencial
+        const proximoId = String(dados.metas.length + 1);
+        
+        const metaCompleta = {
+            id: proximoId,
+            icone: novaMeta.icone || "bi-target",
+            titulo: novaMeta.titulo || "Nova Meta",
+            periodo: novaMeta.periodo || "Mensal",
+            equipe: novaMeta.equipe || "Equipe",
+            progresso: parseFloat(novaMeta.progresso) || 0,
+            cor: novaMeta.cor || "var(--blue)",
+            realizado: novaMeta.realizado || "R$ 0",
+            meta: novaMeta.meta || "R$ 0"
+        };
+
+        dados.metas.unshift(metaCompleta); // Adiciona no início
+        dados.estatisticas.totalMetas += 1;
+
+        // Atualiza estatísticas
+        dados.estatisticas.performanceMedia = dados.metas.reduce((sum, m) => sum + m.progresso, 0) / dados.metas.length || 0;
+
+        salvarMetas(dados);
+        res.json({ sucesso: true, meta: metaCompleta });
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao adicionar meta" });
+    }
+});
+
+// Endpoint PUT /editar-meta/:id
+app.put('/editar-meta/:id', (req, res) => {
+    try {
+        const id = req.params.id;
+        const dadosAtualizados = req.body;
+        const dados = lerMetas();
+
+        const index = dados.metas.findIndex(m => String(m.id) === String(id));
+        if (index !== -1) {
+            dados.metas[index] = {
+                ...dados.metas[index],
+                ...dadosAtualizados
+            };
+
+            // Recalcula performance média
+            dados.estatisticas.performanceMedia = dados.metas.reduce((sum, m) => sum + m.progresso, 0) / dados.metas.length || 0;
+
+            salvarMetas(dados);
+            res.json({ sucesso: true });
+        } else {
+            res.status(404).json({ sucesso: false, erro: "Meta não encontrada" });
+        }
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao editar meta" });
+    }
+});
+
+// Endpoint DELETE /excluir-meta/:id
+app.delete('/excluir-meta/:id', (req, res) => {
+    try {
+        const id = req.params.id;
+        let dados = lerMetas();
+
+        const totalOriginal = dados.metas.length;
+        dados.metas = dados.metas.filter(m => String(m.id) !== String(id));
+
+        if (dados.metas.length === totalOriginal) {
+            return res.status(404).json({ sucesso: false, erro: "Meta não encontrada" });
+        }
+
+        // Atualiza estatísticas
+        dados.estatisticas.totalMetas = dados.metas.length;
+        dados.estatisticas.performanceMedia = dados.metas.reduce((sum, m) => sum + m.progresso, 0) / dados.metas.length || 0;
+
+        salvarMetas(dados);
+        res.json({ sucesso: true });
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao excluir meta" });
+    }
+});
+
+// Endpoint GET /stats-funcionarios-integrado (integra com funcionarios para ranking real)
+app.get('/stats-funcionarios-integrado', (req, res) => {
+    try {
+        const dadosMetas = lerMetas();
+        const dadosFuncionarios = lerFuncionarios();
+        
+        // Ordena funcionários por performance (do maior para menor)
+        const ranking = dadosFuncionarios.funcionarios
+            ?.filter(f => f.status === 'ativo')
+            .sort((a, b) => (b.performancePercentual || 0) - (a.performancePercentual || 0))
+            .slice(0, 10) // Top 10
+            .map((f, index) => ({
+                posicao: index + 1,
+                nome: f.nome,
+                performance: f.performancePercentual || 0,
+                vendas: f.vendas || 0, // Pode ser calculado de vendas_pdv
+                receita: `R$ ${(f.performanceAtual || 0).toLocaleString('pt-BR')}`
+            })) || [];
+
+        res.json({
+            ranking,
+            totalFuncionarios: dadosFuncionarios.funcionarios?.length || 0,
+            topPerformer: ranking[0]
+        });
+    } catch (err) {
+        res.status(500).json({ erro: "Erro ao integrar estatísticas" });
+    }
+});
+
+// ==========================================
+// FIM DAS ROTAS DE METAS
+// ==========================================
 
 // Inicialização do Servidor
 app.listen(PORT, () => {
