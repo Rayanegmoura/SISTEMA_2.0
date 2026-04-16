@@ -956,6 +956,222 @@ app.post('/finalizar-venda-pdv', (req, res) => {
     }
 });
 
+// ==========================================
+// ROTAS DE FUNCIONÁRIOS
+// ==========================================
+
+// Caminho do arquivo funcionarios.json
+const funcionariosPath = path.join(__dirname, 'json', 'funcionarios.json');
+
+// Função para criar estrutura inicial do funcionarios.json se não existir
+function inicializarFuncionarios() {
+    const estruturaInicial = {
+        "departamentos": [
+            { "id": "vendas", "nome": "Vendas" },
+            { "id": "caixa", "nome": "Caixa" },
+            { "id": "estoque", "nome": "Estoque" },
+            { "id": "gerencia", "nome": "Gerência" }
+        ],
+        "status_funcionario": [
+            { "id": "ativo", "nome": "Ativo", "cor": "#10b981" },
+            { "id": "ferias", "nome": "Férias", "cor": "#f59e0b" },
+            { "id": "licenca", "nome": "Licença", "cor": "#3b82f6" },
+            { "id": "inativo", "nome": "Inativo", "cor": "#ef4444" }
+        ],
+        "cargos": [
+            { "id": "gerente_vendas", "nome": "Gerente de Vendas", "icone": "bi-briefcase" },
+            { "id": "vendedor", "nome": "Vendedor", "icone": "bi-person-badge" },
+            { "id": "caixa", "nome": "Caixa", "icone": "bi-cash-stack" },
+            { "id": "estoquista", "nome": "Estoquista", "icone": "bi-box-seam" }
+        ],
+        "funcionarios": [
+            {
+                "id": "1",
+                "nome": "Ana Silva",
+                "cargo": "gerente_vendas",
+                "departamento": "vendas",
+                "email": "ana.silva@erfashion.com",
+                "telefone": "(11) 98765-4321",
+                "dataAdmissao": "2023-01-14",
+                "metaMensal": 50000,
+                "performanceAtual": 45600,
+                "performancePercentual": 91,
+                "comissao": 4560,
+                "status": "ativo"
+            },
+            {
+                "id": "2",
+                "nome": "Carlos Santos",
+                "cargo": "vendedor",
+                "departamento": "vendas",
+                "email": "carlos.santos@erfashion.com",
+                "telefone": "(11) 98765-4322",
+                "dataAdmissao": "2023-03-19",
+                "metaMensal": 30000,
+                "performanceAtual": 38900,
+                "performancePercentual": 130,
+                "comissao": 3890,
+                "status": "ativo"
+            }
+        ]
+    };
+    
+    try {
+        if (!fs.existsSync(funcionariosPath)) {
+            console.log('📁 Criando funcionarios.json...');
+            fs.writeFileSync(funcionariosPath, JSON.stringify(estruturaInicial, null, 2));
+            console.log('✅ funcionarios.json criado com sucesso!');
+        }
+    } catch (err) {
+        console.error('❌ Erro ao criar funcionarios.json:', err);
+    }
+}
+
+// Função auxiliar para ler Funcionários
+function lerFuncionarios() {
+    try {
+        // Inicializa o arquivo se não existir
+        inicializarFuncionarios();
+        
+        if (!fs.existsSync(funcionariosPath)) {
+            return { funcionarios: [], departamentos: [], status_funcionario: [], cargos: [] };
+        }
+        
+        const data = fs.readFileSync(funcionariosPath, 'utf8');
+        const parsed = JSON.parse(data);
+        
+        // Garante que todas as propriedades existam
+        return {
+            funcionarios: parsed.funcionarios || [],
+            departamentos: parsed.departamentos || [],
+            status_funcionario: parsed.status_funcionario || [],
+            cargos: parsed.cargos || []
+        };
+    } catch (err) {
+        console.error('❌ Erro ao ler funcionarios.json:', err);
+        return { funcionarios: [], departamentos: [], status_funcionario: [], cargos: [] };
+    }
+}
+
+// Função auxiliar para salvar Funcionários
+function salvarFuncionarios(dados) {
+    try {
+        fs.writeFileSync(funcionariosPath, JSON.stringify(dados, null, 2));
+    } catch (err) {
+        console.error('Erro ao salvar funcionarios.json:', err);
+    }
+}
+
+// Endpoint GET /funcionarios (retorna todos os dados)
+app.get('/funcionarios', (req, res) => {
+    const dados = lerFuncionarios();
+    res.json(dados);
+});
+
+// Endpoint GET /stats-funcionarios (calcula estatísticas)
+app.get('/stats-funcionarios', (req, res) => {
+    try {
+        const dados = lerFuncionarios();
+        const funcionarios = dados.funcionarios || [];
+        
+        const totalFuncionarios = funcionarios.length;
+        const ativos = funcionarios.filter(f => f.status === 'ativo').length;
+        const performanceMedia = funcionarios.length > 0 
+            ? (funcionarios.reduce((sum, f) => sum + (f.performancePercentual || 0), 0) / totalFuncionarios).toFixed(1)
+            : 0;
+        const comissoesTotais = funcionarios.reduce((sum, f) => sum + (f.comissao || 0), 0);
+
+        res.json({
+            totalFuncionarios,
+            ativos,
+            performanceMedia: `${performanceMedia}%`,
+            comissoesTotais: `R$ ${comissoesTotais.toLocaleString('pt-BR')}`
+        });
+    } catch (error) {
+        console.error('Erro nas estatísticas:', error);
+        res.json({
+            totalFuncionarios: 0,
+            ativos: 0,
+            performanceMedia: '0%',
+            comissoesTotais: 'R$ 0'
+        });
+    }
+});
+
+// POST /adicionar-funcionario
+app.post('/adicionar-funcionario', (req, res) => {
+    try {
+        const dados = lerFuncionarios();
+        const f = req.body;
+
+        const novoFuncionario = {
+            id: uuidv4(),
+            nome: f.nome || "Sem Nome",
+            cargo: f.cargo || "",
+            departamento: f.departamento || "",
+            email: f.email || "",
+            telefone: f.telefone || "",
+            dataAdmissao: f.dataAdmissao || new Date().toISOString().split('T')[0],
+            metaMensal: parseFloat(f.metaMensal) || 0,
+            performanceAtual: parseFloat(f.performanceAtual) || 0,
+            performancePercentual: parseFloat(f.performancePercentual) || 0,
+            comissao: parseFloat(f.comissao) || 0,
+            status: f.status || "ativo"
+        };
+
+        dados.funcionarios.push(novoFuncionario);
+        salvarFuncionarios(dados);
+        res.json({ sucesso: true, funcionario: novoFuncionario });
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao salvar funcionário" });
+    }
+});
+
+// DELETE /excluir-funcionario/:id
+app.delete('/excluir-funcionario/:id', (req, res) => {
+    try {
+        const idParaRemover = req.params.id;
+        let dados = lerFuncionarios();
+
+        const totalOriginal = dados.funcionarios.length;
+        dados.funcionarios = dados.funcionarios.filter(f => String(f.id) !== String(idParaRemover));
+
+        if (dados.funcionarios.length === totalOriginal) {
+            return res.status(404).json({ sucesso: false, erro: "Funcionário não encontrado" });
+        }
+
+        salvarFuncionarios(dados);
+        res.json({ sucesso: true });
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao excluir" });
+    }
+});
+
+// PUT /editar-funcionario/:id
+app.put('/editar-funcionario/:id', (req, res) => {
+    try {
+        const idParaEditar = req.params.id;
+        const novosDados = req.body;
+        let dados = lerFuncionarios();
+
+        const index = dados.funcionarios.findIndex(f => String(f.id) === String(idParaEditar));
+
+        if (index !== -1) {
+            dados.funcionarios[index] = {
+                ...dados.funcionarios[index],
+                ...novosDados,
+                id: idParaEditar
+            };
+            salvarFuncionarios(dados);
+            res.json({ sucesso: true });
+        } else {
+            res.status(404).json({ sucesso: false, erro: "Funcionário não encontrado para edição" });
+        }
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao editar" });
+    }
+});
+
 
 // ==========================================
 // ROTAS PARA MOVIMENTAÇÃO DE ESTOQUE

@@ -1,0 +1,122 @@
+{
+  "funcionarios": [
+    {
+      "id": "1",
+      "nome": "Ana Silva",
+      "cargo": "gerente_vendas",
+      "departamento": "vendas",
+      "email": "ana.silva@erfashion.com",
+      "telefone": "(11) 98765-4321",
+      "dataAdmissao": "2023-01-14",
+      "metaMensal": 50000,
+      "performanceAtual": 45600,
+      "performancePercentual": 91,
+      "comissao": 4560,
+      "status": "ativo"
+    },
+    {
+      "id": "2",
+      "nome": "Carlos Santos",
+      "cargo": "vendedor",
+      "departamento": "vendas",
+      "email": "carlos.santos@erfashion.com",
+      "telefone": "(11) 98765-4322",
+      "dataAdmissao": "2023-03-19",
+      "metaMensal": 30000,
+      "performanceAtual": 38900,
+      "performancePercentual": 130,
+      "comissao": 3890,
+      "status": "ativo"
+    },
+    {
+      "id": "3",
+      "nome": "Maria Oliveira",
+      "cargo": "caixa",
+      "departamento": "caixa",
+      "email": "maria.oliveira@erfashion.com",
+      "telefone": "(11) 98765-4323",
+      "dataAdmissao": "2023-05-10",
+      "metaMensal": 25000,
+      "performanceAtual": 27800,
+      "performancePercentual": 111,
+      "comissao": 2780,
+      "status": "ativo"
+    },
+    {
+      "id": "dcc79690-a135-4f9a-9125-a32e67885534",
+      "nome": "Elis Regina",
+      "cargo": "vendedor",
+      "departamento": "vendas",
+      "email": "",
+      "telefone": "",
+      "dataAdmissao": "2026-01-02",
+      "metaMensal": 0,
+      "performanceAtual": 0,
+      "performancePercentual": 0,
+      "comissao": 0,
+      "status": "ativo"
+    }
+  ],
+  "departamentos": [
+    {
+      "id": "vendas",
+      "nome": "Vendas"
+    },
+    {
+      "id": "caixa",
+      "nome": "Caixa"
+    },
+    {
+      "id": "estoque",
+      "nome": "Estoque"
+    },
+    {
+      "id": "gerencia",
+      "nome": "Gerência"
+    }
+  ],
+  "status_funcionario": [
+    {
+      "id": "ativo",
+      "nome": "Ativo",
+      "cor": "#10b981"
+    },
+    {
+      "id": "ferias",
+      "nome": "Férias",
+      "cor": "#f59e0b"
+    },
+    {
+      "id": "licenca",
+      "nome": "Licença",
+      "cor": "#3b82f6"
+    },
+    {
+      "id": "inativo",
+      "nome": "Inativo",
+      "cor": "#ef4444"
+    }
+  ],
+  "cargos": [
+    {
+      "id": "gerente_vendas",
+      "nome": "Gerente de Vendas",
+      "icone": "bi-briefcase"
+    },
+    {
+      "id": "vendedor",
+      "nome": "Vendedor",
+      "icone": "bi-person-badge"
+    },
+    {
+      "id": "caixa",
+      "nome": "Caixa",
+      "icone": "bi-cash-stack"
+    },
+    {
+      "id": "estoquista",
+      "nome": "Estoquista",
+      "icone": "bi-box-seam"
+    }
+  ]
+}

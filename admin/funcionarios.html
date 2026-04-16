@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+     <title>Gestão de Funcionários</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/admin/css/menu.css">
+    <script src="/admin/js/menu.js" defer></script>
+    <link rel="stylesheet" href="/admin/css/funcionarios.css">
+    <script src="/admin/js/funcionarios.js" defer></script>
+</head>
+
+<body>
+    <div id="container-menu"></div>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Gestão de Funcionários</h1>
+                <p>Gerencie colaboradores, metas e comissões</p>
+            </div>
+            <button class="btn-black" id="btnNovoFuncionario">
+                <i class="bi bi-plus-lg"></i> Novo Funcionário
+            </button>
+        </div>
+
+        <!-- ESTATÍSTICAS DINÂMICAS -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Total de Funcionários</span>
+                    <strong id="totalFuncionarios">0</strong>
+                </div>
+                <div class="stat-icon" style="background: #eff6ff; color: var(--blue);">
+                    <i class="bi bi-people"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Colaboradores Ativos</span>
+                    <strong id="ativos">0</strong>
+                 </div>
+                <div class="stat-icon" style="background: #ecfdf5; color: var(--green);">
+                    <i class="bi bi-person-check"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Performance Média</span>
+                    <strong id="performanceMedia">0%</strong>
+                </div>
+                <div class="stat-icon" style="background: #f5f3ff; color: var(--purple);">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Comissões Totais</span>
+                    <strong id="comissoesTotais">R$ 0</strong>
+                </div>
+                <div class="stat-icon" style="background: #fff7ed; color: var(--orange);">
+                    <i class="bi bi-piggy-bank"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABELA DINÂMICA -->
+        <div class="main-container">
+            <input type="text" class="search-bar" id="searchInput"
+                placeholder="Buscar funcionários por nome, cargo ou departamento...">
+
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                Carregando funcionários...
+            </div>
+
+            <div id="noData" class="no-data" style="display: none;">
+                <i class="bi bi-people"
+                    style="font-size: 48px; color: #cbd5e1; margin-bottom: 16px; display: block;"></i>
+                <h3>Nenhum funcionário encontrado</h3>
+                <p>Adicione o primeiro funcionário para começar a gerenciar sua equipe.</p>
+            </div>
+
+            <table id="tabelaFuncionarios" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>NOME</th>
+                        <th>CARGO</th>
+                        <th>DEPARTAMENTO</th>
+                        <th>CONTATO</th>
+                        <th>META</th>
+                        <th>PERFORMANCE</th>
+                        <th>COMISSÃO</th>
+                        <th>STATUS</th>
+                        <th>AÇÕES</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyFuncionarios">
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalFuncionario">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Novo Funcionário</h2>
+                <p class="modal-subtitle" id="modalSubtitle">Preencha todos os campos para cadastrar</p>
+            </div>
+            <form id="formFuncionario">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Nome Completo *</label>
+                        <input type="text" class="form-input" id="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Cargo *</label>
+                        <select class="form-select" id="cargo" required>
+                            <option value="">Selecione...</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Departamento *</label>
+                        <select class="form-select" id="departamento" required>
+                            <option value="">Selecione...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Data de Admissão</label>
+                        <input type="date" class="form-input" id="dataAdmissao">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="email">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Telefone</label>
+                        <input type="tel" class="form-input" id="telefone">
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Status *</label>
+                    <select class="form-select" id="status" required>
+                        <option value="">Selecione...</option>
+                    </select>
+                </div>
+                <div class="metricas-grid">
+                    <div class="form-group">
+                        <label class="form-label">Meta Mensal (R$)</label>
+                        <input type="number" class="form-input" id="metaMensal" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Performance (%)</label>
+                        <input type="number" class="form-input" id="performancePercentual" min="0" max="200" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Performance Atual (R$)</label>
+                        <input type="number" class="form-input" id="performanceAtual" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Comissão (R$)</label>
+                        <input type="number" class="form-input" id="comissao" min="0" step="0.01">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn-secondary" id="btnCancelar">Cancelar</button>
+                    <button type="submit" class="btn-primary" id="btnSalvar">
+                        <i class="bi bi-check-lg"></i> Salvar Funcionário
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
