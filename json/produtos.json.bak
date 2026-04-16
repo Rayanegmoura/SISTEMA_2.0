@@ -458,7 +458,7 @@
         {
           "cor": "BRASIL",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0001BRSP"
         },
         {
@@ -572,7 +572,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:10:22.753Z",
-      "atualizado_em": "2026-04-01T18:53:59.078Z"
+      "atualizado_em": "2026-04-16T22:45:10.495Z"
     },
     {
       "id": "c3bd01aa-1a25-4d54-be20-c7bd9807dbbb",
