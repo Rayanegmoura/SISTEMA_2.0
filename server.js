@@ -285,7 +285,7 @@ app.post('/adicionar-produto', upload.array('fotos', 10), (req, res) => {
 });
 
 // ==========================================
-//   ENDPOINT POST ATUALIZAR PRODUTO (COM UPLOAD DE NOVAS IMAGENS, MANUTENÇÃO DE IMAGENS ANTIGAS, GERAÇÃO DE SKU PARA VARIAÇÕES, MAPEAMENTO DE TAGS E COMMIT AUTOMÁTICO)
+//  ENDPOINT POST ATUALIZAR PRODUTO (COM UPLOAD DE NOVAS IMAGENS, MANUTENÇÃO DE IMAGENS ANTIGAS, GERAÇÃO DE SKU PARA VARIAÇÕES, MAPEAMENTO DE TAGS E COMMIT AUTOMÁTICO)
 // ==========================================
 app.post('/atualizar-produto', upload.array('fotos', 10), (req, res) => {
     const dados = lerProdutos();
@@ -397,78 +397,65 @@ app.delete('/deletar-produto/:id', (req, res) => {
         return res.json({ sucesso: false, erro: 'Produto não encontrado.' });
     }
 
-    // --- NOVO: Lógica para apagar os arquivos de imagem do PC ---
     const produto = dados.produtos[index];
     if (produto.imagens && Array.isArray(produto.imagens)) {
         produto.imagens.forEach(caminhoRelativo => {
-            // Converte o caminho do JSON (uploads/produtos/...) em caminho real no Windows/Linux
             const caminhoAbsoluto = path.join(__dirname, caminhoRelativo);
-
             if (fs.existsSync(caminhoAbsoluto)) {
                 try {
-                    fs.unlinkSync(caminhoAbsoluto); // Apaga o arquivo físico
+                    fs.unlinkSync(caminhoAbsoluto); 
                 } catch (err) {
                     console.error(`Erro ao apagar arquivo: ${caminhoAbsoluto}`, err);
                 }
             }
         });
     }
-
-    // Remove o produto do Array
     dados.produtos.splice(index, 1);
-
-    // Salva o JSON atualizado
     salvarProdutos(dados);
-
-    // 🔥 COMMIT AUTOMÁTICO
     commitInteligente('PRODUTO', `Deletou: ${dados.produtos[index].nome}`, id);
 
     res.json({ sucesso: true, mensagem: "Produto e imagens removidos com sucesso!" });
 });
 
-// Função auxiliar para gerar sigla única
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA GERAR SIGLA ÚNICA PARA CORES
+// ==========================================
 function gerarSiglaUnica(novaCor) {
-    const palavras = novaCor.toUpperCase().trim().split(/\s+/); // Divide em palavras, remove espaços extras
+    const palavras = novaCor.toUpperCase().trim().split(/\s+/); 
     const siglasExistentes = coresDisponiveis.map(c => c.sigla.toUpperCase());
 
     let sigla;
     if (palavras.length === 1) {
-        // Uma palavra: primeira + terceira letra
         const palavra = palavras[0];
-        sigla = palavra.charAt(0) + (palavra.charAt(2) || 'X'); // Se não houver terceira letra, usa 'X'
+        sigla = palavra.charAt(0) + (palavra.charAt(2) || 'X');
     } else if (palavras.length >= 2) {
-        // Duas ou mais palavras: primeira letra da primeira + primeira da segunda
         sigla = palavras[0].charAt(0) + palavras[1].charAt(0);
     } else {
-        sigla = 'XX'; // Fallback raro
+        sigla = 'XX';
     }
 
-    // Verificar duplicatas e adicionar número se necessário
     if (!siglasExistentes.includes(sigla)) {
         return sigla;
     }
 
-    // Adicionar número sequencial (ex: VD1, VD2)
     let contador = 1;
     while (siglasExistentes.includes(`${sigla}${contador}`)) {
         contador++;
-        if (contador > 99) break; // Limite para evitar loop infinito
+        if (contador > 99) break;
     }
     return `${sigla}${contador}`;
 }
 
 // ==========================================
-// ROTAS DE FORNECEDORES (ATUALIZADAS)
+//  ENDPOINT POST PARA ADICIONAR FORNECEDOR
 // ==========================================
-
-// 1. ADICIONAR FORNECEDOR
 app.post('/adicionar-fornecedor', (req, res) => {
     try {
         const dados = lerFornecedores();
         const f = req.body;
 
         const novoFornecedor = {
-            id: uuidv4(), // Gera um ID único e seguro
+            id: uuidv4(),
             nome: f.nome || "Sem Nome",
             telefone: f.telefone || "",
             celular: f.celular || "",
@@ -483,17 +470,16 @@ app.post('/adicionar-fornecedor', (req, res) => {
 
         dados.fornecedores.push(novoFornecedor);
         salvarFornecedores(dados);
-
         commitInteligente('FORNECEDOR', `Novo: ${novoFornecedor.nome}`, novoFornecedor.id);
-
         res.json({ sucesso: true, fornecedor: novoFornecedor });
-
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: "Erro ao salvar fornecedor" });
     }
 });
 
-// 2. EXCLUIR FORNECEDOR
+// ==========================================
+//  ENDPOINT DELETE PARA EXCLUIR FORNECEDOR
+// ==========================================
 app.delete('/excluir-fornecedor/:id', (req, res) => {
     try {
         const idParaRemover = req.params.id;
@@ -508,16 +494,16 @@ app.delete('/excluir-fornecedor/:id', (req, res) => {
         }
 
         salvarFornecedores(dados);
-
         commitInteligente('FORNECEDOR', `Removeu: ${dados.fornecedores.find(f => String(f.id) === String(idParaRemover))?.nome || 'ID ' + idParaRemover}`, idParaRemover);
-
         res.json({ sucesso: true });
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: "Erro ao excluir" });
     }
 });
 
-// 3. EDITAR FORNECEDOR
+// ==========================================
+//  ENDPOINT PUT PARA EDITAR FORNECEDOR
+// ==========================================
 app.put('/editar-fornecedor/:id', (req, res) => {
     try {
         const idParaEditar = req.params.id;
@@ -534,7 +520,6 @@ app.put('/editar-fornecedor/:id', (req, res) => {
                 id: idParaEditar
             };
             salvarFornecedores(dados);
-
             commitInteligente('FORNECEDOR', `Editou: ${dados.fornecedores[index].nome}`, idParaEditar);
             res.json({ sucesso: true });
         } else {
@@ -545,10 +530,14 @@ app.put('/editar-fornecedor/:id', (req, res) => {
     }
 });
 
-// Caminho do arquivo clientes.json
+// ==========================================
+//  CAMINHOS E FUNÇÕES AUXILIARES PARA CLIENTES
+// ==========================================
 const clientesPath = path.join(__dirname, 'json', 'clientes.json');
 
-// Função auxiliar para ler Clientes
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA LER CLIENTES 
+// ==========================================
 function lerClientes() {
     try {
         if (!fs.existsSync(clientesPath)) {
@@ -577,7 +566,9 @@ function lerClientes() {
     }
 }
 
-// Função auxiliar para salvar Clientes
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA SALVAR CLIENTES
+// ==========================================
 function salvarClientes(dados) {
     try {
         fs.writeFileSync(clientesPath, JSON.stringify(dados, null, 2));
@@ -586,13 +577,17 @@ function salvarClientes(dados) {
     }
 }
 
-// Endpoint GET /clientes (retorna clientes, vip e status)
+// ==========================================
+//  ENDPOINT GET PARA LISTAR CLIENTES (COM STATUS E VIP)
+// ==========================================
 app.get('/clientes', (req, res) => {
     const dados = lerClientes();
     res.json(dados);
 });
 
-// POST /adicionar-cliente
+// ==========================================
+//  ENDPOINT POST PARA ADICIONAR CLIENTE (COM COMMIT AUTOMÁTICO)
+// ==========================================
 app.post('/adicionar-cliente', (req, res) => {
     try {
         const dados = lerClientes();
@@ -623,7 +618,9 @@ app.post('/adicionar-cliente', (req, res) => {
     }
 });
 
-// DELETE /excluir-cliente/:id
+// ==========================================
+//  ENDPOINT DELETE PARA EXCLUIR CLIENTE
+// ==========================================
 app.delete('/excluir-cliente/:id', (req, res) => {
     try {
         const idParaRemover = req.params.id;
@@ -646,7 +643,9 @@ app.delete('/excluir-cliente/:id', (req, res) => {
     }
 });
 
-// PUT /editar-cliente/:id
+// ==========================================
+//  ENDPOINT PUT PARA EDITAR CLIENTE
+// ==========================================
 app.put('/editar-cliente/:id', (req, res) => {
     try {
         const idParaEditar = req.params.id;
@@ -662,7 +661,6 @@ app.put('/editar-cliente/:id', (req, res) => {
                 id: idParaEditar
             };
             salvarClientes(dados);
-
             commitInteligente('CLIENTE', `Editou: ${dados.clientes[index].nome}`, idParaEditar);
 
             res.json({ sucesso: true });
@@ -674,10 +672,14 @@ app.put('/editar-cliente/:id', (req, res) => {
     }
 });
 
-// Caminho do arquivo pedidos.json
+// ==========================================
+//  CAMINHOS E FUNÇÕES AUXILIARES PARA PEDIDOS
+// ==========================================
 const pedidosPath = path.join(__dirname, 'json', 'pedidos.json');
 
-// Função auxiliar para ler Pedidos (Mantida original)
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA LER PEDIDOS
+// ==========================================
 function lerPedidos() {
     try {
         if (!fs.existsSync(pedidosPath)) {
@@ -711,7 +713,9 @@ function lerPedidos() {
     }
 }
 
-// Função auxiliar para salvar Pedidos (Mantida original)
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA SALVAR PEDIDOS
+// ==========================================
 function salvarPedidos(dados) {
     try {
         fs.writeFileSync(pedidosPath, JSON.stringify(dados, null, 2));
@@ -720,43 +724,39 @@ function salvarPedidos(dados) {
     }
 }
 
-// Endpoint GET /pedidos (Mantido original)
+// ==========================================
+//  ENDPOINT GET PARA LISTAR PEDIDOS
+// ==========================================
 app.get('/pedidos', (req, res) => {
     const dados = lerPedidos();
     res.json(dados);
 });
 
-// Endpoint POST /pedidos (ATUALIZADO com Cupom, Subtotal e Status de Pagamento)
+// ==========================================
+//  ENDPOINT POST PARA ADICIONAR PEDIDO
+// ==========================================
 app.post('/pedidos', (req, res) => {
     try {
         const dados = lerPedidos();
         const p = req.body;
-
-        // O front-end enviará a lista de itens. Se o mesmo produto for adicionado 
-        // 2x no modal, o front deve apenas aumentar a 'quantidade' no array 'itens'.
         const novoPedido = {
             id: uuidv4(),
             clienteId: p.clienteId,
             data: p.data || new Date().toISOString().split('T')[0],
             vendedor: p.vendedor || "ER Fashion - Matriz",
-            itens: p.itens || [], // Ex: [{produtoId, nome, variacao, quantidade, precoUnitario}]
-
-            // Novos campos para cálculos
-            subtotal: p.subtotal || 0,        // Soma apenas dos produtos
-            frete: parseFloat(p.frete) || 0,  // Valor manual preenchido no modal
-            cupom: p.cupom || "",             // Campo para o nome do cupom
-            desconto: parseFloat(p.desconto) || 0, // Valor total de desconto (cupom + manual)
-            total: p.total || 0,              // Valor final calculado: (Subtotal + Frete - Desconto)
-
+            itens: p.itens || [], 
+            subtotal: p.subtotal || 0,        
+            frete: parseFloat(p.frete) || 0,  
+            cupom: p.cupom || "",             
+            desconto: parseFloat(p.desconto) || 0, 
+            total: p.total || 0,             
             tipoEnvio: p.tipoEnvio || "Uber Flash",
             formaPagamento: p.formaPagamento || "Pix",
-            statusPagamento: p.statusPagamento || "Pendente", // "Pago" ou "Pendente"
+            statusPagamento: p.statusPagamento || "Pendente", 
             status: p.status || "pendente"
         };
-
         dados.pedidos.push(novoPedido);
         salvarPedidos(dados);
-
         commitInteligente('PEDIDO', `Novo pedido #${novoPedido.id.slice(0, 8)}`, novoPedido.id);
 
         res.json({ sucesso: true, pedido: novoPedido });
@@ -766,46 +766,37 @@ app.post('/pedidos', (req, res) => {
     }
 });
 
-// Rota específica para atualizar status de pedidos COM LOGICA DE ESTOQUE
+// ==========================================
+//  ENDPOINT POST PARA ATUALIZAR STATUS DE PEDIDO COM LÓGICA DE ESTOQUE
+// ==========================================
 app.post('/pedidos/atualizar-status/:id', (req, res) => {
     try {
         const dadosPedidos = lerPedidos();
         const dadosProdutos = lerProdutos();
         const { id } = req.params;
         const { statusPagamento: novoStatusPag, status: novoStatusLog } = req.body;
-
         console.log("=== ATUALIZANDO STATUS PEDIDO ===");
         console.log("ID do pedido:", id);
         console.log("Novo Status Pagamento:", novoStatusPag);
         console.log("Status Logística:", novoStatusLog);
-
         const index = dadosPedidos.pedidos.findIndex(p => String(p.id) === String(id));
 
         if (index !== -1) {
             const pedido = dadosPedidos.pedidos[index];
             const statusAntigoPag = pedido.statusPagamento;
-
             console.log("Status Antigo:", statusAntigoPag);
 
-            // LÓGICA DE ESTOQUE: Só age se o status de pagamento mudou
             if (String(statusAntigoPag) !== String(novoStatusPag)) {
-
                 console.log("Mudou! Processando estoque...");
-
                 pedido.itens.forEach(itemPedido => {
                     console.log("Item:", itemPedido);
-
                     const produto = dadosProdutos.produtos.find(p => String(p.id) === String(itemPedido.produtoId));
-
                     if (produto) {
                         console.log("Produto encontrado:", produto.nome);
-
-                        // Se mudou para "Pago", retira do estoque
                         if (novoStatusPag === "Pago") {
                             console.log(`>> RETIRANDO ${itemPedido.quantidade} unidades`);
                             alterarEstoque(produto, itemPedido, "subtrair");
                         }
-                        // Se era "Pago" e mudou para qualquer outra coisa (Cancelado/Pendente), devolve
                         else if (statusAntigoPag === "Pago") {
                             console.log(`>> DEVOLVENDO ${itemPedido.quantidade} unidades`);
                             alterarEstoque(produto, itemPedido, "devolver");
@@ -814,16 +805,13 @@ app.post('/pedidos/atualizar-status/:id', (req, res) => {
                         console.log(">> PRODUTO NÃO ENCONTRADO NO ESTOQUE!");
                     }
                 });
-
                 salvarProdutos(dadosProdutos);
             }
 
-            // Atualiza os status no pedido
             pedido.statusPagamento = novoStatusPag;
             pedido.status = novoStatusLog;
 
             salvarPedidos(dadosPedidos);
-
             commitInteligente('PEDIDO', `Status: ${novoStatusLog} (${novoStatusPag})`, id);
 
             res.json({ sucesso: true });
@@ -838,7 +826,6 @@ app.post('/pedidos/atualizar-status/:id', (req, res) => {
 
 function alterarEstoque(produto, itemPedido, operacao) {
     const qtd = parseInt(itemPedido.quantidade) || 0;
-    // TentaskuVariacao primeiro, senão usasku_variacao
     const skuAlvo = itemPedido.skuVariacao || itemPedido.sku_variacao || null;
 
     console.log("Procurando SKU:", skuAlvo);
@@ -858,7 +845,6 @@ function alterarEstoque(produto, itemPedido, operacao) {
             console.log(">> VARIAÇÃO NÃO ENCONTRADA!");
         }
     } else {
-        // Produto simples sem variações
         console.log("Produto sem variações ou sem SKU");
         if (operacao === "subtrair") {
             produto.estoque = (parseInt(produto.estoque) || 0) - qtd;
@@ -868,28 +854,22 @@ function alterarEstoque(produto, itemPedido, operacao) {
     }
 }
 
-// Novo endpoint PUT /alterar-status/:id: Alterna o status do produto entre ativo e pausado
+// ==========================================
+//  ENDPOINT PUT PARA ALTERAR STATUS DO PRODUTO
+// ==========================================
 app.put('/alterar-status/:id', (req, res) => {
     try {
         const dados = lerProdutos();
         const id = req.params.id;
         const produtoIndex = dados.produtos.findIndex(p => p.id === id);
-
         if (produtoIndex === -1) {
             return res.status(404).json({ sucesso: false, erro: 'Produto não encontrado.' });
         }
-
         const statusAtual = dados.produtos[produtoIndex].status_produto;
-
-        // Se estiver arquivado, não permite alteração
         if (statusAtual === 'status_arquivado') {
             return res.status(400).json({ sucesso: false, erro: 'Produto arquivado não pode ter o status alterado.' });
         }
-
-        // Alterna entre ativo e pausado
         dados.produtos[produtoIndex].status_produto = (statusAtual === 'status_ativo') ? 'status_pausado' : 'status_ativo';
-
-        // Atualiza a data de modificação
         dados.produtos[produtoIndex].atualizado_em = new Date().toISOString();
 
         salvarProdutos(dados);
@@ -900,7 +880,9 @@ app.put('/alterar-status/:id', (req, res) => {
     }
 });
 
-// Novo endpoint PUT /atualizar-estoque/:id: Atualiza o estoque das variações de um produto
+// ==========================================
+//  ENDPOINT PUT PARA ATUALIZAR ESTOQUE DE VARIAÇÕES
+// ==========================================
 app.put('/atualizar-estoque/:id', (req, res) => {
     try {
         const dados = lerProdutos();
@@ -911,18 +893,15 @@ app.put('/atualizar-estoque/:id', (req, res) => {
             return res.status(404).json({ erro: 'Produto não encontrado' });
         }
 
-        const { variacoes } = req.body; // Espera: [{ cor: 'Azul', tamanho: 'M', estoque: 10 }, ...]
+        const { variacoes } = req.body;
         const produto = dados.produtos[produtoIndex];
 
-        // Atualiza cada variação baseada em cor e tamanho
         variacoes.forEach(v => {
             const variacao = produto.variacoes.find(vari => vari.cor === v.cor && vari.tamanho === v.tamanho);
             if (variacao) {
                 variacao.estoque = parseInt(v.estoque) || 0;
             }
         });
-
-        // Atualiza a data de modificação
         produto.atualizado_em = new Date().toISOString();
 
         salvarProdutos(dados);
@@ -933,7 +912,9 @@ app.put('/atualizar-estoque/:id', (req, res) => {
     }
 });
 
-// Novo endpoint PUT /atualizar-promocao/:id: Atualiza apenas o preço promocional de um produto
+// ==========================================
+//  ENDPOINT PUT PARA ATUALIZAR PREÇO PROMOCIONAL DO PRODUTO
+// ==========================================
 app.put('/atualizar-promocao/:id', (req, res) => {
     try {
         const dados = lerProdutos();
@@ -943,11 +924,8 @@ app.put('/atualizar-promocao/:id', (req, res) => {
         if (produtoIndex === -1) {
             return res.status(404).json({ erro: 'Produto não encontrado' });
         }
-
         const { preco_promocional } = req.body;
-        dados.produtos[produtoIndex].preco_promocional = preco_promocional || 0; // Define como 0 se vazio
-
-        // Atualiza a data de modificação
+        dados.produtos[produtoIndex].preco_promocional = preco_promocional || 0; 
         dados.produtos[produtoIndex].atualizado_em = new Date().toISOString();
 
         salvarProdutos(dados);
@@ -958,9 +936,14 @@ app.put('/atualizar-promocao/:id', (req, res) => {
     }
 });
 
+// ==========================================
+//  ROTAS DE PDV (PONTO DE VENDA
+// ==========================================
 const pdvPath = path.join(__dirname, 'json', 'vendas_pdv.json');
 
-// Função para ler o PDV (Vendas e Configurações como Formas de Pagamento)
+// ==========================================
+// FUNÇÃO AUXILIAR PARA LER PDV 
+// ==========================================
 function lerPdv() {
     try {
         if (!fs.existsSync(pdvPath)) {
@@ -983,7 +966,9 @@ function lerPdv() {
     }
 }
 
-// Função para salvar no PDV
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA SALVAR PDV
+// ==========================================
 function salvarPdv(dados) {
     try {
         fs.writeFileSync(pdvPath, JSON.stringify(dados, null, 2));
@@ -992,12 +977,13 @@ function salvarPdv(dados) {
     }
 }
 
-// GET /config-pdv: Retorna formas de pagamento e dados necessários para iniciar o PDV
+// ==========================================
+//  ENDPOINTS DE PDV
+// ==========================================
 app.get('/config-pdv', (req, res) => {
     const dadosPdv = lerPdv();
     res.json({
         formaPagamento: dadosPdv.formaPagamento,
-        // Você também pode enviar um resumo de vendas do dia aqui se quiser
     });
 });
 
@@ -1006,18 +992,19 @@ app.get('/vendas-pdv', (req, res) => {
     res.json(dadosPdv);
 });
 
-// POST /finalizar-venda-pdv: VERSÃO ATUALIZADA COM FUNCIONÁRIO E DESCONTO
+// ==========================================
+//  ENDPOINT POST PARA FINALIZAR VENDA NO PDV
+// ==========================================
 app.post('/finalizar-venda-pdv', (req, res) => {
     try {
         const dadosPdv = lerPdv();
         const dadosProdutos = lerProdutos();
         const venda = req.body;
 
-        // 1. Criar o objeto da venda
         const novaVenda = {
             id: uuidv4(),
             data: new Date().toISOString(),
-            itens: venda.itens, // [{produtoId, sku_variacao, quantidade, preco}]
+            itens: venda.itens,
             subtotal: venda.subtotal,
             desconto: venda.desconto || 0,
             total: venda.total,
@@ -1026,7 +1013,6 @@ app.post('/finalizar-venda-pdv', (req, res) => {
             troco: venda.troco
         };
 
-        // 2. Lógica de Baixa de Estoque
         venda.itens.forEach(itemVenda => {
             const produto = dadosProdutos.produtos.find(p => String(p.id) === String(itemVenda.produtoId));
 
@@ -1046,7 +1032,6 @@ app.post('/finalizar-venda-pdv', (req, res) => {
             }
         });
 
-        // 3. Salvar
         dadosPdv.vendas.push(novaVenda);
 
         salvarPdv(dadosPdv);
@@ -1067,13 +1052,13 @@ app.post('/finalizar-venda-pdv', (req, res) => {
 });
 
 // ==========================================
-// ROTAS DE FUNCIONÁRIOS
+//  CAMINHOS E FUNÇÕES AUXILIARES PARA FUNCIONÁRIOS
 // ==========================================
-
-// Caminho do arquivo funcionarios.json
 const funcionariosPath = path.join(__dirname, 'json', 'funcionarios.json');
 
-// Função para criar estrutura inicial do funcionarios.json se não existir
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA INICIALIZAR FUNCIONÁRIOS
+// ==========================================
 function inicializarFuncionarios() {
     const estruturaInicial = {
         "departamentos": [
@@ -1137,10 +1122,11 @@ function inicializarFuncionarios() {
     }
 }
 
-// Função auxiliar para ler Funcionários
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA LER FUNCIONÁRIOS
+// ==========================================
 function lerFuncionarios() {
     try {
-        // Inicializa o arquivo se não existir
         inicializarFuncionarios();
 
         if (!fs.existsSync(funcionariosPath)) {
@@ -1149,8 +1135,6 @@ function lerFuncionarios() {
 
         const data = fs.readFileSync(funcionariosPath, 'utf8');
         const parsed = JSON.parse(data);
-
-        // Garante que todas as propriedades existam
         return {
             funcionarios: parsed.funcionarios || [],
             departamentos: parsed.departamentos || [],
@@ -1163,7 +1147,9 @@ function lerFuncionarios() {
     }
 }
 
-// Função auxiliar para salvar Funcionários
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA SALVAR FUNCIONÁRIOS
+// ==========================================
 function salvarFuncionarios(dados) {
     try {
         fs.writeFileSync(funcionariosPath, JSON.stringify(dados, null, 2));
@@ -1172,13 +1158,17 @@ function salvarFuncionarios(dados) {
     }
 }
 
-// Endpoint GET /funcionarios (retorna todos os dados)
+// ==========================================
+//  ENDPOINT GET PARA LISTAR FUNCIONÁRIOS
+// ==========================================
 app.get('/funcionarios', (req, res) => {
     const dados = lerFuncionarios();
     res.json(dados);
 });
 
-// Endpoint GET /stats-funcionarios (calcula estatísticas)
+// ==========================================
+//  ENDPOINT GET PARA ESTATÍSTICAS DE FUNCIONÁRIOS
+// ==========================================
 app.get('/stats-funcionarios', (req, res) => {
     try {
         const dados = lerFuncionarios();
@@ -1208,7 +1198,9 @@ app.get('/stats-funcionarios', (req, res) => {
     }
 });
 
-// POST /adicionar-funcionario
+// ==========================================
+//  ENDPOINT POST PARA ADICIONAR FUNCIONÁRIO 
+// ==========================================
 app.post('/adicionar-funcionario', (req, res) => {
     try {
         const dados = lerFuncionarios();
@@ -1240,7 +1232,9 @@ app.post('/adicionar-funcionario', (req, res) => {
     }
 });
 
-// DELETE /excluir-funcionario/:id
+// ==========================================
+//  ENDPOINT DELETE PARA EXCLUIR FUNCIONÁRIO
+// ==========================================
 app.delete('/excluir-funcionario/:id', (req, res) => {
     try {
         const idParaRemover = req.params.id;
@@ -1254,7 +1248,6 @@ app.delete('/excluir-funcionario/:id', (req, res) => {
         }
 
         salvarFuncionarios(dados);
-
         commitInteligente('FUNCIONARIO', `Demitiu ID: ${idParaRemover}`, idParaRemover);
 
         res.json({ sucesso: true });
@@ -1263,7 +1256,9 @@ app.delete('/excluir-funcionario/:id', (req, res) => {
     }
 });
 
-// PUT /editar-funcionario/:id
+// ==========================================
+//  ENDPOINT PUT PARA EDITAR FUNCIONÁRIO
+// ==========================================
 app.put('/editar-funcionario/:id', (req, res) => {
     try {
         const idParaEditar = req.params.id;
@@ -1291,37 +1286,33 @@ app.put('/editar-funcionario/:id', (req, res) => {
     }
 });
 
-
 // ==========================================
-// ROTAS PARA MOVIMENTAÇÃO DE ESTOQUE
+//  ENDPOINT GET PARA LISTAR VENDAS DO PDV
 // ==========================================
-
-// Ajuste na rota GET /vendas-pdv para retornar apenas a lista de vendas
 app.get('/vendas-pdv-lista', (req, res) => {
     const dados = lerPdv();
-    // Retornamos apenas o array de vendas para facilitar o fetch do front
     res.json(dados.vendas || []);
 });
 
-// Ajuste na rota GET /pedidos para retornar apenas a lista de pedidos
+// ==========================================
+//  ENDPOINT GET PARA LISTAR PEDIDOS (APENAS ARRAY DE PEDIDOS)
+// ==========================================
 app.get('/pedidos-lista', (req, res) => {
     const dados = lerPedidos();
-    // Retornamos apenas o array de pedidos
     res.json(dados.pedidos || []);
 });
 
 // ==========================================
-// ROTAS DE METAS E KPIs
+//  CAMINHOS E FUNÇÕES AUXILIARES PARA METAS E KPIs
 // ==========================================
-
-// Caminho do arquivo metas.json
 const metasPath = path.join(__dirname, 'json', 'metas.json');
 
-// Função auxiliar para ler Metas
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA LER METAS E KPIs
+// ==========================================
 function lerMetas() {
     try {
         if (!fs.existsSync(metasPath)) {
-            // Cria o arquivo com dados iniciais se não existir
             const dadosIniciais = {
                 "estatisticas": {
                     "totalMetas": 5,
@@ -1409,10 +1400,11 @@ function lerMetas() {
     }
 }
 
-// Função auxiliar para salvar Metas
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA SALVAR METAS E KPIs
+// ==========================================
 function salvarMetas(dados) {
     try {
-        // Backup antes de salvar
         if (fs.existsSync(metasPath)) {
             fs.copyFileSync(metasPath, metasPath + '.bak');
         }
@@ -1421,20 +1413,21 @@ function salvarMetas(dados) {
         console.error('Erro ao salvar metas.json:', err);
     }
 }
-
-// Endpoint GET /metas - Principal endpoint para a página metas.html
+// ==========================================
+//  ENDPOINT GET PARA LISTAR METAS E KPIs
+// ==========================================
 app.get('/metas', (req, res) => {
     const dados = lerMetas();
     res.json(dados);
 });
 
-// Endpoint POST /adicionar-meta
+// ==========================================
+//  ENDPOINT POST PARA ADICIONAR NOVA META
+// ==========================================
 app.post('/adicionar-meta', (req, res) => {
     try {
         const dados = lerMetas();
         const novaMeta = req.body;
-
-        // Gera ID único sequencial
         const proximoId = String(dados.metas.length + 1);
 
         const metaCompleta = {
@@ -1449,14 +1442,11 @@ app.post('/adicionar-meta', (req, res) => {
             meta: novaMeta.meta || "R$ 0"
         };
 
-        dados.metas.unshift(metaCompleta); // Adiciona no início
+        dados.metas.unshift(metaCompleta); 
         dados.estatisticas.totalMetas += 1;
-
-        // Atualiza estatísticas
         dados.estatisticas.performanceMedia = dados.metas.reduce((sum, m) => sum + m.progresso, 0) / dados.metas.length || 0;
 
         salvarMetas(dados);
-
         commitInteligente('META', `Nova meta: ${metaCompleta.titulo}`, metaCompleta.id);
 
         res.json({ sucesso: true, meta: metaCompleta });
@@ -1465,7 +1455,9 @@ app.post('/adicionar-meta', (req, res) => {
     }
 });
 
-// Endpoint PUT /editar-meta/:id
+// ==========================================
+//  ENDPOINT PUT PARA EDITAR META EXISTENTE
+// ==========================================
 app.put('/editar-meta/:id', (req, res) => {
     try {
         const id = req.params.id;
@@ -1479,11 +1471,9 @@ app.put('/editar-meta/:id', (req, res) => {
                 ...dadosAtualizados
             };
 
-            // Recalcula performance média
             dados.estatisticas.performanceMedia = dados.metas.reduce((sum, m) => sum + m.progresso, 0) / dados.metas.length || 0;
 
             salvarMetas(dados);
-
             commitInteligente('META', `Editou meta ID: ${id}`, id);
 
             res.json({ sucesso: true });
@@ -1495,7 +1485,9 @@ app.put('/editar-meta/:id', (req, res) => {
     }
 });
 
-// Endpoint DELETE /excluir-meta/:id
+// ==========================================
+//  ENDPOINT DELETE PARA EXCLUIR META
+// ==========================================
 app.delete('/excluir-meta/:id', (req, res) => {
     try {
         const id = req.params.id;
@@ -1508,12 +1500,10 @@ app.delete('/excluir-meta/:id', (req, res) => {
             return res.status(404).json({ sucesso: false, erro: "Meta não encontrada" });
         }
 
-        // Atualiza estatísticas
         dados.estatisticas.totalMetas = dados.metas.length;
         dados.estatisticas.performanceMedia = dados.metas.reduce((sum, m) => sum + m.progresso, 0) / dados.metas.length || 0;
 
         salvarMetas(dados);
-
         commitInteligente('META', `Removeu meta ID: ${id}`, id);
 
         res.json({ sucesso: true });
@@ -1522,22 +1512,22 @@ app.delete('/excluir-meta/:id', (req, res) => {
     }
 });
 
-// Endpoint GET /stats-funcionarios-integrado (integra com funcionarios para ranking real)
+// ==========================================
+//  ENDPOINT GET PARA ESTATÍSTICAS INTEGRADAS DE FUNCIONÁRIOS (RANKING, PERFORMANCE, ETC)
+// ==========================================
 app.get('/stats-funcionarios-integrado', (req, res) => {
     try {
         const dadosMetas = lerMetas();
         const dadosFuncionarios = lerFuncionarios();
-
-        // Ordena funcionários por performance (do maior para menor)
         const ranking = dadosFuncionarios.funcionarios
             ?.filter(f => f.status === 'ativo')
             .sort((a, b) => (b.performancePercentual || 0) - (a.performancePercentual || 0))
-            .slice(0, 10) // Top 10
+            .slice(0, 10)
             .map((f, index) => ({
                 posicao: index + 1,
                 nome: f.nome,
                 performance: f.performancePercentual || 0,
-                vendas: f.vendas || 0, // Pode ser calculado de vendas_pdv
+                vendas: f.vendas || 0, 
                 receita: `R$ ${(f.performanceAtual || 0).toLocaleString('pt-BR')}`
             })) || [];
 
@@ -1552,10 +1542,8 @@ app.get('/stats-funcionarios-integrado', (req, res) => {
 });
 
 // ==========================================
-// FIM DAS ROTAS DE METAS
+//  INICIALIZAÇÃO DO SERVIDOR
 // ==========================================
-
-// Inicialização do Servidor
 app.listen(PORT, () => {
     console.log(`=========================================`);
     console.log(`🚀 SERVIDOR RODANDO COM SUCESSO!`);

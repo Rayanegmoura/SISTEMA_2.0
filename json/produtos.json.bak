@@ -10468,47 +10468,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-10T17:43:37.622Z",
-      "atualizado_em": "2026-04-16T16:47:35.227Z"
-    },
-    {
-      "id": "7ffb83d0-22e3-4ef8-b3b6-318ef11de23c",
-      "nome": "produtos teste",
-      "colecao": "",
-      "categoria_id": "",
-      "subcategoria": "",
-      "sku": "GEN0001",
-      "preco_compra": 0,
-      "preco": 0,
-      "preco_promocional": 0,
-      "tags": [
-        ""
-      ],
-      "fornecedor": "",
-      "descricao": "",
-      "variacoes": [],
-      "medidas": {
-        "peso_produto": 0,
-        "busto": "",
-        "cintura": "",
-        "quadril": "",
-        "comprimento": "",
-        "manga": "",
-        "observacoes-medidas": ""
-      },
-      "imagem_principal": "uploads/produtos/1776379536526-IMG_0559.jpg",
-      "imagens": [
-        "uploads/produtos/1776379536526-IMG_0559.jpg"
-      ],
-      "marketing": {
-        "postado": false,
-        "data_programada": "",
-        "notas": "",
-        "redes_sociais": []
-      },
-      "status_produto": "status_ativo",
-      "observacoes": "",
-      "criado_em": "2026-04-16T22:45:36.516Z",
-      "atualizado_em": "2026-04-16T22:45:36.516Z"
+      "atualizado_em": "2026-04-19T03:55:19.973Z"
     }
   ]
 }
