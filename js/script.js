@@ -70,7 +70,7 @@ let carrosselAtivo = null;
 
 function atualizarBarraMensagens() {
     const elemento = document.getElementById('barra-anuncio-texto');
-    
+
     // Pega os dados que o script de Controle salvou no navegador
     const dadosSalvos = localStorage.getItem('er_fashion_config');
     if (!dadosSalvos) return;
@@ -96,7 +96,7 @@ function atualizarBarraMensagens() {
 function iniciarCarrossel(lista) {
     const elemento = document.getElementById('barra-anuncio-texto');
     if (carrosselAtivo) clearInterval(carrosselAtivo);
-    
+
     let i = 0;
     elemento.textContent = lista[0];
 
@@ -105,7 +105,7 @@ function iniciarCarrossel(lista) {
     carrosselAtivo = setInterval(() => {
         elemento.style.transition = 'opacity 0.4s';
         elemento.style.opacity = '0';
-        
+
         setTimeout(() => {
             i = (i + 1) % lista.length;
             elemento.textContent = lista[i];
@@ -264,26 +264,47 @@ function aplicarFiltros() {
     }
 
     // 2. Ordenação Inteligente
-    resultado.sort((a, b) => {
-        if (filtroPreco === "menor") return a.preco - b.preco;
-        if (filtroPreco === "maior") return b.preco - a.preco;
+resultado.sort((a, b) => {
+    if (filtroPreco === "menor") return a.preco - b.preco;
+    if (filtroPreco === "maior") return b.preco - a.preco;
 
-        const getPeso = (produto) => {
-            const estoqueTotal = produto.variacoes ? produto.variacoes.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) : 0;
-            if (estoqueTotal <= 0) return 5;
-            if (produto.preco_promocional || (produto.tags && produto.tags.includes("Promoção"))) {
-                return 4;
-            }
-            if (produto.tags && produto.tags.includes("Coleção Nova")) {
-                return 1;
-            }
-            if (produto.tags && produto.tags.some(tag => tag.toLowerCase() === "novo" || tag.toLowerCase() === "reposição")) {
-                return 2;
-            }
-            return 3;
-        };
-        return getPeso(a) - getPeso(b);
-    });
+    const getPeso = (produto) => {
+        const estoqueTotal = produto.variacoes ? produto.variacoes.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) : 0;
+        
+        // 1. Se estiver esgotado, vai para o fim (Peso 5)
+        if (estoqueTotal <= 0) return 5;
+
+        // 2. Coleção Nova é a prioridade máxima (Peso 1)
+        if (produto.tags && produto.tags.includes("Coleção Nova")) {
+            return 1;
+        }
+
+        // 3. Novo/Reposição (Peso 2)
+        if (produto.tags && produto.tags.some(tag => tag.toLowerCase() === "novo" || tag.toLowerCase() === "reposição")) {
+            return 2;
+        }
+
+        // 4. Produtos comuns (Peso 3)
+        // 5. Promoção (Peso 4) - Conforme sua lógica original
+        if (produto.preco_promocional || (produto.tags && produto.tags.includes("Promoção"))) {
+            return 4;
+        }
+
+        return 3;
+    };
+
+    const pesoA = getPeso(a);
+    const pesoB = getPeso(b);
+
+    // Se os pesos forem diferentes, segue a ordem numérica (1, 2, 3, 4, 5)
+    if (pesoA !== pesoB) {
+        return pesoA - pesoB;
+    }
+
+    // DESEMPATE: Se ambos têm o mesmo peso (ex: ambos são Coleção Nova),
+    // o que estiver por último no JSON (maior índice) aparece primeiro na tela.
+    return produtosOriginais.indexOf(b) - produtosOriginais.indexOf(a);
+});
 
     // 3. Regra da Home
     const nenhumFiltroNovoAtivo = categoriasSel.length === 0 && coresSel.length === 0 && tamanhosSel.length === 0;
@@ -312,13 +333,20 @@ function renderizarNoHTML(produtos) {
         const isEsgotado = estoqueTotalGeral <= 0;
 
         let tagTexto = "";
+
         if (isEsgotado) {
+            // Se esgotou, a tag é sempre "Esgotado", ignorando promoções ou coleções
             tagTexto = "Esgotado";
-        } else if (produto.preco_promocional) {
-            tagTexto = "Promoção";
-        } else if (produto.tags && produto.tags.length > 0) {
-            tagTexto = produto.tags[0];
+        } else {
+            // Só verifica as outras tags se o produto ESTIVER em estoque
+            if (produto.preco_promocional) {
+                tagTexto = "Promoção";
+            } else if (produto.tags && produto.tags.length > 0) {
+                tagTexto = produto.tags[0];
+            }
         }
+
+        // Gera a classe CSS (ex: tag-esgotado, tag-promocao)
         const tagClasse = tagTexto.toLowerCase().replace(/\s+/g, '-');
 
         // --- 2. VARIAÇÕES E CORES (COM ORDENAÇÃO DE ESTOQUE) ---
@@ -686,17 +714,17 @@ function enviarCarrinho() {
     // Tenta abrir em nova aba (mais compatível)
     window.open(url, '_blank');
 
-setTimeout(() => {
-    if (confirm("Deseja esvaziar sua sacola para uma nova compra?")) {
-        carrinho = [];
-        sessionStorage.removeItem('carrinho_erfashion');
-        atualizarBotaoCarrinho();
-        renderizarItensCarrinho();
-        if (typeof toggleCarrinho === "function") toggleCarrinho();
-    }
-    // SÓ AQUI:
-    window.location.href = 'obrigado.html';
-}, 2000);
+    setTimeout(() => {
+        if (confirm("Deseja esvaziar sua sacola para uma nova compra?")) {
+            carrinho = [];
+            sessionStorage.removeItem('carrinho_erfashion');
+            atualizarBotaoCarrinho();
+            renderizarItensCarrinho();
+            if (typeof toggleCarrinho === "function") toggleCarrinho();
+        }
+        // SÓ AQUI:
+        window.location.href = 'obrigado.html';
+    }, 2000);
 }
 
 function enviarUmProduto(produto, card) {
@@ -735,9 +763,9 @@ function enviarUmProduto(produto, card) {
     window.open(`https://wa.me/${numeroWhats}?text=${encodeURIComponent(msg)}`, '_blank');
 
 
-setTimeout(() => {
-    window.location.href = 'obrigado.html';
-}, 2000);
+    setTimeout(() => {
+        window.location.href = 'obrigado.html';
+    }, 2000);
 }
 
 function mostrarToast(nome) {
@@ -748,13 +776,13 @@ function mostrarToast(nome) {
     document.body.appendChild(toast);
 
     setTimeout(() => {
-        carrinho = []; 
+        carrinho = [];
         sessionStorage.removeItem('carrinho_erfashion');
-        atualizarBotaoCarrinho(); 
-        renderizarItensCarrinho(); 
+        atualizarBotaoCarrinho();
+        renderizarItensCarrinho();
         if (typeof toggleCarrinho === "function") {
             const lateral = document.getElementById('carrinho-lateral');
-            if (lateral.classList.contains('aberto')) toggleCarrinho(); 
+            if (lateral.classList.contains('aberto')) toggleCarrinho();
         }
     }, 1800000);
 }
