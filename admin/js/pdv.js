@@ -53,7 +53,6 @@ function renderizarGradeProdutos(lista) {
         const estoqueB = temEstoque(b);
         const pausadoA = a.status_produto === 'status_pausado';
         const pausadoB = b.status_produto === 'status_pausado';
-
         if (estoqueA && !estoqueB) return -1;
         if (!estoqueA && estoqueB) return 1;
         if (!pausadoA && pausadoB) return -1;
@@ -66,6 +65,23 @@ function renderizarGradeProdutos(lista) {
         const pausado = p.status_produto === 'status_pausado';
         const estiloEsgotado = esgotado ? 'filter: grayscale(1); opacity: 0.4; cursor: not-allowed;' : 'cursor: pointer;';
         
+        // Lógica de Preço Promocional
+        const temPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
+        const precoHTML = temPromo ? `
+            <div style="display: flex; flex-direction: column; gap: 0px;">
+                <span style="font-size: 11px; color: #94a3b8; text-decoration: line-through;">
+                    R$ ${parseFloat(p.preco || 0).toFixed(2).replace('.', ',')}
+                </span>
+                <span style="font-size: 16px; color: #ef4444; font-weight: 800;">
+                    R$ ${parseFloat(p.preco_promocional).toFixed(2).replace('.', ',')}
+                </span>
+            </div>
+        ` : `
+            <span style="font-size: 15px; color: #10b981; font-weight: 700;">
+                R$ ${parseFloat(p.preco || 0).toFixed(2).replace('.', ',')}
+            </span>
+        `;
+
         let badge = '';
         if (esgotado) {
             badge = '<span style="position:absolute; top:8px; right:8px; background:#475569; color:white; font-size:9px; padding:3px 6px; border-radius:4px; font-weight:bold; z-index: 20;">ESGOTADO</span>';
@@ -74,9 +90,7 @@ function renderizarGradeProdutos(lista) {
         }
 
         return `
-            <div class="product-card" 
-                 onclick="${esgotado ? '' : `abrirVariacoes('${p.id}')`}" 
-                 style="position: relative; transition: all 0.2s; ${estiloEsgotado}">
+            <div class="product-card" onclick="${esgotado ? '' : `abrirVariacoes('${p.id}')`}" style="position: relative; transition: all 0.2s; ${estiloEsgotado}">
                 ${badge}
                 <div class="product-img" style="position: relative; overflow: hidden;">
                     <span style="position: absolute; bottom: 8px; left: 8px; background: rgba(255,255,255,0.8); color: #64748b; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: bold; letter-spacing: 0.5px; z-index: 10;">
@@ -88,9 +102,7 @@ function renderizarGradeProdutos(lista) {
                     <strong class="product-name" style="font-size: 14px; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                         ${p.nome}
                     </strong>
-                    <span class="product-price" style="font-size: 15px; color: #10b981; font-weight: 700;">
-                        R$ ${parseFloat(p.preco || 0).toFixed(2).replace('.', ',')}
-                    </span>
+                    ${precoHTML}
                 </div>
             </div>
         `;
@@ -130,6 +142,11 @@ function adicionarAoCarrinho(produtoId, skuVariacao) {
         return;
     }
 
+    // Define qual preço usar: Promocional ou Normal
+    const precoParaCarrinho = (produto.preco_promocional && parseFloat(produto.preco_promocional) > 0) 
+        ? parseFloat(produto.preco_promocional) 
+        : parseFloat(produto.preco || 0);
+
     const itemExistente = carrinho.find(item => item.sku_variacao === skuVariacao);
     const estoqueDisponivel = parseInt(variacao.estoque || 0);
 
@@ -141,17 +158,14 @@ function adicionarAoCarrinho(produtoId, skuVariacao) {
             return;
         }
     } else {
-        // ✅ NOVO PRODUTO: ADICIONA NO INÍCIO DO ARRAY (vai ficar no TOPO)
         const novoItem = {
             produtoId: produto.id,
             nome: produto.nome,
             sku_variacao: skuVariacao,
             variacaoInfo: `${variacao.cor || ''} / ${variacao.tamanho || ''}`,
-            preco: parseFloat(produto.preco || 0),
+            preco: precoParaCarrinho,
             quantidade: 1
         };
-        
-        // ✅ INSERE NO INÍCIO (unshift) ao invés de adicionar no final (push)
         carrinho.unshift(novoItem);
     }
 

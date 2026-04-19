@@ -1031,6 +1031,42 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -39.9
+    },
+    {
+      "id": "b068eee7-fe25-4ad0-9049-43a1a5ecc9e9",
+      "data": "2026-04-19T06:13:01.237Z",
+      "itens": [
+        {
+          "produtoId": "414cc554-e604-405c-872d-af8896723bd4",
+          "nome": "Macacão Longo",
+          "sku_variacao": "MAL0001TLM",
+          "variacaoInfo": "TELHA / M",
+          "preco": 59.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "172a5cb6-3c58-4922-8fce-d0c589f2c38e",
+          "nome": "Cropped Bata",
+          "sku_variacao": "CRO0031RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "a1985ec2-9f26-4b58-85bd-9bc49ee3b8f0",
+          "nome": "Saia Jeans",
+          "sku_variacao": "SAI0001JNG34",
+          "variacaoInfo": "JEANS GRAFITE / 34",
+          "preco": 79.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 184.7,
+      "desconto": 0,
+      "total": 184.7,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -184.7
     }
   ]
 }

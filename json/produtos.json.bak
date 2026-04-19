@@ -7896,7 +7896,7 @@
       "sku": "MAL0001",
       "preco_compra": 75,
       "preco": 159.9,
-      "preco_promocional": 0,
+      "preco_promocional": 59.9,
       "tags": [
         ""
       ],
@@ -7962,7 +7962,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-28T02:31:38.554Z",
-      "atualizado_em": "2026-02-28T02:47:29.341Z"
+      "atualizado_em": "2026-04-19T06:12:31.304Z"
     },
     {
       "id": "16aa8872-93c2-4f2f-8090-8e110d5ee5d8",
@@ -8268,7 +8268,7 @@
       "preco": 99.9,
       "preco_promocional": 0,
       "tags": [
-        ""
+        "Coleção Nova"
       ],
       "fornecedor": "9b122e02-a271-40c4-8400-17179eebf277",
       "descricao": "",
@@ -8307,12 +8307,12 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1772740277693-IMG_9937.jpg",
+      "imagem_principal": "uploads/produtos/1776578260343-IMG_0459 (1).jpg",
       "imagens": [
-        "uploads/produtos/1772740277693-IMG_9937.jpg",
-        "uploads/produtos/1772740277699-IMG_9938.jpg",
         "uploads/produtos/1776578260343-IMG_0459 (1).jpg",
-        "uploads/produtos/1776578260355-IMG_0458.jpg"
+        "uploads/produtos/1776578260355-IMG_0458.jpg",
+        "uploads/produtos/1772740277693-IMG_9937.jpg",
+        "uploads/produtos/1772740277699-IMG_9938.jpg"
       ],
       "marketing": {
         "postado": false,
@@ -8323,7 +8323,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T19:51:17.660Z",
-      "atualizado_em": "2026-04-19T05:57:40.332Z"
+      "atualizado_em": "2026-04-19T05:57:46.833Z"
     },
     {
       "id": "92f8d19e-c8e4-463a-96b3-e99206915c1a",
@@ -8369,12 +8369,12 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1772741123493-IMG_9964.jpg",
+      "imagem_principal": "uploads/produtos/1776574922914-IMG_0343.jpg",
       "imagens": [
-        "uploads/produtos/1772741123493-IMG_9964.jpg",
         "uploads/produtos/1776574922914-IMG_0343.jpg",
         "uploads/produtos/1776574922920-IMG_0346.jpg",
-        "uploads/produtos/1776574923003-IMG_0345.jpg"
+        "uploads/produtos/1776574923003-IMG_0345.jpg",
+        "uploads/produtos/1772741123493-IMG_9964.jpg"
       ],
       "marketing": {
         "postado": false,

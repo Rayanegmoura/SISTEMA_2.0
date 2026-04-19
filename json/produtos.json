@@ -3829,7 +3829,7 @@
         {
           "cor": "JEANS GRAFITE",
           "tamanho": "34",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAI0001JNG34"
         },
         {
@@ -3885,7 +3885,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:11:37.775Z",
-      "atualizado_em": "2026-04-16T01:31:16.605Z"
+      "atualizado_em": "2026-04-19T06:13:01.238Z"
     },
     {
       "id": "45bb69f2-e981-47a3-a54e-e2735c68f866",
@@ -7896,7 +7896,7 @@
       "sku": "MAL0001",
       "preco_compra": 75,
       "preco": 159.9,
-      "preco_promocional": 0,
+      "preco_promocional": 59.9,
       "tags": [
         ""
       ],
@@ -7906,7 +7906,7 @@
         {
           "cor": "TELHA",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MAL0001TLM"
         },
         {
@@ -7962,7 +7962,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-28T02:31:38.554Z",
-      "atualizado_em": "2026-02-28T02:47:29.341Z"
+      "atualizado_em": "2026-04-19T06:13:01.238Z"
     },
     {
       "id": "16aa8872-93c2-4f2f-8090-8e110d5ee5d8",
@@ -8307,12 +8307,12 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1772740277693-IMG_9937.jpg",
+      "imagem_principal": "uploads/produtos/1776578260343-IMG_0459 (1).jpg",
       "imagens": [
-        "uploads/produtos/1772740277693-IMG_9937.jpg",
-        "uploads/produtos/1772740277699-IMG_9938.jpg",
         "uploads/produtos/1776578260343-IMG_0459 (1).jpg",
-        "uploads/produtos/1776578260355-IMG_0458.jpg"
+        "uploads/produtos/1776578260355-IMG_0458.jpg",
+        "uploads/produtos/1772740277693-IMG_9937.jpg",
+        "uploads/produtos/1772740277699-IMG_9938.jpg"
       ],
       "marketing": {
         "postado": false,
@@ -8369,12 +8369,12 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1772741123493-IMG_9964.jpg",
+      "imagem_principal": "uploads/produtos/1776574922914-IMG_0343.jpg",
       "imagens": [
-        "uploads/produtos/1772741123493-IMG_9964.jpg",
         "uploads/produtos/1776574922914-IMG_0343.jpg",
         "uploads/produtos/1776574922920-IMG_0346.jpg",
-        "uploads/produtos/1776574923003-IMG_0345.jpg"
+        "uploads/produtos/1776574923003-IMG_0345.jpg",
+        "uploads/produtos/1772741123493-IMG_9964.jpg"
       ],
       "marketing": {
         "postado": false,
@@ -9367,7 +9367,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0031RSCU"
         },
         {
@@ -9417,7 +9417,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T23:15:02.814Z",
-      "atualizado_em": "2026-04-19T04:37:03.438Z"
+      "atualizado_em": "2026-04-19T06:13:01.238Z"
     },
     {
       "id": "d8462af9-1454-49bb-b9e7-2b30a9559ca8",
