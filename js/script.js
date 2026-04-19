@@ -713,7 +713,10 @@ function mostrarToastErro(mensagem) {
     }, 3000);
 }
 
-let intervaloRefresh = null;
+// ==========================================
+// BARRA DE ANÚNCIO DINÂMICA
+// ==========================================
+const MEMORIA_CHAVE = 'er_fashion_anuncio';
 let carregando = false;
 let configCache = null;
 
@@ -722,77 +725,54 @@ async function carregarAnuncio(force = false) {
     carregando = true;
     
     const elemento = document.getElementById('barra-anuncio-texto');
-    const container = elemento.parentElement;
     
-    // SEMPRE "Seja Bem-Vinda" inicial
-    elemento.textContent = 'Seja Bem-Vinda a ER Fashion';
+    // 1. Lê memória local PRIMEIRO (offline OK)
+    const cacheSalvo = localStorage.getItem(MEMORIA_CHAVE);
+    if (cacheSalvo) {
+        configCache = JSON.parse(cacheSalvo);
+        aplicarConfig(configCache, elemento);
+    }
     
+    // 2. Tenta servidor
     try {
-        // Tenta servidor
-        const response = await fetch('http://localhost:3000/obter-configuracoes?_t=' + Date.now(), {
-            cache: 'no-cache'
-        });
-        configCache = await response.json();
+        const response = await fetch('http://localhost:3000/obter-configuracoes?_t=' + Date.now());
+        const configNova = await response.json();
         
-        aplicarConfig(configCache, elemento, container);
-        iniciarAutoRefresh();
+        // 3. Salva e aplica se mudou
+        localStorage.setItem(MEMORIA_CHAVE, JSON.stringify(configNova));
+        configCache = configNova;
+        aplicarConfig(configNova, elemento);
         
     } catch (error) {
-        console.log('🔌 Sem servidor, usando cache/offline');
-        
-        // Usa cache OU padrão offline
-        if (configCache) {
-            aplicarConfig(configCache, elemento, container);
-        } else {
-            modoOffline(elemento, container);
-        }
+        console.log('📡 Offline - memória local OK');
     } finally {
         carregando = false;
     }
 }
 
-function aplicarConfig(config, elemento, container) {
-    // Reset
-    container.style.background = '';
-    elemento.style.color = '';
-    elemento.style.fontWeight = '';
+function aplicarConfig(config, elemento) {
+    elemento.style.cssText = ''; // CSS ORIGINAL SEMPRE
+    
+    elemento.textContent = 'Seja Bem-Vinda a ER Fashion';
     
     if (!config.exibir_alerta) {
-        console.log('ℹ️ Fixo');
+        // FIXO: só "Seja Bem-Vinda"
         pararRefresh();
         return;
     }
     
-    // ALERTA: Vermelho + carrossel
-    container.style.background = 'transparent';
-    elemento.style.color = '#fff';
-    elemento.style.fontWeight = 'bold';
-    
+    // CARROSSEL (mantém cor original do CSS)
     const mensagens = config.mensagens_anuncio || ['Peça pelo WhatsApp'];
     if (config.mensagem_alerta) mensagens.unshift(config.mensagem_alerta);
     
     iniciarCarrossel(elemento, mensagens);
 }
 
-function modoOffline(elemento, container) {
-    // Offline: carrossel suave SEMPRE
-    container.style.background = '#28a745'; // Verde
-    elemento.style.color = '#fff';
-    
-    const mensagensOffline = [
-        'Seja Bem-Vinda a ER Fashion!',
-        'Peça pelo WhatsApp: (21) 98720-9252',
-        'Horário: Seg-Sáb 10h às 19h'
-    ];
-    
-    iniciarCarrossel(elemento, mensagensOffline);
-}
-
 function iniciarCarrossel(elemento, mensagens) {
     let indice = 0;
     
     function trocar() {
-        elemento.style.transition = 'opacity 0.4s';
+        elemento.style.transition = 'opacity 0.4s ease';
         elemento.style.opacity = '0';
         setTimeout(() => {
             elemento.textContent = mensagens[indice];
@@ -801,32 +781,26 @@ function iniciarCarrossel(elemento, mensagens) {
         }, 400);
     }
     
-    // "Seja Bem-Vinda" some após 2s
     setTimeout(trocar, 2000);
     setInterval(trocar, 4000);
 }
 
 function iniciarAutoRefresh() {
     pararRefresh();
-    // Revalida config a cada 15s
-    intervaloRefresh = setInterval(() => carregarAnuncio(true), 15000);
+    setInterval(() => carregarAnuncio(true), 20000);
 }
 
 function pararRefresh() {
-    if (intervaloRefresh) {
-        clearInterval(intervaloRefresh);
-        intervaloRefresh = null;
-    }
+    if (intervaloRefresh) clearInterval(intervaloRefresh);
 }
+
+let intervaloRefresh = null;
 
 // Inicia
 carregarAnuncio();
 
-// Reconecta quando volta online
-window.addEventListener('online', () => {
-    console.log('🌐 Online!');
-    carregarAnuncio(true);
-});
+// Reconecta
+window.addEventListener('online', () => carregarAnuncio(true));
 
 // ==========================================
 // POPUP INSTAGRAM
