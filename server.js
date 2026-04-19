@@ -107,7 +107,7 @@ async function commitInteligente(tipo, detalhes, idRef) {
 
         const mensagem = `[${emoji} ${tipo}] ${detalhes} #${idRef.slice(0, 8)} - ${timestamp}`;
         await git.commit(mensagem);
-        await git.push();
+        await git.push('origin', 'main');
 
         console.log(`✅ COMMIT: "${mensagem}"`);
         const ultimoCommit = await git.log({ n: 1 });
