@@ -283,13 +283,34 @@
         <div class="ig-popup-content">
             <button class="close-btn" onclick="closeIGPopup()">&times;</button>
             <div class="ig-icon">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+                <i class="bi bi-instagram"></i>
             </div>
-            <h3>Novidades no Insta!</h3>
-            <p>Siga nossa página para acompanhar os lançamentos e promoções em tempo real.</p>
-            <a href="https://www.instagram.com/lojaerfashion" target="_blank" class="ig-button">Ver Instagram</a>
+            <h3>Dicas & Looks</h3>
+            <p>Siga a <b>@lojaerfashion</b> e não perca os provadores e as promoções exclusivas nos Stories!</p>
+            <a href="https://www.instagram.com/lojaerfashion" target="_blank" class="ig-button"
+                onclick="event.stopPropagation();">
+                Ver Instagram
+            </a>
         </div>
     </div>
+
+
+    <div id="vip-popup" class="vip-popup-overlay">
+        <div class="vip-popup-content">
+            <button class="close-btn" onclick="closeVIPPopup()">&times;</button>
+            <div class="vip-icon">
+                <i class="bi bi-patch-check-fill"></i>
+            </div>
+            <h3>Você já faz parte do nossa Lista Vip?</h3>
+            <p>Receba lançamentos e promoções relâmpago antes de todo mundo direto no seu WhatsApp.</p>
+
+            <div class="vip-btn-container">
+                <button class="vip-button nao" onclick="entrarGrupo(event)">🚀 Quero entrar na Lista</button>
+                <button class="vip-button sim" onclick="entrarVIP(event)">Já faço parte da lista</button>
+            </div>
+        </div>
+    </div>
+  
 </body>
 
 </html>

@@ -1363,8 +1363,7 @@ section.box-colecao-da-semana {
     }
 }
 
-/*=== INSTAGRAM POPUP ===*/
-
+/*=== INSTAGRAM POPUP ==*/
 .ig-popup-overlay {
     display: none;
     position: fixed;
@@ -1372,24 +1371,180 @@ section.box-colecao-da-semana {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.8);
     z-index: 9999;
     align-items: center;
     justify-content: center;
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(5px);
 }
 
 .ig-popup-content {
     background: #fff;
     width: 85%;
     max-width: 320px;
-    padding: 30px 20px;
+    padding: 40px 25px;
     border-radius: 20px;
     text-align: center;
     position: relative;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    border-bottom: 5px solid #E1306C; /* Cor oficial do Insta para detalhe */
     transform: translateY(20px);
-    transition: transform 0.3s ease;
+    transition: all 0.4s ease;
+}
+
+.ig-popup-overlay.show .ig-popup-content {
+    transform: translateY(0);
+}
+
+.ig-icon i {
+    font-size: 50px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.ig-popup-content h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ig-popup-content p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.ig-button {
+    display: block;
+    background: #1a1a1a; /* Preto elegante para combinar com o site */
+    color: #fff;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.ig-button:hover {
+    background: #E1306C; /* Fica rosa ao passar o mouse */
+    transform: scale(1.03);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 26px;
+    color: #ddd;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    color: #E1306C;
+}
+
+
+/*=== POPUP GRUPO VIP ===*/
+.vip-popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Fundo mais escuro para destaque */
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+}
+
+.vip-popup-content {
+    background: #fff;
+    width: 90%;
+    max-width: 350px;
+    padding: 40px 30px;
+    border-radius: 15px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    border-top: 6px solid #bf953f; /* Dourado ER Fashion */
+    transform: translateY(20px);
+    transition: 0.4s ease;
+}
+
+.vip-popup-overlay.show .vip-popup-content {
+    transform: translateY(0);
+}
+
+.vip-icon i {
+    font-size: 55px;
+    color: #bf953f;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.vip-popup-content h3 {
+    font-size: 22px;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.vip-popup-content p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.vip-btn-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vip-button {
+    width: 100%;
+    padding: 16px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
+    text-transform: uppercase;
+}
+
+.vip-button.nao {
+    background: #1a1a1a;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.vip-button.sim {
+    background: #f4f4f4;
+    color: #888;
+    font-size: 11px;
+}
+
+.vip-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
 }
 
 .close-btn {
@@ -1399,41 +1554,9 @@ section.box-colecao-da-semana {
     background: none;
     border: none;
     font-size: 28px;
-    color: #999;
+    color: #ddd;
     cursor: pointer;
 }
-
-.ig-icon img {
-    width: 60px;
-    margin-bottom: 15px;
-}
-
-.ig-popup-content h3 {
-    margin: 0 0 10px;
-    font-family: sans-serif;
-    color: #333;
-}
-
-.ig-popup-content p {
-    font-size: 14px;
-    color: #666;
-    line-height: 1.4;
-    margin-bottom: 20px;
-}
-
-.ig-button {
-    display: inline-block;
-    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-    color: #fff;
-    text-decoration: none;
-    padding: 12px 25px;
-    border-radius: 25px;
-    font-weight: bold;
-    font-size: 15px;
-    width: 100%;
-    box-sizing: border-box;
-}
-
 
 /* SELO GOOLE */
 

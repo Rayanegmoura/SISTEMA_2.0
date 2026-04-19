@@ -798,34 +798,97 @@ function mostrarToastErro(mensagem) {
 }
 
 // ==========================================
-// POPUP INSTAGRAM
+// CONTROLE DE POPUPS (VIP E INSTAGRAM)
 // ==========================================
 
+// 1. FUNÇÕES DO POPUP INSTAGRAM
 function showIGPopup() {
-    // Verifica se o usuário já viu o popup nesta sessão
     if (!sessionStorage.getItem('ig_popup_viewed')) {
         const popup = document.getElementById('instagram-popup');
-        popup.style.display = 'flex';
-        sessionStorage.setItem('ig_popup_viewed', 'true');
+        if (popup) {
+            popup.style.display = 'flex';
+            setTimeout(() => popup.classList.add('show'), 100);
+            sessionStorage.setItem('ig_popup_viewed', 'true');
+        }
     }
 }
 
 function closeIGPopup() {
-    document.getElementById('instagram-popup').style.display = 'none';
-}
-
-// Configura o tempo de espera (10000 ms = 10 segundos)
-window.onload = function () {
-    setTimeout(showIGPopup, 10000);
-};
-
-// Fecha ao clicar fora do card branco
-window.onclick = function (event) {
     const popup = document.getElementById('instagram-popup');
-    if (event.target == popup) {
-        closeIGPopup();
+    if (popup) {
+        popup.classList.remove('show');
+        setTimeout(() => { popup.style.display = 'none'; }, 400);
     }
 }
+
+// 2. FUNÇÕES DO POPUP VIP
+function showVIPPopup() {
+    if (!sessionStorage.getItem('vip_popup_respondido')) {
+        const popup = document.getElementById('vip-popup');
+        if (popup) {
+            popup.style.display = 'flex';
+            setTimeout(() => popup.classList.add('show'), 100);
+        }
+    }
+}
+
+function entrarVIP(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    sessionStorage.setItem('vip_popup_respondido', 'true');
+    sessionStorage.setItem('ja_no_vip', 'true');
+    closeVIPPopup();
+}
+
+function entrarGrupo(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    const linkGrupo = "https://wa.me/5521987209252?text=Quero%20fazer%20parte%20da%20Lista%20VIP"; 
+    window.open(linkGrupo, '_blank');
+    sessionStorage.setItem('vip_popup_respondido', 'true');
+    closeVIPPopup();
+}
+
+function closeVIPPopup() {
+    const popup = document.getElementById('vip-popup');
+    if (popup) {
+        popup.classList.remove('show');
+        setTimeout(() => {
+            popup.style.display = 'none';
+            sessionStorage.setItem('vip_popup_respondido', 'true');
+        }, 400);
+    }
+}
+
+// ==========================================
+// INICIALIZAÇÃO ÚNICA (WINDOW.ONLOAD)
+// ==========================================
+window.onload = function () {
+    // Inicia o VIP após 5 segundos
+    setTimeout(showVIPPopup, 5000);
+
+    // Inicia o Instagram após 12 segundos (para não sobrepor o VIP)
+    setTimeout(showIGPopup, 12000);
+};
+
+// ==========================================
+// FECHAR AO CLICAR FORA (PARA AMBOS)
+// ==========================================
+window.onclick = function (event) {
+    const igPopup = document.getElementById('instagram-popup');
+    const vipPopup = document.getElementById('vip-popup');
+
+    if (event.target == igPopup) {
+        closeIGPopup();
+    }
+    if (event.target == vipPopup) {
+        closeVIPPopup();
+    }
+};
 
 // ==========================================
 // INICIALIZAÇÃO GERAL
