@@ -1131,6 +1131,66 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -304.6
+    },
+    {
+      "id": "bc9043cc-7fba-4993-a27c-b3051a573731",
+      "data": "2026-04-19T06:19:22.632Z",
+      "itens": [
+        {
+          "produtoId": "fb458cb6-3565-460a-aabc-97c8d3ac467a",
+          "nome": "Vestido Costas Nua",
+          "sku_variacao": "VEC0001VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "471976a6-c44a-453f-b25a-eb2ef6168ac6",
+          "nome": "Body Fivela",
+          "sku_variacao": "BOD0001NDGG",
+          "variacaoInfo": "NUDE / GG",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "33224823-58dd-436f-b564-a021d8ae1911",
+          "nome": "Cropped Bengaline Plus Size",
+          "sku_variacao": "CRO0016ARGG",
+          "variacaoInfo": "AMARELO / GG",
+          "preco": 59.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "e88fd9b4-8462-4aa9-983a-f2ddf020ef1b",
+          "nome": "Cropped OverSized Adidas",
+          "sku_variacao": "CRO0030OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 34.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "1a06e375-3da6-4efc-bdb3-eed5bcf9e085",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0009PKU",
+          "variacaoInfo": "PINK / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 339.4,
+      "desconto": 25,
+      "total": 314.4,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -314.4
     }
   ]
 }

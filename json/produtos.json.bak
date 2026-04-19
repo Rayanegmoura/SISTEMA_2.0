@@ -2264,7 +2264,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0001BRU"
         },
         {
@@ -2309,7 +2309,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:17:37.700Z",
-      "atualizado_em": "2026-04-09T20:14:49.045Z"
+      "atualizado_em": "2026-04-19T06:15:13.602Z"
     },
     {
       "id": "d77639b6-3ccd-4880-abba-8d184ea31f66",
@@ -8556,7 +8556,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0012PRU"
         },
         {
@@ -8601,7 +8601,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T17:57:51.066Z",
-      "atualizado_em": "2026-04-09T20:13:42.831Z"
+      "atualizado_em": "2026-04-19T06:15:13.602Z"
     },
     {
       "id": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
@@ -9180,7 +9180,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0008BRP"
         },
         {
@@ -9255,7 +9255,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:45:13.613Z",
-      "atualizado_em": "2026-04-16T01:31:16.605Z"
+      "atualizado_em": "2026-04-19T06:15:13.602Z"
     },
     {
       "id": "305e5ab2-4959-403a-b7e9-e74978a9b464",
@@ -10217,7 +10217,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0002AZU"
         }
       ],
@@ -10243,7 +10243,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-04-19T04:36:48.774Z"
+      "atualizado_em": "2026-04-19T06:15:13.602Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
