@@ -713,6 +713,71 @@ function mostrarToastErro(mensagem) {
     }, 3000);
 }
 
+async function carregarAnuncio() {
+    const elemento = document.getElementById('barra-anuncio-texto');
+    const container = elemento.parentElement;
+    
+    // SEMPRE começa com "Seja Bem-Vinda"
+    elemento.textContent = 'Seja Bem-Vinda a ER Fashion';
+    
+    try {
+        const response = await fetch('http://localhost:3000/obter-configuracoes');
+        const config = await response.json();
+        
+        if (!config.exibir_alerta) {
+            // MODO NORMAL: FICA só "Seja Bem-Vinda" FIXO
+            container.style.background = '';
+            elemento.style.color = '';
+            elemento.style.fontWeight = '';
+            console.log('ℹ️ Modo normal: "Seja Bem-Vinda" fixo');
+            return; // SAI AQUI - SEM carrossel
+        }
+        
+        container.style.background = 'transparent';
+        elemento.style.color = '#fff';
+        elemento.style.fontWeight = 'bold';
+        
+        const mensagens = config.mensagens_anuncio || [
+            'Peça pelo WhatsApp: (21) 98720-9252'
+        ];
+        
+        if (config.mensagem_alerta) {
+            mensagens.unshift(config.mensagem_alerta);
+        }
+        
+        // Fade out "Seja Bem-Vinda" e inicia carrossel
+        setTimeout(() => {
+            let indice = 0;
+            const totalMensagens = mensagens.length;
+            
+            function trocarMensagem() {
+                elemento.style.transition = 'opacity 0.4s';
+                elemento.style.opacity = '0';
+                
+                setTimeout(() => {
+                    elemento.textContent = mensagens[indice];
+                    elemento.style.opacity = '1';
+                    indice = (indice + 1) % totalMensagens;
+                }, 400);
+            }
+            
+            // Primeira troca após 2s
+            setTimeout(trocarMensagem, 2000);
+            // Loop a cada 4s
+            setInterval(trocarMensagem, 4000);
+            
+        }, 2000);
+        
+    } catch (error) {
+        console.error('Erro:', error);
+        // Fallback: só "Seja Bem-Vinda"
+        container.style.background = '';
+    }
+}
+
+// Inicia
+carregarAnuncio();
+
 // ==========================================
 // POPUP INSTAGRAM
 // ==========================================

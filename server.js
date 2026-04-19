@@ -224,7 +224,7 @@ app.get('/dados-iniciais', (req, res) => {
 });
 
 // ==========================================
-//   ENDPOINT PARA LISTAR PRODUTOS (COMPLETO COM CATEGORIAS, CORES, TAMANHOS, ETC)
+//   ENDPOINT PARA LISTAR PRODUTOS
 // ==========================================
 app.get('/produtos', (req, res) => {
     const dados = lerProdutos();
@@ -232,7 +232,7 @@ app.get('/produtos', (req, res) => {
 });
 
 // ==========================================
-//   ENDPOINT PARA LISTAR FORNECEDORES (COM STATUS E DADOS COMPLETOS)
+//   ENDPOINT PARA LISTAR FORNECEDORES
 // ==========================================
 app.get('/fornecedores', (req, res) => {
     const dados = lerFornecedores();
@@ -240,7 +240,7 @@ app.get('/fornecedores', (req, res) => {
 });
 
 // ==========================================
-//   ENDPOINT POST ADICIONAR PRODUTO (COM UPLOAD DE IMAGENS, GERAÇÃO DE SKU INTELIGENTE, MAPEAMENTO DE TAGS E COMMIT AUTOMÁTICO)
+//   ENDPOINT POST ADICIONAR PRODUTO
 // ==========================================
 app.post('/adicionar-produto', upload.array('fotos', 10), (req, res) => {
     const dados = lerProdutos();
@@ -297,7 +297,7 @@ app.post('/adicionar-produto', upload.array('fotos', 10), (req, res) => {
 });
 
 // ==========================================
-//  ENDPOINT POST ATUALIZAR PRODUTO (COM UPLOAD DE NOVAS IMAGENS, MANUTENÇÃO DE IMAGENS ANTIGAS, GERAÇÃO DE SKU PARA VARIAÇÕES, MAPEAMENTO DE TAGS E COMMIT AUTOMÁTICO)
+//  ENDPOINT POST ATUALIZAR PRODUTO 
 // ==========================================
 app.post('/atualizar-produto', upload.array('fotos', 10), (req, res) => {
     const dados = lerProdutos();
@@ -351,6 +351,10 @@ app.post('/atualizar-produto', upload.array('fotos', 10), (req, res) => {
     res.json({ sucesso: true });
 });
 
+// ==========================================
+//  CONFIGURAÇÕES DO SISTEMA - CAMINHO E FUNÇÕES AUXILIARES
+// ==========================================
+
 const configuracoesPath = path.join(__dirname, 'json', 'configuracoes.json');
 
 // ==========================================
@@ -362,18 +366,32 @@ function lerConfiguracoes() {
             const inicial = {
                 site_em_manutencao: false,
                 modo_vip: false,
-                senha_vip: "123",
+                senha_vip: "CLIENTEVIP2026",
                 vip_comeca_em: "",
                 vip_expira_em: "",
-                lucro_padrao_percentual: 100,
-                mensagem_alerta: ""
+                exibir_alerta: false,
+                mensagem_alerta: "",
+                mensagens_anuncio: [
+                    "Peça pelo WhatsApp: (21) 98720-9252",
+                    "Horário: Seg-Sáb 10h às 19h"
+                ]
             };
             fs.writeFileSync(configuracoesPath, JSON.stringify(inicial, null, 2));
             return inicial;
         }
         return JSON.parse(fs.readFileSync(configuracoesPath, 'utf8'));
     } catch (err) {
-        return {};
+        console.error('Erro ao ler configuracoes.json:', err);
+        return {
+            site_em_manutencao: false,
+            modo_vip: false,
+            senha_vip: "CLIENTEVIP2026",
+            vip_comeca_em: "",
+            vip_expira_em: "",
+            exibir_alerta: false,
+            mensagem_alerta: "",
+            mensagens_anuncio: ["Peça pelo WhatsApp: (21) 98720-9252"]
+        };
     }
 }
 

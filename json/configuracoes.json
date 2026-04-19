@@ -3,7 +3,12 @@
   "modo_vip": false,
   "vip_comeca_em": "2026-03-10T00:00",
   "vip_expira_em": "2026-03-10T12:00",
-  "exibir_alerta": false,
-  "mensagem_alerta": "COLEÇÃO NOVA DISPONIVEL AGORA ",
-  "senha_vip": "CLIENTEVIP2026"
+  "senha_vip": "CLIENTEVIP2026",
+
+  "exibir_alerta": true,
+  "mensagem_alerta": "COLEÇÃO NOVA DISPONÍVEL - CONFIRA AGORA!",
+  "mensagens_anuncio": [
+    "Peça pelo WhatsApp: (21) 98720-9252",
+    "Horário de atendimento: Segunda a Sexta, das 9h às 19h"
+  ]
 }
