@@ -79,44 +79,56 @@ function salvarProdutos(dados) {
 }
 
 // ==========================================
-//  FUNÇÃO INTELIGENTE DE COMMIT NO GIT COM MENSAGENS RICAS E CONTROLE DE CONCORRÊNCIA
+//  FUNÇÃO COMMIT INTELIGENTE 
 // ==========================================
 async function commitInteligente(tipo, detalhes, idRef) {
     if (commitRodando) {
-        console.log('⏳ Commit em andamento...');
+        console.log('⏳ Operação em fila: aguardando commit anterior...');
         return;
     }
     commitRodando = true;
 
     try {
-        console.log(`🚀 ${tipo}: ${detalhes}`);
-        await git.add('.');
-
         const timestamp = new Date().toLocaleString('pt-BR');
-        const emoji = {
-            'PRODUTO': '✏️',
-            'FORNECEDOR': '🏢',
-            'CLIENTE': '👤',
-            'PEDIDO': '📦',
-            'VENDA': '🛒',
-            'FUNCIONARIO': '👨‍💼',
-            'META': '🎯',
-            'ESTOQUE': '📊',
-            'CONFIG': '⚙️'
-        }[tipo] || '🔧';
+        const emojiMap = {
+            'PRODUTO': '👗',    
+            'ESTOQUE': '🔢',    
+            'VENDA': '💰',      
+            'CORES': '🎨',      
+            'TAMANHOS': '📏',  
+            'FORNECEDOR': '🚛', 
+            'CLIENTE': '💎',    
+            'PEDIDO': '🛍️',     
+            'CONFIG': '🛠️'     
+        };
+        const emoji = emojiMap[tipo.toUpperCase()] || '✨';
+        const idCurto = idRef ? String(idRef).slice(0, 8) : 'S-ID';
+        const mensagem = `[${emoji} ${tipo}] ${detalhes} (#${idCurto}) - ${timestamp}`;
 
-        const mensagem = `[${emoji} ${tipo}] ${detalhes} #${idRef.slice(0, 8)} - ${timestamp}`;
+        console.log(`\n🚀 Iniciando Backup: ${mensagem}`);
+
+        try {
+            await git.pull('origin', 'main');
+        } catch (pullError) {
+            console.log('ℹ️ Pull ignorado (primeiro commit ou sem alterações remotas)');
+        }
+
+        await git.add('.');
         await git.commit(mensagem);
         await git.push('origin', 'main');
 
-        console.log(`✅ COMMIT: "${mensagem}"`);
-        const ultimoCommit = await git.log({ n: 1 });
-        const hash = ultimoCommit.latest?.hash || 'sem-hash';
-        console.log(`📤 GitHub: https://github.com/Rayanegmoura/SISTEMA_2.0/commit/${hash}`);
+        const logGit = await git.log({ n: 1 });
+        const hash = logGit.latest?.hash?.slice(0, 7) || 'hash-error';
+        
+        console.log(`✅ SINCRO: OK! [Hash: ${hash}]`);
+        console.log(`🌍 Link: https://github.com/Rayanegmoura/SISTEMA_2.0/commit/${logGit.latest?.hash}`);
 
     } catch (error) {
-        if (!error.message.includes('nothing to commit')) {
-            console.log('⚠️ Sem internet, salvou local');
+        if (error.message.includes('nothing to commit')) {
+            console.log('ℹ️ Sem alterações detectadas para backup.');
+        } else {
+            console.error('❌ Erro Crítico no Git:', error.message);
+            console.log('📢 O sistema continuará funcionando apenas localmente.');
         }
     } finally {
         commitRodando = false;
