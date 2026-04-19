@@ -10249,7 +10249,7 @@
       "preco": 149.9,
       "preco_promocional": 99.9,
       "tags": [
-        "Promoção"
+        ""
       ],
       "fornecedor": "",
       "descricao": "",
@@ -10276,8 +10276,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1776572187588-IMG_0559.jpg",
+      "imagens": [
+        "uploads/produtos/1776572187588-IMG_0559.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -10287,7 +10289,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:32:16.326Z",
-      "atualizado_em": "2026-03-08T02:32:16.326Z"
+      "atualizado_em": "2026-04-19T04:16:27.348Z"
     },
     {
       "id": "c3d33421-c1cc-481c-87d6-4cd70a8f04b0",
