@@ -1164,6 +1164,7 @@ section.box-colecao-da-semana {
 .comprar-agora {
     display: flex;
     justify-content: center;
+    text-align: center;
     align-items: center;
     background: linear-gradient(90deg, #D6B96E, #E0C485);
     border-radius: 12px;

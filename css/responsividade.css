@@ -402,7 +402,7 @@
     }
 
     .comprar-agora {
-        font-size: 12px !important; /* Nunca use 7px, 12px é o limite da legibilidade */
+        font-size: 14px !important; /* Nunca use 7px, 12px é o limite da legibilidade */
         letter-spacing: 0; /* Remove o espaçamento para o texto caber */
     }
 
@@ -419,7 +419,7 @@
 /* Ajuste para celulares muito estreitos (ex: iPhone SE antigo) */
 @media (max-width: 360px) {
     .comprar-agora {
-        font-size: 11px !important;
+        font-size: 14px !important;
     }
     
     .comprar-agora i {
@@ -501,8 +501,9 @@
     }
     
     .comprar-agora {
-        font-size: 13px !important;
+        font-size: 17px !important;
         letter-spacing: 0 !important;
+        text-align: center;
     }
     
     .add-carrinho {
