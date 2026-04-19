@@ -713,70 +713,120 @@ function mostrarToastErro(mensagem) {
     }, 3000);
 }
 
-async function carregarAnuncio() {
+let intervaloRefresh = null;
+let carregando = false;
+let configCache = null;
+
+async function carregarAnuncio(force = false) {
+    if (carregando && !force) return;
+    carregando = true;
+    
     const elemento = document.getElementById('barra-anuncio-texto');
     const container = elemento.parentElement;
     
-    // SEMPRE começa com "Seja Bem-Vinda"
+    // SEMPRE "Seja Bem-Vinda" inicial
     elemento.textContent = 'Seja Bem-Vinda a ER Fashion';
     
     try {
-        const response = await fetch('http://localhost:3000/obter-configuracoes');
-        const config = await response.json();
+        // Tenta servidor
+        const response = await fetch('http://localhost:3000/obter-configuracoes?_t=' + Date.now(), {
+            cache: 'no-cache'
+        });
+        configCache = await response.json();
         
-        if (!config.exibir_alerta) {
-            // MODO NORMAL: FICA só "Seja Bem-Vinda" FIXO
-            container.style.background = '';
-            elemento.style.color = '';
-            elemento.style.fontWeight = '';
-            console.log('ℹ️ Modo normal: "Seja Bem-Vinda" fixo');
-            return; // SAI AQUI - SEM carrossel
-        }
-        
-        container.style.background = 'transparent';
-        elemento.style.color = '#fff';
-        elemento.style.fontWeight = 'bold';
-        
-        const mensagens = config.mensagens_anuncio || [
-            'Peça pelo WhatsApp: (21) 98720-9252'
-        ];
-        
-        if (config.mensagem_alerta) {
-            mensagens.unshift(config.mensagem_alerta);
-        }
-        
-        // Fade out "Seja Bem-Vinda" e inicia carrossel
-        setTimeout(() => {
-            let indice = 0;
-            const totalMensagens = mensagens.length;
-            
-            function trocarMensagem() {
-                elemento.style.transition = 'opacity 0.4s';
-                elemento.style.opacity = '0';
-                
-                setTimeout(() => {
-                    elemento.textContent = mensagens[indice];
-                    elemento.style.opacity = '1';
-                    indice = (indice + 1) % totalMensagens;
-                }, 400);
-            }
-            
-            // Primeira troca após 2s
-            setTimeout(trocarMensagem, 2000);
-            // Loop a cada 4s
-            setInterval(trocarMensagem, 4000);
-            
-        }, 2000);
+        aplicarConfig(configCache, elemento, container);
+        iniciarAutoRefresh();
         
     } catch (error) {
-        console.error('Erro:', error);
-        // Fallback: só "Seja Bem-Vinda"
-        container.style.background = '';
+        console.log('🔌 Sem servidor, usando cache/offline');
+        
+        // Usa cache OU padrão offline
+        if (configCache) {
+            aplicarConfig(configCache, elemento, container);
+        } else {
+            modoOffline(elemento, container);
+        }
+    } finally {
+        carregando = false;
+    }
+}
+
+function aplicarConfig(config, elemento, container) {
+    // Reset
+    container.style.background = '';
+    elemento.style.color = '';
+    elemento.style.fontWeight = '';
+    
+    if (!config.exibir_alerta) {
+        console.log('ℹ️ Fixo');
+        pararRefresh();
+        return;
+    }
+    
+    // ALERTA: Vermelho + carrossel
+    container.style.background = 'transparent';
+    elemento.style.color = '#fff';
+    elemento.style.fontWeight = 'bold';
+    
+    const mensagens = config.mensagens_anuncio || ['Peça pelo WhatsApp'];
+    if (config.mensagem_alerta) mensagens.unshift(config.mensagem_alerta);
+    
+    iniciarCarrossel(elemento, mensagens);
+}
+
+function modoOffline(elemento, container) {
+    // Offline: carrossel suave SEMPRE
+    container.style.background = '#28a745'; // Verde
+    elemento.style.color = '#fff';
+    
+    const mensagensOffline = [
+        'Seja Bem-Vinda a ER Fashion!',
+        'Peça pelo WhatsApp: (21) 98720-9252',
+        'Horário: Seg-Sáb 10h às 19h'
+    ];
+    
+    iniciarCarrossel(elemento, mensagensOffline);
+}
+
+function iniciarCarrossel(elemento, mensagens) {
+    let indice = 0;
+    
+    function trocar() {
+        elemento.style.transition = 'opacity 0.4s';
+        elemento.style.opacity = '0';
+        setTimeout(() => {
+            elemento.textContent = mensagens[indice];
+            elemento.style.opacity = '1';
+            indice = (indice + 1) % mensagens.length;
+        }, 400);
+    }
+    
+    // "Seja Bem-Vinda" some após 2s
+    setTimeout(trocar, 2000);
+    setInterval(trocar, 4000);
+}
+
+function iniciarAutoRefresh() {
+    pararRefresh();
+    // Revalida config a cada 15s
+    intervaloRefresh = setInterval(() => carregarAnuncio(true), 15000);
+}
+
+function pararRefresh() {
+    if (intervaloRefresh) {
+        clearInterval(intervaloRefresh);
+        intervaloRefresh = null;
     }
 }
 
 // Inicia
 carregarAnuncio();
+
+// Reconecta quando volta online
+window.addEventListener('online', () => {
+    console.log('🌐 Online!');
+    carregarAnuncio(true);
+});
 
 // ==========================================
 // POPUP INSTAGRAM
