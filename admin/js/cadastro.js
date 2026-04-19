@@ -40,7 +40,7 @@ async function carregarProdutoParaEdicao(id) {
         }
 
         produtoCarregado = produto;
-        imagensParaManter = [...(produto.imagens || [])]; // Carrega fotos existentes
+        imagensParaManter = [...(produto.imagens || [])];
 
         // Preencher Campos Básicos
         document.getElementById('nome').value = produto.nome || '';
@@ -50,9 +50,20 @@ async function carregarProdutoParaEdicao(id) {
         document.getElementById('preco_compra').value = produto.preco_compra || '';
         document.getElementById('preco').value = produto.preco || '';
         document.getElementById('preco_promocional').value = produto.preco_promocional || '';
-        document.getElementById('tags').value = produto.tags?.[0] || '';
         document.getElementById('fornecedor').value = produto.fornecedor || '';
         document.getElementById('descricao').value = produto.descricao || '';
+
+        // *** CORREÇÃO DO CAMPO TAGS ***
+        const tagSelect = document.getElementById('tags');
+        const tagValue = produto.tags?.[0] || '';
+        tagSelect.value = tagValue;
+        
+        // Garante que a tag selecionada apareça (caso o select não reconheça o valor)
+        if (tagValue && !Array.from(tagSelect.options).some(opt => opt.value === tagValue)) {
+            console.warn(`Tag "${tagValue}" não encontrada nas opções. Adicionando manualmente...`);
+            const novaOption = new Option(tagValue, tagValue, true, true);
+            tagSelect.appendChild(novaOption);
+        }
 
         // Medidas
         document.getElementById('peso_produto').value = produto.medidas?.peso_produto || '';
@@ -63,10 +74,7 @@ async function carregarProdutoParaEdicao(id) {
         document.getElementById('manga').value = produto.medidas?.manga || '';
         document.getElementById('observacoes-medidas').value = produto.medidas?.['observacoes-medidas'] || '';
 
-        // --- SISTEMA DE PREVIEW COM EXCLUSÃO ---
         renderizarPreviewImagens();
-
-        // --- VARIAÇÕES (SUA LÓGICA ORIGINAL) ---
         await renderizarVariacoesEdicao(produto.variacoes);
 
         document.querySelector('h2').innerHTML = '🚀 Editando Produto: <small>' + (produto.sku || '') + '</small>';
@@ -75,7 +83,6 @@ async function carregarProdutoParaEdicao(id) {
         if (produto.criado_em) document.getElementById('criado_em').value = new Date(produto.criado_em).toLocaleDateString();
         if (produto.atualizado_em) document.getElementById('atualizado_em').value = new Date(produto.atualizado_em).toLocaleDateString();
 
-        // Observações Internas (Seu ID original)
         if (produto.observacoes) document.getElementById('obs_internas').value = produto.observacoes;
 
     } catch (erro) {
@@ -193,10 +200,13 @@ async function renderizarVariacoesEdicao(variacoes) {
 function preencherSelect(id, lista, textoPadrao) {
     const el = document.getElementById(id);
     if (!el) return;
+    
     el.innerHTML = `<option value="">${textoPadrao}</option>`;
+    
     lista.forEach(item => {
-        const valor = item.id || item.nome;
-        el.innerHTML += `<option value="${valor}">${item.nome}</option>`;
+        const valor = item.id || item.nome || item;
+        const texto = item.nome || item;
+        el.innerHTML += `<option value="${valor}">${texto}</option>`;
     });
 }
 

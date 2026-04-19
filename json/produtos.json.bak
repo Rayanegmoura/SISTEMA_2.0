@@ -9699,7 +9699,7 @@
       "preco": 149.9,
       "preco_promocional": 0,
       "tags": [
-        "Sem Tag"
+        ""
       ],
       "fornecedor": "6f8da966-edfa-408c-8eb2-ef428fa4b721",
       "descricao": "",
@@ -9734,7 +9734,7 @@
       },
       "imagem_principal": "uploads/produtos/1774373659007-IMG_0191.jpg",
       "imagens": [
-        "uploads/produtos/1774373659007-IMG_0191.jpg"
+        "uploads/produtos/1776580990500-IMG_0191 (1).jpg"
       ],
       "marketing": {
         "postado": false,
@@ -9745,7 +9745,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:51:58.791Z",
-      "atualizado_em": "2026-04-09T20:12:43.371Z"
+      "atualizado_em": "2026-04-19T06:43:10.471Z"
     },
     {
       "id": "30500d02-38dc-4400-8117-5cc687893561",
