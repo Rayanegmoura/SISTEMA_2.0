@@ -10,13 +10,17 @@ const simpleGit = require('simple-git');
 const git = simpleGit();
 let commitRodando = false;
 
-// Middleware
+// ==========================================
+// CONFIGURAÇÕES GERAIS DO SERVIDOR
+// ==========================================
 app.use(cors());
 app.use(express.json());
 app.use('/admin', express.static(path.join(__dirname, 'admin')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Configuração do Multer
+// ==========================================
+// CONFIGURAÇÃO DO MULTER PARA UPLOAD DE IMAGENS
+// ==========================================
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         const dir = path.join(__dirname, 'uploads', 'produtos');
@@ -33,10 +37,14 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
-// Caminho do arquivo produtos.json
+// ==========================================
+//  CAMINHOS E FUNÇÕES AUXILIARES PARA PRODUTOS
+// ==========================================
 const produtosPath = path.join(__dirname, 'json', 'produtos.json');
 
-// Função auxiliar para ler o JSON
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA LER O JSON DE PRODUTOS
+// ==========================================
 function lerProdutos() {
     try {
         const data = fs.readFileSync(produtosPath, 'utf8');
@@ -56,10 +64,11 @@ function lerProdutos() {
     }
 }
 
-// Função auxiliar para salvar o JSON
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA SALVAR O JSON DE PRODUTOS (COM BACKUP ANTES DE SOBRESCREVER)
+// ==========================================
 function salvarProdutos(dados) {
     try {
-        // Criar uma cópia de segurança antes de sobrescrever
         if (fs.existsSync(produtosPath)) {
             fs.copyFileSync(produtosPath, produtosPath + '.bak');
         }
@@ -69,7 +78,9 @@ function salvarProdutos(dados) {
     }
 }
 
-// 🔥 COMMIT INTELIGENTE POR TIPO
+// ==========================================
+//  FUNÇÃO INTELIGENTE DE COMMIT NO GIT COM MENSAGENS RICAS E CONTROLE DE CONCORRÊNCIA
+// ==========================================
 async function commitInteligente(tipo, detalhes, idRef) {
     if (commitRodando) {
         console.log('⏳ Commit em andamento...');
@@ -112,7 +123,9 @@ async function commitInteligente(tipo, detalhes, idRef) {
     }
 }
 
-// Novos caminhos
+// ==========================================
+// CAMINHOS E FUNÇÕES AUXILIARES PARA FORNECEDORES
+// ==========================================
 const fornecedoresPath = path.join(__dirname, 'json', 'fornecedores.json');
 
 // Nova função para ler Fornecedores
@@ -128,7 +141,6 @@ function lerFornecedores() {
                 ],
                 fornecedores: []
             };
-            // CRIAR O ARQUIVO FÍSICO NA HORA
             fs.writeFileSync(fornecedoresPath, JSON.stringify(estruturaInicial, null, 2));
             return estruturaInicial;
         }
@@ -140,7 +152,9 @@ function lerFornecedores() {
     }
 }
 
-// Nova função para salvar Fornecedores
+// ==========================================
+// FUNÇÃO AUXILIAR PARA SALVAR O JSON DE FORNECEDORES
+// ==========================================
 function salvarFornecedores(dados) {
     try {
         fs.writeFileSync(fornecedoresPath, JSON.stringify(dados, null, 2));
@@ -149,23 +163,27 @@ function salvarFornecedores(dados) {
     }
 }
 
-// Função auxiliar para gerar o próximo SKU sequencial por categoria
+// ==========================================
+//  FUNÇÃO AUXILIAR PARA GERAR O PRÓXIMO SKU COM BASE NA CATEGORIA E VARIAÇÕES
+// ==========================================
 function gerarProximoSku(categoriaId, dados) {
     const prefixo = categoriaId || 'GEN';
-    // Coletar todos os SKUs existentes que começam com o prefixo
+    
     const skusExistentes = dados.produtos
         .map(p => p.sku)
         .filter(sku => sku && sku.startsWith(prefixo))
-        .map(sku => parseInt(sku.replace(prefixo, ''))) // Extrair o número (ex: "CRO0001" -> 1)
-        .filter(num => !isNaN(num)); // Filtrar apenas números válidos
+        .map(sku => parseInt(sku.replace(prefixo, ''))) 
+        .filter(num => !isNaN(num)); 
 
-    // Encontrar o maior número e incrementar
+    
     const maiorNumero = skusExistentes.length > 0 ? Math.max(...skusExistentes) : 0;
     const proximoNumero = maiorNumero + 1;
     return `${prefixo}${String(proximoNumero).padStart(4, '0')}`;
 }
 
-// Função auxiliar para mapear IDs de tags para nomes
+// ==========================================
+//   FUNÇÃO AUXILIAR PARA MAPEAR TAGS POR NOME EM VEZ DE ID 
+// ==========================================
 function mapearTagsParaNomes(tagsIds, dados) {
     if (!Array.isArray(tagsIds)) return [];
     return tagsIds.map(tagId => {
@@ -174,7 +192,9 @@ function mapearTagsParaNomes(tagsIds, dados) {
     });
 }
 
-// Endpoint GET /dados-iniciais
+// ==========================================
+//   ENDPOINTS PRINCIPAIS PARA PRODUTOS E DADOS INICIAIS
+// ==========================================
 app.get('/dados-iniciais', (req, res) => {
     const dados = lerProdutos();
 
@@ -191,25 +211,31 @@ app.get('/dados-iniciais', (req, res) => {
     });
 });
 
-// Endpoint GET /produtos
+// ==========================================
+//   ENDPOINT PARA LISTAR PRODUTOS (COMPLETO COM CATEGORIAS, CORES, TAMANHOS, ETC)
+// ==========================================
 app.get('/produtos', (req, res) => {
     const dados = lerProdutos();
     res.json(dados);
 });
 
-// Novo endpoint para listar fornecedores e status
+// ==========================================
+//   ENDPOINT PARA LISTAR FORNECEDORES (COM STATUS E DADOS COMPLETOS)
+// ==========================================
 app.get('/fornecedores', (req, res) => {
     const dados = lerFornecedores();
     res.json(dados);
 });
 
-// Endpoint POST /adicionar-produto
+// ==========================================
+//   ENDPOINT POST ADICIONAR PRODUTO (COM UPLOAD DE IMAGENS, GERAÇÃO DE SKU INTELIGENTE, MAPEAMENTO DE TAGS E COMMIT AUTOMÁTICO)
+// ==========================================
 app.post('/adicionar-produto', upload.array('fotos', 10), (req, res) => {
     const dados = lerProdutos();
     const produtoData = JSON.parse(req.body.dados);
 
     const id = uuidv4();
-    const skuBase = gerarProximoSku(produtoData.categoria_id, dados); // Gera SKU inteligente
+    const skuBase = gerarProximoSku(produtoData.categoria_id, dados);
 
     const variacoes = produtoData.variacoes.map((v) => {
         const corSigla = dados.cores.find(c => c.nome === v.cor)?.sigla || 'XX';
@@ -252,14 +278,15 @@ app.post('/adicionar-produto', upload.array('fotos', 10), (req, res) => {
     dados.produtos.push(novoProduto);
     salvarProdutos(dados);
 
-    // 🔥 COMMIT AUTOMÁTICO
     const idRef = id;
     commitInteligente('PRODUTO', `Criou: ${produtoData.nome}`, idRef);
 
     res.json({ sucesso: true, sku: skuBase, id: id });
 });
 
-// Endpoint POST /atualizar-produto
+// ==========================================
+//   ENDPOINT POST ATUALIZAR PRODUTO (COM UPLOAD DE NOVAS IMAGENS, MANUTENÇÃO DE IMAGENS ANTIGAS, GERAÇÃO DE SKU PARA VARIAÇÕES, MAPEAMENTO DE TAGS E COMMIT AUTOMÁTICO)
+// ==========================================
 app.post('/atualizar-produto', upload.array('fotos', 10), (req, res) => {
     const dados = lerProdutos();
     const produtoData = JSON.parse(req.body.dados);
@@ -307,8 +334,6 @@ app.post('/atualizar-produto', upload.array('fotos', 10), (req, res) => {
     };
 
     salvarProdutos(dados);
-
-    // 🔥 COMMIT AUTOMÁTICO
     commitInteligente('PRODUTO', `Editou: ${produtoData.nome}`, produtoData.id);
 
     res.json({ sucesso: true });
@@ -316,7 +341,9 @@ app.post('/atualizar-produto', upload.array('fotos', 10), (req, res) => {
 
 const configuracoesPath = path.join(__dirname, 'json', 'configuracoes.json');
 
-// Função para ler o novo arquivo
+// ==========================================
+//  FUNÇÕES AUXILIARES PARA CONFIGURAÇÕES DO SISTEMA
+// ==========================================
 function lerConfiguracoes() {
     try {
         if (!fs.existsSync(configuracoesPath)) {
@@ -338,11 +365,12 @@ function lerConfiguracoes() {
     }
 }
 
-// Endpoint para salvar as configurações no arquivo correto
+// ==========================================
+//  ENDPOINT POST PARA SALVAR CONFIGURAÇÕES DO SISTEMA (COM COMMIT AUTOMÁTICO)
+// ==========================================
 app.post('/salvar-configuracoes', (req, res) => {
     try {
         const config = req.body;
-        // Salva direto no configuracoes.json
         fs.writeFileSync(configuracoesPath, JSON.stringify(config, null, 2));
         res.json({ sucesso: true });
     } catch (err) {
@@ -350,12 +378,16 @@ app.post('/salvar-configuracoes', (req, res) => {
     }
 });
 
-// Endpoint para o Admin buscar os dados atuais
+// ==========================================
+//  ENDPOINT GET PARA OBTER CONFIGURAÇÕES DO SISTEMA
+// ==========================================
 app.get('/obter-configuracoes', (req, res) => {
     res.json(lerConfiguracoes());
 });
 
-// Endpoint DELETE /deletar-produto/:id: Remove um produto e suas fotos
+// ==========================================
+//  ENDPOINT DELETE PARA DELETAR PRODUTO 
+// ==========================================
 app.delete('/deletar-produto/:id', (req, res) => {
     const dados = lerProdutos();
     const id = req.params.id;
