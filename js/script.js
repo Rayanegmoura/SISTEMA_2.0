@@ -6,6 +6,7 @@ async function controlarAcesso() {
         // 1. Busca os dados atualizados do servidor - ALTERADO PARA configuracoes.json
         const resposta = await fetch('json/configuracoes.json', { cache: "no-store" });
         const dados = await resposta.json();
+        localStorage.setItem('er_fashion_config', JSON.stringify(dados));
 
         // 2. Pega o horário de Brasília
         const agora = new Date();
@@ -64,6 +65,61 @@ async function controlarAcesso() {
 
 // Executa a verificação assim que a página carrega
 controlarAcesso();
+
+let carrosselAtivo = null;
+
+function atualizarBarraMensagens() {
+    const elemento = document.getElementById('barra-anuncio-texto');
+    
+    // Pega os dados que o script de Controle salvou no navegador
+    const dadosSalvos = localStorage.getItem('er_fashion_config');
+    if (!dadosSalvos) return;
+
+    const config = JSON.parse(dadosSalvos);
+
+    // Se o alerta estiver desligado, para tudo
+    if (!config.exibir_alerta) {
+        pararCarrossel();
+        elemento.textContent = "Seja Bem-Vinda a ER Fashion";
+        return;
+    }
+
+    // Monta a lista de mensagens (Alerta + Anúncios)
+    let listaParaRodar = [...(config.mensagens_anuncio || [])];
+    if (config.mensagem_alerta) listaParaRodar.unshift(config.mensagem_alerta);
+
+    if (listaParaRodar.length > 0) {
+        iniciarCarrossel(listaParaRodar);
+    }
+}
+
+function iniciarCarrossel(lista) {
+    const elemento = document.getElementById('barra-anuncio-texto');
+    if (carrosselAtivo) clearInterval(carrosselAtivo);
+    
+    let i = 0;
+    elemento.textContent = lista[0];
+
+    if (lista.length <= 1) return;
+
+    carrosselAtivo = setInterval(() => {
+        elemento.style.transition = 'opacity 0.4s';
+        elemento.style.opacity = '0';
+        
+        setTimeout(() => {
+            i = (i + 1) % lista.length;
+            elemento.textContent = lista[i];
+            elemento.style.opacity = '1';
+        }, 400);
+    }, 5000);
+}
+
+function pararCarrossel() {
+    if (carrosselAtivo) clearInterval(carrosselAtivo);
+}
+
+// Executa após o controle de acesso ter tempo de salvar os dados
+setTimeout(atualizarBarraMensagens, 500);
 
 // ==========================================
 // 1. MENU HAMBURGUER MOBILE
@@ -712,79 +768,6 @@ function mostrarToastErro(mensagem) {
         toast.remove(); // Remove automaticamente após 3 segundos
     }, 3000);
 }
-
-let intervaloRefresh = null;
-let carregando = false;
-
-async function carregarAnuncio(force = false) {
-    if (carregando && !force) return;
-    carregando = true;
-    
-    const elemento = document.getElementById('barra-anuncio-texto');
-    elemento.textContent = 'Seja Bem-Vinda a ER Fashion';
-    
-    try {
-        const response = await fetch('http://localhost:3000/obter-configuracoes?_t=' + Date.now());
-        const config = await response.json();
-        aplicarMensagens(config, elemento);
-        iniciarAutoRefresh();
-    } catch (error) {
-        // Offline: usa últimas mensagens salvas OU padrão do JSON
-        const cache = localStorage.getItem('er_anuncio');
-        const configOffline = cache ? JSON.parse(cache) : {
-            exibir_alerta: false,
-            mensagens_anuncio: ['Peça pelo WhatsApp: (21) 98720-9252']
-        };
-        aplicarMensagens(configOffline, elemento);
-    } finally {
-        carregando = false;
-    }
-}
-
-function aplicarMensagens(config, elemento) {
-    elemento.style.cssText = ''; // CSS original SEMPRE
-    
-    if (!config.exibir_alerta) {
-        pararRefresh();
-        return;
-    }
-    
-    // Salva para offline
-    localStorage.setItem('er_anuncio', JSON.stringify(config));
-    
-    const mensagens = [...(config.mensagens_anuncio || [])];
-    if (config.mensagem_alerta) mensagens.unshift(config.mensagem_alerta);
-    
-    iniciarCarrossel(elemento, mensagens);
-}
-
-function iniciarCarrossel(elemento, mensagens) {
-    let indice = 0;
-    function trocar() {
-        elemento.style.transition = 'opacity 0.4s';
-        elemento.style.opacity = '0';
-        setTimeout(() => {
-            elemento.textContent = mensagens[indice];
-            elemento.style.opacity = '1';
-            indice = (indice + 1) % mensagens.length;
-        }, 400);
-    }
-    setTimeout(trocar, 2000);
-    setInterval(trocar, 4000);
-}
-
-function iniciarAutoRefresh() {
-    pararRefresh();
-    intervaloRefresh = setInterval(() => carregarAnuncio(true), 15000);
-}
-
-function pararRefresh() {
-    if (intervaloRefresh) clearInterval(intervaloRefresh);
-}
-
-// Inicia
-carregarAnuncio();
-window.addEventListener('online', () => carregarAnuncio(true));
 
 // ==========================================
 // POPUP INSTAGRAM
