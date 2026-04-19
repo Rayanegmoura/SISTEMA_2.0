@@ -721,107 +721,70 @@ async function carregarAnuncio(force = false) {
     carregando = true;
     
     const elemento = document.getElementById('barra-anuncio-texto');
-    const container = elemento.parentElement;
-    
-    // 1. Tenta pegar a última configuração salva no navegador (Persistência)
-    let configSalva = localStorage.getItem('er_fashion_config');
-    if (configSalva) {
-        const config = JSON.parse(configSalva);
-        aplicarConfig(config, elemento, container);
-    } else {
-        elemento.textContent = 'Seja Bem-Vinda a ER Fashion';
-    }
+    elemento.textContent = 'Seja Bem-Vinda a ER Fashion';
     
     try {
-        // 2. Tenta buscar atualização no servidor
-        const response = await fetch('http://localhost:3000/obter-configuracoes?_t=' + Date.now(), {
-            cache: 'no-cache'
-        });
-        const novaConfig = await response.json();
-        
-        // Salva a nova config para a próxima vez
-        localStorage.setItem('er_fashion_config', JSON.stringify(novaConfig));
-        
-        aplicarConfig(novaConfig, elemento, container);
+        const response = await fetch('http://localhost:3000/obter-configuracoes?_t=' + Date.now());
+        const config = await response.json();
+        aplicarMensagens(config, elemento);
         iniciarAutoRefresh();
-        
     } catch (error) {
-        console.log('📡 Servidor offline, mantendo estilo atual.');
-        // Aqui ele não faz nada, apenas mantém o que já estava na tela/cache
+        // Offline: usa últimas mensagens salvas OU padrão do JSON
+        const cache = localStorage.getItem('er_anuncio');
+        const configOffline = cache ? JSON.parse(cache) : {
+            exibir_alerta: false,
+            mensagens_anuncio: ['Peça pelo WhatsApp: (21) 98720-9252']
+        };
+        aplicarMensagens(configOffline, elemento);
     } finally {
         carregando = false;
     }
 }
 
-function aplicarConfig(config, elemento, container) {
-    // Verificação de Manutenção (Prioridade Máxima)
-    if (config.manutencao === true) {
-        pararCarrossel();
-        elemento.textContent = '🛠️ ESTAMOS EM MANUTENÇÃO - VOLTAMOS LOGO!';
-        return;
-    }
-
-    // Verificação de VIP (Se o tempo não acabou)
-    const agora = new Date().getTime();
-    const fimVip = config.vip_expira ? new Date(config.vip_expira).getTime() : 0;
-
-    if (config.vip_ativo && (fimVip === 0 || agora < fimVip)) {
-        const mensagensVip = config.mensagens_vip || ['✨ PROMOÇÃO EXCLUSIVA VIP ATIVA ✨'];
-        iniciarCarrossel(elemento, mensagensVip);
-        return;
-    }
-
-    // MODO NORMAL: Se não tiver alerta específico, usa as mensagens padrão
+function aplicarMensagens(config, elemento) {
+    elemento.style.cssText = ''; // CSS original SEMPRE
+    
     if (!config.exibir_alerta) {
-        elemento.textContent = 'Seja Bem-Vinda a ER Fashion';
-        pararCarrossel();
+        pararRefresh();
         return;
     }
     
-    // Carrossel de Mensagens Personalizadas (Sem mudar cores do CSS)
-    const mensagens = config.mensagens_anuncio || ['Seja Bem-Vinda'];
+    // Salva para offline
+    localStorage.setItem('er_anuncio', JSON.stringify(config));
+    
+    const mensagens = [...(config.mensagens_anuncio || [])];
     if (config.mensagem_alerta) mensagens.unshift(config.mensagem_alerta);
     
     iniciarCarrossel(elemento, mensagens);
 }
 
-let carrosselIntervalo = null;
 function iniciarCarrossel(elemento, mensagens) {
-    pararCarrossel();
     let indice = 0;
-    
-    // Mostra a primeira mensagem logo de cara
-    elemento.textContent = mensagens[0];
-    
-    if (mensagens.length <= 1) return; // Não precisa rodar se só tiver uma
-
-    carrosselIntervalo = setInterval(() => {
+    function trocar() {
         elemento.style.transition = 'opacity 0.4s';
         elemento.style.opacity = '0';
-        
         setTimeout(() => {
-            indice = (indice + 1) % mensagens.length;
             elemento.textContent = mensagens[indice];
             elemento.style.opacity = '1';
+            indice = (indice + 1) % mensagens.length;
         }, 400);
-    }, 4000);
-}
-
-function pararCarrossel() {
-    if (carrosselIntervalo) {
-        clearInterval(carrosselIntervalo);
-        carrosselIntervalo = null;
     }
+    setTimeout(trocar, 2000);
+    setInterval(trocar, 4000);
 }
 
 function iniciarAutoRefresh() {
-    if (!intervaloRefresh) {
-        intervaloRefresh = setInterval(() => carregarAnuncio(true), 15000);
-    }
+    pararRefresh();
+    intervaloRefresh = setInterval(() => carregarAnuncio(true), 15000);
 }
 
-// Inicia o processo
+function pararRefresh() {
+    if (intervaloRefresh) clearInterval(intervaloRefresh);
+}
+
+// Inicia
 carregarAnuncio();
+window.addEventListener('online', () => carregarAnuncio(true));
 
 // ==========================================
 // POPUP INSTAGRAM
