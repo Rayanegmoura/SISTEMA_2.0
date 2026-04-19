@@ -1087,6 +1087,50 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -49.9
+    },
+    {
+      "id": "72cccc65-14c3-4df9-98f9-47865fd83e3d",
+      "data": "2026-04-19T06:15:13.602Z",
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "e6f3dc99-2462-4602-8bf5-46abde7db348",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0001BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "c9c8e2bf-4fc6-457e-a092-4849809dfc0e",
+          "nome": "Short Saia Alfaiataria",
+          "sku_variacao": "SHS0008BRP",
+          "variacaoInfo": "BRANCO / P",
+          "preco": 59.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "3a6b2c7e-1ef7-4658-b624-49b0fc603bb7",
+          "nome": "Vestido Tricot Modal ",
+          "sku_variacao": "VEM0012PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 129.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 304.6,
+      "desconto": 0,
+      "total": 304.6,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -304.6
     }
   ]
 }
