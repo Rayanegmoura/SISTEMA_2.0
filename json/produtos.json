@@ -8332,7 +8332,7 @@
       "preco": 99.9,
       "preco_promocional": 0,
       "tags": [
-        ""
+        "Coleção Nova"
       ],
       "fornecedor": "9b122e02-a271-40c4-8400-17179eebf277",
       "descricao": "",
@@ -8367,7 +8367,10 @@
       },
       "imagem_principal": "uploads/produtos/1772741123493-IMG_9964.jpg",
       "imagens": [
-        "uploads/produtos/1772741123493-IMG_9964.jpg"
+        "uploads/produtos/1772741123493-IMG_9964.jpg",
+        "uploads/produtos/1776574922914-IMG_0343.jpg",
+        "uploads/produtos/1776574922920-IMG_0346.jpg",
+        "uploads/produtos/1776574923003-IMG_0345.jpg"
       ],
       "marketing": {
         "postado": false,
@@ -8378,7 +8381,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T20:05:23.487Z",
-      "atualizado_em": "2026-04-10T17:01:50.126Z"
+      "atualizado_em": "2026-04-19T05:02:02.908Z"
     },
     {
       "id": "4fbdfbde-6323-48a4-9dc9-b23f333dde85",
