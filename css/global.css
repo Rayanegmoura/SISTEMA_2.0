@@ -1399,7 +1399,6 @@ section.box-colecao-da-semana {
 .ig-icon i {
     font-size: 50px;
     background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-    -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: block;
     margin-bottom: 15px;
