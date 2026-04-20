@@ -8827,11 +8827,8 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1772909904864-IMG_0019.jpg",
+      "imagem_principal": "uploads/produtos/1776646337271-IMG_0588.jpg",
       "imagens": [
-        "uploads/produtos/1772909904864-IMG_0019.jpg",
-        "uploads/produtos/1772909904869-IMG_0018.jpg",
-        "uploads/produtos/1772909904920-IMG_0020.jpg",
         "uploads/produtos/1776646337271-IMG_0588.jpg",
         "uploads/produtos/1776646337274-IMG_0589.jpg"
       ],
@@ -9246,7 +9243,8 @@
       "imagem_principal": "uploads/produtos/1772919913621-IMG_0038.jpg",
       "imagens": [
         "uploads/produtos/1772919913621-IMG_0038.jpg",
-        "uploads/produtos/1772919913627-IMG_0037.jpg"
+        "uploads/produtos/1772919913627-IMG_0037.jpg",
+        "uploads/produtos/1776646419290-IMG_0591.jpg"
       ],
       "marketing": {
         "postado": false,
@@ -9257,7 +9255,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:45:13.613Z",
-      "atualizado_em": "2026-04-19T06:15:13.602Z"
+      "atualizado_em": "2026-04-20T00:53:39.287Z"
     },
     {
       "id": "305e5ab2-4959-403a-b7e9-e74978a9b464",
