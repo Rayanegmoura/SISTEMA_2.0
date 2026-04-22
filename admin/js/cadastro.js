@@ -237,20 +237,26 @@ function gerarGrade(selectElement, tamanhosAtivosAnteriores = []) {
         tamanhosParaExibir = ['34', '36', '38', '40', '42', '44', '46', '48', '50', '52', '54'];
     }
 
+    // 🔥 Puxa preço padrão do topo como sugestão
+    const precoPadraoVenda = parseFloat(document.getElementById('preco')?.value) || 89.90;
+    const precoPadraoCompra = parseFloat(document.getElementById('preco_compra')?.value) || 50.00;
+
     tamanhosParaExibir.forEach(tam => {
         const div = document.createElement('div');
         div.className = 'tamanho-item';
-
-        // Verifica se este tamanho deve vir ativo (usado ao carregar edição ou copiar anterior)
         const estaAtivo = tamanhosAtivosAnteriores.includes(tam);
         if (estaAtivo) div.classList.add('ativo');
 
         div.innerHTML = `
             <span class="tamanho-label" onclick="toggleTamanho(this)">${tam}</span>
-            <input type="number" class="v-estoque" 
-                   data-tamanho="${tam}" 
-                   placeholder="Qtd" 
-                   ${estaAtivo ? 'style="display:block"' : ''}>
+            <div class="inputs-variacao" style="${estaAtivo ? 'display:block' : 'display:none'}">
+                <label>Qtd</label>
+                <input type="number" class="v-estoque" data-tamanho="${tam}" placeholder="0" min="0">
+                <label>Compra R$</label>
+                <input type="number" class="v-preco-compra" data-tamanho="${tam}" step="0.01" value="${precoPadraoCompra.toFixed(2)}">
+                <label>Venda R$</label>
+                <input type="number" class="v-preco-venda" data-tamanho="${tam}" step="0.01" value="${precoPadraoVenda.toFixed(2)}">
+            </div>
         `;
         gridTamanhos.appendChild(div);
     });
@@ -259,16 +265,14 @@ function gerarGrade(selectElement, tamanhosAtivosAnteriores = []) {
 // Função para ativar/desativar o tamanho ao clicar
 function toggleTamanho(labelElement) {
     const container = labelElement.parentElement;
-    const input = container.querySelector('.v-estoque');
+    const inputsDiv = container.querySelector('.inputs-variacao');
 
     container.classList.toggle('ativo');
+    inputsDiv.style.display = container.classList.contains('ativo') ? 'block' : 'none';
 
-    if (container.classList.contains('ativo')) {
-        input.style.display = 'block';
-        input.focus();
-    } else {
-        input.style.display = 'none';
-        input.value = ''; // Limpa o estoque se desativar
+    if (!container.classList.contains('ativo')) {
+        // Limpa valores se desativar
+        container.querySelectorAll('input').forEach(input => input.value = '');
     }
 }
 
@@ -324,19 +328,32 @@ function addNovaCor() {
 }
 
 async function salvarProduto() {
-    if (!document.getElementById('nome').value) { alert("Nome é obrigatório"); return; }
-    const formData = new FormData();
+    if (!document.getElementById('nome').value) { 
+        alert("Nome é obrigatório"); 
+        return; 
+    }
+
     const variacoes = [];
     document.querySelectorAll('.variacao-card').forEach(card => {
         const cor = card.querySelector('.v-cor').value;
-        card.querySelectorAll('.v-estoque').forEach(input => {
-            if (input.value !== "" && cor) {
-                const qtd = parseInt(input.value);
-                variacoes.push({ cor: cor, tamanho: input.dataset.tamanho, estoque: qtd });
+        card.querySelectorAll('.tamanho-item.ativo').forEach(item => {
+            const tamanho = item.querySelector('.v-estoque').dataset.tamanho;
+            const estoqueInput = item.querySelector('.v-estoque');
+            const compraInput = item.querySelector('.v-preco-compra');
+            const vendaInput = item.querySelector('.v-preco-venda');
+
+            if (cor && estoqueInput.value !== "") {
+                variacoes.push({
+                    cor: cor,
+                    tamanho: tamanho,
+                    estoque: parseInt(estoqueInput.value) || 0,
+                    preco_compra: parseFloat(compraInput.value) || 0,
+                    preco_venda: parseFloat(vendaInput.value) || 0
+                });
             }
         });
     });
-    const redesSociais = Array.from(document.querySelectorAll('input[name="redes_sociais"]:checked')).map(cb => cb.value);
+
     const dados = {
         id: editandoID || null,
         nome: document.getElementById('nome').value,
@@ -344,6 +361,7 @@ async function salvarProduto() {
         categoria_id: document.getElementById('categoria_id').value,
         subcategoria: document.getElementById('subcategoria').value,
         sku: produtoCarregado ? produtoCarregado.sku : '',
+        // 🔥 Preços gerais continuam como fallback
         preco_compra: parseFloat(document.getElementById('preco_compra').value) || 0,
         preco: parseFloat(document.getElementById('preco').value) || 0,
         preco_promocional: parseFloat(document.getElementById('preco_promocional').value) || 0,
@@ -352,7 +370,7 @@ async function salvarProduto() {
         descricao: document.getElementById('descricao').value,
         imagens: imagensParaManter,
         imagem_principal: imagensParaManter.length > 0 ? imagensParaManter[0] : '',
-        variacoes: variacoes,
+        variacoes: variacoes, // 🔥 AGORA COM PREÇOS POR TAMANHO!
         medidas: {
             peso_produto: parseFloat(document.getElementById('peso_produto').value) || 0,
             busto: document.getElementById('busto').value,
@@ -367,18 +385,26 @@ async function salvarProduto() {
         criado_em: produtoCarregado ? produtoCarregado.criado_em : new Date().toISOString(),
         atualizado_em: new Date().toISOString()
     };
+
+    // ... resto do código de upload e fetch permanece IGUAL ...
+    const formData = new FormData();
     const inputFotos = document.getElementById('fotos');
     for (let i = 0; i < inputFotos.files.length; i++) {
         formData.append('fotos', inputFotos.files[i]);
     }
     formData.append('dados', JSON.stringify(dados));
+
     try {
         const url = editandoID ? 'http://localhost:3000/atualizar-produto' : 'http://localhost:3000/adicionar-produto';
         const res = await fetch(url, { method: 'POST', body: formData });
         const info = await res.json();
         if (info.sucesso) {
-            alert(editandoID ? "Produto atualizado!" : "Produto cadastrado!");
+            alert(editandoID ? "✅ Produto atualizado com preços por tamanho!" : "✅ Produto cadastrado com preços por tamanho!");
             window.location.href = 'lista-produtos.html';
-        } else { alert("Erro: " + info.erro); }
-    } catch (err) { alert("Erro ao salvar."); }
-} 
+        } else { 
+            alert("Erro: " + info.erro); 
+        }
+    } catch (err) { 
+        alert("Erro ao salvar."); 
+    }
+}

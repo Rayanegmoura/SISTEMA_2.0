@@ -220,6 +220,98 @@
             color: white;
         }
 
+
+        /* PREÇOS POR TAMANHO - NOVO */
+.grid-tamanhos {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 16px;
+    border: 2px dashed #e2e8f0;
+}
+
+.tamanho-item {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.tamanho-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+}
+
+.tamanho-item.ativo {
+    border-color: #10b981;
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.15);
+    transform: translateY(-2px);
+}
+
+.tamanho-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 8px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    cursor: pointer;
+    text-align: center;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.tamanho-label:hover {
+    background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+}
+
+.tamanho-item.ativo .tamanho-label {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.inputs-variacao {
+    display: none;
+}
+
+.tamanho-item.ativo .inputs-variacao {
+    display: block;
+}
+
+.inputs-variacao label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 3px;
+    display: block;
+}
+
+.inputs-variacao input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-bottom: 6px;
+    background: white;
+}
+
+.inputs-variacao input:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
         /* MARKETING & REDES SOCIAIS MODERNO */
         .status-postagem {
             display: flex;

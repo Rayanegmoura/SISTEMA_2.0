@@ -346,6 +346,19 @@
       "ultima-compra": "10/04/2026",
       "avaliacao": "4.7",
       "status": "status_confiavel"
+    },
+    {
+      "id": "361dc4ea-6ae3-4495-afc2-4c00c4737487",
+      "nome": "JDL",
+      "telefone": "",
+      "celular": "",
+      "localizacao": "",
+      "instagram": "",
+      "produto_principal": "",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "21/04/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
