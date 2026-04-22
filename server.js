@@ -1571,40 +1571,6 @@ app.get('/stats-funcionarios-integrado', (req, res) => {
     }
 });
 
-// 🔥 FUNÇÃO PARA IMPRIMIR PREÇO CORRETO POR TAMANHO
-app.get('/etiqueta/:produtoId/:cor/:tamanho', (req, res) => {
-    try {
-        const dados = lerProdutos();
-        const { produtoId, cor, tamanho } = req.params;
-        
-        const produto = dados.produtos.find(p => p.id === produtoId);
-        if (!produto) {
-            return res.status(404).json({ erro: 'Produto não encontrado' });
-        }
-
-        // 🔥 BUSCA PREÇO ESPECÍFICO DA VARIAÇÃO
-        const variacao = produto.variacoes.find(v => 
-            v.cor === cor && v.tamanho === tamanho
-        );
-
-        const precoEtiqueta = {
-            compra: variacao?.preco_compra || produto.preco_compra || 0,
-            venda: variacao?.preco_venda || produto.preco || 0,
-            promocional: produto.preco_promocional || 0,
-            nomeCompleto: `${produto.nome} ${cor} ${tamanho}`,
-            sku: variacao?.sku_variacao || produto.sku
-        };
-
-        res.json({
-            sucesso: true,
-            etiqueta: precoEtiqueta
-        });
-
-    } catch (err) {
-        res.status(500).json({ erro: 'Erro ao gerar etiqueta' });
-    }
-});
-
 // ==========================================
 //  INICIALIZAÇÃO DO SERVIDOR
 // ==========================================
