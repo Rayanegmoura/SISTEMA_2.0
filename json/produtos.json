@@ -121,6 +121,11 @@
       "hex": "#FF0000"
     },
     {
+      "nome": "VINHO",
+      "sigla": "VN",
+      "hex": "#800020"
+    },
+    {
       "nome": "PRETO",
       "sigla": "PR",
       "hex": "#000000"
@@ -10189,19 +10194,19 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SAM0002PRU"
         },
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SAM0002MRU"
         },
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SAM0002NDU"
         },
         {
@@ -10213,14 +10218,26 @@
         {
           "cor": "ROSA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SAM0002RSU"
         },
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SAM0002AZU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "SAM0002VNU"
+        },
+        {
+          "cor": "LILÁS",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "SAM0002LIU"
         }
       ],
       "medidas": {
@@ -10245,7 +10262,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-04-19T06:19:22.632Z"
+      "atualizado_em": "2026-04-22T00:24:19.281Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
