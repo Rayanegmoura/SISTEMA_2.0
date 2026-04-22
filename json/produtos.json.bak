@@ -10238,6 +10238,12 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "SAM0002LIU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "SAM0002CRU"
         }
       ],
       "medidas": {
@@ -10262,7 +10268,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-04-22T00:24:19.281Z"
+      "atualizado_em": "2026-04-22T00:24:53.232Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
