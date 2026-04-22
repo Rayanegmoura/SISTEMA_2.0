@@ -10503,6 +10503,191 @@
       "observacoes": "",
       "criado_em": "2026-04-10T17:43:37.622Z",
       "atualizado_em": "2026-04-19T04:31:40.759Z"
+    },
+    {
+      "id": "5532c616-064b-420d-b06f-6baecc614626",
+      "nome": "Short Alfaiataria",
+      "colecao": "",
+      "categoria_id": "SHO",
+      "subcategoria": "",
+      "sku": "SHO0012",
+      "preco_compra": 20,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "361dc4ea-6ae3-4495-afc2-4c00c4737487",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0012BRP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0012BRM"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0012BRG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0012BRGG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G1",
+          "estoque": 1,
+          "sku_variacao": "SHO0012BRG1"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G2",
+          "estoque": 1,
+          "sku_variacao": "SHO0012BRG2"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0012NDP"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0012NDM"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0012NDG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0012NDGG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G1",
+          "estoque": 1,
+          "sku_variacao": "SHO0012NDG1"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G2",
+          "estoque": 1,
+          "sku_variacao": "SHO0012NDG2"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0012MRP"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0012MRM"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0012MRG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0012MRGG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G1",
+          "estoque": 1,
+          "sku_variacao": "SHO0012MRG1"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G2",
+          "estoque": 1,
+          "sku_variacao": "SHO0012MRG2"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0012PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHO0012PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0012PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 0,
+          "sku_variacao": "SHO0012PRGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G1",
+          "estoque": 1,
+          "sku_variacao": "SHO0012PRG1"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G2",
+          "estoque": 1,
+          "sku_variacao": "SHO0012PRG2"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1776822022056-IMG_0586.jpg",
+      "imagens": [
+        "uploads/produtos/1776822022056-IMG_0586.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-04-22T01:40:21.989Z",
+      "atualizado_em": "2026-04-22T01:40:21.989Z"
     }
   ]
 }
