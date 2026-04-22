@@ -10545,18 +10545,6 @@
           "sku_variacao": "SHO0012BRGG"
         },
         {
-          "cor": "BRANCO",
-          "tamanho": "G1",
-          "estoque": 1,
-          "sku_variacao": "SHO0012BRG1"
-        },
-        {
-          "cor": "BRANCO",
-          "tamanho": "G2",
-          "estoque": 1,
-          "sku_variacao": "SHO0012BRG2"
-        },
-        {
           "cor": "NUDE",
           "tamanho": "P",
           "estoque": 1,
@@ -10579,18 +10567,6 @@
           "tamanho": "GG",
           "estoque": 1,
           "sku_variacao": "SHO0012NDGG"
-        },
-        {
-          "cor": "NUDE",
-          "tamanho": "G1",
-          "estoque": 1,
-          "sku_variacao": "SHO0012NDG1"
-        },
-        {
-          "cor": "NUDE",
-          "tamanho": "G2",
-          "estoque": 1,
-          "sku_variacao": "SHO0012NDG2"
         },
         {
           "cor": "MARROM",
@@ -10617,18 +10593,6 @@
           "sku_variacao": "SHO0012MRGG"
         },
         {
-          "cor": "MARROM",
-          "tamanho": "G1",
-          "estoque": 1,
-          "sku_variacao": "SHO0012MRG1"
-        },
-        {
-          "cor": "MARROM",
-          "tamanho": "G2",
-          "estoque": 1,
-          "sku_variacao": "SHO0012MRG2"
-        },
-        {
           "cor": "PRETO",
           "tamanho": "P",
           "estoque": 1,
@@ -10651,18 +10615,6 @@
           "tamanho": "GG",
           "estoque": 0,
           "sku_variacao": "SHO0012PRGG"
-        },
-        {
-          "cor": "PRETO",
-          "tamanho": "G1",
-          "estoque": 1,
-          "sku_variacao": "SHO0012PRG1"
-        },
-        {
-          "cor": "PRETO",
-          "tamanho": "G2",
-          "estoque": 1,
-          "sku_variacao": "SHO0012PRG2"
         }
       ],
       "medidas": {
@@ -10687,7 +10639,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-04-22T01:45:46.434Z"
+      "atualizado_em": "2026-04-22T01:55:28.221Z"
     }
   ]
 }
