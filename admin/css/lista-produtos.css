@@ -601,7 +601,7 @@
 }
 
 /* =========================================
-   ESTILOS PARA ETIQUETAS (40x40mm) - AJUSTADO
+   ESTILOS PARA ETIQUETAS (40x40mm)
    ========================================= */
 
 #area-visualizacao-etiquetas {
@@ -620,7 +620,7 @@
 .etiqueta {
     width: 40mm;
     height: 40mm;
-    padding: 1mm 2mm 2mm 2mm; /* Reduzi o topo para 1mm para o cabeçalho subir */
+    padding: 2mm;
     background: white;
     font-family: 'Arial', sans-serif;
     display: flex;
@@ -631,13 +631,14 @@
     box-sizing: border-box;
     border: 1px solid #eee; 
     margin: 0 auto;
+    /* TRAVA DE SEGURANÇA: Impede que o conteúdo empurre a próxima etiqueta */
     overflow: hidden; 
 }
 
-/* Cabeçalho - Mais no topo */
+/* Cabeçalho */
 .etiqueta-header {
     width: 100%;
-    margin-top: -5px; 
+    margin-bottom: 1mm;
 }
 .loja-nome {
     font-size: 7px;
@@ -669,36 +670,41 @@
     font-weight: bold;
     text-transform: uppercase;
     line-height: 1.1;
-    max-height: 2.2em;
+    max-height: 2.2em; /* Corta o nome se for longo demais para não embolar */
     overflow: hidden;
 }
 
-/* Seção de Detalhes e Tamanho (Lado a lado como antes) */
+/* --- Seção de Detalhes e Tamanho Atualizada --- */
+
+/* Container que envolve os dois (criado no JS anterior) */
 .info-variacao-linha {
     display: flex;
     justify-content: center;
-    align-items: baseline;
-    gap: 8px;
+    align-items: baseline; /* Alinha o texto pela base, mesmo com tamanhos diferentes */
+    gap: 8px;              /* Espaço entre a Cor e o Tamanho */
     width: 100%;
     margin-top: 1px;
 }
 
+/* COR (Mantendo 6px conforme solicitado) */
 .produto-detalhes {
     font-size: 6px !important;
     font-weight: normal;
     color: #444;
     text-transform: uppercase;
-    display: inline-block;
+    display: inline-block; /* Mudado de block para inline-block */
 }
 
+/* TAMANHO (Mantendo 10px conforme solicitado) */
 .produto-tamanho {
     font-size: 10px !important;
     font-weight: 700;
     color: #000;
-    display: inline-block;
+    display: inline-block; /* Mudado de block para inline-block */
+    margin-top: 0;         /* Removido o margin-top para não desalinharem */
 }
 
-/* Código de Barras - AGORA MAIS LARGO */
+/* Código de Barras */
 .etiqueta-barcode-container {
     width: 100%;
     height: 10mm;
@@ -706,14 +712,15 @@
     justify-content: center;
     align-items: center;
     margin-top: auto;
-    padding: 0; /* Remove qualquer recuo lateral */
 }
 .barcode {
-    width: 100% !important; /* Força ocupar toda a largura da etiqueta */
-    max-width: 100% !important;
+    max-width: 95%;
     height: auto;
-    display: block;
 }
+
+/* =========================================
+   CONFIGURAÇÃO PARA IMPRESSÃO (@media print)
+   ========================================= */
 
 /* =========================================
    CONFIGURAÇÃO PARA IMPRESSÃO (@media print)
@@ -725,12 +732,15 @@
         margin: 0 !important;
     }
 
+    /* Limpeza radical para evitar a etiqueta em branco */
     html, body {
         margin: 0 !important;
         padding: 0 !important;
         background: #fff;
+        -webkit-print-color-adjust: exact;
     }
 
+    /* Esconde tudo que não for a área de impressão */
     body > *:not(#area-impressao) {
         display: none !important;
     }
@@ -738,22 +748,43 @@
     #area-impressao {
         display: block !important;
         width: 40mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .etiquetas-grid {
+        display: block !important; /* Muda de flex para block na impressão */
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
     .etiqueta {
+        /* O PULO DO GATO: 39.5mm para garantir que não sobre nada */
         width: 40mm !important;
         height: 39.5mm !important; 
+        
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
         align-items: center !important;
-        padding: 1mm 2mm 2mm 2mm !important;
-        border: none !important;
+        
+        padding: 2mm !important;
+        box-sizing: border-box !important;
+        
+        /* Força a quebra de página */
         page-break-after: always !important;
+        break-after: page !important;
+        
+        /* Remove bordas e sombras que ocupam pixels extras */
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        overflow: hidden !important;
     }
 
-    .barcode {
-        width: 100% !important; /* Garante largura máxima na impressão térmica */
-        image-rendering: pixelated;
+    /* Remove a quebra da última etiqueta para não criar folha extra */
+    .etiqueta:last-child {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
     }
 }
