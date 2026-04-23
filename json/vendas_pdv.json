@@ -1191,6 +1191,34 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -314.4
+    },
+    {
+      "id": "acad3593-e48d-404b-bf5b-846f49741ab6",
+      "data": "2026-04-23T23:56:58.078Z",
+      "itens": [
+        {
+          "produtoId": "d8c2defd-3480-45af-97d6-b7c3acd97f0d",
+          "nome": "Body Poliamida ",
+          "sku_variacao": "BOD0007PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 79.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "172a5cb6-3c58-4922-8fce-d0c589f2c38e",
+          "nome": "Cropped Bata",
+          "sku_variacao": "CRO0031NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 124.80000000000001,
+      "desconto": 0,
+      "total": 124.8,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -124.8
     }
   ]
 }
