@@ -8862,7 +8862,7 @@
       "subcategoria": "",
       "sku": "VEL0005",
       "preco_compra": 60,
-      "preco": 139.9,
+      "preco": 129.9,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -8905,7 +8905,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T20:44:10.084Z",
-      "atualizado_em": "2026-03-19T17:27:10.964Z"
+      "atualizado_em": "2026-04-24T00:36:59.998Z"
     },
     {
       "id": "73a31c32-0148-443e-a35c-09037593028b",
