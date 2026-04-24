@@ -628,7 +628,7 @@
         {
           "cor": "VERDE MENTA",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0002VDMGG"
         },
         {
@@ -658,19 +658,19 @@
         {
           "cor": "VERDE ESCURO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0002VDEM"
         },
         {
           "cor": "VERDE LIMÃO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0002VDLG"
         },
         {
           "cor": "VERDE LIMÃO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0002VDLGG"
         },
         {
@@ -930,13 +930,13 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BOD0001NDU"
         },
         {
           "cor": "NUDE",
           "tamanho": "GG",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "BOD0001NDGG"
         },
         {
@@ -2335,7 +2335,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0002PRU"
         },
         {
@@ -2347,7 +2347,7 @@
         {
           "cor": "PINK",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "CRO0002PKU"
         },
         {
@@ -3601,7 +3601,7 @@
     },
     {
       "id": "cf5f38a3-c374-458a-9b37-c625e80e34ad",
-      "nome": "Short Alfaiataria Coração",
+      "nome": "Short de Linho Alfaiataria",
       "colecao": "Coleção 2025",
       "categoria_id": "SHO",
       "subcategoria": "ALFAIATARIA",
@@ -3624,7 +3624,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0001VMM"
         },
         {
@@ -3672,7 +3672,7 @@
         {
           "cor": "PINK",
           "tamanho": "M",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0001PKM"
         },
         {
@@ -3763,10 +3763,8 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1770520155056-7C851ED2-64C2-4F10-B4F5-A16EA1946000.jpg",
-      "imagens": [
-        "uploads/produtos/1770520155056-7C851ED2-64C2-4F10-B4F5-A16EA1946000.jpg",
-        "uploads/produtos/1770520155140-IMG_6715.jpg"
+      "imagem_principal": "",
+      "imagens": [""
       ],
       "marketing": {
         "postado": false,
@@ -3840,7 +3838,7 @@
         {
           "cor": "JEANS GRAFITE",
           "tamanho": "36",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAI0001JNG36"
         },
         {
@@ -4363,7 +4361,7 @@
         {
           "cor": "JEANS",
           "tamanho": "34",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAI0002JE34"
         },
         {
@@ -4520,7 +4518,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEC0003PRU"
         },
         {
@@ -4561,7 +4559,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:40:15.149Z",
-      "atualizado_em": "2026-02-16T18:41:47.251Z"
+      "atualizado_em": "2026-04-24T00:04:52.591Z"
     },
     {
       "id": "dff96ce7-1c7b-4ee3-9baf-491845a37667",
@@ -5320,19 +5318,19 @@
         {
           "cor": "PINK",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0006PKU"
         },
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0006AZCU"
         },
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0006ARMU"
         }
       ],
@@ -5406,7 +5404,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "P",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHS0005VMP"
         },
         {
@@ -5775,7 +5773,7 @@
         {
           "cor": "PINK",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0006PKM"
         },
         {
@@ -8508,7 +8506,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0027NDU"
         },
         {
@@ -8982,7 +8980,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0029OFWU"
         },
         {
@@ -9022,7 +9020,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:02:47.734Z",
-      "atualizado_em": "2026-04-09T20:13:25.126Z"
+      "atualizado_em": "2026-04-24T00:04:52.591Z"
     },
     {
       "id": "e88fd9b4-8462-4aa9-983a-f2ddf020ef1b",
@@ -9055,13 +9053,13 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 3,
           "sku_variacao": "CRO0030MRU"
         },
         {
           "cor": "VERDE MENTA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "CRO0030VDMU"
         }
       ],
@@ -9197,7 +9195,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0008BRG"
         },
         {
@@ -9261,7 +9259,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:45:13.613Z",
-      "atualizado_em": "2026-04-20T00:53:39.287Z"
+      "atualizado_em": "2026-04-24T00:04:52.591Z"
     },
     {
       "id": "305e5ab2-4959-403a-b7e9-e74978a9b464",

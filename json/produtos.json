@@ -628,7 +628,7 @@
         {
           "cor": "VERDE MENTA",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0002VDMGG"
         },
         {
@@ -658,19 +658,19 @@
         {
           "cor": "VERDE ESCURO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0002VDEM"
         },
         {
           "cor": "VERDE LIMÃO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0002VDLG"
         },
         {
           "cor": "VERDE LIMÃO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0002VDLGG"
         },
         {
@@ -930,13 +930,13 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BOD0001NDU"
         },
         {
           "cor": "NUDE",
           "tamanho": "GG",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "BOD0001NDGG"
         },
         {
@@ -2335,7 +2335,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0002PRU"
         },
         {
@@ -2347,7 +2347,7 @@
         {
           "cor": "PINK",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "CRO0002PKU"
         },
         {
@@ -2373,6 +2373,12 @@
           "tamanho": "ÚNICO",
           "estoque": 0,
           "sku_variacao": "CRO0002BRU"
+        },
+        {
+          "cor": "LILÁS",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0002LIU"
         }
       ],
       "medidas": {
@@ -2398,7 +2404,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:23:29.685Z",
-      "atualizado_em": "2026-03-30T22:08:11.940Z"
+      "atualizado_em": "2026-04-24T00:28:05.900Z"
     },
     {
       "id": "a7457f8e-b793-43ad-8395-cf847a9a3583",
@@ -3601,7 +3607,7 @@
     },
     {
       "id": "cf5f38a3-c374-458a-9b37-c625e80e34ad",
-      "nome": "Short Alfaiataria Coração",
+      "nome": "Short de Linho Alfaiataria",
       "colecao": "Coleção 2025",
       "categoria_id": "SHO",
       "subcategoria": "ALFAIATARIA",
@@ -3624,7 +3630,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0001VMM"
         },
         {
@@ -3672,7 +3678,7 @@
         {
           "cor": "PINK",
           "tamanho": "M",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0001PKM"
         },
         {
@@ -3763,10 +3769,9 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1770520155056-7C851ED2-64C2-4F10-B4F5-A16EA1946000.jpg",
+      "imagem_principal": "",
       "imagens": [
-        "uploads/produtos/1770520155056-7C851ED2-64C2-4F10-B4F5-A16EA1946000.jpg",
-        "uploads/produtos/1770520155140-IMG_6715.jpg"
+        ""
       ],
       "marketing": {
         "postado": false,
@@ -3840,7 +3845,7 @@
         {
           "cor": "JEANS GRAFITE",
           "tamanho": "36",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAI0001JNG36"
         },
         {
@@ -4363,7 +4368,7 @@
         {
           "cor": "JEANS",
           "tamanho": "34",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAI0002JE34"
         },
         {
@@ -5320,19 +5325,19 @@
         {
           "cor": "PINK",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0006PKU"
         },
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0006AZCU"
         },
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0006ARMU"
         }
       ],
@@ -5406,7 +5411,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "P",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHS0005VMP"
         },
         {
@@ -5775,7 +5780,7 @@
         {
           "cor": "PINK",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0006PKM"
         },
         {
@@ -8508,7 +8513,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0027NDU"
         },
         {
@@ -9055,13 +9060,13 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 3,
           "sku_variacao": "CRO0030MRU"
         },
         {
           "cor": "VERDE MENTA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "CRO0030VDMU"
         }
       ],
