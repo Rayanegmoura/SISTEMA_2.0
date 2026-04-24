@@ -3422,7 +3422,7 @@
       "sku": "MAC0001",
       "preco_compra": 40,
       "preco": 99.9,
-      "preco_promocional": 69.9,
+      "preco_promocional": 49.9,
       "tags": [
         ""
       ],
@@ -3483,7 +3483,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T02:56:16.155Z",
-      "atualizado_em": "2026-02-08T02:56:16.158Z"
+      "atualizado_em": "2026-04-24T00:29:18.551Z"
     },
     {
       "id": "5d52e78d-e86d-48ce-8773-df5984633875",
@@ -5122,7 +5122,7 @@
       "sku": "SAI0004",
       "preco_compra": 25,
       "preco": 59.9,
-      "preco_promocional": 0,
+      "preco_promocional": 34.9,
       "tags": [
         ""
       ],
@@ -5176,7 +5176,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T17:02:56.389Z",
-      "atualizado_em": "2026-02-16T18:42:43.649Z"
+      "atualizado_em": "2026-04-24T00:29:41.184Z"
     },
     {
       "id": "3004b74b-dae7-471b-b69a-20f6031183c9",
@@ -5240,7 +5240,7 @@
       "sku": "VEC0005",
       "preco_compra": 30,
       "preco": 79.9,
-      "preco_promocional": 0,
+      "preco_promocional": 59.9,
       "tags": [
         ""
       ],
@@ -5298,7 +5298,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T17:09:38.733Z",
-      "atualizado_em": "2026-02-16T18:39:17.979Z"
+      "atualizado_em": "2026-04-24T00:31:39.256Z"
     },
     {
       "id": "9bcccde8-1a9f-4dea-b618-79f365010042",
@@ -5309,7 +5309,7 @@
       "sku": "VEC0006",
       "preco_compra": 30,
       "preco": 79.9,
-      "preco_promocional": 0,
+      "preco_promocional": 59.9,
       "tags": [
         ""
       ],
@@ -5366,7 +5366,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T17:10:42.630Z",
-      "atualizado_em": "2026-02-17T05:39:38.129Z"
+      "atualizado_em": "2026-04-24T00:31:20.207Z"
     },
     {
       "id": "a3081bdb-132e-48d8-b045-9a31462b9929",
@@ -5516,7 +5516,7 @@
       "sku": "SHS0006",
       "preco_compra": 30,
       "preco": 59.9,
-      "preco_promocional": 0,
+      "preco_promocional": 29.9,
       "tags": [
         ""
       ],
@@ -5735,7 +5735,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:08:32.743Z",
-      "atualizado_em": "2026-02-16T19:08:00.198Z"
+      "atualizado_em": "2026-04-24T00:32:14.657Z"
     },
     {
       "id": "6f798394-573f-42e8-978d-eb3d4eb0e145",
@@ -5746,7 +5746,7 @@
       "sku": "SHO0006",
       "preco_compra": 25,
       "preco": 49.9,
-      "preco_promocional": 0,
+      "preco_promocional": 29.9,
       "tags": [
         ""
       ],
@@ -5848,7 +5848,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:10:09.475Z",
-      "atualizado_em": "2026-02-16T19:08:44.879Z"
+      "atualizado_em": "2026-04-24T00:32:25.532Z"
     },
     {
       "id": "8f19597c-ba29-4a95-9ebb-244f9251e2cd",
@@ -5859,7 +5859,7 @@
       "sku": "SHO0007",
       "preco_compra": 25,
       "preco": 59.9,
-      "preco_promocional": 0,
+      "preco_promocional": 29.9,
       "tags": [
         ""
       ],
@@ -5985,7 +5985,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:10:43.010Z",
-      "atualizado_em": "2026-02-16T19:10:16.553Z"
+      "atualizado_em": "2026-04-24T00:32:41.672Z"
     },
     {
       "id": "c7bb3b9d-a90b-4d96-a7d6-5c099ed29597",
@@ -5996,7 +5996,7 @@
       "sku": "SHO0008",
       "preco_compra": 35,
       "preco": 79.9,
-      "preco_promocional": 0,
+      "preco_promocional": 29.9,
       "tags": [
         ""
       ],
@@ -6123,7 +6123,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:11:19.550Z",
-      "atualizado_em": "2026-02-16T19:12:08.858Z"
+      "atualizado_em": "2026-04-24T00:33:03.604Z"
     },
     {
       "id": "074abc33-f679-4941-aa6f-5e5fbc4369de",
@@ -6134,7 +6134,7 @@
       "sku": "SHO0009",
       "preco_compra": 25,
       "preco": 59.9,
-      "preco_promocional": 0,
+      "preco_promocional": 29.9,
       "tags": [
         ""
       ],
@@ -6309,7 +6309,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:14:00.763Z",
-      "atualizado_em": "2026-02-16T19:14:39.447Z"
+      "atualizado_em": "2026-04-24T00:30:57.534Z"
     },
     {
       "id": "4bbb2934-719a-4a8e-be0b-0f879f4cf71f",
@@ -6320,7 +6320,7 @@
       "sku": "SHO0010",
       "preco_compra": 25,
       "preco": 59.9,
-      "preco_promocional": 0,
+      "preco_promocional": 29.9,
       "tags": [
         ""
       ],
@@ -6446,7 +6446,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:19:56.600Z",
-      "atualizado_em": "2026-02-16T19:15:39.586Z"
+      "atualizado_em": "2026-04-24T00:33:18.416Z"
     },
     {
       "id": "b02df9d9-eb48-48c4-9c53-526c2c5451f7",
@@ -6457,7 +6457,7 @@
       "sku": "SHS0007",
       "preco_compra": 25,
       "preco": 59.9,
-      "preco_promocional": 0,
+      "preco_promocional": 29.9,
       "tags": [
         ""
       ],
@@ -6561,7 +6561,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:27:52.405Z",
-      "atualizado_em": "2026-03-07T21:45:33.964Z"
+      "atualizado_em": "2026-04-24T00:34:22.385Z"
     },
     {
       "id": "1ec66c94-9313-42d6-87bc-a730e2fca53b",
@@ -6619,7 +6619,7 @@
       "sku": "VEL0004",
       "preco_compra": 60,
       "preco": 119.9,
-      "preco_promocional": 0,
+      "preco_promocional": 99.9,
       "tags": [
         ""
       ],
@@ -6655,7 +6655,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:29:04.872Z",
-      "atualizado_em": "2026-03-07T20:44:23.729Z"
+      "atualizado_em": "2026-04-24T00:34:40.448Z"
     },
     {
       "id": "413620d1-cbd2-4f72-b288-5a647038fee4",
@@ -6734,7 +6734,7 @@
       "sku": "VEM0010",
       "preco_compra": 35,
       "preco": 84.9,
-      "preco_promocional": 0,
+      "preco_promocional": 49.9,
       "tags": [
         ""
       ],
@@ -6782,7 +6782,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:30:17.117Z",
-      "atualizado_em": "2026-02-28T00:54:32.094Z"
+      "atualizado_em": "2026-04-24T00:35:33.121Z"
     },
     {
       "id": "82228107-9d70-4c81-8348-74621df44009",
@@ -7030,7 +7030,7 @@
       "sku": "BLU0001",
       "preco_compra": 25,
       "preco": 59.9,
-      "preco_promocional": 0,
+      "preco_promocional": 39.9,
       "tags": [
         ""
       ],
@@ -7072,7 +7072,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-28T01:33:13.846Z",
-      "atualizado_em": "2026-02-28T01:33:13.846Z"
+      "atualizado_em": "2026-04-24T00:35:56.025Z"
     },
     {
       "id": "31d36b3d-e7d0-4af6-99df-a3fc3fe2ae32",
@@ -7782,7 +7782,7 @@
       "sku": "CRO0024",
       "preco_compra": 30,
       "preco": 69.9,
-      "preco_promocional": 0,
+      "preco_promocional": 49.9,
       "tags": [
         ""
       ],
@@ -7836,7 +7836,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-28T02:29:29.230Z",
-      "atualizado_em": "2026-02-28T02:29:29.230Z"
+      "atualizado_em": "2026-04-24T00:36:24.775Z"
     },
     {
       "id": "3c24bb6c-b57f-4969-8040-dc61dae99fe3",
@@ -7847,7 +7847,7 @@
       "sku": "CRO0025",
       "preco_compra": 15,
       "preco": 39.9,
-      "preco_promocional": 0,
+      "preco_promocional": 19.9,
       "tags": [
         ""
       ],
@@ -7895,7 +7895,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-28T02:30:10.501Z",
-      "atualizado_em": "2026-02-28T02:30:10.502Z"
+      "atualizado_em": "2026-04-24T00:36:34.177Z"
     },
     {
       "id": "414cc554-e604-405c-872d-af8896723bd4",
@@ -8862,7 +8862,7 @@
       "subcategoria": "",
       "sku": "VEL0005",
       "preco_compra": 60,
-      "preco": 139.9,
+      "preco": 129.9,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -8905,7 +8905,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T20:44:10.084Z",
-      "atualizado_em": "2026-03-19T17:27:10.964Z"
+      "atualizado_em": "2026-04-24T00:36:59.998Z"
     },
     {
       "id": "73a31c32-0148-443e-a35c-09037593028b",
