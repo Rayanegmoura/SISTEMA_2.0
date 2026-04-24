@@ -1326,7 +1326,7 @@
       "sku": "SAM0001",
       "preco_compra": 25,
       "preco": 59.9,
-      "preco_promocional": 0,
+      "preco_promocional": 39.9,
       "tags": [
         ""
       ],
@@ -1369,7 +1369,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T03:18:40.512Z",
-      "atualizado_em": "2026-02-07T18:36:11.529Z"
+      "atualizado_em": "2026-04-24T00:38:53.440Z"
     },
     {
       "id": "f996446b-0e3f-4875-a2ba-b3a580625064",
@@ -10661,7 +10661,14 @@
       ],
       "fornecedor": "361dc4ea-6ae3-4495-afc2-4c00c4737487",
       "descricao": "",
-      "variacoes": [],
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0012BRP"
+        }
+      ],
       "medidas": {
         "peso_produto": 0,
         "busto": "",
