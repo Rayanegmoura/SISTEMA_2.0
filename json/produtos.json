@@ -1163,7 +1163,7 @@
       "sku": "CAL0001",
       "preco_compra": 35,
       "preco": 84.9,
-      "preco_promocional": 69.9,
+      "preco_promocional": 49.9,
       "tags": [
         ""
       ],
@@ -1315,7 +1315,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T03:09:30.108Z",
-      "atualizado_em": "2026-03-09T23:21:40.868Z"
+      "atualizado_em": "2026-04-24T00:38:35.018Z"
     },
     {
       "id": "6c9a80f8-b174-4b24-a4f3-1a95d6cd97cc",
@@ -1326,7 +1326,7 @@
       "sku": "SAM0001",
       "preco_compra": 25,
       "preco": 59.9,
-      "preco_promocional": 0,
+      "preco_promocional": 39.9,
       "tags": [
         ""
       ],
@@ -1369,7 +1369,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T03:18:40.512Z",
-      "atualizado_em": "2026-02-07T18:36:11.529Z"
+      "atualizado_em": "2026-04-24T00:38:53.440Z"
     },
     {
       "id": "f996446b-0e3f-4875-a2ba-b3a580625064",
