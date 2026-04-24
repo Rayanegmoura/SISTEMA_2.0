@@ -9379,7 +9379,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0031NDU"
         },
         {
@@ -9423,7 +9423,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T23:15:02.814Z",
-      "atualizado_em": "2026-04-19T06:13:01.238Z"
+      "atualizado_em": "2026-04-23T23:56:58.094Z"
     },
     {
       "id": "d8462af9-1454-49bb-b9e7-2b30a9559ca8",
@@ -9991,7 +9991,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BOD0007PRU"
         },
         {
@@ -10024,7 +10024,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:34:09.413Z",
-      "atualizado_em": "2026-04-20T00:48:56.456Z"
+      "atualizado_em": "2026-04-23T23:56:58.094Z"
     },
     {
       "id": "488cbc98-7d21-4c31-88f7-efb8559abef3",

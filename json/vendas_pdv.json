@@ -1219,6 +1219,42 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -124.8
+    },
+    {
+      "id": "9b58bd96-f114-4c37-9783-f67202ff1711",
+      "data": "2026-04-24T00:04:52.590Z",
+      "itens": [
+        {
+          "produtoId": "b8000e25-a4aa-44c1-b4ea-3e107ed4d5cc",
+          "nome": "Vestido Poliamida",
+          "sku_variacao": "VEC0003PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "c9c8e2bf-4fc6-457e-a092-4849809dfc0e",
+          "nome": "Short Saia Alfaiataria",
+          "sku_variacao": "SHS0008BRG",
+          "variacaoInfo": "BRANCO / G",
+          "preco": 59.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "9d765949-d070-414b-81fe-f71150decbc2",
+          "nome": "Cropped OverSized",
+          "sku_variacao": "CRO0029OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 34.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 184.70000000000002,
+      "desconto": 0,
+      "total": 184.7,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": -184.7
     }
   ]
 }

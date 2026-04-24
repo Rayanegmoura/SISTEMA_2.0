@@ -4520,7 +4520,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEC0003PRU"
         },
         {
@@ -4561,7 +4561,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:40:15.149Z",
-      "atualizado_em": "2026-02-16T18:41:47.251Z"
+      "atualizado_em": "2026-04-24T00:04:52.591Z"
     },
     {
       "id": "dff96ce7-1c7b-4ee3-9baf-491845a37667",
@@ -8982,7 +8982,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0029OFWU"
         },
         {
@@ -9022,7 +9022,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:02:47.734Z",
-      "atualizado_em": "2026-04-09T20:13:25.126Z"
+      "atualizado_em": "2026-04-24T00:04:52.591Z"
     },
     {
       "id": "e88fd9b4-8462-4aa9-983a-f2ddf020ef1b",
@@ -9197,7 +9197,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0008BRG"
         },
         {
@@ -9261,7 +9261,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:45:13.613Z",
-      "atualizado_em": "2026-04-20T00:53:39.287Z"
+      "atualizado_em": "2026-04-24T00:04:52.591Z"
     },
     {
       "id": "305e5ab2-4959-403a-b7e9-e74978a9b464",
