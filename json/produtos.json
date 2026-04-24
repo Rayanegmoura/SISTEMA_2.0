@@ -3851,7 +3851,7 @@
         {
           "cor": "JEANS GRAFITE",
           "tamanho": "38",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SAI0001JNG38"
         },
         {
@@ -10648,7 +10648,7 @@
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
-      "nome": "Short Alfaiataria Plus",
+      "nome": "Short Alfaiataria Plus Size",
       "colecao": "",
       "categoria_id": "SHO",
       "subcategoria": "",
@@ -10720,9 +10720,8 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1776823079800-IMG_0586.jpg",
+      "imagem_principal": "uploads/produtos/1776823880359-Gemini_Generated_Image_eoluroeoluroeolu.png",
       "imagens": [
-        "uploads/produtos/1776823079800-IMG_0586.jpg",
         "uploads/produtos/1776823880359-Gemini_Generated_Image_eoluroeoluroeolu.png"
       ],
       "marketing": {
