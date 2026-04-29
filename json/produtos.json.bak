@@ -2757,7 +2757,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0007OFWU"
         },
         {
@@ -2813,7 +2813,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:04:17.385Z",
-      "atualizado_em": "2026-04-10T16:57:40.032Z"
+      "atualizado_em": "2026-04-29T18:50:20.175Z"
     },
     {
       "id": "c53c92d7-3a6e-4cd0-a6bc-97adf765a979",
@@ -9287,7 +9287,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0004AZU"
         },
         {
@@ -9339,7 +9339,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T23:00:15.419Z",
-      "atualizado_em": "2026-04-24T00:37:49.297Z"
+      "atualizado_em": "2026-04-29T18:50:20.176Z"
     },
     {
       "id": "172a5cb6-3c58-4922-8fce-d0c589f2c38e",
@@ -10205,7 +10205,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0002MRU"
         },
         {
@@ -10273,7 +10273,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-04-29T18:46:17.939Z"
+      "atualizado_em": "2026-04-29T18:50:20.175Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -10359,7 +10359,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0034OFWU"
         }
       ],
@@ -10386,7 +10386,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-10T17:37:47.937Z",
-      "atualizado_em": "2026-04-19T04:36:29.951Z"
+      "atualizado_em": "2026-04-29T18:50:20.175Z"
     },
     {
       "id": "6b1568a6-daf2-4389-bc30-b7eb33b1b5fb",

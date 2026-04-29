@@ -1371,6 +1371,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -224.6
+    },
+    {
+      "id": "8702873d-c389-423a-832f-0a9ac9a1042e",
+      "data": "2026-04-29T18:52:50.743Z",
+      "itens": [
+        {
+          "produtoId": "92f8d19e-c8e4-463a-96b3-e99206915c1a",
+          "nome": "Vestido Tricot Modal ",
+          "sku_variacao": "VEC0011ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 99.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 99.9,
+      "desconto": 10,
+      "total": 89.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": -89.9
     }
   ]
 }
