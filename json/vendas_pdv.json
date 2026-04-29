@@ -1327,6 +1327,50 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -254.6
+    },
+    {
+      "id": "3bafea93-f8d1-4f07-b744-1e98d54fb4bf",
+      "data": "2026-04-29T18:50:20.175Z",
+      "itens": [
+        {
+          "produtoId": "c3d33421-c1cc-481c-87d6-4cd70a8f04b0",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0034OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 64.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "9c9cb3d5-8e84-46ae-9b19-68ecc6abaf87",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0007OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "305e5ab2-4959-403a-b7e9-e74978a9b464",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0004AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 49.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 229.60000000000002,
+      "desconto": 5,
+      "total": 224.6,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -224.6
     }
   ]
 }

@@ -3922,7 +3922,7 @@
         {
           "cor": "JEANS",
           "tamanho": "38",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0001JE38"
         },
         {
@@ -3968,7 +3968,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:17:37.660Z",
-      "atualizado_em": "2026-02-09T20:29:34.159Z"
+      "atualizado_em": "2026-04-29T18:46:17.939Z"
     },
     {
       "id": "e4ec81bc-2b8e-4987-aa8e-32d9b721a23a",
@@ -4587,7 +4587,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0014AZCU"
         },
         {
@@ -4621,7 +4621,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:41:57.048Z",
-      "atualizado_em": "2026-02-08T03:41:57.048Z"
+      "atualizado_em": "2026-04-29T18:46:17.939Z"
     },
     {
       "id": "53c17afb-1a3e-4fe3-a181-a0a779ac2c82",
@@ -10056,7 +10056,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0007RSCU"
         },
         {
@@ -10105,7 +10105,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:42:55.302Z",
-      "atualizado_em": "2026-04-19T06:14:04.069Z"
+      "atualizado_em": "2026-04-29T18:46:17.939Z"
     },
     {
       "id": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
@@ -10205,7 +10205,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SAM0002MRU"
         },
         {
@@ -10273,7 +10273,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-04-29T18:41:49.627Z"
+      "atualizado_em": "2026-04-29T18:46:17.939Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
