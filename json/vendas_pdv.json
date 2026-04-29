@@ -1283,6 +1283,50 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -114.8
+    },
+    {
+      "id": "4ff5c205-06c3-4802-8357-0f433d5e0f83",
+      "data": "2026-04-29T18:46:17.939Z",
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "dff96ce7-1c7b-4ee3-9baf-491845a37667",
+          "nome": "Cropped Morcego",
+          "sku_variacao": "CRO0014AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 49.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "45bb69f2-e981-47a3-a54e-e2735c68f866",
+          "nome": "Short Saia Jeans",
+          "sku_variacao": "SHS0001JE38",
+          "variacaoInfo": "JEANS / 38",
+          "preco": 79.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "488cbc98-7d21-4c31-88f7-efb8559abef3",
+          "nome": "Blusa Tule",
+          "sku_variacao": "BLU0007RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 49.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 254.60000000000002,
+      "desconto": 0,
+      "total": 254.6,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -254.6
     }
   ]
 }
