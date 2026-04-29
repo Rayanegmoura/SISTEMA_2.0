@@ -3851,7 +3851,7 @@
         {
           "cor": "JEANS GRAFITE",
           "tamanho": "38",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SAI0001JNG38"
         },
         {
@@ -10648,7 +10648,7 @@
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
-      "nome": "Short Alfaiataria Plus",
+      "nome": "Short Alfaiataria Plus Size",
       "colecao": "",
       "categoria_id": "SHO",
       "subcategoria": "",
@@ -10664,9 +10664,51 @@
       "variacoes": [
         {
           "cor": "BRANCO",
-          "tamanho": "P",
-          "estoque": 0,
-          "sku_variacao": "SHO0012BRP"
+          "tamanho": "G1",
+          "estoque": 1,
+          "sku_variacao": "SHO0013BRG1"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G2",
+          "estoque": 1,
+          "sku_variacao": "SHO0013BRG2"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G1",
+          "estoque": 1,
+          "sku_variacao": "SHO0013PRG1"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G2",
+          "estoque": 1,
+          "sku_variacao": "SHO0013PRG2"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G1",
+          "estoque": 1,
+          "sku_variacao": "SHO0013MRG1"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G2",
+          "estoque": 1,
+          "sku_variacao": "SHO0013MRG2"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G1",
+          "estoque": 1,
+          "sku_variacao": "SHO0013NDG1"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G2",
+          "estoque": 1,
+          "sku_variacao": "SHO0013NDG2"
         }
       ],
       "medidas": {
@@ -10678,9 +10720,8 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1776823079800-IMG_0586.jpg",
+      "imagem_principal": "uploads/produtos/1776823880359-Gemini_Generated_Image_eoluroeoluroeolu.png",
       "imagens": [
-        "uploads/produtos/1776823079800-IMG_0586.jpg",
         "uploads/produtos/1776823880359-Gemini_Generated_Image_eoluroeoluroeolu.png"
       ],
       "marketing": {
@@ -10692,7 +10733,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:57:59.799Z",
-      "atualizado_em": "2026-04-22T02:11:20.309Z"
+      "atualizado_em": "2026-04-24T00:43:33.695Z"
     }
   ]
 }
