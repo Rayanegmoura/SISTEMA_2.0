@@ -1347,6 +1347,26 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -99.9
+    },
+    {
+      "id": "9acb98f9-2633-4ab8-a627-d3adb5e27f7b",
+      "data": "2026-04-30T19:40:46.636Z",
+      "itens": [
+        {
+          "produtoId": "30500d02-38dc-4400-8117-5cc687893561",
+          "nome": "Cropped Scuba",
+          "sku_variacao": "CRO0032PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 44.9,
+      "desconto": 0,
+      "total": 44.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -44.9
     }
   ]
 }
