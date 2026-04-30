@@ -1327,6 +1327,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -104.8
+    },
+    {
+      "id": "5a8d09f9-82fe-43fe-8347-4d1a5ef7d6a5",
+      "data": "2026-04-30T19:40:18.372Z",
+      "itens": [
+        {
+          "produtoId": "4ff9b8be-d02a-4154-8167-35b3be1ec0ee",
+          "nome": "Vestido Tricot Modal ",
+          "sku_variacao": "VEC0009AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 99.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 99.9,
+      "desconto": 0,
+      "total": 99.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -99.9
     }
   ]
 }
