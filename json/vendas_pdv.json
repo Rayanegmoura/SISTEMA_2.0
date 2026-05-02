@@ -1257,6 +1257,7 @@
       "troco": -184.7
     },
     {
+<<<<<<< HEAD
       "id": "4cd5585e-85e7-470b-bfa2-323d8ef79838",
       "data": "2026-04-30T13:50:12.105Z",
       "itens": [
@@ -1265,10 +1266,109 @@
           "nome": "Cropped Tricot Modal",
           "sku_variacao": "CRO0007PRU",
           "variacaoInfo": "PRETO / ÚNICO",
+=======
+      "id": "cd031ccb-e1b2-42a5-9e5c-ecfc713df23c",
+      "data": "2026-04-29T18:41:49.625Z",
+      "itens": [
+        {
+          "produtoId": "d77639b6-3ccd-4880-abba-8d184ea31f66",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0002PKU",
+          "variacaoInfo": "PINK / ÚNICO",
           "preco": 39.9,
           "quantidade": 1
         },
         {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 114.80000000000001,
+      "desconto": 0,
+      "total": 114.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -114.8
+    },
+    {
+      "id": "4ff5c205-06c3-4802-8357-0f433d5e0f83",
+      "data": "2026-04-29T18:46:17.939Z",
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "dff96ce7-1c7b-4ee3-9baf-491845a37667",
+          "nome": "Cropped Morcego",
+          "sku_variacao": "CRO0014AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 49.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "45bb69f2-e981-47a3-a54e-e2735c68f866",
+          "nome": "Short Saia Jeans",
+          "sku_variacao": "SHS0001JE38",
+          "variacaoInfo": "JEANS / 38",
+          "preco": 79.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "488cbc98-7d21-4c31-88f7-efb8559abef3",
+          "nome": "Blusa Tule",
+          "sku_variacao": "BLU0007RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 49.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 254.60000000000002,
+      "desconto": 0,
+      "total": 254.6,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -254.6
+    },
+    {
+      "id": "3bafea93-f8d1-4f07-b744-1e98d54fb4bf",
+      "data": "2026-04-29T18:50:20.175Z",
+      "itens": [
+        {
+          "produtoId": "c3d33421-c1cc-481c-87d6-4cd70a8f04b0",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0034OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 64.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "9c9cb3d5-8e84-46ae-9b19-68ecc6abaf87",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0007OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+>>>>>>> 2fb59878aa8b697e81069bc0fc3fa57cbb5a48c0
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+<<<<<<< HEAD
           "produtoId": "3a084525-c204-4006-b919-2cf32df3e0ac",
           "nome": "Cropped Tricot Modal",
           "sku_variacao": "CRO0005VDLU",
@@ -1337,11 +1437,38 @@
           "nome": "Vestido Tricot Modal ",
           "sku_variacao": "VEC0009AZCU",
           "variacaoInfo": "AZUL CLARO / ÚNICO",
+=======
+          "produtoId": "305e5ab2-4959-403a-b7e9-e74978a9b464",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0004AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 49.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 229.60000000000002,
+      "desconto": 5,
+      "total": 224.6,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -224.6
+    },
+    {
+      "id": "8702873d-c389-423a-832f-0a9ac9a1042e",
+      "data": "2026-04-29T18:52:50.743Z",
+      "itens": [
+        {
+          "produtoId": "92f8d19e-c8e4-463a-96b3-e99206915c1a",
+          "nome": "Vestido Tricot Modal ",
+          "sku_variacao": "VEC0011ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+>>>>>>> 2fb59878aa8b697e81069bc0fc3fa57cbb5a48c0
           "preco": 99.9,
           "quantidade": 1
         }
       ],
       "subtotal": 99.9,
+<<<<<<< HEAD
       "desconto": 0,
       "total": 99.9,
       "formaPagamento": "cartao_credito",
@@ -1387,6 +1514,13 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -54.9
+=======
+      "desconto": 10,
+      "total": 89.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": -89.9
+>>>>>>> 2fb59878aa8b697e81069bc0fc3fa57cbb5a48c0
     }
   ]
 }

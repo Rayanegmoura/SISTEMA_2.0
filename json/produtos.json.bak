@@ -2347,7 +2347,7 @@
         {
           "cor": "PINK",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0002PKU"
         },
         {
@@ -2404,7 +2404,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:23:29.685Z",
-      "atualizado_em": "2026-04-24T00:28:05.900Z"
+      "atualizado_em": "2026-04-29T18:41:49.627Z"
     },
     {
       "id": "a7457f8e-b793-43ad-8395-cf847a9a3583",
@@ -2757,7 +2757,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0007OFWU"
         },
         {
@@ -2813,7 +2813,11 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:04:17.385Z",
+<<<<<<< HEAD
       "atualizado_em": "2026-04-30T13:50:12.135Z"
+=======
+      "atualizado_em": "2026-04-29T18:50:20.175Z"
+>>>>>>> 2fb59878aa8b697e81069bc0fc3fa57cbb5a48c0
     },
     {
       "id": "c53c92d7-3a6e-4cd0-a6bc-97adf765a979",
@@ -3922,7 +3926,7 @@
         {
           "cor": "JEANS",
           "tamanho": "38",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0001JE38"
         },
         {
@@ -3968,7 +3972,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:17:37.660Z",
-      "atualizado_em": "2026-02-09T20:29:34.159Z"
+      "atualizado_em": "2026-04-29T18:46:17.939Z"
     },
     {
       "id": "e4ec81bc-2b8e-4987-aa8e-32d9b721a23a",
@@ -4587,7 +4591,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0014AZCU"
         },
         {
@@ -4621,7 +4625,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:41:57.048Z",
-      "atualizado_em": "2026-02-08T03:41:57.048Z"
+      "atualizado_em": "2026-04-29T18:46:17.939Z"
     },
     {
       "id": "53c17afb-1a3e-4fe3-a181-a0a779ac2c82",
@@ -9287,7 +9291,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0004AZU"
         },
         {
@@ -9339,7 +9343,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T23:00:15.419Z",
-      "atualizado_em": "2026-04-24T00:37:49.297Z"
+      "atualizado_em": "2026-04-29T18:50:20.176Z"
     },
     {
       "id": "172a5cb6-3c58-4922-8fce-d0c589f2c38e",
@@ -10056,7 +10060,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0007RSCU"
         },
         {
@@ -10105,7 +10109,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:42:55.302Z",
-      "atualizado_em": "2026-04-19T06:14:04.069Z"
+      "atualizado_em": "2026-04-29T18:46:17.939Z"
     },
     {
       "id": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
@@ -10193,7 +10197,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "SAM0002OFWU"
         },
         {
@@ -10205,7 +10209,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 0,
           "sku_variacao": "SAM0002MRU"
         },
         {
@@ -10273,7 +10277,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-04-22T00:25:50.158Z"
+      "atualizado_em": "2026-04-29T18:50:20.175Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -10359,7 +10363,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0034OFWU"
         }
       ],
@@ -10386,7 +10390,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-10T17:37:47.937Z",
-      "atualizado_em": "2026-04-19T04:36:29.951Z"
+      "atualizado_em": "2026-04-29T18:50:20.175Z"
     },
     {
       "id": "6b1568a6-daf2-4389-bc30-b7eb33b1b5fb",
