@@ -9125,7 +9125,7 @@
         {
           "cor": "MARROM ESCURO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0003MREU"
         },
         {
@@ -9169,7 +9169,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:26:19.208Z",
-      "atualizado_em": "2026-04-24T00:37:36.374Z"
+      "atualizado_em": "2026-05-02T17:20:50.273Z"
     },
     {
       "id": "c9c8e2bf-4fc6-457e-a092-4849809dfc0e",

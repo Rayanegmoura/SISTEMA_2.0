@@ -10552,7 +10552,7 @@
         {
           "cor": "NUDE",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012NDP"
         },
         {
@@ -10644,7 +10644,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-04-22T01:55:28.221Z"
+      "atualizado_em": "2026-05-02T17:19:57.761Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
