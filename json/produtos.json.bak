@@ -4525,7 +4525,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0003PRU"
         },
         {
@@ -4566,7 +4566,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:40:15.149Z",
-      "atualizado_em": "2026-04-24T00:04:52.591Z"
+      "atualizado_em": "2026-05-02T17:14:53.798Z"
     },
     {
       "id": "dff96ce7-1c7b-4ee3-9baf-491845a37667",

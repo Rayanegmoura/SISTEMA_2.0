@@ -1432,7 +1432,7 @@
       "subtotal": 39.9,
       "desconto": 0,
       "total": 39.9,
-      "formaPagamento": "cartao_debito",
+      "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -39.9
     },
@@ -1452,9 +1452,29 @@
       "subtotal": 89.9,
       "desconto": 0,
       "total": 89.9,
-      "formaPagamento": "dinheiro",
+      "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -89.9
+    },
+    {
+      "id": "9971cc25-26ba-4435-a217-df6957d4e032",
+      "data": "2026-05-02T17:19:18.307Z",
+      "itens": [
+        {
+          "produtoId": "4c451391-3ee8-4457-9b7a-cbbbfc7c399c",
+          "nome": "Cropped Scuba",
+          "sku_variacao": "CRO0027MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 44.9,
+      "desconto": 0,
+      "total": 44.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -44.9
     }
   ]
 }
