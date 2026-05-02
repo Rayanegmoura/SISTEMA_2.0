@@ -3179,7 +3179,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0012NDU"
         },
         {
@@ -3218,7 +3218,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-02-07T21:28:34.488Z"
+      "atualizado_em": "2026-05-02T17:48:56.018Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
