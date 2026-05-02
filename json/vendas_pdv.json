@@ -1387,6 +1387,34 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -54.9
+    },
+    {
+      "id": "116ca9eb-746f-4eca-842c-66f7ddc7eabf",
+      "data": "2026-05-02T17:02:50.375Z",
+      "itens": [
+        {
+          "produtoId": "f704b43a-31f5-43f0-a111-a8304ae31189",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0006PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "5ce77263-b30a-41c5-8500-b725e2640cc2",
+          "nome": "Blusa Lastex",
+          "sku_variacao": "BLU0006NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 79.8,
+      "desconto": 0,
+      "total": 79.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -79.8
     }
   ]
 }
