@@ -1415,6 +1415,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -79.8
+    },
+    {
+      "id": "204b92f8-d397-4b2f-a90b-547fc4b2c002",
+      "data": "2026-05-02T17:11:33.234Z",
+      "itens": [
+        {
+          "produtoId": "53c17afb-1a3e-4fe3-a181-a0a779ac2c82",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0015BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 39.9,
+      "desconto": 0,
+      "total": 39.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -39.9
     }
   ]
 }
