@@ -1435,6 +1435,26 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -39.9
+    },
+    {
+      "id": "b0dcca67-4ce2-4144-9293-4ae7c4456039",
+      "data": "2026-05-02T17:14:53.798Z",
+      "itens": [
+        {
+          "produtoId": "b8000e25-a4aa-44c1-b4ea-3e107ed4d5cc",
+          "nome": "Vestido Poliamida",
+          "sku_variacao": "VEC0003PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 89.9,
+      "desconto": 0,
+      "total": 89.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": -89.9
     }
   ]
 }
