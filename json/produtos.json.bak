@@ -9311,7 +9311,7 @@
         {
           "cor": "ROSA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0004RSU"
         }
       ],
@@ -9339,7 +9339,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T23:00:15.419Z",
-      "atualizado_em": "2026-04-24T00:37:49.297Z"
+      "atualizado_em": "2026-05-07T19:12:42.649Z"
     },
     {
       "id": "172a5cb6-3c58-4922-8fce-d0c589f2c38e",
@@ -9384,7 +9384,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0031NDU"
         },
         {
@@ -9428,7 +9428,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T23:15:02.814Z",
-      "atualizado_em": "2026-04-23T23:56:58.094Z"
+      "atualizado_em": "2026-05-07T19:12:42.649Z"
     },
     {
       "id": "d8462af9-1454-49bb-b9e7-2b30a9559ca8",
@@ -10193,7 +10193,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0002OFWU"
         },
         {
@@ -10273,7 +10273,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-04-22T00:25:50.158Z"
+      "atualizado_em": "2026-05-07T19:12:50.758Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -10534,7 +10534,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012BRM"
         },
         {
@@ -10644,7 +10644,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-05-02T17:19:57.761Z"
+      "atualizado_em": "2026-05-07T19:12:42.649Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
