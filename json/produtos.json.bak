@@ -1880,7 +1880,7 @@
       "sku": "VEL0001",
       "preco_compra": 50,
       "preco": 99.9,
-      "preco_promocional": 0,
+      "preco_promocional": 79.9,
       "tags": [
         ""
       ],
@@ -1928,7 +1928,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:20:43.018Z",
-      "atualizado_em": "2026-03-07T20:44:41.404Z"
+      "atualizado_em": "2026-05-07T19:11:55.146Z"
     },
     {
       "id": "9b942737-6d29-498c-b62c-a0f609fbd7a7",
@@ -3161,7 +3161,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0012PRU"
         },
         {
@@ -3218,7 +3218,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-05-02T17:48:56.018Z"
+      "atualizado_em": "2026-05-02T18:34:23.159Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
