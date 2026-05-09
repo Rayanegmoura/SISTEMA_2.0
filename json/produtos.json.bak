@@ -1896,7 +1896,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEL0001BRU"
         },
         {
@@ -1928,7 +1928,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:20:43.018Z",
-      "atualizado_em": "2026-05-07T19:11:55.146Z"
+      "atualizado_em": "2026-05-07T19:13:22.065Z"
     },
     {
       "id": "9b942737-6d29-498c-b62c-a0f609fbd7a7",
@@ -8117,7 +8117,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 6,
+          "estoque": 5,
           "sku_variacao": "SUT0001NDU"
         }
       ],
@@ -8143,7 +8143,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T18:17:05.221Z",
-      "atualizado_em": "2026-03-05T18:22:56.303Z"
+      "atualizado_em": "2026-05-07T19:13:22.065Z"
     },
     {
       "id": "062ce97c-0900-4687-ae13-910495bd33e9",

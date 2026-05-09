@@ -1639,6 +1639,50 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -102.8
+    },
+    {
+      "id": "dd897321-d79d-4e10-aa61-146e1d94a059",
+      "data": "2026-05-09T18:34:52.561Z",
+      "itens": [
+        {
+          "produtoId": "53c17afb-1a3e-4fe3-a181-a0a779ac2c82",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0015PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "19e81e79-ef75-4f97-a20c-8dbf877b722f",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0008VDU",
+          "variacaoInfo": "VERDE / ÚNICO",
+          "preco": 129.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "c3d33421-c1cc-481c-87d6-4cd70a8f04b0",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0034PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 64.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "5ce77263-b30a-41c5-8500-b725e2640cc2",
+          "nome": "Blusa Lastex",
+          "sku_variacao": "BLU0006RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 274.6,
+      "desconto": 0,
+      "total": 274.6,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": -274.6
     }
   ]
 }
