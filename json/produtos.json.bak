@@ -4648,7 +4648,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0015PRU"
         },
         {
@@ -4711,7 +4711,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-09T20:47:36.348Z",
-      "atualizado_em": "2026-05-02T17:11:33.234Z"
+      "atualizado_em": "2026-05-09T18:34:52.561Z"
     },
     {
       "id": "29db9cc8-b09c-4ad0-93a6-0dd25ae0a8f3",
@@ -9635,7 +9635,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0006RSCU"
         },
         {
@@ -9697,7 +9697,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:27:53.535Z",
-      "atualizado_em": "2026-04-09T20:12:47.921Z"
+      "atualizado_em": "2026-05-09T18:34:52.561Z"
     },
     {
       "id": "b0c96b47-f2d5-42d5-8d1f-c0fc6f512a6e",
@@ -9943,7 +9943,7 @@
         {
           "cor": "VERDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0008VDU"
         }
       ],
@@ -9969,7 +9969,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:19:31.705Z",
-      "atualizado_em": "2026-04-09T20:12:21.086Z"
+      "atualizado_em": "2026-05-09T18:34:52.561Z"
     },
     {
       "id": "d8c2defd-3480-45af-97d6-b7c3acd97f0d",
@@ -10353,7 +10353,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0034PRU"
         },
         {
@@ -10386,7 +10386,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-10T17:37:47.937Z",
-      "atualizado_em": "2026-04-19T04:36:29.951Z"
+      "atualizado_em": "2026-05-09T18:34:52.561Z"
     },
     {
       "id": "6b1568a6-daf2-4389-bc30-b7eb33b1b5fb",

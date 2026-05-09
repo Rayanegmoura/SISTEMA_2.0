@@ -1683,6 +1683,34 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": -274.6
+    },
+    {
+      "id": "ac13357a-1ec3-44c1-bbc5-5f159fdf7456",
+      "data": "2026-05-09T18:36:15.905Z",
+      "itens": [
+        {
+          "produtoId": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
+          "nome": "Short Social",
+          "sku_variacao": "SHO0011PRG",
+          "variacaoInfo": "PRETO / G",
+          "preco": 64.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "41ed1fcd-6cc3-4370-aec6-ea9dfc636d20",
+          "nome": "Cropped OverSized",
+          "sku_variacao": "CRO0019ARU",
+          "variacaoInfo": "AMARELO / ÚNICO",
+          "preco": 34.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 99.80000000000001,
+      "desconto": 0,
+      "total": 99.8,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -99.8
     }
   ]
 }
