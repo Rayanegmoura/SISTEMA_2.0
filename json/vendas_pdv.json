@@ -1731,6 +1731,34 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -59.9
+    },
+    {
+      "id": "6b1413d0-1856-4fc1-91a9-0b1bf9e4a43f",
+      "data": "2026-05-09T18:39:37.349Z",
+      "itens": [
+        {
+          "produtoId": "b02df9d9-eb48-48c4-9c53-526c2c5451f7",
+          "nome": "Short Saia Alfaiataria",
+          "sku_variacao": "SHS0007VMG",
+          "variacaoInfo": "VERMELHO / G",
+          "preco": 29.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "d8c2defd-3480-45af-97d6-b7c3acd97f0d",
+          "nome": "Body Poliamida ",
+          "sku_variacao": "BOD0007OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 79.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 109.80000000000001,
+      "desconto": 0,
+      "total": 109.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -109.8
     }
   ]
 }
