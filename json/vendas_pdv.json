@@ -1711,6 +1711,26 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -99.8
+    },
+    {
+      "id": "c0bf6773-481c-4ce6-8b55-7e786c1e8fde",
+      "data": "2026-05-09T18:36:39.786Z",
+      "itens": [
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012MRG",
+          "variacaoInfo": "MARROM / G",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 59.9,
+      "desconto": 0,
+      "total": 59.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -59.9
     }
   ]
 }

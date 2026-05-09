@@ -7506,7 +7506,7 @@
         {
           "cor": "AMARELO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0019ARU"
         }
       ],
@@ -7535,7 +7535,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-28T02:16:44.490Z",
-      "atualizado_em": "2026-03-21T17:28:50.361Z"
+      "atualizado_em": "2026-05-09T18:36:15.905Z"
     },
     {
       "id": "ed2bcb92-5e1c-4af8-8c2c-975b0ed63f18",
@@ -8771,7 +8771,7 @@
         {
           "cor": "PRETO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011PRG"
         },
         {
@@ -8852,7 +8852,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:58:24.855Z",
-      "atualizado_em": "2026-04-30T13:51:34.089Z"
+      "atualizado_em": "2026-05-09T18:36:15.905Z"
     },
     {
       "id": "ff31249b-b34e-4289-ad01-e9fa8c42abc9",
