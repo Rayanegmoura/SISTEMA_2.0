@@ -3469,10 +3469,9 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1770519376257-IMG_6225.jpg",
+      "imagem_principal": "",
       "imagens": [
-        "uploads/produtos/1770519376257-IMG_6225.jpg",
-        "uploads/produtos/1770519376307-IMG_6224.jpg"
+        ""
       ],
       "marketing": {
         "postado": false,
@@ -6515,7 +6514,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0007VMG"
         },
         {
@@ -6561,7 +6560,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:27:52.405Z",
-      "atualizado_em": "2026-04-24T00:34:22.385Z"
+      "atualizado_em": "2026-05-09T18:39:37.349Z"
     },
     {
       "id": "1ec66c94-9313-42d6-87bc-a730e2fca53b",
@@ -9990,7 +9989,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BOD0007OFWU"
         },
         {
@@ -10029,7 +10028,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:34:09.413Z",
-      "atualizado_em": "2026-04-23T23:56:58.094Z"
+      "atualizado_em": "2026-05-09T18:39:37.349Z"
     },
     {
       "id": "488cbc98-7d21-4c31-88f7-efb8559abef3",

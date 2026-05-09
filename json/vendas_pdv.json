@@ -1759,6 +1759,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -109.8
+    },
+    {
+      "id": "250c4712-7182-48b3-a6c1-65dc9550a925",
+      "data": "2026-05-09T21:57:39.419Z",
+      "itens": [
+        {
+          "produtoId": "5ce77263-b30a-41c5-8500-b725e2640cc2",
+          "nome": "Blusa Lastex",
+          "sku_variacao": "BLU0006ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 39.9,
+      "desconto": 0,
+      "total": 39.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": -39.9
     }
   ]
 }
