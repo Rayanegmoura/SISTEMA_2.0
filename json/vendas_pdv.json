@@ -1835,6 +1835,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -259.8
+    },
+    {
+      "id": "f13f00dc-fee2-4a4e-ba04-349dd5e287ae",
+      "data": "2026-05-12T17:12:07.180Z",
+      "itens": [
+        {
+          "produtoId": "7789f047-0025-4089-9a89-2a3967d22982",
+          "nome": "Short Alfaiataria Plus Size",
+          "sku_variacao": "SHO0013NDG1",
+          "variacaoInfo": "NUDE / G1",
+          "preco": 74.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 74.9,
+      "desconto": 0,
+      "total": 74.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -74.9
     }
   ]
 }

@@ -10700,7 +10700,7 @@
         {
           "cor": "NUDE",
           "tamanho": "G1",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0013NDG1"
         },
         {
@@ -10732,7 +10732,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:57:59.799Z",
-      "atualizado_em": "2026-04-24T00:43:33.695Z"
+      "atualizado_em": "2026-05-12T17:12:07.180Z"
     }
   ]
 }
