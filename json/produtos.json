@@ -2656,7 +2656,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0006PRU"
         },
         {
@@ -2718,7 +2718,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T18:59:05.406Z",
-      "atualizado_em": "2026-04-09T20:14:57.599Z"
+      "atualizado_em": "2026-05-12T17:11:30.179Z"
     },
     {
       "id": "9c9cb3d5-8e84-46ae-9b19-68ecc6abaf87",
@@ -7204,7 +7204,7 @@
         {
           "cor": "PINK",
           "tamanho": "G1",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CON0004PKG1"
         },
         {
@@ -7242,7 +7242,7 @@
       "status_produto": "status_pausado",
       "observacoes": "",
       "criado_em": "2026-02-28T01:44:18.747Z",
-      "atualizado_em": "2026-02-28T02:34:28.720Z"
+      "atualizado_em": "2026-05-12T17:11:30.178Z"
     },
     {
       "id": "36645869-d059-4b69-80b5-0dc7e89a7a32",
@@ -9723,7 +9723,7 @@
         {
           "cor": "VERDE MILITAR",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0007VDTU"
         },
         {
@@ -9755,7 +9755,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:51:58.791Z",
-      "atualizado_em": "2026-04-19T06:43:10.471Z"
+      "atualizado_em": "2026-05-12T17:11:30.179Z"
     },
     {
       "id": "30500d02-38dc-4400-8117-5cc687893561",
