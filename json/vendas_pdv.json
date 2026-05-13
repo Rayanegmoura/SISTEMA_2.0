@@ -1855,6 +1855,46 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -74.9
+    },
+    {
+      "id": "a60dafae-7ac7-4731-a8b3-ad980a007738",
+      "data": "2026-05-13T18:38:27.604Z",
+      "itens": [
+        {
+          "produtoId": "9de56f06-a83a-4e46-ba37-76ceae2d39aa",
+          "nome": "Vestido Drapeado Dourado",
+          "sku_variacao": "VEM0004VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 89.9,
+      "desconto": 30,
+      "total": 59.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -59.9
+    },
+    {
+      "id": "9a40c901-05e0-4a90-9a37-7948b8794487",
+      "data": "2026-05-13T18:38:32.417Z",
+      "itens": [
+        {
+          "produtoId": "9de56f06-a83a-4e46-ba37-76ceae2d39aa",
+          "nome": "Vestido Drapeado Dourado",
+          "sku_variacao": "VEM0004VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 89.9,
+      "desconto": 30,
+      "total": 59.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -59.9
     }
   ]
 }
