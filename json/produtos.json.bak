@@ -10926,6 +10926,71 @@
       "observacoes": "",
       "criado_em": "2026-05-15T17:50:55.354Z",
       "atualizado_em": "2026-05-15T18:08:08.789Z"
+    },
+    {
+      "id": "bfe3d87b-8957-41e8-947f-a0bec293f954",
+      "nome": "Blusa Alfaiataria",
+      "colecao": "",
+      "categoria_id": "BLU",
+      "subcategoria": "",
+      "sku": "BLU0009",
+      "preco_compra": 25,
+      "preco": 59.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "e1e81674-6700-4a98-bc15-54f1a9a670bb",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0009MRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0009PRU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0009AZU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0009VNU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778870158266-IMG_1724.jpg",
+      "imagens": [
+        "uploads/produtos/1778870158266-IMG_1724.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T18:35:58.261Z",
+      "atualizado_em": "2026-05-15T18:35:58.261Z"
     }
   ]
 }
