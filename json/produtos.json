@@ -11445,6 +11445,66 @@
       "observacoes": "",
       "criado_em": "2026-05-15T20:04:49.244Z",
       "atualizado_em": "2026-05-15T20:04:49.244Z"
+    },
+    {
+      "id": "cd880d83-71cf-49d3-89c3-8d6834f4e484",
+      "nome": "Cropped OverSized",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0035",
+      "preco_compra": 18,
+      "preco": 44.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "18abcd07-a068-4499-bbb4-e1209188e0c3",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0035VNU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0035PRU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0035NDU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778875959823-IMG_1751.jpg",
+      "imagens": [
+        "uploads/produtos/1778875959823-IMG_1751.jpg",
+        "uploads/produtos/1778875959830-IMG_1750.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T20:12:39.812Z",
+      "atualizado_em": "2026-05-15T20:12:39.812Z"
     }
   ]
 }
