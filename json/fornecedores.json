@@ -476,6 +476,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "d0646ca7-f416-4bde-b819-ebb2d4357bbb",
+      "nome": "Esmel Oficial",
+      "telefone": "11930201244",
+      "celular": "",
+      "localizacao": "Brás, SP",
+      "instagram": "esmel_oficial",
+      "produto_principal": "Vestido Midi Poliamida",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
