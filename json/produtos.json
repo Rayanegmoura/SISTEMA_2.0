@@ -11336,6 +11336,60 @@
       "observacoes": "",
       "criado_em": "2026-05-15T19:47:02.809Z",
       "atualizado_em": "2026-05-15T19:47:02.809Z"
+    },
+    {
+      "id": "5941fcd7-f294-4a01-b683-3b391e0130cf",
+      "nome": "Vestido Midi Poliamida",
+      "colecao": "",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0016",
+      "preco_compra": 50,
+      "preco": 129.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "d0646ca7-f416-4bde-b819-ebb2d4357bbb",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0016OFWU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0016VNU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778875144742-IMG_0926.jpg",
+      "imagens": [
+        "uploads/produtos/1778875144742-IMG_0926.jpg",
+        "uploads/produtos/1778875144747-IMG_0927.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T19:59:04.732Z",
+      "atualizado_em": "2026-05-15T19:59:04.732Z"
     }
   ]
 }
