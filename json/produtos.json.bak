@@ -12101,6 +12101,67 @@
       "observacoes": "",
       "criado_em": "2026-05-15T22:27:51.878Z",
       "atualizado_em": "2026-05-15T22:27:51.878Z"
+    },
+    {
+      "id": "adcc864d-456a-4ced-97ff-9eefa66c5272",
+      "nome": "Vestido Midi Tricot Modal ",
+      "colecao": "",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0022",
+      "preco_compra": 45,
+      "preco": 129.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "c40ae00c-40cd-49ec-a454-95b614c45be0",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0022PRU"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0022VDTU"
+        },
+        {
+          "cor": "CARAMELO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0022CRLU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778884190931-IMG_0995.jpg",
+      "imagens": [
+        "uploads/produtos/1778884190931-IMG_0995.jpg",
+        "uploads/produtos/1778884190938-IMG_0993.jpg",
+        "uploads/produtos/1778884190941-IMG_0994.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T22:29:50.919Z",
+      "atualizado_em": "2026-05-15T22:29:50.919Z"
     }
   ]
 }

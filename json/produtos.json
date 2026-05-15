@@ -12162,6 +12162,61 @@
       "observacoes": "",
       "criado_em": "2026-05-15T22:29:50.919Z",
       "atualizado_em": "2026-05-15T22:29:50.919Z"
+    },
+    {
+      "id": "bd29ba9a-4ad7-42cb-8b03-ec365a947562",
+      "nome": "Vestido Midi Tricot Modal ",
+      "colecao": "",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0023",
+      "preco_compra": 45,
+      "preco": 129.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "c40ae00c-40cd-49ec-a454-95b614c45be0",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0023VNU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0023AZCU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778884284337-IMG_0981.jpg",
+      "imagens": [
+        "uploads/produtos/1778884284337-IMG_0981.jpg",
+        "uploads/produtos/1778884284345-IMG_0980.jpg",
+        "uploads/produtos/1778884284348-IMG_0979.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T22:31:24.325Z",
+      "atualizado_em": "2026-05-15T22:31:24.325Z"
     }
   ]
 }
