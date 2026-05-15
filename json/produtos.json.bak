@@ -3351,15 +3351,15 @@
     {
       "id": "8d892bad-f9e0-4b1c-8663-a0338d6ab6a5",
       "nome": "Vestido Midi Tule",
-      "colecao": "Coleção 2025",
+      "colecao": "",
       "categoria_id": "VEM",
       "subcategoria": "",
       "sku": "VEM0006",
       "preco_compra": 40,
       "preco": 99.9,
-      "preco_promocional": 59.9,
+      "preco_promocional": 0,
       "tags": [
-        ""
+        "Coleção Nova"
       ],
       "fornecedor": "",
       "descricao": "",
@@ -3420,7 +3420,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T20:09:08.276Z",
-      "atualizado_em": "2026-02-07T21:32:35.577Z"
+      "atualizado_em": "2026-05-15T17:47:06.703Z"
     },
     {
       "id": "f1f26c34-a8a5-4f3f-80a4-52f5b20dd3b4",
