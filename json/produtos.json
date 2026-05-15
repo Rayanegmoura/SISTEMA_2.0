@@ -11265,6 +11265,77 @@
       "observacoes": "",
       "criado_em": "2026-05-15T19:32:33.791Z",
       "atualizado_em": "2026-05-15T19:32:33.791Z"
+    },
+    {
+      "id": "71fa923c-6cd4-460f-8629-67e584a780b7",
+      "nome": "Macaquinho Alfaiataria",
+      "colecao": "",
+      "categoria_id": "MAC",
+      "subcategoria": "",
+      "sku": "MAC0004",
+      "preco_compra": 50,
+      "preco": 124.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "81d4a760-58cb-4bbc-b656-8be0820aab51",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0004PRU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0004VNU"
+        },
+        {
+          "cor": "AZUL MARINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0004AZMU"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0004VDTU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0004MRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778874422814-IMG_0925.jpg",
+      "imagens": [
+        "uploads/produtos/1778874422814-IMG_0925.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T19:47:02.809Z",
+      "atualizado_em": "2026-05-15T19:47:02.809Z"
     }
   ]
 }

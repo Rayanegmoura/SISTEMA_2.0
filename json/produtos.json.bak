@@ -11194,6 +11194,77 @@
       "observacoes": "",
       "criado_em": "2026-05-15T18:58:10.985Z",
       "atualizado_em": "2026-05-15T19:00:23.406Z"
+    },
+    {
+      "id": "d8060e5a-ab48-4e42-94b5-a2ba125c3b4c",
+      "nome": "Calça Cirrê Cinto",
+      "colecao": "",
+      "categoria_id": "CAL",
+      "subcategoria": "",
+      "sku": "CAL0004",
+      "preco_compra": 45,
+      "preco": 109.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "PP",
+          "estoque": 0,
+          "sku_variacao": "CAL0004PRPP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "CAL0004PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "CAL0004PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "CAL0004PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "CAL0004PRGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778873553798-IMG_0924.jpg",
+      "imagens": [
+        "uploads/produtos/1778873553798-IMG_0924.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T19:32:33.791Z",
+      "atualizado_em": "2026-05-15T19:32:33.791Z"
     }
   ]
 }
