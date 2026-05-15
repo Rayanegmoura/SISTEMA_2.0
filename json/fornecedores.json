@@ -398,6 +398,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "f3a81b81-d24f-4a61-9431-609c04567bc6",
+      "nome": "W Modas Bary",
+      "telefone": "11959754906",
+      "celular": "",
+      "localizacao": "Brás, SP",
+      "instagram": "wmodasfemininas2025",
+      "produto_principal": "",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "0.0",
+      "status": "status_confiavel"
     }
   ]
 }
