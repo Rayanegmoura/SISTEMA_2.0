@@ -12350,6 +12350,72 @@
       "observacoes": "",
       "criado_em": "2026-05-15T22:35:26.779Z",
       "atualizado_em": "2026-05-15T22:35:26.779Z"
+    },
+    {
+      "id": "acb831c6-32ee-4861-bcf6-2f55c40a7139",
+      "nome": "Conjunto Midi Tricot Modal",
+      "colecao": "",
+      "categoria_id": "CON",
+      "subcategoria": "",
+      "sku": "CON0008",
+      "preco_compra": 60,
+      "preco": 149.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "c40ae00c-40cd-49ec-a454-95b614c45be0",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0008VDCU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0008MRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0008PRU"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0008VDTU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778884597312-IMG_0978.jpg",
+      "imagens": [
+        "uploads/produtos/1778884597312-IMG_0978.jpg",
+        "uploads/produtos/1778884597320-IMG_0977.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T22:36:37.302Z",
+      "atualizado_em": "2026-05-15T22:36:37.302Z"
     }
   ]
 }
