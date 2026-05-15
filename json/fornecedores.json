@@ -528,6 +528,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "9cf0f1ac-69ad-4e6d-b64a-4921782c213e",
+      "nome": "Via Confecçoes",
+      "telefone": "11959760743",
+      "celular": "11986533254",
+      "localizacao": "Brás, SP",
+      "instagram": "biankinhamodas_01",
+      "produto_principal": "Calça 2 cós ",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "4.7",
+      "status": "status_confiavel"
     }
   ]
 }
