@@ -424,6 +424,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "d40eec79-1b5d-4c7f-bd1e-3443d02df3c1",
+      "nome": "Odalys Modas",
+      "telefone": "11950489568",
+      "celular": "11972869979",
+      "localizacao": "Brás, SP",
+      "instagram": "odalys.modas",
+      "produto_principal": "Macaquinho",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
