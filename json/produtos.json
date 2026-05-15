@@ -9351,7 +9351,7 @@
       "preco": 44.9,
       "preco_promocional": 0,
       "tags": [
-        "Coleção Nova"
+        ""
       ],
       "fornecedor": "1ffbf88e-1ae7-486e-a81c-0cec511cbff5",
       "descricao": "",
@@ -9427,7 +9427,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T23:15:02.814Z",
-      "atualizado_em": "2026-05-07T19:12:42.649Z"
+      "atualizado_em": "2026-05-15T14:20:51.990Z"
     },
     {
       "id": "d8462af9-1454-49bb-b9e7-2b30a9559ca8",
