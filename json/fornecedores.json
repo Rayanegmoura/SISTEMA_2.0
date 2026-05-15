@@ -554,6 +554,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "6aeafba0-abfe-43c3-b37b-f1f146dc330d",
+      "nome": "Zafira Atacado",
+      "telefone": "",
+      "celular": "",
+      "localizacao": "Brás, SP",
+      "instagram": "Zafira Atacado",
+      "produto_principal": "Poliamida Saia, cropped, vestido",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
