@@ -11840,6 +11840,72 @@
       "observacoes": "",
       "criado_em": "2026-05-15T21:32:50.643Z",
       "atualizado_em": "2026-05-15T21:32:50.643Z"
+    },
+    {
+      "id": "0d571b91-de38-4f8b-ab15-8f10161e7b24",
+      "nome": "Saia Midi Poliamida",
+      "colecao": "",
+      "categoria_id": "SAM",
+      "subcategoria": "",
+      "sku": "SAM0003",
+      "preco_compra": 38,
+      "preco": 94.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "6aeafba0-abfe-43c3-b37b-f1f146dc330d",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "SAM0003OFWU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "SAM0003MRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "SAM0003PRU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "SAM0003ARMU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778880904628-IMG_0968.jpg",
+      "imagens": [
+        "uploads/produtos/1778880904628-IMG_0968.jpg",
+        "uploads/produtos/1778880904632-IMG_0969.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T21:35:04.624Z",
+      "atualizado_em": "2026-05-15T21:35:04.624Z"
     }
   ]
 }
