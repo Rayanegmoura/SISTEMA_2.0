@@ -8575,26 +8575,26 @@
       "categoria_id": "VEM",
       "subcategoria": "",
       "sku": "VEM0012",
-      "preco_compra": 50,
+      "preco_compra": 40,
       "preco": 129.9,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
       ],
-      "fornecedor": "3485d8ac-fccd-4071-8ccd-c9e89e6231d2",
+      "fornecedor": "c40ae00c-40cd-49ec-a454-95b614c45be0",
       "descricao": "",
       "variacoes": [
         {
-          "cor": "PRETO",
+          "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0012PRU"
+          "estoque": 1,
+          "sku_variacao": "VEM0012OFWU"
         },
         {
-          "cor": "VERDE CLARO",
+          "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0012VDCU"
+          "estoque": 1,
+          "sku_variacao": "VEM0012NDU"
         },
         {
           "cor": "ROSA CLARO",
@@ -8603,10 +8603,16 @@
           "sku_variacao": "VEM0012RSCU"
         },
         {
-          "cor": "NUDE",
+          "cor": "PRETO",
           "tamanho": "ÚNICO",
           "estoque": 0,
-          "sku_variacao": "VEM0012NDU"
+          "sku_variacao": "VEM0012PRU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0012MRU"
         }
       ],
       "medidas": {
@@ -8618,8 +8624,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1772906271079-IMG_0010.jpg",
+      "imagem_principal": "uploads/produtos/1778882391954-IMG_1790.jpg",
       "imagens": [
+        "uploads/produtos/1778882391954-IMG_1790.jpg",
+        "uploads/produtos/1778882391961-IMG_1791.jpg",
         "uploads/produtos/1772906271079-IMG_0010.jpg",
         "uploads/produtos/1772906271084-IMG_0011.jpg"
       ],
@@ -8632,7 +8640,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T17:57:51.066Z",
-      "atualizado_em": "2026-04-19T06:58:12.768Z"
+      "atualizado_em": "2026-05-15T21:59:51.945Z"
     },
     {
       "id": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
