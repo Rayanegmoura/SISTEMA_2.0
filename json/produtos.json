@@ -3158,7 +3158,7 @@
       "tags": [
         ""
       ],
-      "fornecedor": "",
+      "fornecedor": "79b17ad8-e6c3-4761-85e0-dd43df2381a9",
       "descricao": "",
       "variacoes": [
         {
@@ -3239,7 +3239,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-05-15T19:07:38.009Z"
+      "atualizado_em": "2026-05-15T19:14:18.367Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",

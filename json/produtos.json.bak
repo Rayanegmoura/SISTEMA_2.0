@@ -3153,7 +3153,7 @@
       "subcategoria": "Linha Basic",
       "sku": "CRO0012",
       "preco_compra": 10,
-      "preco": 19.9,
+      "preco": 24.9,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -3180,28 +3180,40 @@
           "sku_variacao": "CRO0012VDCU"
         },
         {
-          "cor": "ROSÊ",
+          "cor": "VERDE MILITAR",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "CRO0012RSEU"
+          "estoque": 1,
+          "sku_variacao": "CRO0012VDTU"
         },
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "CRO0012NDU"
         },
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 3,
           "sku_variacao": "CRO0012OFWU"
         },
         {
-          "cor": "VERMELHO",
+          "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "CRO0012VMU"
+          "estoque": 1,
+          "sku_variacao": "CRO0012VNU"
+        },
+        {
+          "cor": "CARAMELO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0012CRLU"
+        },
+        {
+          "cor": "MARROM ESCURO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0012MREU"
         }
       ],
       "medidas": {
@@ -3227,7 +3239,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-05-02T18:34:23.159Z"
+      "atualizado_em": "2026-05-15T19:07:38.009Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
