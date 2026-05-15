@@ -688,8 +688,8 @@
 
 /* COR (Mantendo 6px conforme solicitado) */
 .produto-detalhes {
-    font-size: 6px !important;
-    font-weight: normal;
+    font-size: 7px !important;
+    font-weight: bold;
     color: #444;
     text-transform: uppercase;
     display: inline-block; /* Mudado de block para inline-block */

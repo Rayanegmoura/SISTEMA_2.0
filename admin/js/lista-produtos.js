@@ -828,7 +828,7 @@ function renderizarCodigosBarras(containerId) {
             JsBarcode(`#${el.id}`, codigo, {
                 format: "CODE128",
                 width: 2,
-                height: 47,
+                height: 60,
                 displayValue: true, // Se quiser o texto do SKU abaixo das barras
                 fontSize: 22,
                 fontOptions: "bold",
