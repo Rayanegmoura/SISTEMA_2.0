@@ -541,6 +541,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "4.7",
       "status": "status_confiavel"
+    },
+    {
+      "id": "677dd72b-25d9-4105-a007-75d8c5dc492d",
+      "nome": "Confecçoes Alex",
+      "telefone": "11985286010",
+      "celular": "11988320808",
+      "localizacao": "Brás, SP",
+      "instagram": "confeccoes_alex",
+      "produto_principal": "Vestidos Poliamida",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
