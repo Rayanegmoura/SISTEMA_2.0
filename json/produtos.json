@@ -11051,6 +11051,71 @@
       "observacoes": "",
       "criado_em": "2026-05-15T18:42:38.313Z",
       "atualizado_em": "2026-05-15T18:42:38.313Z"
+    },
+    {
+      "id": "c4c3ce6f-225e-4340-a165-cb8f0ab3425d",
+      "nome": "Macaquinho",
+      "colecao": "",
+      "categoria_id": "MAC",
+      "subcategoria": "",
+      "sku": "MAC0003",
+      "preco_compra": 35,
+      "preco": 89.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "d40eec79-1b5d-4c7f-bd1e-3443d02df3c1",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0003PRU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0003VNU"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "MAC0003VDTU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "MAC0003NDU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778871101281-IMG_0917.jpg",
+      "imagens": [
+        "uploads/produtos/1778871101281-IMG_0917.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T18:51:41.275Z",
+      "atualizado_em": "2026-05-15T18:51:41.275Z"
     }
   ]
 }
