@@ -567,6 +567,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "c40ae00c-40cd-49ec-a454-95b614c45be0",
+      "nome": "Jeff Tricot Modal",
+      "telefone": "",
+      "celular": "",
+      "localizacao": "Brás, SP",
+      "instagram": "",
+      "produto_principal": "Vestido Tricot Modal curto, longo, conjunto",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
