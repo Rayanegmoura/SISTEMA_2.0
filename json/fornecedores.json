@@ -450,6 +450,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "79b17ad8-e6c3-4761-85e0-dd43df2381a9",
+      "nome": "D&R",
+      "telefone": "",
+      "celular": "",
+      "localizacao": "Brás, SP",
+      "instagram": "",
+      "produto_principal": "Cropped Basic",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
