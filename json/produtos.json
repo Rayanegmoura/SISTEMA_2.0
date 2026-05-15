@@ -8294,13 +8294,13 @@
       "categoria_id": "VEC",
       "subcategoria": "",
       "sku": "VEC0010",
-      "preco_compra": 40,
+      "preco_compra": 35,
       "preco": 99.9,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
       ],
-      "fornecedor": "9b122e02-a271-40c4-8400-17179eebf277",
+      "fornecedor": "c40ae00c-40cd-49ec-a454-95b614c45be0",
       "descricao": "",
       "variacoes": [
         {
@@ -8310,22 +8310,22 @@
           "sku_variacao": "VEC0010VDBU"
         },
         {
+          "cor": "VERDE OLIVA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0010VDOU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0010PRU"
+        },
+        {
           "cor": "PINK",
           "tamanho": "ÚNICO",
           "estoque": 0,
           "sku_variacao": "VEC0010PKU"
-        },
-        {
-          "cor": "AZUL CLARO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEC0010AZCU"
-        },
-        {
-          "cor": "VERMELHO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEC0010VMU"
         }
       ],
       "medidas": {
@@ -8353,7 +8353,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T19:51:17.660Z",
-      "atualizado_em": "2026-04-19T05:57:46.833Z"
+      "atualizado_em": "2026-05-15T21:53:50.626Z"
     },
     {
       "id": "92f8d19e-c8e4-463a-96b3-e99206915c1a",

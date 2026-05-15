@@ -11797,10 +11797,10 @@
       "descricao": "",
       "variacoes": [
         {
-          "cor": "OFF WHITE",
+          "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
           "estoque": 1,
-          "sku_variacao": "SAI0005OFWU"
+          "sku_variacao": "SAI0005ARMU"
         },
         {
           "cor": "MARROM",
@@ -11839,7 +11839,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:32:50.643Z",
-      "atualizado_em": "2026-05-15T21:32:50.643Z"
+      "atualizado_em": "2026-05-15T21:35:22.551Z"
     },
     {
       "id": "0d571b91-de38-4f8b-ab15-8f10161e7b24",
