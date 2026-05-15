@@ -10889,6 +10889,12 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEM0015CLU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0015PRU"
         }
       ],
       "medidas": {
@@ -10900,11 +10906,14 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1778867455367-IMG_0885.jpg",
+      "imagem_principal": "uploads/produtos/1778868488805-IMG_0890.jpg",
       "imagens": [
-        "uploads/produtos/1778867455367-IMG_0885.jpg",
-        "uploads/produtos/1778867455373-IMG_0886.jpg",
-        "uploads/produtos/1778867455391-IMG_0881.jpg"
+        "uploads/produtos/1778868488805-IMG_0890.jpg",
+        "uploads/produtos/1778868488818-IMG_0891.jpg",
+        "uploads/produtos/1778868488800-IMG_0893.jpg",
+        "uploads/produtos/1778868488816-IMG_0902.jpg",
+        "uploads/produtos/1778868488821-IMG_0895.jpg",
+        "uploads/produtos/1778867455373-IMG_0886.jpg"
       ],
       "marketing": {
         "postado": false,
@@ -10915,7 +10924,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:50:55.354Z",
-      "atualizado_em": "2026-05-15T17:50:55.354Z"
+      "atualizado_em": "2026-05-15T18:08:08.789Z"
     }
   ]
 }

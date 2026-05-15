@@ -9512,19 +9512,19 @@
       "categoria_id": "BOD",
       "subcategoria": "",
       "sku": "BOD0006",
-      "preco_compra": 15,
+      "preco_compra": 10,
       "preco": 39.9,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
       ],
-      "fornecedor": "",
+      "fornecedor": "f3a81b81-d24f-4a61-9431-609c04567bc6",
       "descricao": "",
       "variacoes": [
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 7,
           "sku_variacao": "BOD0006PRU"
         },
         {
@@ -9557,7 +9557,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:02:51.489Z",
-      "atualizado_em": "2026-05-15T12:59:50.122Z"
+      "atualizado_em": "2026-05-15T18:12:28.468Z"
     },
     {
       "id": "f8062748-33a4-4b48-bd1e-c022459829a1",
@@ -10906,16 +10906,14 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1778867455367-IMG_0885.jpg",
+      "imagem_principal": "uploads/produtos/1778868488805-IMG_0890.jpg",
       "imagens": [
-        "uploads/produtos/1778867455367-IMG_0885.jpg",
-        "uploads/produtos/1778867455373-IMG_0886.jpg",
-        "uploads/produtos/1778867455391-IMG_0881.jpg",
-        "uploads/produtos/1778868488800-IMG_0893.jpg",
         "uploads/produtos/1778868488805-IMG_0890.jpg",
-        "uploads/produtos/1778868488816-IMG_0902.jpg",
         "uploads/produtos/1778868488818-IMG_0891.jpg",
-        "uploads/produtos/1778868488821-IMG_0895.jpg"
+        "uploads/produtos/1778868488800-IMG_0893.jpg",
+        "uploads/produtos/1778868488816-IMG_0902.jpg",
+        "uploads/produtos/1778868488821-IMG_0895.jpg",
+        "uploads/produtos/1778867455373-IMG_0886.jpg"
       ],
       "marketing": {
         "postado": false,
