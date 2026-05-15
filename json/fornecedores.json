@@ -372,6 +372,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "4.5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "50cc20b8-75d6-4c64-b6be-5f3ecc5b3854",
+      "nome": "Kiara Modas",
+      "telefone": "",
+      "celular": "",
+      "localizacao": "",
+      "instagram": "",
+      "produto_principal": "",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
