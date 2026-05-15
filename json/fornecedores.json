@@ -489,6 +489,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "18abcd07-a068-4499-bbb4-e1209188e0c3",
+      "nome": "Blogueirinha Store",
+      "telefone": "",
+      "celular": "11958467292",
+      "localizacao": "Brás, SP",
+      "instagram": "_blogueirinha10",
+      "produto_principal": "",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
