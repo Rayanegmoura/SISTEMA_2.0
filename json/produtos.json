@@ -11505,6 +11505,65 @@
       "observacoes": "",
       "criado_em": "2026-05-15T20:12:39.812Z",
       "atualizado_em": "2026-05-15T20:12:39.812Z"
+    },
+    {
+      "id": "fa57746f-1f15-4145-8b93-7c8d014f607e",
+      "nome": "Macaquinho Alfaiataria",
+      "colecao": "",
+      "categoria_id": "MAC",
+      "subcategoria": "",
+      "sku": "MAC0005",
+      "preco_compra": 50,
+      "preco": 124.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "b9f51aff-e1df-43a0-ad27-441c8cd6051f",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0005VDCU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "MAC0005VNU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0005NDU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778876374725-IMG_0939.jpg",
+      "imagens": [
+        "uploads/produtos/1778876374725-IMG_0939.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T20:19:34.715Z",
+      "atualizado_em": "2026-05-15T20:19:34.715Z"
     }
   ]
 }
