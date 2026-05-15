@@ -830,10 +830,10 @@ function renderizarCodigosBarras(containerId) {
                 width: 2,
                 height: 47,
                 displayValue: true, // Se quiser o texto do SKU abaixo das barras
-                fontSize: 12,
+                fontSize: 22,
                 fontOptions: "bold",
                 margin: 0,
-                textMargin: 11
+                textMargin: 5
             });
         } catch (e) {
             console.error("Erro ao gerar código para: " + codigo, e);
@@ -880,7 +880,6 @@ function criarEtiquetaHTML(produto, variacao) {
             <div class="etiqueta-header">
                 <div class="loja-nome">${nomeLoja}</div>
                 <div class="loja-cnpj">${cnpj}</div>
-                ${produto.colecao ? `<div class="produto-colecao">${produto.colecao}</div>` : ''}
             </div>
             
             <div class="etiqueta-detalhes">

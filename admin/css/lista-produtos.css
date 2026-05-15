@@ -718,9 +718,10 @@
     height: auto;
 }
 
-/* =========================================
-   CONFIGURAÇÃO PARA IMPRESSÃO (@media print)
-   ========================================= */
+.barcode text {
+    fill: #000 !important;
+    font-weight: bold !important;
+}
 
 /* =========================================
    CONFIGURAÇÃO PARA IMPRESSÃO (@media print)
