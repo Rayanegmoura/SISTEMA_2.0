@@ -502,6 +502,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "72cb34e3-0709-4286-8109-08ae5b81540b",
+      "nome": "Bonita 06",
+      "telefone": "11985118779",
+      "celular": "11957253926",
+      "localizacao": "Brás, SP",
+      "instagram": "bonita06modas",
+      "produto_principal": "Cropped Poliamida",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
