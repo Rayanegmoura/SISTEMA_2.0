@@ -8693,7 +8693,10 @@
       "imagem_principal": "uploads/produtos/1772908305479-IMG_0015.jpg",
       "imagens": [
         "uploads/produtos/1772908305479-IMG_0015.jpg",
-        "uploads/produtos/1772908305483-IMG_0013.jpg"
+        "uploads/produtos/1772908305483-IMG_0013.jpg",
+        "uploads/produtos/1778869964199-IMG_1632.jpg",
+        "uploads/produtos/1778869964204-IMG_1630.jpg",
+        "uploads/produtos/1778869964206-IMG_1631.jpg"
       ],
       "marketing": {
         "postado": false,
@@ -8704,7 +8707,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:31:45.480Z",
-      "atualizado_em": "2026-05-15T16:45:07.578Z"
+      "atualizado_em": "2026-05-15T18:32:44.191Z"
     },
     {
       "id": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
