@@ -11673,22 +11673,22 @@
           "sku_variacao": "CAL0005MRG"
         },
         {
-          "cor": "VERDE PETRÓLEO",
+          "cor": "PRETO",
           "tamanho": "P",
           "estoque": 1,
-          "sku_variacao": "CAL0005VDPP"
+          "sku_variacao": "CAL0005PRP"
         },
         {
-          "cor": "VERDE PETRÓLEO",
+          "cor": "PRETO",
           "tamanho": "M",
           "estoque": 0,
-          "sku_variacao": "CAL0005VDPM"
+          "sku_variacao": "CAL0005PRM"
         },
         {
-          "cor": "VERDE PETRÓLEO",
+          "cor": "PRETO",
           "tamanho": "G",
           "estoque": 2,
-          "sku_variacao": "CAL0005VDPG"
+          "sku_variacao": "CAL0005PRG"
         }
       ],
       "medidas": {
@@ -11716,7 +11716,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T20:50:44.009Z",
-      "atualizado_em": "2026-05-15T20:50:44.009Z"
+      "atualizado_em": "2026-05-15T20:51:19.304Z"
     }
   ]
 }
