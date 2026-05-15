@@ -2341,7 +2341,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0002AZCU"
         },
         {
@@ -2353,7 +2353,7 @@
         {
           "cor": "ROSÊ",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "CRO0002RSEU"
         },
         {
@@ -2404,7 +2404,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:23:29.685Z",
-      "atualizado_em": "2026-04-24T00:28:05.900Z"
+      "atualizado_em": "2026-05-15T13:02:20.804Z"
     },
     {
       "id": "a7457f8e-b793-43ad-8395-cf847a9a3583",
@@ -5318,7 +5318,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0006PRU"
         },
         {
@@ -5365,7 +5365,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T17:10:42.630Z",
-      "atualizado_em": "2026-04-24T00:31:20.207Z"
+      "atualizado_em": "2026-05-15T13:02:20.804Z"
     },
     {
       "id": "a3081bdb-132e-48d8-b045-9a31462b9929",
@@ -8925,7 +8925,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0028OFWU"
         },
         {
@@ -8965,7 +8965,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T20:59:56.062Z",
-      "atualizado_em": "2026-04-09T20:13:29.974Z"
+      "atualizado_em": "2026-05-15T13:02:20.804Z"
     },
     {
       "id": "9d765949-d070-414b-81fe-f71150decbc2",

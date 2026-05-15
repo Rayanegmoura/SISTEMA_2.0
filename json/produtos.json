@@ -2263,7 +2263,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0001PRU"
         },
         {
@@ -2314,7 +2314,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:17:37.700Z",
-      "atualizado_em": "2026-05-09T21:58:03.464Z"
+      "atualizado_em": "2026-05-15T13:04:01.495Z"
     },
     {
       "id": "d77639b6-3ccd-4880-abba-8d184ea31f66",
@@ -9059,7 +9059,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "CRO0030MRU"
         },
         {
@@ -9091,7 +9091,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:09:30.559Z",
-      "atualizado_em": "2026-04-19T06:19:22.632Z"
+      "atualizado_em": "2026-05-15T13:04:01.495Z"
     },
     {
       "id": "dcbe77e9-3dd4-4f9d-a538-335b4319ed2f",
@@ -9806,7 +9806,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0032RSCU"
         },
         {
@@ -9838,7 +9838,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:01:17.606Z",
-      "atualizado_em": "2026-04-30T19:40:46.636Z"
+      "atualizado_em": "2026-05-15T13:04:01.495Z"
     },
     {
       "id": "c2e35a78-aa29-4538-992a-5006ba12f3d9",
