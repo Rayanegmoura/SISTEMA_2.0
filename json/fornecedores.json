@@ -411,6 +411,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "0.0",
       "status": "status_confiavel"
+    },
+    {
+      "id": "e1e81674-6700-4a98-bc15-54f1a9a670bb",
+      "nome": "Thaiz Modas",
+      "telefone": "11985407665",
+      "celular": "11949463933",
+      "localizacao": "Brás, SP",
+      "instagram": "thaismodas__",
+      "produto_principal": "Blusa social renda e alcinha",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
