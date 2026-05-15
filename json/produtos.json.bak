@@ -10991,6 +10991,66 @@
       "observacoes": "",
       "criado_em": "2026-05-15T18:35:58.261Z",
       "atualizado_em": "2026-05-15T18:35:58.261Z"
+    },
+    {
+      "id": "4653e139-c690-42a7-8f85-0811c59df92e",
+      "nome": "Blusa Social Renda",
+      "colecao": "",
+      "categoria_id": "BLU",
+      "subcategoria": "",
+      "sku": "BLU0010",
+      "preco_compra": 20,
+      "preco": 54.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "e1e81674-6700-4a98-bc15-54f1a9a670bb",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BLU0010PRU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BLU0010BRU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0010VNU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778870558324-IMG_0909.jpg",
+      "imagens": [
+        "uploads/produtos/1778870558324-IMG_0909.jpg",
+        "uploads/produtos/1778870558331-IMG_1680.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T18:42:38.313Z",
+      "atualizado_em": "2026-05-15T18:42:38.313Z"
     }
   ]
 }
