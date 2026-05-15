@@ -1915,6 +1915,50 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -39.9
+    },
+    {
+      "id": "0b899988-419c-49ef-ad06-05fe7568a8c9",
+      "data": "2026-05-15T13:02:20.804Z",
+      "itens": [
+        {
+          "produtoId": "d77639b6-3ccd-4880-abba-8d184ea31f66",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0002AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "d77639b6-3ccd-4880-abba-8d184ea31f66",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0002RSEU",
+          "variacaoInfo": "ROSÊ / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "73a31c32-0148-443e-a35c-09037593028b",
+          "nome": "Cropped OverSized",
+          "sku_variacao": "CRO0028OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 34.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "9bcccde8-1a9f-4dea-b618-79f365010042",
+          "nome": "Vestido Poliamida",
+          "sku_variacao": "VEC0006PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 174.6,
+      "desconto": 0,
+      "total": 174.6,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -174.6
     }
   ]
 }
