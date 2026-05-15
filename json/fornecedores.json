@@ -359,6 +359,19 @@
       "ultima-compra": "21/04/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "7820467d-ebf2-40dc-a5cc-ba55fadfc26b",
+      "nome": "JM Moda Feminina ",
+      "telefone": "11970837382",
+      "celular": "",
+      "localizacao": "Rua Tiers, portão 10 e 15 - Bras",
+      "instagram": "j.aamoda26",
+      "produto_principal": "Saia Midi Ribana",
+      "total-compra": "250",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "4.5",
+      "status": "status_confiavel"
     }
   ]
 }

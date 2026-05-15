@@ -827,13 +827,13 @@ function renderizarCodigosBarras(containerId) {
         try {
             JsBarcode(`#${el.id}`, codigo, {
                 format: "CODE128",
-                width: 2,
-                height: 60,
+                width: 1.7, // Altura da barra
+                height: 65, // Largura da barra
                 displayValue: true, // Se quiser o texto do SKU abaixo das barras
-                fontSize: 22,
-                fontOptions: "bold",
-                margin: 0,
-                textMargin: 5
+                fontSize: 22,  // Tamanho da fonte do texto do SKU
+                fontOptions: "bold", // Deixa o texto em negrito para melhor legibilidade
+                margin: 0, // Remove margens extras
+                textMargin: 5 // Espaçamento entre a barra e o texto
             });
         } catch (e) {
             console.error("Erro ao gerar código para: " + codigo, e);
@@ -879,7 +879,6 @@ function criarEtiquetaHTML(produto, variacao) {
         <div class="etiqueta">
             <div class="etiqueta-header">
                 <div class="loja-nome">${nomeLoja}</div>
-                <div class="loja-cnpj">${cnpj}</div>
             </div>
             
             <div class="etiqueta-detalhes">
