@@ -12223,6 +12223,72 @@
       "observacoes": "",
       "criado_em": "2026-05-15T22:31:24.325Z",
       "atualizado_em": "2026-05-15T22:31:46.638Z"
+    },
+    {
+      "id": "748e49f3-fcc7-446c-8a6b-4d865b118cf7",
+      "nome": "Vestido Curto Tricot Modal",
+      "colecao": "",
+      "categoria_id": "VEC",
+      "subcategoria": "",
+      "sku": "VEC0012",
+      "preco_compra": 35,
+      "preco": 99.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "c40ae00c-40cd-49ec-a454-95b614c45be0",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0012PKU"
+        },
+        {
+          "cor": "TELHA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0012TLU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0012PRU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEC0012VNU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778884409079-IMG_0996.jpg",
+      "imagens": [
+        "uploads/produtos/1778884409079-IMG_0996.jpg",
+        "uploads/produtos/1778884409093-IMG_0997.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T22:33:29.065Z",
+      "atualizado_em": "2026-05-15T22:33:29.065Z"
     }
   ]
 }
