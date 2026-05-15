@@ -515,6 +515,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "414e4164-b7da-40b3-94a9-6cd93e507e9d",
+      "nome": "Ssor Atacado",
+      "telefone": "11969448524",
+      "celular": "",
+      "localizacao": "Brás, SP",
+      "instagram": "ssor_atacado",
+      "produto_principal": "Conjunto Alfaiataria",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }

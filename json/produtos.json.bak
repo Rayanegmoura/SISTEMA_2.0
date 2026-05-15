@@ -10380,19 +10380,19 @@
       "categoria_id": "CRO",
       "subcategoria": "",
       "sku": "CRO0034",
-      "preco_compra": 25,
-      "preco": 64.9,
+      "preco_compra": 22,
+      "preco": 59.9,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
       ],
-      "fornecedor": "86b13d6f-bb75-4441-81af-2a5efe77153a",
+      "fornecedor": "72cb34e3-0709-4286-8109-08ae5b81540b",
       "descricao": "",
       "variacoes": [
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "CRO0034MRU"
         },
         {
@@ -10404,8 +10404,14 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "CRO0034OFWU"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0034RSU"
         }
       ],
       "medidas": {
@@ -10431,7 +10437,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-10T17:37:47.937Z",
-      "atualizado_em": "2026-05-09T18:34:52.561Z"
+      "atualizado_em": "2026-05-15T20:28:12.740Z"
     },
     {
       "id": "6b1568a6-daf2-4389-bc30-b7eb33b1b5fb",
