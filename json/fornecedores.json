@@ -463,6 +463,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "81d4a760-58cb-4bbc-b656-8be0820aab51",
+      "nome": "Modas Jahir",
+      "telefone": "11990094447",
+      "celular": "11913453398",
+      "localizacao": "Brás, SP",
+      "instagram": "MODASJAHIR123",
+      "produto_principal": "Macaquinho Grosso",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
