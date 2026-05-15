@@ -437,6 +437,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "ab5b21e9-d44a-462a-9a87-f5aa05be202a",
+      "nome": "Modas Ceyen",
+      "telefone": "11962957049",
+      "celular": "11954033164",
+      "localizacao": "Brás, SP",
+      "instagram": "modasceyen",
+      "produto_principal": "Blusa brilho ondas",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
