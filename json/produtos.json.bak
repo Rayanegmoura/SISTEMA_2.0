@@ -1810,49 +1810,43 @@
     },
     {
       "id": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
-      "nome": "Vestido Drapeado Enfeite",
-      "colecao": "Coleção 2025",
+      "nome": "Vestido Midi Drapeado",
+      "colecao": "",
       "categoria_id": "VEM",
       "subcategoria": "",
       "sku": "VEM0001",
-      "preco_compra": 45,
-      "preco": 99.9,
+      "preco_compra": 50,
+      "preco": 124.9,
       "preco_promocional": 0,
       "tags": [
-        ""
+        "Coleção Nova"
       ],
-      "fornecedor": "",
+      "fornecedor": "50cc20b8-75d6-4c64-b6be-5f3ecc5b3854",
       "descricao": "",
       "variacoes": [
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "VEM0001PRU"
         },
         {
-          "cor": "PINK",
+          "cor": "TELHA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0001PKU"
+          "estoque": 1,
+          "sku_variacao": "VEM0001TLU"
         },
         {
-          "cor": "AMARELO MANTEIGA",
+          "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0001ARMU"
+          "estoque": 1,
+          "sku_variacao": "VEM0001NDU"
         },
         {
-          "cor": "VERMELHO",
+          "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0001VMU"
-        },
-        {
-          "cor": "OFF WHITE",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0001OFWU"
+          "estoque": 1,
+          "sku_variacao": "VEM0001MRU"
         }
       ],
       "medidas": {
@@ -1879,7 +1873,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:16:33.043Z",
-      "atualizado_em": "2026-03-05T14:17:42.648Z"
+      "atualizado_em": "2026-05-15T16:32:19.291Z"
     },
     {
       "id": "35e41451-9ed7-4029-870d-9b974db10cd3",
