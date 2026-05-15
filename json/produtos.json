@@ -10118,7 +10118,7 @@
     },
     {
       "id": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
-      "nome": "Vestido Midi Canelado",
+      "nome": "Vestido Midi Ribana",
       "colecao": "Coleção Março",
       "categoria_id": "VEM",
       "subcategoria": "",
@@ -10147,14 +10147,20 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "VEM0013MRU"
         },
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "VEM0013PRU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0013VNU"
         }
       ],
       "medidas": {
@@ -10181,7 +10187,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:59:02.729Z",
-      "atualizado_em": "2026-03-15T20:43:29.576Z"
+      "atualizado_em": "2026-05-15T16:12:17.556Z"
     },
     {
       "id": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
