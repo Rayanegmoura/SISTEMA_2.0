@@ -385,6 +385,19 @@
       "ultima-compra": "15/05/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "b19181dc-91cc-408b-aa9a-973dbe2f7a4b",
+      "nome": "Aura Latina",
+      "telefone": "1197898-3801",
+      "celular": "1199393-4798",
+      "localizacao": "Brás, SP",
+      "instagram": "auralatinamodas",
+      "produto_principal": "Vestido Midi Tule",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/05/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }

@@ -382,3 +382,54 @@ async function salvarProduto() {
         } else { alert("Erro: " + info.erro); }
     } catch (err) { alert("Erro ao salvar."); }
 } 
+
+// ✅ SISTEMA DE SUGESTÃO DE PREÇO
+function calcularSugestoes(valorCompra) {
+    const valor = parseFloat(valorCompra) || 0;
+    const container = document.getElementById('sugestoesNuvens');
+    const texto = document.getElementById('textoSugestao');
+    
+    if (valor > 0) {
+        const sug25 = (valor * 2.5).toFixed(2);
+        const sug30 = (valor * 3.0).toFixed(2);
+        
+        texto.innerHTML = `
+            💡 <span style="color:#0ea5e9;">R$ ${sug25}</span> 
+            ou <span style="color:#0ea5e9;">R$ ${sug30}</span>
+        `;
+        
+        // ✅ CRIA AS NUVEMZINHAS CLICÁVEIS
+        container.innerHTML = `
+            <span class="btn-sugestao" onclick="usarSugestao(2.5)">x2.5</span>
+            <span class="btn-sugestao" onclick="usarSugestao(3)">x3.0</span>
+            <span id="textoSugestao" style="color: #6c757d; margin-left: auto;">
+                💡 ${sug25} ou ${sug30}
+            </span>
+        `;
+    } else {
+        container.innerHTML = '<span id="textoSugestao" style="color: #6c757d;">Digite o custo para sugestões</span>';
+    }
+}
+
+function usarSugestao(multiplicador) {
+    const valorCompra = parseFloat(document.getElementById('preco_compra').value) || 0;
+    const precoSugestao = (valorCompra * multiplicador).toFixed(2);
+    
+    document.getElementById('preco').value = precoSugestao;
+    document.getElementById('preco').classList.add('sugestao-ativa');
+    
+    // Feedback visual
+    event.target.style.background = '#0ea5e9';
+    event.target.style.color = 'white';
+    setTimeout(() => {
+        event.target.style.background = '';
+        event.target.style.color = '';
+    }, 200);
+}
+
+// Limpa sugestão (opcional)
+document.getElementById('preco')?.addEventListener('input', function() {
+    if (this.value) {
+        this.classList.remove('sugestao-ativa');
+    }
+});
