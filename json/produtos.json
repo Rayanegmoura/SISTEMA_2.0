@@ -11637,6 +11637,86 @@
       "observacoes": "",
       "criado_em": "2026-05-15T20:37:34.038Z",
       "atualizado_em": "2026-05-15T20:37:34.038Z"
+    },
+    {
+      "id": "b6b9e535-68af-4b18-99e1-78060485932b",
+      "nome": "Calça Pantalona Cos",
+      "colecao": "",
+      "categoria_id": "CAL",
+      "subcategoria": "",
+      "sku": "CAL0005",
+      "preco_compra": 50,
+      "preco": 124.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "9cf0f1ac-69ad-4e6d-b64a-4921782c213e",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "MARROM",
+          "tamanho": "P",
+          "estoque": 2,
+          "sku_variacao": "CAL0005MRP"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "CAL0005MRM"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "CAL0005MRG"
+        },
+        {
+          "cor": "VERDE PETRÓLEO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "CAL0005VDPP"
+        },
+        {
+          "cor": "VERDE PETRÓLEO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "CAL0005VDPM"
+        },
+        {
+          "cor": "VERDE PETRÓLEO",
+          "tamanho": "G",
+          "estoque": 2,
+          "sku_variacao": "CAL0005VDPG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778878244022-IMG_0948.jpg",
+      "imagens": [
+        "uploads/produtos/1778878244022-IMG_0948.jpg",
+        "uploads/produtos/1778878244027-IMG_0946.jpg",
+        "uploads/produtos/1778878244031-IMG_0950.jpg",
+        "uploads/produtos/1778878244047-IMG_0947.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T20:50:44.009Z",
+      "atualizado_em": "2026-05-15T20:50:44.009Z"
     }
   ]
 }

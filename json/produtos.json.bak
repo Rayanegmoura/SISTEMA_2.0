@@ -11570,6 +11570,73 @@
       "observacoes": "",
       "criado_em": "2026-05-15T20:19:34.715Z",
       "atualizado_em": "2026-05-15T20:20:00.127Z"
+    },
+    {
+      "id": "400b92a9-3400-4c58-b419-80200ec6782b",
+      "nome": "Conjunto Alfaiataria",
+      "colecao": "",
+      "categoria_id": "CON",
+      "subcategoria": "",
+      "sku": "CON0006",
+      "preco_compra": 35,
+      "preco": 89.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "414e4164-b7da-40b3-94a9-6cd93e507e9d",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0006VNU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0006MRU"
+        },
+        {
+          "cor": "VERDE ESCURO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0006VDEU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0006PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778877454046-IMG_0945.jpg",
+      "imagens": [
+        "uploads/produtos/1778877454046-IMG_0945.jpg",
+        "uploads/produtos/1778877454049-IMG_0943.jpg",
+        "uploads/produtos/1778877454056-IMG_0944.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T20:37:34.038Z",
+      "atualizado_em": "2026-05-15T20:37:34.038Z"
     }
   ]
 }
