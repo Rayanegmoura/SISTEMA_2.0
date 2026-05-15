@@ -884,8 +884,7 @@ function criarEtiquetaHTML(produto, variacao) {
             <div class="etiqueta-detalhes">
                 <div class="produto-nome">${nomeProduto}</div>
                 <div class="etiqueta-preco">${precoNormalFormatado}</div>
-
-                <div class="produto-detalhes">${cor}</div>
+                <div class="produto-detalhes">${cor.length > 13 ? cor.substring(0,13) + '.' : cor}</div>
                 <div class="produto-tamanho">TAM: ${tamanho}</div>
             </div>
             
