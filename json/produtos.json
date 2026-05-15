@@ -11152,10 +11152,10 @@
           "sku_variacao": "BLU0011VDOU"
         },
         {
-          "cor": "VINHO",
+          "cor": "MARROM",
           "tamanho": "ÚNICO",
           "estoque": 1,
-          "sku_variacao": "BLU0011VNU"
+          "sku_variacao": "BLU0011MRU"
         }
       ],
       "medidas": {
@@ -11181,7 +11181,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:58:10.985Z",
-      "atualizado_em": "2026-05-15T18:58:39.590Z"
+      "atualizado_em": "2026-05-15T19:00:23.406Z"
     }
   ]
 }
