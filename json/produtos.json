@@ -11116,6 +11116,72 @@
       "observacoes": "",
       "criado_em": "2026-05-15T18:51:41.275Z",
       "atualizado_em": "2026-05-15T18:51:41.275Z"
+    },
+    {
+      "id": "154e68de-54cf-4804-a3a9-1cc81998bd20",
+      "nome": "Blusa Tule",
+      "colecao": "",
+      "categoria_id": "BLU",
+      "subcategoria": "",
+      "sku": "BLU0011",
+      "preco_compra": 18,
+      "preco": 44.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "ab5b21e9-d44a-462a-9a87-f5aa05be202a",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BLU0011OFWU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0011PRU"
+        },
+        {
+          "cor": "VERDE OLIVA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0011VDOU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0011VNU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778871490995-IMG_0920.jpg",
+      "imagens": [
+        "uploads/produtos/1778871490995-IMG_0920.jpg",
+        "uploads/produtos/1778871491003-IMG_0919.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T18:58:10.985Z",
+      "atualizado_em": "2026-05-15T18:58:10.985Z"
     }
   ]
 }
