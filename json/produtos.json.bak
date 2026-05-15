@@ -10766,6 +10766,89 @@
       "observacoes": "",
       "criado_em": "2026-04-22T01:57:59.799Z",
       "atualizado_em": "2026-05-12T17:12:07.180Z"
+    },
+    {
+      "id": "09115f29-9882-4b1f-9c9b-7bc227f60793",
+      "nome": "Blusa Social",
+      "colecao": "",
+      "categoria_id": "BLU",
+      "subcategoria": "",
+      "sku": "BLU0008",
+      "preco_compra": 20,
+      "preco": 54.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "3f48bf0f-47ed-4694-b591-c111407729fd",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0008BRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0008PRU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0008MRU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0008NDU"
+        },
+        {
+          "cor": "CARAMELO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0008CRLU"
+        },
+        {
+          "cor": "TELHA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0008TLU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0008VNU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1778866424814-IMG_1681.jpg",
+      "imagens": [
+        "uploads/produtos/1778866424814-IMG_1681.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-05-15T17:33:44.445Z",
+      "atualizado_em": "2026-05-15T17:33:44.445Z"
     }
   ]
 }
