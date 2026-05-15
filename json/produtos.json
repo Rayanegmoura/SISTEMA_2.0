@@ -3173,7 +3173,7 @@
         {
           "cor": "ROSÊ",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0012RSEU"
         },
         {
@@ -9515,7 +9515,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BOD0006MRU"
         }
       ],
@@ -9542,7 +9542,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:02:51.489Z",
-      "atualizado_em": "2026-04-19T04:37:27.589Z"
+      "atualizado_em": "2026-05-15T12:59:50.122Z"
     },
     {
       "id": "f8062748-33a4-4b48-bd1e-c022459829a1",
@@ -10283,7 +10283,7 @@
       "sku": "VEM0014",
       "preco_compra": 50,
       "preco": 149.9,
-      "preco_promocional": 99.9,
+      "preco_promocional": 79.9,
       "tags": [
         ""
       ],
@@ -10325,7 +10325,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:32:16.326Z",
-      "atualizado_em": "2026-04-19T04:16:27.348Z"
+      "atualizado_em": "2026-05-15T12:12:18.646Z"
     },
     {
       "id": "c3d33421-c1cc-481c-87d6-4cd70a8f04b0",
@@ -10569,7 +10569,7 @@
         {
           "cor": "NUDE",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012NDGG"
         },
         {
@@ -10587,13 +10587,13 @@
         {
           "cor": "MARROM",
           "tamanho": "G",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0012MRG"
         },
         {
           "cor": "MARROM",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012MRGG"
         },
         {
@@ -10700,7 +10700,7 @@
         {
           "cor": "NUDE",
           "tamanho": "G1",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0013NDG1"
         },
         {
