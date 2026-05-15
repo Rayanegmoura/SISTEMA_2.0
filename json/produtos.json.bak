@@ -166,6 +166,11 @@
       "hex": "#006400"
     },
     {
+      "nome": "VERDE OLIVA",
+      "sigla": "VDO",
+      "hex": "#9EAB7C"
+    },
+    {
       "nome": "VERDE MILITAR",
       "sigla": "VDT",
       "hex": "#5D6532"
@@ -199,6 +204,11 @@
       "nome": "AZUL CLARO",
       "sigla": "AZC",
       "hex": "#ADD8E6"
+    },
+    {
+      "nome": "AZUL SERENITY",
+      "sigla": "AZS",
+      "hex": "#7E9ABD"
     },
     {
       "nome": "LILÁS",
@@ -8152,7 +8162,7 @@
       "subcategoria": "",
       "sku": "SUT0002",
       "preco_compra": 10,
-      "preco": 25.9,
+      "preco": 24.9,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -8195,7 +8205,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T18:46:19.186Z",
-      "atualizado_em": "2026-03-05T18:46:19.186Z"
+      "atualizado_em": "2026-05-15T14:23:11.123Z"
     },
     {
       "id": "4ff9b8be-d02a-4154-8167-35b3be1ec0ee",
