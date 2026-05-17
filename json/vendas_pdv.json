@@ -2075,6 +2075,26 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -49.9
+    },
+    {
+      "id": "a374d43d-de1f-4ded-839e-75e1c76281b3",
+      "data": "2026-05-17T22:29:45.432Z",
+      "itens": [
+        {
+          "produtoId": "e8c3d5ad-d623-4b7d-ad93-3ceda71fa660",
+          "nome": "Short Saia Alfaiataria",
+          "sku_variacao": "SHS0006LIM",
+          "variacaoInfo": "LILÁS / M",
+          "preco": 29.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 29.9,
+      "desconto": 0,
+      "total": 29.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -29.9
     }
   ]
 }

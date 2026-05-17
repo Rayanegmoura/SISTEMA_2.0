@@ -5642,7 +5642,7 @@
         {
           "cor": "LILÁS",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0006LIM"
         },
         {
@@ -5755,7 +5755,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:08:32.743Z",
-      "atualizado_em": "2026-04-24T00:32:14.657Z"
+      "atualizado_em": "2026-05-17T22:29:45.432Z"
     },
     {
       "id": "6f798394-573f-42e8-978d-eb3d4eb0e145",
