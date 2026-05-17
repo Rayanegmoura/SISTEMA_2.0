@@ -2055,6 +2055,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -39.9
+    },
+    {
+      "id": "2df30b2c-05c7-4d35-b430-6d18700bc0a2",
+      "data": "2026-05-17T22:29:20.841Z",
+      "itens": [
+        {
+          "produtoId": "56122e83-c2b7-47ee-89ae-bfebe1b28f40",
+          "nome": "Calça Pantalona",
+          "sku_variacao": "CAL0001BRG",
+          "variacaoInfo": "BRANCO / G",
+          "preco": 49.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 49.9,
+      "desconto": 0,
+      "total": 49.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -49.9
     }
   ]
 }

@@ -1296,7 +1296,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0001BRG"
         },
         {
@@ -1330,7 +1330,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T03:09:30.108Z",
-      "atualizado_em": "2026-04-24T00:38:35.018Z"
+      "atualizado_em": "2026-05-17T22:29:20.841Z"
     },
     {
       "id": "6c9a80f8-b174-4b24-a4f3-1a95d6cd97cc",
