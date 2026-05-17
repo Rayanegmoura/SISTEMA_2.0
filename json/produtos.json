@@ -4698,7 +4698,7 @@
         {
           "cor": "CORAL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0015CRU"
         },
         {
@@ -4731,7 +4731,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-09T20:47:36.348Z",
-      "atualizado_em": "2026-05-09T18:34:52.561Z"
+      "atualizado_em": "2026-05-17T22:28:56.872Z"
     },
     {
       "id": "29db9cc8-b09c-4ad0-93a6-0dd25ae0a8f3",
@@ -12339,7 +12339,6 @@
         "uploads/produtos/1778884526801-IMG_0983.jpg",
         "uploads/produtos/1778884526797-IMG_0984.jpg",
         "uploads/produtos/1778884526791-IMG_0982.jpg"
-        
       ],
       "marketing": {
         "postado": false,
