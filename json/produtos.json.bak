@@ -5642,7 +5642,7 @@
         {
           "cor": "LILÁS",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0006LIM"
         },
         {
@@ -5755,7 +5755,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:08:32.743Z",
-      "atualizado_em": "2026-04-24T00:32:14.657Z"
+      "atualizado_em": "2026-05-17T22:29:45.432Z"
     },
     {
       "id": "6f798394-573f-42e8-978d-eb3d4eb0e145",
@@ -9545,7 +9545,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 7,
+          "estoque": 6,
           "sku_variacao": "BOD0006PRU"
         },
         {
@@ -9578,7 +9578,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:02:51.489Z",
-      "atualizado_em": "2026-05-15T18:12:28.468Z"
+      "atualizado_em": "2026-05-18T18:05:13.470Z"
     },
     {
       "id": "f8062748-33a4-4b48-bd1e-c022459829a1",
@@ -10908,7 +10908,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0015VNU"
         },
         {
@@ -10951,7 +10951,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:50:55.354Z",
-      "atualizado_em": "2026-05-15T18:08:08.789Z"
+      "atualizado_em": "2026-05-18T18:05:13.470Z"
     },
     {
       "id": "bfe3d87b-8957-41e8-947f-a0bec293f954",
@@ -11037,7 +11037,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0010PRU"
         },
         {
@@ -11076,7 +11076,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:42:38.313Z",
-      "atualizado_em": "2026-05-15T18:42:38.313Z"
+      "atualizado_em": "2026-05-18T18:05:13.470Z"
     },
     {
       "id": "c4c3ce6f-225e-4340-a165-cb8f0ab3425d",

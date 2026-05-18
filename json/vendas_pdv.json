@@ -2131,6 +2131,34 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -194.7
+    },
+    {
+      "id": "1cea1caa-e092-4e02-8ab9-92d1f06094f5",
+      "data": "2026-05-18T18:08:40.892Z",
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "fb458cb6-3565-460a-aabc-97c8d3ac467a",
+          "nome": "Vestido Costas Nua",
+          "sku_variacao": "VEC0001VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 164.8,
+      "desconto": 0,
+      "total": 164.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -164.8
     }
   ]
 }
