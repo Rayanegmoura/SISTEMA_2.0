@@ -44,6 +44,19 @@
       "totalComprado": 0,
       "ultimaCompra": "2026-05-18",
       "statusId": 1
+    },
+    {
+      "id": "e08bfa1d-4859-4970-9493-46fce63944f4",
+      "nome": "Cassiane",
+      "cpf": "",
+      "email": "",
+      "telefone": "21966740292",
+      "endereco": "",
+      "dataNascimento": "",
+      "vip": 0,
+      "totalComprado": 0,
+      "ultimaCompra": "2026-05-18",
+      "statusId": 1
     }
   ]
 }
