@@ -32,6 +32,18 @@
     }
   ],
   "clientes": [
-    
+    {
+      "id": "b9643e17-35a4-42c7-ab02-0e0218f41f33",
+      "nome": "Daniele",
+      "cpf": "",
+      "email": "",
+      "telefone": "21964779141",
+      "endereco": "",
+      "dataNascimento": "",
+      "vip": 0,
+      "totalComprado": 0,
+      "ultimaCompra": "2026-05-18",
+      "statusId": 1
+    }
   ]
 }
