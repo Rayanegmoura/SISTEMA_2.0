@@ -2095,6 +2095,42 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -29.9
+    },
+    {
+      "id": "f92c1c11-4664-4f14-b52a-0d448e368311",
+      "data": "2026-05-18T18:05:13.470Z",
+      "itens": [
+        {
+          "produtoId": "4653e139-c690-42a7-8f85-0811c59df92e",
+          "nome": "Blusa Social Renda",
+          "sku_variacao": "BLU0010PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
+          "nome": "Vestido Midi Tule",
+          "sku_variacao": "VEM0015VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 99.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "48364d24-ca80-4c40-a358-02297f0c17b5",
+          "nome": "Body Tule",
+          "sku_variacao": "BOD0006PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 194.70000000000002,
+      "desconto": 0,
+      "total": 194.7,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -194.7
     }
   ]
 }
