@@ -70,6 +70,19 @@
       "totalComprado": 0,
       "ultimaCompra": "2026-05-20",
       "statusId": 1
+    },
+    {
+      "id": "136cb233-4a45-4817-8f48-c61559893d35",
+      "nome": "Thayssa O",
+      "cpf": "",
+      "email": "",
+      "telefone": "21965783044",
+      "endereco": "",
+      "dataNascimento": "",
+      "vip": 0,
+      "totalComprado": 0,
+      "ultimaCompra": "2026-05-20",
+      "statusId": 1
     }
   ]
 }
