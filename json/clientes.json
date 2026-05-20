@@ -57,6 +57,19 @@
       "totalComprado": 0,
       "ultimaCompra": "2026-05-18",
       "statusId": 1
+    },
+    {
+      "id": "f1ecc184-eed4-4dda-b8f4-efeb4bf7ed03",
+      "nome": "Rosana",
+      "cpf": "",
+      "email": "",
+      "telefone": "",
+      "endereco": "",
+      "dataNascimento": "",
+      "vip": 0,
+      "totalComprado": 0,
+      "ultimaCompra": "2026-05-20",
+      "statusId": 1
     }
   ]
 }
