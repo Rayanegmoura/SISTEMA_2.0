@@ -1495,7 +1495,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "VEC0001VMU"
         },
         {
@@ -1566,7 +1566,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T04:55:32.878Z",
-      "atualizado_em": "2026-04-19T06:19:22.632Z"
+      "atualizado_em": "2026-05-18T18:08:40.892Z"
     },
     {
       "id": "1eed4db3-e5fc-48be-a336-6d5e87eaa3a5",
@@ -3194,7 +3194,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "CRO0012OFWU"
         },
         {
@@ -3206,7 +3206,7 @@
         {
           "cor": "CARAMELO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0012CRLU"
         },
         {
@@ -3239,7 +3239,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-05-15T19:14:18.367Z"
+      "atualizado_em": "2026-05-20T19:10:05.053Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
@@ -10240,7 +10240,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SAM0002PRU"
         },
         {
@@ -10326,7 +10326,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-05-15T14:44:43.271Z"
+      "atualizado_em": "2026-05-18T18:08:40.892Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -10599,7 +10599,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012BRG"
         },
         {
@@ -10641,7 +10641,7 @@
         {
           "cor": "MARROM",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012MRM"
         },
         {
@@ -10703,7 +10703,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-05-09T18:36:39.786Z"
+      "atualizado_em": "2026-05-20T19:10:05.052Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",

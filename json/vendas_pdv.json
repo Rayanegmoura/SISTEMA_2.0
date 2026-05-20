@@ -2159,6 +2159,70 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -164.8
+    },
+    {
+      "id": "798b571c-9a03-466d-bf78-13f86c139cf2",
+      "data": "2026-05-20T19:10:05.050Z",
+      "itens": [
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012BRG",
+          "variacaoInfo": "BRANCO / G",
+          "preco": 59.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012MRM",
+          "variacaoInfo": "MARROM / M",
+          "preco": 59.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "sku_variacao": "CRO0012OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 24.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "sku_variacao": "CRO0012CRLU",
+          "variacaoInfo": "CARAMELO / ÚNICO",
+          "preco": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 169.6,
+      "desconto": 0,
+      "total": 169.6,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -169.6
+    },
+    {
+      "id": "97d0bc01-5cea-4007-815d-f09057e102bf",
+      "data": "2026-05-20T19:22:17.261Z",
+      "itens": [
+        {
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "sku_variacao": "CRO0012MREU",
+          "variacaoInfo": "MARROM ESCURO / ÚNICO",
+          "preco": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 24.9,
+      "desconto": 0,
+      "total": 24.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -24.9
     }
   ]
 }
