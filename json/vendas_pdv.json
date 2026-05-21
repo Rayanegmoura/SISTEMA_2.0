@@ -2309,8 +2309,8 @@
       "desconto": 0,
       "total": 109.9,
       "formaPagamento": "dinheiro",
-      "valor_recebido": 100,
-      "troco": -9.900000000000006
+      "valor_recebido": 110,
+      "troco": 0.1
     }
   ]
 }

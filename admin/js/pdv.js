@@ -756,131 +756,154 @@ async function atualizarResumoDiario() {
     try {
         const response = await fetch('http://localhost:3000/vendas-pdv');
         const vendasData = await response.json();
+        
+        // ✅ CORREÇÃO: era "datas.vendas" o erro
         const vendas = vendasData.vendas || [];
 
+        // Data de hoje no formato yyyy-mm-dd
         const hoje = new Date().toISOString().split('T')[0];
-        const vendasHoje = vendas.filter(v => v.data.startsWith(hoje));
-
-        const totalDinheiro = vendasHoje.reduce((acc, v) => acc + parseFloat(v.total || 0), 0);
-
-        const totalEl = document.getElementById('resumo-total-hoje');
-        const qtdEl = document.getElementById('resumo-qtd-hoje');
         
-        if (totalEl) totalEl.innerText = `R$ ${totalDinheiro.toFixed(2).replace('.', ',')}`;
-        if (qtdEl) qtdEl.innerText = `${vendasHoje.length} pedidos realizados`;
+        // Filtra vendas de hoje (funciona porque o formato ISO começa com a data)
+        const vendasHoje = vendas.filter(v => {
+            return v.data && v.data.startsWith(hoje);
+        });
+
+        const total = vendasHoje.reduce((acc, v) => acc + parseFloat(v.total || 0), 0);
+
+        // Atualiza o elemento no header
+        const totalEl = document.getElementById('resumo-total-header');
+        if (totalEl) {
+            totalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+        
     } catch (err) {
         console.error("Erro ao atualizar resumo:", err);
     }
 }
 
-// Modal histórico de vendas
+let vendasCache = []; // Guarda todas as vendas para filtrar sem precisar buscar de novo
+
 async function abrirModalHistorico() {
     const modal = document.getElementById('modal-historico');
     const listaVendas = document.getElementById('lista-vendas-dia');
+    const filtroData = document.getElementById('filtro-data');
     
     if (!modal || !listaVendas) return;
     
+    // Se já tem dados em cache, usa eles
+    if (vendasCache.length > 0) {
+        renderizarVendas();
+        return;
+    }
+    
+    listaVendas.innerHTML = '<p style="text-align:center; padding:40px; color:#666;">Carregando...</p>';
+    modal.style.display = 'flex';
+    
     try {
-        const [resVendas, resConfig] = await Promise.all([
-            fetch('http://localhost:3000/vendas-pdv').catch(() => ({json: () => ({vendas: []})})),
-            fetch('http://localhost:3000/config-pdv').catch(() => ({json: () => ({formaPagamento: []})}))
-        ]);
-        
+        const resVendas = await fetch('http://localhost:3000/vendas-pdv');
         const vendasData = await resVendas.json();
-        const config = await resConfig.json();
         
-        const vendas = vendasData.vendas || [];
-        const formasPagamento = config.formaPagamento || [];
-
-        // Agrupa por data
-        const vendasPorData = {};
-        vendas.forEach(venda => {
-            const dataFormatada = new Date(venda.data).toLocaleDateString('pt-BR');
-            if (!vendasPorData[dataFormatada]) vendasPorData[dataFormatada] = [];
-            vendasPorData[dataFormatada].push(venda);
-        });
-
-        const datasOrdenadas = Object.keys(vendasPorData).sort((a, b) => new Date(b) - new Date(a));
-
-        let html = '';
-        if (datasOrdenadas.length === 0) {
-            html = '<p style="text-align:center; padding:40px; color:#94a3b8;"><i class="bi bi-inbox" style="font-size:48px; display:block; margin-bottom:15px; opacity:0.5;"></i>Nenhuma venda encontrada</p>';
-        } else {
-            datasOrdenadas.forEach(data => {
-                const vendasDia = vendasPorData[data];
-                const totalDia = vendasDia.reduce((acc, v) => acc + parseFloat(v.total || 0), 0);
-                
-                html += `
-                    <div style="margin-bottom: 25px;">
-                        <div style="background: linear-gradient(90deg, #3b82f6, #10b981); color: white; padding: 12px 15px; border-radius: 12px; margin-bottom: 15px; font-weight: 600; font-size: 14px;">
-                            📅 ${data} 
-                            <span style="float: right; font-size: 16px;">R$ ${totalDia.toFixed(2).replace('.', ',')}</span>
-                            <div style="font-size: 11px; opacity: 0.9; margin-top: 4px;">${vendasDia.length} venda${vendasDia.length === 1 ? '' : 's'}</div>
-                        </div>
-                `;
-
-                // Ordena por horário (mais recente primeiro)
-                vendasDia.sort((a, b) => new Date(b.data) - new Date(a.data)).forEach(v => {
-                    const formaEncontrada = formasPagamento.find(f => f.id === v.formaPagamento);
-                    const nomeForma = formaEncontrada ? formaEncontrada.nome : v.formaPagamento || 'N/A';
-                    
-                    const nomeFuncionario = funcionario ? funcionario.nome : 'N/A';
-
-                    const descontoTexto = v.desconto > 0 ? ` - Desconto: R$ ${v.desconto.toFixed(2).replace('.', ',')}` : '';
-
-                    html += `
-                        <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; margin-bottom: 10px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
-                                <div>
-                                    <strong style="color: #3b82f6;">#${(v.id || '').slice(-6).toUpperCase()}</strong>
-                                    <span style="font-size: 12px; color: #999; margin-left: 8px;">
-                                        ${new Date(v.data).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})}
-                                    </span>
-                                    <div style="margin-top: 4px; font-size: 12px;">
-                                        <span style="background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; display: inline-block; margin-right: 6px;">
-                                            👤 ${nomeFuncionario}
-                                        </span>
-                                        <span style="background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">
-                                            💳 ${nomeForma}
-                                        </span>
-                                    </div>
-                                </div>
-                                <div style="text-align: right;">
-                                    ${v.desconto > 0 ? `<div style="font-size: 12px; color: #ef4444; margin-bottom: 2px;">-${v.desconto.toFixed(2).replace('.', ',')}</div>` : ''}
-                                    <strong style="color: #10b981; font-size: 18px;">R$ ${parseFloat(v.total || 0).toFixed(2).replace('.', ',')}</strong>
-                                </div>
-                            </div>
-                            <div style="font-size: 12px; color: #64748b; padding-left: 10px; border-left: 3px solid #e2e8f0;">
-                                ${v.itens && v.itens.length > 0 ? 
-                                    v.itens.map(item => 
-                                        `${item.quantidade || 1}x ${item.nome?.substring(0, 30) || ''}${item.nome?.length > 30 ? '...' : ''}`
-                                    ).join(', ') : 'Itens não disponíveis'
-                                }
-                            </div>
-                        </div>
-                    `;
-                });
-                html += `</div>`;
-            });
-        }
-
-        listaVendas.innerHTML = html;
-
-        // Data de hoje no filtro
-        const filtroData = document.getElementById('filtro-data');
+        // ✅ ARMAZENA EM CACHE
+        vendasCache = vendasData.vendas || [];
+        
+        // Define data de hoje no filtro
         if (filtroData) filtroData.value = new Date().toISOString().split('T')[0];
         
-        modal.style.display = 'flex';
+        renderizarVendas();
+        
     } catch (err) {
         console.error("Erro ao carregar histórico:", err);
         listaVendas.innerHTML = '<p style="text-align:center; color:#ef4444; padding:20px;">Erro ao carregar vendas</p>';
-        modal.style.display = 'flex';
     }
 }
 
+function renderizarVendas() {
+    const listaVendas = document.getElementById('lista-vendas-dia');
+    const filtroData = document.getElementById('filtro-data');
+    
+    if (!listaVendas) return;
+    
+    const dataSelecionada = filtroData?.value || new Date().toISOString().split('T')[0];
+    
+    const vendasFiltradas = vendasCache.filter(v => {
+        const dataVenda = v.data.split('T')[0];
+        return dataVenda === dataSelecionada;
+    });
+    
+    vendasFiltradas.sort((a, b) => new Date(b.data) - new Date(a.data));
+    
+    if (vendasFiltradas.length === 0) {
+        listaVendas.innerHTML = '<p style="text-align:center; padding:40px; color:#94a3b8;"><i class="bi bi-inbox" style="font-size:48px; display:block; margin-bottom:15px;"></i>Nenhuma venda encontrada</p>';
+        return;
+    }
+    
+    const totalDia = vendasFiltradas.reduce((acc, v) => acc + parseFloat(v.total || 0), 0);
+    const dataFormatada = new Date(dataSelecionada).toLocaleDateString('pt-BR');
+    
+    let html = `
+        <div style="margin-bottom: 25px;">
+            <div style="background: linear-gradient(90deg, #a38c75, #ddcdbe); color: white; padding: 12px 15px; border-radius: 12px; margin-bottom: 15px; font-weight: 600; font-size: 14px;">
+                📅 ${dataFormatada} 
+                <span style="float: right; font-size: 16px;">R$ ${totalDia.toFixed(2).replace('.', ',')}</span>
+                <div style="font-size: 11px; opacity: 0.9; margin-top: 4px;">${vendasFiltradas.length} venda${vendasFiltradas.length === 1 ? '' : 's'}</div>
+            </div>
+    `;
+    
+    vendasFiltradas.forEach(v => {
+        const nomeForma = v.formaPagamento || 'N/A';
+        const hora = new Date(v.data).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+        
+        // ✅ NOVA FORMA DE EXIBIR ITENS - um embaixo do outro com SKU
+        let itensHtml = '';
+        if (v.itens && v.itens.length > 0) {
+            itensHtml = '<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px;">';
+            v.itens.forEach(item => {
+                itensHtml += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed #e2e8f0;">
+                        <span>
+                            <strong>${item.quantidade || 1}x</strong> ${item.nome}
+                            <span style="color: #64748b;">(${item.variacaoInfo || '-'})</span>
+                        </span>
+                        <span style="color: #94a3b8; font-size: 11px; font-family: monospace;">
+                            ${item.sku_variacao || 'N/A'}
+                        </span>
+                    </div>
+                `;
+            });
+            itensHtml += '</div>';
+        } else {
+            itensHtml = '<div style="font-size: 12px; color: #999;">Sem itens</div>';
+        }
+        
+        html += `
+            <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; margin-bottom: 10px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                    <div>
+                        <strong style="color: #bfa88f;">#${(v.id || '').slice(-6).toUpperCase()}</strong>
+                        <span style="font-size: 12px; color: #999; margin-left: 8px;">${hora}</span>
+                        <div style="margin-top: 4px; font-size: 12px;">
+                            <span style="background: #e2d9cf; color: #000; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">
+                                💳 ${nomeForma}
+                            </span>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        ${v.desconto > 0 ? `<div style="font-size: 12px; color: #ef4444; margin-bottom: 2px;">-${v.desconto.toFixed(2).replace('.', ',')}</div>` : ''}
+                        <strong style="color: #10b981; font-size: 18px;">R$ ${parseFloat(v.total || 0).toFixed(2).replace('.', ',')}</strong>
+                    </div>
+                </div>
+                ${itensHtml}
+            </div>
+        `;
+    });
+    
+    html += '</div>';
+    listaVendas.innerHTML = html;
+}
+
 function filtrarVendasPorData() {
-    // Recarrega modal com filtro de data (simples recarregamento por enquanto)
-    abrirModalHistorico();
+    // ✅ SO CHAMA O RENDER COM A NOVA DATA
+    renderizarVendas();
 }
 
 function fecharModalHistorico() {
