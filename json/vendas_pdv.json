@@ -1802,7 +1802,7 @@
     },
     {
       "id": "5a1b2fa4-b041-4674-ae06-417e8be0670a",
-      "data": "2026-05-12T17:11:30.178Z",
+      "data": "2026-05-11T17:11:30.178Z",
       "itens": [
         {
           "produtoId": "67723069-5d49-44da-89cd-63a1d5581bc0",
@@ -1857,26 +1857,6 @@
       "troco": -74.9
     },
     {
-      "id": "a60dafae-7ac7-4731-a8b3-ad980a007738",
-      "data": "2026-05-13T18:38:27.604Z",
-      "itens": [
-        {
-          "produtoId": "9de56f06-a83a-4e46-ba37-76ceae2d39aa",
-          "nome": "Vestido Drapeado Dourado",
-          "sku_variacao": "VEM0004VMU",
-          "variacaoInfo": "VERMELHO / ÚNICO",
-          "preco": 89.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 89.9,
-      "desconto": 30,
-      "total": 59.9,
-      "formaPagamento": "cartao_debito",
-      "valor_recebido": 0,
-      "troco": -59.9
-    },
-    {
       "id": "9a40c901-05e0-4a90-9a37-7948b8794487",
       "data": "2026-05-13T18:38:32.417Z",
       "itens": [
@@ -1898,7 +1878,7 @@
     },
     {
       "id": "c85ebc50-c8e8-453d-b0bd-8e22ab7b5385",
-      "data": "2026-05-15T12:59:50.076Z",
+      "data": "2026-05-14T12:59:50.076Z",
       "itens": [
         {
           "produtoId": "48364d24-ca80-4c40-a358-02297f0c17b5",
@@ -1918,7 +1898,7 @@
     },
     {
       "id": "0b899988-419c-49ef-ad06-05fe7568a8c9",
-      "data": "2026-05-15T13:02:20.804Z",
+      "data": "2026-05-14T13:02:20.804Z",
       "itens": [
         {
           "produtoId": "d77639b6-3ccd-4880-abba-8d184ea31f66",
@@ -1962,7 +1942,7 @@
     },
     {
       "id": "8ec8bf5b-12d6-47a0-9e2b-7800f05282b7",
-      "data": "2026-05-15T13:04:01.495Z",
+      "data": "2026-05-14T14:04:01.495Z",
       "itens": [
         {
           "produtoId": "e6f3dc99-2462-4602-8bf5-46abde7db348",
@@ -2038,7 +2018,7 @@
     },
     {
       "id": "0ed7fc4c-c49a-402f-a6d4-214049f517ca",
-      "data": "2026-05-17T22:28:56.872Z",
+      "data": "2026-05-16T22:28:56.872Z",
       "itens": [
         {
           "produtoId": "53c17afb-1a3e-4fe3-a181-a0a779ac2c82",
@@ -2058,7 +2038,7 @@
     },
     {
       "id": "2df30b2c-05c7-4d35-b430-6d18700bc0a2",
-      "data": "2026-05-17T22:29:20.841Z",
+      "data": "2026-05-16T22:29:20.841Z",
       "itens": [
         {
           "produtoId": "56122e83-c2b7-47ee-89ae-bfebe1b28f40",
@@ -2078,7 +2058,7 @@
     },
     {
       "id": "a374d43d-de1f-4ded-839e-75e1c76281b3",
-      "data": "2026-05-17T22:29:45.432Z",
+      "data": "2026-05-16T22:29:45.432Z",
       "itens": [
         {
           "produtoId": "e8c3d5ad-d623-4b7d-ad93-3ceda71fa660",
@@ -2314,7 +2294,7 @@
     },
     {
       "id": "b1592a01-e6c0-4d11-85fb-555d00dd4613",
-      "data": "2026-05-21T19:08:47.188Z",
+      "data": "2026-05-20T19:08:47.188Z",
       "itens": [
         {
           "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
@@ -2331,6 +2311,26 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -59.9
+    },
+    {
+      "id": "9d83d0eb-ce5d-4521-bb24-3f79531069b2",
+      "data": "2026-05-21T19:25:46.860Z",
+      "itens": [
+        {
+          "produtoId": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
+          "nome": "Vestido Midi Drapeado",
+          "sku_variacao": "VEM0001MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 124.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 124.9,
+      "desconto": 0,
+      "total": 124.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -124.9
     }
   ]
 }
