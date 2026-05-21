@@ -29,6 +29,67 @@ document.addEventListener('DOMContentLoaded', async function() {
     });
 });
 
+let pinAtual = "";
+
+// Lista simulada de funcionárias e seus respectivos PINs de acesso rápido
+const funcionariosPinData = [
+    { nome: "Rayane", pin: "1234" },
+    { nome: "Elis", pin: "4321" },
+    { nome: "Mariana", pin: "2580" }
+];
+
+// Captura cliques no teclado visual da tela
+function digitarPin(numero) {
+    if (pinAtual.length < 4) {
+        pinAtual += numero;
+        document.getElementById('pin-input-field').value = pinAtual;
+        document.getElementById('pin-error-msg').style.display = 'none';
+    }
+}
+
+// Apaga o último caractere digitado
+function apagarPin() {
+    pinAtual = pinAtual.slice(0, -1);
+    document.getElementById('pin-input-field').value = pinAtual;
+}
+
+// Valida as credenciais da funcionária
+function validarPin() {
+    const funcionarioEncontrado = funcionariosPinData.find(f => f.pin === pinAtual);
+    
+    if (funcionarioEncontrado) {
+        // Esconde a tela de bloqueio com efeito suave
+        document.getElementById('pin-screen-lock').style.display = 'none';
+        
+        // Define o nome da funcionária logada no cabeçalho do PDV
+        const nomeEl = document.getElementById('nome-funcionaria');
+        if (nomeEl) nomeEl.innerText = funcionarioEncontrado.nome;
+        
+        // Zera o campo para segurança futura
+        pinAtual = "";
+        document.getElementById('pin-input-field').value = "";
+    } else {
+        // Exibe feedback de erro e reinicia o input
+        document.getElementById('pin-error-msg').style.display = 'block';
+        pinAtual = "";
+        document.getElementById('pin-input-field').value = "";
+    }
+}
+
+// Permite usar o teclado físico do computador para digitar o PIN
+document.addEventListener('keydown', function(e) {
+    const telaBloqueio = document.getElementById('pin-screen-lock');
+    if (!telaBloqueio || telaBloqueio.style.display === 'none') return;
+    
+    if (e.key >= '0' && e.key <= '9') {
+        digitarPin(e.key);
+    } else if (e.key === 'Backspace') {
+        apagarPin();
+    } else if (e.key === 'Enter') {
+        validarPin();
+    }
+});
+
 // Carrega produtos
 async function carregarProdutos() {
     try {
@@ -264,25 +325,75 @@ function carregarFormasPagamento() {
         .catch(err => console.error("Erro formas pagamento:", err));
 }
 
+function togglePaymentMenu() {
+    const dropdown = document.getElementById('payment-dropdown');
+    const seta = document.getElementById('seta-pagamento');
+    
+    if (dropdown.style.display === 'none' || dropdown.style.display === '') {
+        dropdown.style.display = 'block';
+        if(seta) seta.style.transform = 'rotate(180deg)';
+    } else {
+        dropdown.style.display = 'none';
+        if(seta) seta.style.transform = 'rotate(0deg)';
+    }
+}
+
+// Fecha o menu se clicar fora
+document.addEventListener('click', function(e) {
+    const dropdown = document.getElementById('payment-dropdown');
+    const btnPayment = document.querySelector('.payment-selected');
+    
+    if (dropdown && dropdown.style.display === 'block') {
+        if (!dropdown.contains(e.target) && !btnPayment.contains(e.target)) {
+            dropdown.style.display = 'none';
+            const seta = document.getElementById('seta-pagamento');
+            if(seta) seta.style.transform = 'rotate(0deg)';
+        }
+    }
+});
+
 function selecionarPagamento(tipo) {
     formaPagamentoSelecionada = tipo;
-    document.querySelectorAll('.pay-option').forEach(opt => opt.classList.remove('active'));
-    const botaoClicado = document.querySelector(`[data-tipo="${tipo}"]`);
-    if (botaoClicado) botaoClicado.classList.add('active');
+    
+    // ✅ CORREÇÃO: Usa a classe correta que existe no seu HTML
+    document.querySelectorAll('.payment-option').forEach(opt => {
+        opt.classList.remove('active'); // Opcional: se quiser adicionar estilo CSS para item ativo
+        opt.style.background = 'transparent'; 
+    });
+    
+    const botaoClicado = document.querySelector(`.payment-option[data-tipo="${tipo}"]`);
+    if (botaoClicado) {
+        botaoClicado.style.background = '#f0fdf4'; // Verde claro para indicar seleção
+    }
 
-    const areaTroco = document.getElementById('area-troco');
+    // Atualiza o texto visível
+    const nomeEl = document.getElementById('nome-forma-pagamento');
+    const nomeFormatado = tipo.replace('_', ' ').toUpperCase(); // Ex: "cartao_credito" -> "CARTAO CREDITO"
+    if (nomeEl) nomeEl.innerText = botaoClicado ? botaoClicado.innerText.trim() : tipo;
+
+    // Fecha o dropdown após selecionar
+    document.getElementById('payment-dropdown').style.display = 'none';
+    document.getElementById('seta-pagamento').style.transform = 'rotate(0deg)';
+
+    // Lógica de Troco
+    // ✅ CORREÇÃO: Seleciona apenas um elemento para evitar erro de ID duplicada
+    // Primeiro tenta pega o primeiro que encontrar (o que está dentro do card de pagamento)
+    const areasTroco = document.getElementsByClassName('troco-area'); 
+    const areaTroco = areasTroco.length > 0 ? areasTroco[0] : document.getElementById('area-troco');
+
     if (areaTroco) {
-        // ✅ MOSTRA/ESCONDE o campo de troco APENAS para DINHEIRO
         if (tipo === 'dinheiro') {
             areaTroco.style.display = 'block';
-            // Foca no campo de valor recebido quando mostrar
             setTimeout(() => {
-                document.getElementById('valor-recebido').focus();
+                const inputRecebido = document.getElementById('valor-recebido');
+                if(inputRecebido) inputRecebido.focus();
             }, 100);
         } else {
             areaTroco.style.display = 'none';
-            document.getElementById('valor-recebido').value = '';
-            document.getElementById('valor-troco').innerText = 'R$ 0,00';
+            const input = document.getElementById('valor-recebido');
+            if(input) input.value = '';
+            const labelTroco = document.getElementById('valor-troco');
+            if(labelTroco) labelTroco.innerText = 'R$ 0,00';
         }
     }
 }
@@ -301,43 +412,120 @@ function calcularTroco() {
     trocoEl.innerText = `R$ ${Math.max(0, troco).toFixed(2).replace('.', ',')}`;
 }
 
-// Carrega clientes
+// Carrega clientes da API
 async function carregarClientes() {
     try {
         const response = await fetch('http://localhost:3000/clientes');
         clientesData = await response.json();
-        atualizarSelectCliente();
+        configurarBuscaCliente(); // Ativa os listeners de busca instantânea
     } catch (err) {
         console.error("Erro ao carregar clientes:", err);
     }
 }
 
-// Atualiza select de clientes
-function atualizarSelectCliente() {
-    const select = document.getElementById('select-cliente');
-    if (!select) return;
+// Configura o filtro em tempo real sem usar <select>
+function configurarBuscaCliente() {
+    const inputBusca = document.getElementById('input-busca-cliente');
+    const containerResultados = document.getElementById('cliente-results');
     
-    select.innerHTML = '<option value="">Cliente avulso (sem cadastro)</option>';
-    
-    (clientesData.clientes || []).forEach(cliente => {
-        const option = document.createElement('option');
-        option.value = cliente.id;
-        option.textContent = `${cliente.nome} ${cliente.telefone ? `(${cliente.telefone})` : ''}`;
-        option.dataset.telefone = cliente.telefone || '';
-        select.appendChild(option);
-    });
-    
-    select.onchange = function(e) {
-        const id = e.target.value;
-        if (id) {
-            const cliente = clientesData.clientes.find(c => c.id === id);
-            clienteSelecionado = cliente ? {id: cliente.id, nome: cliente.nome, telefone: cliente.telefone} : null;
-            atualizarInfoCliente();
-        } else {
-            clienteSelecionado = null;
-            atualizarInfoCliente();
+    if (!inputBusca || !containerResultados) return;
+
+    // Escuta tudo o que o operador digita no campo de cliente
+    inputBusca.addEventListener('input', function() {
+        const termo = inputBusca.value.trim().toLowerCase();
+        
+        if (termo.length === 0) {
+            containerResultados.style.display = 'none';
+            containerResultados.innerHTML = '';
+            return;
         }
-    };
+
+        const listaClientes = clientesData.clientes || [];
+        
+        // Filtra por Nome ou Telefone de forma inteligente
+        const filtrados = listaClientes.filter(c => 
+            (c.nome && c.nome.toLowerCase().includes(termo)) || 
+            (c.telefone && c.telefone.includes(termo))
+        );
+
+        if (filtrados.length === 0) {
+            containerResultados.innerHTML = `<div class="cliente-item" style="color: var(--text-sub); cursor: default;">Nenhum cliente encontrado</div>`;
+        } else {
+            containerResultados.innerHTML = filtrados.map(c => `
+                <div class="cliente-item" onclick="selecionarClientePorId('${c.id}')">
+                    <i class="bi bi-person-fill"></i> 
+                    <strong>${c.nome}</strong> ${c.telefone ? `<span style="color: var(--text-sub); font-size:11px;">(${c.telefone})</span>` : ''}
+                </div>
+            `).join('');
+        }
+        
+        containerResultados.style.display = 'block';
+    }
+);
+
+    // Fecha a janelinha suspensa se clicar em qualquer outro lugar do sistema
+    document.addEventListener('click', function(e) {
+        if (!inputBusca.contains(e.target) && !containerResultados.contains(e.target)) {
+            containerResultados.style.display = 'none';
+        }
+    });
+}
+
+// Executado ao clicar em um cliente da lista suspensa
+function selecionarClientePorId(id) {
+    const listaClientes = clientesData.clientes || [];
+    const cliente = listaClientes.find(c => c.id === id);
+    
+    if (cliente) {
+        clienteSelecionado = { id: cliente.id, nome: cliente.nome, telefone: cliente.telefone };
+        
+        const inputBusca = document.getElementById('input-busca-cliente');
+        const botaoLimpar = document.getElementById('limpar-busca-cliente');
+        
+        // Trava o nome do cliente selecionado no próprio input e estiliza
+        inputBusca.value = cliente.nome;
+        inputBusca.disabled = true;
+        inputBusca.style.backgroundColor = "#f0fdf4"; // Fundo sutil esverdeado de sucesso
+        inputBusca.style.fontWeight = "600";
+        
+        if (botaoLimpar) botaoLimpar.style.display = 'block';
+        
+        atualizarInfoCliente();
+    }
+    
+    document.getElementById('cliente-results').style.display = 'none';
+}
+
+// Reseta o campo para buscar outro cliente ou deixar como avulso
+function resetarSelecaoCliente() {
+    clienteSelecionado = null;
+    
+    const inputBusca = document.getElementById('input-busca-cliente');
+    const botaoLimpar = document.getElementById('limpar-busca-cliente');
+    
+    inputBusca.value = '';
+    inputBusca.disabled = false;
+    inputBusca.style.backgroundColor = "transparent";
+    inputBusca.style.fontWeight = "normal";
+    
+    if (botaoLimpar) botaoLimpar.style.display = 'none';
+    
+    atualizarInfoCliente();
+    inputBusca.focus();
+}
+
+// Atualiza o texto pequeno de status logo abaixo do campo
+function atualizarInfoCliente() {
+    const infoEl = document.getElementById('cliente-info');
+    if (!infoEl) return;
+    
+    if (clienteSelecionado) {
+        infoEl.innerHTML = `👤 Selecionado: ${clienteSelecionado.nome}${clienteSelecionado.telefone ? ` (${clienteSelecionado.telefone})` : ''}`;
+        infoEl.style.color = 'var(--success)';
+    } else {
+        infoEl.innerHTML = 'Cliente avulso - sem cadastro';
+        infoEl.style.color = '#71717a';
+    }
 }
 
 // Toggle form novo cliente
@@ -361,6 +549,30 @@ function toggleClienteForm() {
         mostrandoFormCliente = true;
     }
 }
+
+// Listener para aplicar a máscara de telefone dinamicamente ao digitar
+document.addEventListener('input', function(e) {
+    if (e.target && e.target.id === 'cliente-telefone') {
+        let input = e.target;
+        let valor = input.value.replace(/\D/g, ""); // Remove tudo o que não for número
+
+        // Limita a quantidade máxima a 11 dígitos (DDD + 9 dígitos)
+        if (valor.length > 11) {
+            valor = valor.substring(0, 11);
+        }
+
+        // Aplica a formatação de acordo com o tamanho digitado
+        if (valor.length > 6) {
+            input.value = `(${valor.substring(0, 2)}) ${valor.substring(2, 7)}-${valor.substring(7)}`;
+        } else if (valor.length > 2) {
+            input.value = `(${valor.substring(0, 2)}) ${valor.substring(2)}`;
+        } else if (valor.length > 0) {
+            input.value = `(${valor}`;
+        } else {
+            input.value = "";
+        }
+    }
+});
 
 // Salva novo cliente
 async function salvarNovoCliente() {
@@ -419,20 +631,6 @@ function cancelarNovoCliente() {
 function limparFormCliente() {
     document.getElementById('cliente-nome').value = '';
     document.getElementById('cliente-telefone').value = '';
-}
-
-// Atualiza info do cliente selecionado
-function atualizarInfoCliente() {
-    const infoEl = document.getElementById('cliente-info');
-    if (!infoEl) return;
-    
-    if (clienteSelecionado) {
-        infoEl.innerHTML = `👤 ${clienteSelecionado.nome}${clienteSelecionado.telefone ? ` | 📱 ${clienteSelecionado.telefone}` : ''}`;
-        infoEl.style.color = 'var(--success)';
-    } else {
-        infoEl.innerHTML = 'Cliente avulso - sem cadastro';
-        infoEl.style.color = '#94a3b8';
-    }
 }
 
 async function finalizarVenda() {
