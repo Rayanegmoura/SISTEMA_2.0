@@ -2263,6 +2263,34 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -24.9
+    },
+    {
+      "id": "04205f98-bda8-4175-a1e1-1d59dae92884",
+      "data": "2026-05-21T17:23:12.315Z",
+      "itens": [
+        {
+          "produtoId": "48364d24-ca80-4c40-a358-02297f0c17b5",
+          "nome": "Body Tule",
+          "sku_variacao": "BOD0006PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "d8c2defd-3480-45af-97d6-b7c3acd97f0d",
+          "nome": "Body Poliamida ",
+          "sku_variacao": "BOD0007PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 79.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 119.80000000000001,
+      "desconto": 0,
+      "total": 119.8,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -119.8
     }
   ]
 }
