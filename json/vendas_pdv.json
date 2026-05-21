@@ -2206,7 +2206,7 @@
     },
     {
       "id": "97d0bc01-5cea-4007-815d-f09057e102bf",
-      "data": "2026-05-20T19:22:17.261Z",
+      "data": "2026-05-19T19:22:17.261Z",
       "itens": [
         {
           "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
@@ -2226,7 +2226,7 @@
     },
     {
       "id": "79af9182-9c79-477e-9a59-b63a2787f2d9",
-      "data": "2026-05-20T19:22:47.363Z",
+      "data": "2026-05-19T19:22:47.363Z",
       "itens": [
         {
           "produtoId": "56122e83-c2b7-47ee-89ae-bfebe1b28f40",
@@ -2313,24 +2313,24 @@
       "troco": 0.1
     },
     {
-      "id": "8c5f6856-dd6e-4afc-9d18-2f8ca192e8c9",
-      "data": "2026-05-21T18:59:37.850Z",
+      "id": "b1592a01-e6c0-4d11-85fb-555d00dd4613",
+      "data": "2026-05-21T19:08:47.188Z",
       "itens": [
         {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "nome": "Saia de Tule",
-          "sku_variacao": "CAR0002BRU",
-          "variacaoInfo": "BRANCO / ÚNICO",
-          "preco": 24.9,
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social Lateral",
+          "sku_variacao": "BLU0002VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 59.9,
           "quantidade": 1
         }
       ],
-      "subtotal": 24.9,
+      "subtotal": 59.9,
       "desconto": 0,
-      "total": 24.9,
-      "formaPagamento": "dinheiro",
+      "total": 59.9,
+      "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
-      "troco": -24.9
+      "troco": -59.9
     }
   ]
 }

@@ -12,39 +12,6 @@
 </head>
 
 <body>
-    <div id="pin-screen-lock" class="pin-overlay">
-        <div class="pin-box">
-            <div class="pin-header">
-                <i class="bi bi-shop-window pin-logo-icon"></i>
-                <h2>ER Fashion</h2>
-                <p>Insira seu PIN para liberar o caixa</p>
-            </div>
-
-            <div class="pin-display">
-                <input type="password" id="pin-input-field" readonly placeholder="••••">
-            </div>
-
-            <div class="pin-keyboard">
-                <button onclick="digitarPin('1')">1</button>
-                <button onclick="digitarPin('2')">2</button>
-                <button onclick="digitarPin('3')">3</button>
-                <button onclick="digitarPin('4')">4</button>
-                <button onclick="digitarPin('5')">5</button>
-                <button onclick="digitarPin('6')">6</button>
-                <button onclick="digitarPin('7')">7</button>
-                <button onclick="digitarPin('8')">8</button>
-                <button onclick="digitarPin('9')">9</button>
-                <button onclick="apagarPin()" class="btn-pin-action"><i class="bi bi-backspace"></i></button>
-                <button onclick="digitarPin('0')">0</button>
-                <button onclick="validarPin()" class="btn-pin-action btn-pin-success"><i
-                        class="bi bi-check-lg"></i></button>
-            </div>
-
-            <div id="pin-error-msg" class="pin-error-alert" style="display: none;">
-                <i class="bi bi-exclamation-triangle-fill"></i> PIN incorreto. Tente novamente!
-            </div>
-        </div>
-    </div>
     <!-- NOVO HEADER: Funcionária + Vendas do Dia + Busca -->
     <header class="header-pdv-fixo">
         <div class="header-esquerda">
@@ -259,5 +226,101 @@
     </div>
 
 </body>
+
+<!--TELA DE BLOQUEIO PIN - DESATIVADA PARA TESTES
+    <div id="pin-screen-lock" class="pin-overlay">
+        <div class="pin-box">
+            <div class="pin-header">
+                <i class="bi bi-shop-window pin-logo-icon"></i>
+                <h2>ER Fashion</h2>
+                <p>Insira seu PIN para liberar o caixa</p>
+            </div>
+
+            <div class="pin-display">
+                <input type="password" id="pin-input-field" readonly placeholder="••••">
+            </div>
+
+            <div class="pin-keyboard">
+                <button onclick="digitarPin('1')">1</button>
+                <button onclick="digitarPin('2')">2</button>
+                <button onclick="digitarPin('3')">3</button>
+                <button onclick="digitarPin('4')">4</button>
+                <button onclick="digitarPin('5')">5</button>
+                <button onclick="digitarPin('6')">6</button>
+                <button onclick="digitarPin('7')">7</button>
+                <button onclick="digitarPin('8')">8</button>
+                <button onclick="digitarPin('9')">9</button>
+                <button onclick="apagarPin()" class="btn-pin-action"><i class="bi bi-backspace"></i></button>
+                <button onclick="digitarPin('0')">0</button>
+                <button onclick="validarPin()" class="btn-pin-action btn-pin-success"><i
+                        class="bi bi-check-lg"></i></button>
+            </div>
+
+            <div id="pin-error-msg" class="pin-error-alert" style="display: none;">
+                <i class="bi bi-exclamation-triangle-fill"></i> PIN incorreto. Tente novamente!
+            </div>
+        </div>
+    </div>
+    
+    SCRIPT.JS let pinAtual = "";
+
+// Lista simulada de funcionárias e seus respectivos PINs de acesso rápido
+const funcionariosPinData = [
+    { nome: "Rayane", pin: "1234" },
+    { nome: "Elis", pin: "4321" },
+    { nome: "Mariana", pin: "2580" }
+];
+
+// Captura cliques no teclado visual da tela
+function digitarPin(numero) {
+    if (pinAtual.length < 4) {
+        pinAtual += numero;
+        document.getElementById('pin-input-field').value = pinAtual;
+        document.getElementById('pin-error-msg').style.display = 'none';
+    }
+}
+
+// Apaga o último caractere digitado
+function apagarPin() {
+    pinAtual = pinAtual.slice(0, -1);
+    document.getElementById('pin-input-field').value = pinAtual;
+}
+
+// Valida as credenciais da funcionária
+function validarPin() {
+    const funcionarioEncontrado = funcionariosPinData.find(f => f.pin === pinAtual);
+    
+    if (funcionarioEncontrado) {
+        // Esconde a tela de bloqueio com efeito suave
+        document.getElementById('pin-screen-lock').style.display = 'none';
+        
+        // Define o nome da funcionária logada no cabeçalho do PDV
+        const nomeEl = document.getElementById('nome-funcionaria');
+        if (nomeEl) nomeEl.innerText = funcionarioEncontrado.nome;
+        
+        // Zera o campo para segurança futura
+        pinAtual = "";
+        document.getElementById('pin-input-field').value = "";
+    } else {
+        // Exibe feedback de erro e reinicia o input
+        document.getElementById('pin-error-msg').style.display = 'block';
+        pinAtual = "";
+        document.getElementById('pin-input-field').value = "";
+    }
+}
+
+// Permite usar o teclado físico do computador para digitar o PIN
+document.addEventListener('keydown', function(e) {
+    const telaBloqueio = document.getElementById('pin-screen-lock');
+    if (!telaBloqueio || telaBloqueio.style.display === 'none') return;
+    
+    if (e.key >= '0' && e.key <= '9') {
+        digitarPin(e.key);
+    } else if (e.key === 'Backspace') {
+        apagarPin();
+    } else if (e.key === 'Enter') {
+        validarPin();
+    }
+});-->
 
 </html>
