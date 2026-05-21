@@ -11252,7 +11252,7 @@
         {
           "cor": "PRETO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0004PRGG"
         }
       ],
@@ -11278,7 +11278,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T19:32:33.791Z",
-      "atualizado_em": "2026-05-15T19:32:33.791Z"
+      "atualizado_em": "2026-05-21T17:53:10.887Z"
     },
     {
       "id": "71fa923c-6cd4-460f-8629-67e584a780b7",

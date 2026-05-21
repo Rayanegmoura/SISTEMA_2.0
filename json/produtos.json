@@ -1726,7 +1726,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 12,
+          "estoque": 11,
           "sku_variacao": "CAR0002BRU"
         }
       ],
@@ -1752,7 +1752,7 @@
       "status_produto": "status_pausado",
       "observacoes": "",
       "criado_em": "2026-01-30T06:07:53.078Z",
-      "atualizado_em": "2026-02-19T22:57:34.987Z"
+      "atualizado_em": "2026-05-21T18:59:37.850Z"
     },
     {
       "id": "fcd8ca3d-60b2-4a3f-a8f8-6241decf9dc4",

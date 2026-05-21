@@ -31,63 +31,102 @@ document.addEventListener('DOMContentLoaded', async function() {
 
 let pinAtual = "";
 
-// Lista simulada de funcionárias e seus respectivos PINs de acesso rápido
 const funcionariosPinData = [
     { nome: "Rayane", pin: "1234" },
     { nome: "Elis", pin: "4321" },
     { nome: "Mariana", pin: "2580" }
 ];
 
-// Captura cliques no teclado visual da tela
+// ✅ Função para verificar se o PIN já foi validado hoje
+function jaValidouPinHoje() {
+    const dataUltimaValidacao = localStorage.getItem('pin_validado_data');
+    const hoje = new Date().toISOString().split('T')[0];
+    return dataUltimaValidacao === hoje;
+}
+
+// Captura cliques no teclado visual
 function digitarPin(numero) {
     if (pinAtual.length < 4) {
         pinAtual += numero;
         document.getElementById('pin-input-field').value = pinAtual;
+        // Usa asteriscos para ocultar
+        document.getElementById('pin-input-field').value = pinAtual.replace(/./g, '•');
         document.getElementById('pin-error-msg').style.display = 'none';
     }
 }
 
-// Apaga o último caractere digitado
 function apagarPin() {
     pinAtual = pinAtual.slice(0, -1);
-    document.getElementById('pin-input-field').value = pinAtual;
+    document.getElementById('pin-input-field').value = pinAtual.replace(/./g, '•');
 }
 
-// Valida as credenciais da funcionária
 function validarPin() {
     const funcionarioEncontrado = funcionariosPinData.find(f => f.pin === pinAtual);
     
     if (funcionarioEncontrado) {
-        // Esconde a tela de bloqueio com efeito suave
+        const hoje = new Date().toISOString().split('T')[0];
+        localStorage.setItem('pin_validado_data', hoje);
+        localStorage.setItem('pin_funcionario', JSON.stringify(funcionarioEncontrado));
+        
         document.getElementById('pin-screen-lock').style.display = 'none';
+        document.getElementById('nome-funcionaria').innerText = funcionarioEncontrado.nome;
         
-        // Define o nome da funcionária logada no cabeçalho do PDV
-        const nomeEl = document.getElementById('nome-funcionaria');
-        if (nomeEl) nomeEl.innerText = funcionarioEncontrado.nome;
-        
-        // Zera o campo para segurança futura
         pinAtual = "";
-        document.getElementById('pin-input-field').value = "";
     } else {
-        // Exibe feedback de erro e reinicia o input
         document.getElementById('pin-error-msg').style.display = 'block';
         pinAtual = "";
         document.getElementById('pin-input-field').value = "";
     }
 }
 
-// Permite usar o teclado físico do computador para digitar o PIN
+// Teclado físico
 document.addEventListener('keydown', function(e) {
     const telaBloqueio = document.getElementById('pin-screen-lock');
     if (!telaBloqueio || telaBloqueio.style.display === 'none') return;
     
     if (e.key >= '0' && e.key <= '9') {
-        digitarPin(e.key);
+        if (pinAtual.length < 4) {
+            pinAtual += e.key;
+            e.target.value = pinAtual.replace(/./g, '•');
+        }
     } else if (e.key === 'Backspace') {
-        apagarPin();
+        pinAtual = pinAtual.slice(0, -1);
+        if (e.target) e.target.value = pinAtual.replace(/./g, '•');
     } else if (e.key === 'Enter') {
         validarPin();
     }
+});
+
+// ✅ INICIALIZAÇÃO - verifica o PIN primeiro
+document.addEventListener('DOMContentLoaded', async function() {
+    // Verifica se já validou hoje
+    if (jaValidouPinHoje()) {
+        const funcSalva = localStorage.getItem('pin_funcionario');
+        if (funcSalva) {
+            const func = JSON.parse(funcSalva);
+            document.getElementById('pin-screen-lock').style.display = 'none';
+            document.getElementById('nome-funcionaria').innerText = func.nome;
+        }
+    }
+    
+    await Promise.all([
+        carregarProdutos(),
+        carregarClientes(),
+        carregarFormasPagamento()
+    ]);
+    
+    configurarBusca();
+    atualizarResumoDiario();
+    
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'F2') {
+            e.preventDefault();
+            document.getElementById('input-busca').focus();
+        } else if (e.key === 'F5') {
+            e.preventDefault();
+            finalizarVenda();
+        }
+    });
 });
 
 // Carrega produtos
@@ -782,6 +821,7 @@ async function atualizarResumoDiario() {
 }
 
 let vendasCache = []; // Guarda todas as vendas para filtrar sem precisar buscar de novo
+let modalJaCarregado = false;
 
 async function abrirModalHistorico() {
     const modal = document.getElementById('modal-historico');
@@ -790,14 +830,15 @@ async function abrirModalHistorico() {
     
     if (!modal || !listaVendas) return;
     
-    // Se já tem dados em cache, usa eles
+    modal.style.display = 'flex';
+    
+    // Se já tem dados em cache, só renderiza
     if (vendasCache.length > 0) {
         renderizarVendas();
         return;
     }
     
     listaVendas.innerHTML = '<p style="text-align:center; padding:40px; color:#666;">Carregando...</p>';
-    modal.style.display = 'flex';
     
     try {
         const resVendas = await fetch('http://localhost:3000/vendas-pdv');
@@ -813,7 +854,7 @@ async function abrirModalHistorico() {
         
     } catch (err) {
         console.error("Erro ao carregar histórico:", err);
-        listaVendas.innerHTML = '<p style="text-align:center; color:#ef4444; padding:20px;">Erro ao carregar vendas</p>';
+        listaVendas.innerHTML = '<p style="text-align:center; color:#ef4444; padding:20px;">Erro ao carregar vendas. Tente novamente.</p>';
     }
 }
 
@@ -823,7 +864,16 @@ function renderizarVendas() {
     
     if (!listaVendas) return;
     
-    const dataSelecionada = filtroData?.value || new Date().toISOString().split('T')[0];
+    // ✅ CORREÇÃO DO FUSO HORÁRIO - pega a data do input e adiciona horário local
+    let dataSelecionada;
+    if (filtroData && filtroData.value) {
+        // Converte "yyyy-mm-dd" para data local
+        const [ano, mes, dia] = filtroData.value.split('-').map(Number);
+        const dataObj = new Date(ano, mes - 1, dia);
+        dataSelecionada = dataObj.toISOString().split('T')[0];
+    } else {
+        dataSelecionada = new Date().toISOString().split('T')[0];
+    }
     
     const vendasFiltradas = vendasCache.filter(v => {
         const dataVenda = v.data.split('T')[0];
@@ -838,11 +888,15 @@ function renderizarVendas() {
     }
     
     const totalDia = vendasFiltradas.reduce((acc, v) => acc + parseFloat(v.total || 0), 0);
-    const dataFormatada = new Date(dataSelecionada).toLocaleDateString('pt-BR');
+    
+    // ✅ USA A DATA DO INPUT diretamente, não do Date
+    const dataFormatada = filtroData?.value 
+        ? new Date(filtroData.value + 'T12:00:00').toLocaleDateString('pt-BR')
+        : new Date().toLocaleDateString('pt-BR');
     
     let html = `
         <div style="margin-bottom: 25px;">
-            <div style="background: linear-gradient(90deg, #a38c75, #ddcdbe); color: white; padding: 12px 15px; border-radius: 12px; margin-bottom: 15px; font-weight: 600; font-size: 14px;">
+            <div style="background: #000; color: white; padding: 12px 15px; border-radius: 12px; margin-bottom: 15px; font-weight: 600; font-size: 14px;">
                 📅 ${dataFormatada} 
                 <span style="float: right; font-size: 16px;">R$ ${totalDia.toFixed(2).replace('.', ',')}</span>
                 <div style="font-size: 11px; opacity: 0.9; margin-top: 4px;">${vendasFiltradas.length} venda${vendasFiltradas.length === 1 ? '' : 's'}</div>
@@ -853,7 +907,6 @@ function renderizarVendas() {
         const nomeForma = v.formaPagamento || 'N/A';
         const hora = new Date(v.data).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
         
-        // ✅ NOVA FORMA DE EXIBIR ITENS - um embaixo do outro com SKU
         let itensHtml = '';
         if (v.itens && v.itens.length > 0) {
             itensHtml = '<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px;">';
@@ -879,10 +932,10 @@ function renderizarVendas() {
             <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; margin-bottom: 10px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
                     <div>
-                        <strong style="color: #bfa88f;">#${(v.id || '').slice(-6).toUpperCase()}</strong>
+                        <strong style="color: #3b82f6;">#${(v.id || '').slice(-6).toUpperCase()}</strong>
                         <span style="font-size: 12px; color: #999; margin-left: 8px;">${hora}</span>
                         <div style="margin-top: 4px; font-size: 12px;">
-                            <span style="background: #e2d9cf; color: #000; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">
+                            <span style="background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">
                                 💳 ${nomeForma}
                             </span>
                         </div>

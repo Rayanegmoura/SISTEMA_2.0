@@ -1,0 +1,245 @@
+<!-- admin/vendas-lista.html -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ER Fashion - Lista de Vendas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; }
+        
+        .header { background: white; padding: 15px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { font-size: 20px; color: #1e293b; }
+        .btn-voltar { background: #e2e8f0; color: #475569; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 14px; }
+        .btn-voltar:hover { background: #cbd5e1; }
+        
+        .filtros { background: white; padding: 15px 20px; border-bottom: 1px solid #e2e8f0; display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+        .filtros input, .filtros select { padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 14px; }
+        .btn-filtrar { background: #3b82f6; color: white; padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        .btn-filtrar:hover { background: #2563eb; }
+        
+        .tabela-container { padding: 20px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f1f5f9; font-size: 12px; font-weight: 600; color: #475569; text-transform: uppercase; }
+        td { font-size: 14px; color: #1e293b; }
+        tr:hover { background: #f8fafc; }
+        
+        .badge { padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; }
+        .badge-dinheiro { background: #dcfce7; color: #166534; }
+        .badge-pix { background: #dbeafe; color: #1e40af; }
+        .badge-cartao { background: #fef3c7; color: #92400e; }
+        
+        .btn-editar { background: #fbbf24; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+        .btn-editar:hover { background: #f59e0b; }
+        
+        .total-row { background: #f1f5f9; font-weight: 600; }
+        .valor-total { color: #10b981; font-size: 18px; }
+        
+        .empty { text-align: center; padding: 40px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="bi bi-receipt"></i> Lista de Vendas</h1>
+        <a href="/admin/pdv.html" class="btn-voltar"><i class="bi bi-arrow-left"></i> Voltar ao PDV</a>
+    </div>
+    
+    <div class="filtros">
+        <label>Data:</label>
+        <input type="date" id="filtro-data-inicial" style="width: 140px;">
+        <span>até</span>
+        <input type="date" id="filtro-data-final" style="width: 140px;">
+        
+        <label>Forma Pgto:</label>
+        <select id="filtro-forma">
+            <option value="">Todas</option>
+            <option value="dinheiro">Dinheiro</option>
+            <option value="pix">PIX</option>
+            <option value="cartao_credito">Cartão Crédito</option>
+            <option value="cartao_debito">Cartão Débito</option>
+        </select>
+        
+        <button onclick="filtrarVendas()" class="btn-filtrar"><i class="bi bi-funnel"></i> Filtrar</button>
+        <button onclick="limparFiltros()" class="btn-voltar" style="border:none; cursor:pointer;">Limpar</button>
+    </div>
+    
+    <div class="tabela-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Data/Hora</th>
+                    <th>Itens</th>
+                    <th>Forma Pgto</th>
+                    <th>Subtotal</th>
+                    <th>Desconto</th>
+                    <th>Total</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="lista-vendas">
+                <tr>
+                    <td colspan="8" class="empty">Carregando vendas...</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="6">Total do período:</td>
+                    <td class="valor-total" id="total geral">R$ 0,00</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <script>
+        let todasVendas = [];
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            carregarVendas();
+            
+            // Define datas padrão (hoje)
+            const hoje = new Date().toISOString().split('T')[0];
+            document.getElementById('filtro-data-inicial').value = hoje;
+            document.getElementById('filtro-data-final').value = hoje;
+        });
+        
+        async function carregarVendas() {
+            try {
+                const response = await fetch('/vendas-pdv');
+                const dados = await response.json();
+                todasVendas = dados.vendas || [];
+                renderizarTabela(todasVendas);
+            } catch (err) {
+                console.error(err);
+                document.getElementById('lista-vendas').innerHTML = '<tr><td colspan="8" class="empty">Erro ao carregar vendas</td></tr>';
+            }
+        }
+        
+        function renderizarVendas(vendas) {
+            const tbody = document.getElementById('lista-vendas');
+            const totalEl = document.getElementById('total geral');
+            
+            if (vendas.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="empty">Nenhuma venda encontrada</td></tr>';
+                totalEl.innerText = 'R$ 0,00';
+                return;
+            }
+            
+            let html = '';
+            let totalGeral = 0;
+            
+            vendas.forEach(venda => {
+                totalGeral += parseFloat(venda.total || 0);
+                
+                // Badge forma pagamento
+                let badgeClass = 'badge-cartao';
+                if (venda.formaPagamento === 'dinheiro') badgeClass = 'badge-dinheiro';
+                else if (venda.formaPagamento === 'pix') badgeClass = 'badge-pix';
+                
+                const dataBr = new Date(venda.data).toLocaleString('pt-BR');
+                const itensTexto = venda.itens?.length || 0;
+                
+                html += `
+                    <tr>
+                        <td><strong>#${(venda.id || '').slice(-6).toUpperCase()}</strong></td>
+                        <td>${dataBr}</td>
+                        <td>${itensTexto} item(ns)</td>
+                        <td><span class="badge ${badgeClass}">${venda.formaPagamento || '-'}</span></td>
+                        <td>R$ ${parseFloat(venda.subtotal || 0).toFixed(2).replace('.', ',')}</td>
+                        <td style="color: #ef4444;">- R$ ${parseFloat(venda.desconto || 0).toFixed(2).replace('.', ',')}</td>
+                        <td><strong>R$ ${parseFloat(venda.total || 0).toFixed(2).replace('.', ',')}</strong></td>
+                        <td>
+                            <button onclick="editarData('${venda.id}', '${venda.data}')" class="btn-editar">
+                                <i class="bi bi-calendar"></i> Editar Data
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+            totalEl.innerText = `R$ ${totalGeral.toFixed(2).replace('.', ',')}`;
+        }
+        
+        function filtrarVendas() {
+            const dataInicial = document.getElementById('filtro-data-inicial').value;
+            const dataFinal = document.getElementById('filtro-data-final').value;
+            const formaPgto = document.getElementById('filtro-forma').value;
+            
+            let filtradas = todasVendas.filter(v => {
+                const dataVenda = v.data.split('T')[0];
+                
+                let passaData = true;
+                if (dataInicial && dataFinal) {
+                    passaData = dataVenda >= dataInicial && dataVenda <= dataFinal;
+                } else if (dataInicial) {
+                    passaData = dataVenda >= dataInicial;
+                } else if (dataFinal) {
+                    passaData = dataVenda <= dataFinal;
+                }
+                
+                let passaForma = !formaPgto || v.formaPagamento === formaPgto;
+                
+                return passaData && passaForma;
+            });
+            
+            // Ordena por mais recente
+            filtradas.sort((a, b) => new Date(b.data) - new Date(a.data));
+            
+            renderizarVendas(filtradas);
+        }
+        
+        function limparFiltros() {
+            const hoje = new Date().toISOString().split('T')[0];
+            document.getElementById('filtro-data-inicial').value = hoje;
+            document.getElementById('filtro-data-final').value = hoje;
+            document.getElementById('filtro-forma').value = '';
+            filtrarVendas();
+        }
+        
+        async function editarData(vendaId, dataAtual) {
+            const dataAntiga = new Date(dataAtual).toLocaleDateString('pt-BR');
+            const novaData = prompt(`Editar data da venda #${vendaId.slice(-6).toUpperCase()}\nData atual: ${dataAntiga}\n\nDigite a nova data (yyyy-mm-dd):`);
+            
+            if (!novaData) return;
+            
+            // Valida formato
+            const dataValida = /^\d{4}-\d{2}-\d{2}$/.test(novaData);
+            if (!dataValida) {
+                alert('Formato inválido! Use: yyyy-mm-dd');
+                return;
+            }
+            
+            // Pede a hora
+            const hora = prompt('Digite a hora (HH:mm):', '12:00');
+            if (!hora) return;
+            
+            const dataNova = `${novaData}T${hora}:00.000Z`;
+            
+            try {
+                const response = await fetch(`/vendas-pdv/${vendaId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: dataNova })
+                });
+                
+                const result = await response.json();
+                
+                if (result.sucesso) {
+                    alert('✅ Data atualizada com sucesso!');
+                    carregarVendas();
+                } else {
+                    alert('❌ Erro ao atualizar: ' + result.erro);
+                }
+            } catch (err) {
+                alert('❌ Erro de conexão!');
+                console.error(err);
+            }
+        }
+    </script>
+</body>
+</html>
