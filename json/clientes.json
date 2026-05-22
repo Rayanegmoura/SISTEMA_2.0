@@ -83,6 +83,19 @@
       "totalComprado": 0,
       "ultimaCompra": "2026-05-20",
       "statusId": 1
+    },
+    {
+      "id": "6f2227fb-5485-451f-91e5-c3efc712977f",
+      "nome": "Monique",
+      "cpf": "",
+      "email": "",
+      "telefone": "(21) 97417-9211",
+      "endereco": "",
+      "dataNascimento": "",
+      "vip": 0,
+      "totalComprado": 0,
+      "ultimaCompra": "2026-05-22",
+      "statusId": 1
     }
   ]
 }
