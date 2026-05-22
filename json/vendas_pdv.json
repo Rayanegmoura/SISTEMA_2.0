@@ -2407,6 +2407,34 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -99.9
+    },
+    {
+      "id": "a0d9f61a-89e6-4cf0-83d6-6fc00ddc1960",
+      "data": "2026-05-22T19:57:49.153Z",
+      "itens": [
+        {
+          "produtoId": "178d8377-1288-40b8-90f1-8a5589b35ef4",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0018PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 159.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "400b92a9-3400-4c58-b419-80200ec6782b",
+          "nome": "Conjunto Alfaiataria",
+          "sku_variacao": "CON0006MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 249.8,
+      "desconto": 0,
+      "total": 249.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -249.8
     }
   ]
 }
