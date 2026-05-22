@@ -2387,6 +2387,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -54.9
+    },
+    {
+      "id": "d7059d3e-7fdc-4c2e-861f-b02f71f48f7c",
+      "data": "2026-05-22T16:43:57.270Z",
+      "itens": [
+        {
+          "produtoId": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
+          "nome": "Vestido Midi Tule",
+          "sku_variacao": "VEM0015ONU",
+          "variacaoInfo": "ONCINHA / ÚNICO",
+          "preco": 99.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 99.9,
+      "desconto": 0,
+      "total": 99.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -99.9
     }
   ]
 }
