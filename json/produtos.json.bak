@@ -11604,7 +11604,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CON0006MRU"
         },
         {
@@ -11644,7 +11644,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T20:37:34.038Z",
-      "atualizado_em": "2026-05-15T20:37:34.038Z"
+      "atualizado_em": "2026-05-22T19:57:49.153Z"
     },
     {
       "id": "b6b9e535-68af-4b18-99e1-78060485932b",
@@ -11751,7 +11751,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0018PRU"
         },
         {
@@ -11786,7 +11786,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:08:45.320Z",
-      "atualizado_em": "2026-05-15T21:08:45.320Z"
+      "atualizado_em": "2026-05-22T19:57:49.153Z"
     },
     {
       "id": "61b83a91-f240-489a-a1bb-73d517a1b147",
