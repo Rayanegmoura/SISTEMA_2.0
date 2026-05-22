@@ -3200,7 +3200,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0012VNU"
         },
         {
@@ -3239,7 +3239,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-05-20T23:08:10.267Z"
+      "atualizado_em": "2026-05-22T14:38:29.738Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
@@ -10400,7 +10400,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0034MRU"
         },
         {
@@ -10445,7 +10445,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-10T17:37:47.937Z",
-      "atualizado_em": "2026-05-15T20:29:32.408Z"
+      "atualizado_em": "2026-05-22T14:38:29.738Z"
     },
     {
       "id": "6b1568a6-daf2-4389-bc30-b7eb33b1b5fb",
@@ -11485,7 +11485,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0035PRU"
         },
         {
@@ -11518,7 +11518,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T20:12:39.812Z",
-      "atualizado_em": "2026-05-15T20:12:39.812Z"
+      "atualizado_em": "2026-05-22T14:38:29.738Z"
     },
     {
       "id": "fa57746f-1f15-4145-8b93-7c8d014f607e",

@@ -2331,6 +2331,42 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -124.9
+    },
+    {
+      "id": "5d0e33a0-7176-4a9c-98cc-3d444e69dd55",
+      "data": "2026-05-22T14:38:29.691Z",
+      "itens": [
+        {
+          "produtoId": "cd880d83-71cf-49d3-89c3-8d6834f4e484",
+          "nome": "Cropped OverSized",
+          "sku_variacao": "CRO0035PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "c3d33421-c1cc-481c-87d6-4cd70a8f04b0",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0034MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 59.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "sku_variacao": "CRO0012VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 129.7,
+      "desconto": 0,
+      "total": 129.7,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -129.7
     }
   ]
 }

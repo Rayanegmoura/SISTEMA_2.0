@@ -1850,7 +1850,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0001MRU"
         }
       ],
@@ -1878,7 +1878,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:16:33.043Z",
-      "atualizado_em": "2026-05-15T16:32:19.291Z"
+      "atualizado_em": "2026-05-21T19:25:46.860Z"
     },
     {
       "id": "35e41451-9ed7-4029-870d-9b974db10cd3",
