@@ -2616,6 +2616,26 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 49.9,
       "troco": 0
+    },
+    {
+      "id": "7a725340-68da-4008-83e6-f9e44c8d751d",
+      "data": "2026-05-23T18:26:25.552Z",
+      "itens": [
+        {
+          "produtoId": "36645869-d059-4b69-80b5-0dc7e89a7a32",
+          "nome": "Vestido Curto",
+          "sku_variacao": "VEC0008BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 79.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 79.9,
+      "desconto": 10,
+      "total": 69.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -69.9
     }
   ]
 }
