@@ -2596,6 +2596,26 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 94.9,
       "troco": 0
+    },
+    {
+      "id": "b6b65972-98c7-4ac4-a06c-aa919726c0b3",
+      "data": "2026-05-23T18:19:58.751Z",
+      "itens": [
+        {
+          "produtoId": "56122e83-c2b7-47ee-89ae-bfebe1b28f40",
+          "nome": "Calça Pantalona",
+          "sku_variacao": "CAL0001NDGG",
+          "variacaoInfo": "NUDE / GG",
+          "preco": 49.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 49.9,
+      "desconto": 0,
+      "total": 49.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 49.9,
+      "troco": 0
     }
   ]
 }
