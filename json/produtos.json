@@ -10400,7 +10400,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0034MRU"
         },
         {
@@ -10445,7 +10445,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-10T17:37:47.937Z",
-      "atualizado_em": "2026-05-22T14:38:29.738Z"
+      "atualizado_em": "2026-05-23T18:16:39.208Z"
     },
     {
       "id": "6b1568a6-daf2-4389-bc30-b7eb33b1b5fb",
