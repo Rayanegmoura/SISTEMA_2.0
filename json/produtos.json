@@ -3212,7 +3212,7 @@
         {
           "cor": "MARROM ESCURO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0012MREU"
         }
       ],
@@ -3239,7 +3239,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-05-22T14:38:29.738Z"
+      "atualizado_em": "2026-05-23T18:26:54.204Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
