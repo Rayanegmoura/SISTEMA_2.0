@@ -2455,6 +2455,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -89.9
+    },
+    {
+      "id": "81964fb5-4200-4c34-ba60-74cb3a495b34",
+      "data": "2026-05-23T17:56:18.739Z",
+      "itens": [
+        {
+          "produtoId": "400b92a9-3400-4c58-b419-80200ec6782b",
+          "nome": "[TROCA] Conjunto Alfaiataria",
+          "sku_variacao": "CON0006PRU",
+          "variacaoInfo": "PRETO/ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 89.9,
+      "desconto": 0,
+      "total": 30.000000000000007,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 30.000000000000007,
+      "troco": 0,
+      "observacao": "Diferença recebida referente à troca da venda idx #DD4613."
     }
   ]
 }

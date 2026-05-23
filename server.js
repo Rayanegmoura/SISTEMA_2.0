@@ -1043,11 +1043,11 @@ app.post('/finalizar-venda-pdv', (req, res) => {
             troco: venda.troco
         };
 
+        // Atualiza estoque
         venda.itens.forEach(itemVenda => {
             const produto = dadosProdutos.produtos.find(p => String(p.id) === String(itemVenda.produtoId));
 
             if (produto) {
-
                 const skuAlvo = itemVenda.sku_variacao;
                 const qtd = parseInt(itemVenda.quantidade);
 
@@ -1057,23 +1057,24 @@ app.post('/finalizar-venda-pdv', (req, res) => {
                         produto.variacoes[vIdx].estoque = (parseInt(produto.variacoes[vIdx].estoque) || 0) - qtd;
                     }
                 }
-
                 produto.atualizado_em = new Date().toISOString();
             }
         });
 
         dadosPdv.vendas.push(novaVenda);
 
+        // Salva primeiro
         salvarPdv(dadosPdv);
         salvarProdutos(dadosProdutos);
 
-        commitInteligente('VENDA', `PDV R$ ${(venda.total || 0).toLocaleString('pt-BR')}`, novaVenda.id);
-
+        // ✅ RETORNA PRIMEIRO DEPOIS SAVE (sem esperar o git)
         res.json({
             sucesso: true,
-            mensagem: "Venda finalizada!",
             vendaId: novaVenda.id
         });
+
+        // Depois tenta o backup (sem travar a resposta)
+        commitInteligente('VENDA', `PDV R$ ${(venda.total || 0).toLocaleString('pt-BR')}`, novaVenda.id);
 
     } catch (err) {
         console.error("Erro PDV:", err);
@@ -1568,6 +1569,105 @@ app.get('/stats-funcionarios-integrado', (req, res) => {
         });
     } catch (err) {
         res.status(500).json({ erro: "Erro ao integrar estatísticas" });
+    }
+});
+
+// =======================================================
+//  ENDPOINT POST PARA PROCESSAR TROCA COM TRAVA DE DATA
+// =======================================================
+
+app.post('/processar-troca-pdv', (req, res) => {
+    try {
+        const dadosPdv = lerPdv();
+        const dadosProdutos = lerProdutos();
+        const { 
+            produtoRetorno, 
+            produtosNovos, 
+            totalNovos, 
+            diferencaCaixa, 
+            valorRecebido, 
+            troco, 
+            vendaOriginalId,
+            prazoUltrapassado,
+            senhaGerente 
+        } = req.body;
+
+        // --- CONFIGURAÇÃO DA SENHA DE LIBERAÇÃO ---
+        const SENHA_GERENTE_MASTER = "ER1234"; // Altere aqui para a senha que desejar
+        // -------------------------------------------
+
+        if (!produtoRetorno || !produtosNovos || produtosNovos.length === 0) {
+            return res.status(400).json({ sucesso: false, erro: "Dados de troca incompletos." });
+        }
+
+        // Validação estrita da senha no lado do servidor
+        if (prazoUltrapassado) {
+            if (!senhaGerente || senhaGerente !== SENHA_GERENTE_MASTER) {
+                console.warn(`[SEGURANÇA] Tentativa de troca fora do prazo com senha inválida para a venda ID: ${vendaOriginalId}`);
+                return res.status(403).json({ sucesso: false, erro: "Senha de gerente incorreta ou não fornecida!" });
+            }
+        }
+
+        // 1. DEVOLVER O PRODUTO RETORNADO AO ESTOQUE
+        const produtoAntigo = dadosProdutos.produtos.find(p => String(p.id) === String(produtoRetorno.produtoId));
+        if (produtoAntigo && produtoAntigo.variacoes) {
+            const vIdx = produtoAntigo.variacoes.findIndex(v => String(v.sku_variacao) === String(produtoRetorno.sku_variacao));
+            if (vIdx !== -1) {
+                produtoAntigo.variacoes[vIdx].estoque = (parseInt(produtoAntigo.variacoes[vIdx].estoque) || 0) + 1;
+                console.log(`[ESTOQUE] +1 Unidade devolvida para SKU: ${produtoRetorno.sku_variacao}`);
+            }
+            produtoAntigo.atualizado_em = new Date().toISOString();
+        }
+
+        // 2. RETIRAR OS NOVOS PRODUTOS DO ESTOQUE
+        produtosNovos.forEach(itemNovo => {
+            const produtoNovo = dadosProdutos.produtos.find(p => String(p.id) === String(itemNovo.produtoId));
+            if (produtoNovo && produtoNovo.variacoes) {
+                const vIdx = produtoNovo.variacoes.findIndex(v => String(v.sku_variacao) === String(itemNovo.sku_variacao));
+                if (vIdx !== -1) {
+                    produtoNovo.variacoes[vIdx].estoque = (parseInt(produtoNovo.variacoes[vIdx].estoque) || 0) - parseInt(itemNovo.quantidade);
+                    console.log(`[ESTOQUE] -${itemNovo.quantidade} Unidade(s) retirada(s) para SKU: ${itemNovo.sku_variacao}`);
+                }
+                produtoNovo.atualizado_em = new Date().toISOString();
+            }
+        });
+
+        // 3. REGISTRAR A MOVIMENTAÇÃO DE ENTRADA FINANCEIRA NO CAIXA (SE HOUVER DIFERENÇA)
+        if (diferencaCaixa > 0) {
+            const novaVendaTroca = {
+                id: uuidv4(),
+                data: new Date().toISOString(),
+                itens: produtosNovos.map(p => ({
+                    produtoId: p.produtoId,
+                    nome: `[TROCA] ${p.nome}`,
+                    sku_variacao: p.sku_variacao,
+                    variacaoInfo: p.variacaoInfo,
+                    preco: p.preco,
+                    quantidade: p.quantidade
+                })),
+                subtotal: totalNovos,
+                desconto: 0,
+                total: diferencaCaixa, 
+                formaPagamento: "dinheiro", 
+                valor_recebido: valorRecebido,
+                troco: troco,
+                observacao: `Diferença recebida referente à troca da venda idx #${vendaOriginalId ? vendaOriginalId.slice(-6).toUpperCase() : 'N/A'}.${prazoUltrapassado ? ' Liberado com senha de gerente.' : ''}`
+            };
+            dadosPdv.vendas.push(novaVendaTroca);
+        }
+
+        salvarPdv(dadosPdv);
+        salvarProdutos(dadosProdutos);
+
+        res.json({ sucesso: true });
+
+        const idCurtoVenda = vendaOriginalId ? vendaOriginalId.slice(-6).toUpperCase() : 'TROCA';
+        const sufixoMsg = prazoUltrapassado ? " (Fora do prazo - Aut. por Gerente)" : "";
+        commitInteligente('VENDA', `Troca realizada Ref Venda #${idCurtoVenda} - Caixa: +R$ ${diferencaCaixa.toFixed(2)}${sufixoMsg}`, vendaOriginalId || 'TROCA');
+
+    } catch (err) {
+        console.error("Erro crítico ao processar troca no servidor:", err);
+        res.status(500).json({ sucesso: false, erro: "Erro interno ao processar troca no banco de dados." });
     }
 });
 

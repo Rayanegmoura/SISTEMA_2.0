@@ -696,15 +696,26 @@ async function atualizarResumoDiario() {
         const response = await fetch('http://localhost:3000/vendas-pdv');
         const vendasData = await response.json();
         
-        // ✅ CORREÇÃO: era "datas.vendas" o erro
         const vendas = vendasData.vendas || [];
 
-        // Data de hoje no formato yyyy-mm-dd
-        const hoje = new Date().toISOString().split('T')[0];
+        // ✅ CORREÇÃO: Gera a data de hoje no formato yyyy-mm-dd respeitando o fuso horário local
+        const hojeLocal = new Date();
+        const ano = hojeLocal.getFullYear();
+        const mes = String(hojeLocal.getMonth() + 1).padStart(2, '0');
+        const dia = String(hojeLocal.getDate()).padStart(2, '0');
+        const hojeFormatado = `${ano}-${mes}-${dia}`;
         
-        // Filtra vendas de hoje (funciona porque o formato ISO começa com a data)
+        // Filtra comparando apenas a parte da data convertida para o fuso local
         const vendasHoje = vendas.filter(v => {
-            return v.data && v.data.startsWith(hoje);
+            if (!v.data) return false;
+            // Pega a data original salva em UTC e converte para a data local correspondente
+            const dataLocalVenda = new Date(v.data);
+            const anoV = dataLocalVenda.getFullYear();
+            const mesV = String(dataLocalVenda.getMonth() + 1).padStart(2, '0');
+            const diaV = String(dataLocalVenda.getDate()).padStart(2, '0');
+            const dataVendaFormatada = `${anoV}-${mesV}-${diaV}`;
+            
+            return dataVendaFormatada === hojeFormatado;
         });
 
         const total = vendasHoje.reduce((acc, v) => acc + parseFloat(v.total || 0), 0);
@@ -732,7 +743,6 @@ async function abrirModalHistorico() {
     
     modal.style.display = 'flex';
     
-    // Se já tem dados em cache, só renderiza
     if (vendasCache.length > 0) {
         renderizarVendas();
         return;
@@ -744,11 +754,16 @@ async function abrirModalHistorico() {
         const resVendas = await fetch('http://localhost:3000/vendas-pdv');
         const vendasData = await resVendas.json();
         
-        // ✅ ARMAZENA EM CACHE
         vendasCache = vendasData.vendas || [];
         
-        // Define data de hoje no filtro
-        if (filtroData) filtroData.value = new Date().toISOString().split('T')[0];
+        // ✅ CORREÇÃO: Formata a data manualmente para evitar problema de fuso horário
+        if (filtroData) {
+            const hoje = new Date();
+            const ano = hoje.getFullYear();
+            const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+            const dia = String(hoje.getDate()).padStart(2, '0');
+            filtroData.value = `${ano}-${mes}-${dia}`;
+        }
         
         renderizarVendas();
         
@@ -758,28 +773,32 @@ async function abrirModalHistorico() {
     }
 }
 
-function renderizarVendas() {
+
+    function renderizarVendas() {
     const listaVendas = document.getElementById('lista-vendas-dia');
     const filtroData = document.getElementById('filtro-data');
     
     if (!listaVendas) return;
     
-    // ✅ CORREÇÃO DO FUSO HORÁRIO - pega a data do input e adiciona horário local
-    let dataSelecionada;
-    if (filtroData && filtroData.value) {
-        // Converte "yyyy-mm-dd" para data local
-        const [ano, mes, dia] = filtroData.value.split('-').map(Number);
-        const dataObj = new Date(ano, mes - 1, dia);
-        dataSelecionada = dataObj.toISOString().split('T')[0];
-    } else {
-        dataSelecionada = new Date().toISOString().split('T')[0];
+    // 1. Pega o valor da data selecionada
+    let dataSelecionada = filtroData?.value || '';
+    
+    if (!dataSelecionada) {
+        const hoje = new Date();
+        const ano = hoje.getFullYear();
+        const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+        const dia = String(hoje.getDate()).padStart(2, '0');
+        dataSelecionada = `${ano}-${mes}-${dia}`;
     }
     
+    // 2. Filtra as vendas comparando apenas o ano-mes-dia (respeitando o fuso local)
     const vendasFiltradas = vendasCache.filter(v => {
+        if (!v.data) return false;
         const dataVenda = v.data.split('T')[0];
         return dataVenda === dataSelecionada;
     });
     
+    // 3. Ordena da mais recente para a mais antiga
     vendasFiltradas.sort((a, b) => new Date(b.data) - new Date(a.data));
     
     if (vendasFiltradas.length === 0) {
@@ -787,12 +806,15 @@ function renderizarVendas() {
         return;
     }
     
-    const totalDia = vendasFiltradas.reduce((acc, v) => acc + parseFloat(v.total || 0), 0);
+    // 4. Calcula o total do dia perfeitamente
+    let totalDia = 0;
+    vendasFiltradas.forEach(v => {
+        totalDia += parseFloat(v.total || 0);
+    });
     
-    // ✅ USA A DATA DO INPUT diretamente, não do Date
-    const dataFormatada = filtroData?.value 
-        ? new Date(filtroData.value + 'T12:00:00').toLocaleDateString('pt-BR')
-        : new Date().toLocaleDateString('pt-BR');
+    // Formata a data para o cabeçalho (pt-BR)
+    const partes = dataSelecionada.split('-');
+    const dataFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
     
     let html = `
         <div style="margin-bottom: 25px;">
@@ -803,6 +825,7 @@ function renderizarVendas() {
             </div>
     `;
     
+    // 5. Monta a lista de cards passando o ID correto
     vendasFiltradas.forEach(v => {
         const nomeForma = v.formaPagamento || 'N/A';
         const hora = new Date(v.data).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
@@ -828,8 +851,10 @@ function renderizarVendas() {
             itensHtml = '<div style="font-size: 12px; color: #999;">Sem itens</div>';
         }
         
+        // ✅ AQUI: Passando o ID único da venda entre aspas simples
         html += `
-            <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; margin-bottom: 10px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+            <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; margin-bottom: 10px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer;" 
+                 onclick="iniciarTroca('${v.id}')">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
                     <div>
                         <strong style="color: #3b82f6;">#${(v.id || '').slice(-6).toUpperCase()}</strong>
@@ -837,6 +862,9 @@ function renderizarVendas() {
                         <div style="margin-top: 4px; font-size: 12px;">
                             <span style="background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">
                                 💳 ${nomeForma}
+                            </span>
+                            <span style="background: #fef3c7; color: #92400e; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; margin-left: 5px;">
+                                🔄 Trocar
                             </span>
                         </div>
                     </div>
@@ -864,9 +892,447 @@ function fecharModalHistorico() {
     if (modal) modal.style.display = 'none';
 }
 
-// Funções globais para onclick dos botões HTML
+// ============== TROCA DE PRODUTOS ==============
+let vendaSelecionadaParaTroca = null;
+let produtoParaTrocar = null;
+let produtosNovosTroca = []; 
+let formaPagamentoTroca = null; // Armazena a forma selecionada no fluxo de troca
+
+function iniciarTroca(vendaId) {
+    vendaSelecionadaParaTroca = vendasCache.find(v => v.id == vendaId || (v.id && v.id.toString() === vendaId.toString()));
+    
+    if (!vendaSelecionadaParaTroca) {
+        console.error("Venda não encontrada no cache para o ID:", vendaId);
+        alert("Erro: Não foi possível abrir esta venda.");
+        return;
+    }
+
+    produtoParaTrocar = null;
+    produtosNovosTroca = []; 
+    formaPagamentoTroca = null;
+    
+    document.getElementById('modal-troca').style.display = 'flex';
+    
+    const listaRetorno = document.getElementById('lista-produtos-troca');
+    listaRetorno.innerHTML = '';
+    
+    const itensVenda = vendaSelecionadaParaTroca.itens || [];
+    
+    if (itensVenda.length === 0) {
+        listaRetorno.innerHTML = '<p style="text-align:center; padding:10px; color:#64748b;">Nenhum produto nesta venda.</p>';
+    } else {
+        itensVenda.forEach(item => {
+            const preco = parseFloat(item.preco || 0);
+            listaRetorno.innerHTML += `
+                <div onclick="selecionarProdutoRetorno('${item.sku_variacao}')" 
+                    style="padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;"
+                    id="item-retorno-${item.sku_variacao}">
+                    <div>
+                        <strong>${item.nome}</strong>
+                        <div style="font-size: 11px; color: #666;">${item.variacaoInfo || '-'} (x${item.quantidade || 1})</div>
+                    </div>
+                    <strong style="color: #ef4444;">R$ ${preco.toFixed(2).replace('.', ',')}</strong>
+                </div>
+            `;
+        });
+    }
+    
+    renderizarProdutosNovos();
+    
+    if(document.getElementById('produto-selecionado-retorno')) document.getElementById('produto-selecionado-retorno').style.display = 'none';
+    if(document.getElementById('produto-selecionado-novo')) document.getElementById('produto-selecionado-novo').style.display = 'none';
+    if(document.getElementById('valor-retorno-display')) document.getElementById('valor-retorno-display').innerText = 'R$ 0,00';
+    if(document.getElementById('valor-novo-display')) document.getElementById('valor-novo-display').innerText = 'R$ 0,00';
+    if(document.getElementById('diferenca-display')) document.getElementById('diferenca-display').innerText = 'R$ 0,00';
+    if(document.getElementById('btn-confirmar-troca')) document.getElementById('btn-confirmar-troca').disabled = true;
+}
+
+function selecionarProdutoRetorno(sku) {
+    const item = vendaSelecionadaParaTroca.itens.find(i => i.sku_variacao === sku);
+    if (!item) return;
+    
+    produtoParaTrocar = item;
+    
+    document.querySelectorAll('[id^="item-retorno-"]').forEach(el => {
+        el.style.background = 'white';
+        el.style.borderColor = '#e2e8f0';
+    });
+    document.getElementById(`item-retorno-${sku}`).style.background = '#fef2f2';
+    document.getElementById(`item-retorno-${sku}`).style.borderColor = '#ef4444';
+    
+    document.getElementById('produto-selecionado-retorno').style.display = 'block';
+    document.getElementById('nome-produto-retorno').innerText = `${item.nome} (${item.variacaoInfo})`;
+    document.getElementById('valor-produto-retorno').innerText = parseFloat(item.preco).toFixed(2).replace('.', ',');
+    document.getElementById('valor-retorno-display').innerText = `R$ ${parseFloat(item.preco).toFixed(2).replace('.', ',')}`;
+    
+    calcularDiferenca();
+}
+
+function renderizarProdutosNovos(busca = '') {
+    const container = document.getElementById('lista-produtos-novos');
+    const termo = busca.toLowerCase();
+    
+    const filtrados = produtosData.filter(p => {
+        const temEstoque = p.variacoes?.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) > 0;
+        if (!temEstoque) return false;
+        
+        const nomeMatch = p.nome?.toLowerCase().includes(termo);
+        const skuBaseMatch = p.sku?.toLowerCase().includes(termo);
+        const skuVariacaoMatch = p.variacoes?.some(v => v.sku_variacao?.toLowerCase().includes(termo));
+        
+        return nomeMatch || skuBaseMatch || skuVariacaoMatch;
+    }).slice(0, 20);
+    
+    container.innerHTML = filtrados.map(p => {
+        const preco = p.preco_promocional && parseFloat(p.preco_promocional) > 0 
+            ? parseFloat(p.preco_promocional) 
+            : parseFloat(p.preco);
+        
+        return `
+            <div onclick="selecionarProdutoNovo('${p.id}')" 
+                style="padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; text-align: center;">
+                <div style="font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.nome}</div>
+                <div style="font-size: 10px; color: #64748b;">${p.sku}</div>
+                <div style="font-size: 12px; color: #10b981; font-weight: 700;">R$ ${preco.toFixed(2).replace('.', ',')}</div>
+            </div>
+        `;
+    }).join('');
+}
+
+document.addEventListener('input', function(e) {
+    if (e.target && e.target.id === 'input-busca-produto-novo') {
+        renderizarProdutosNovos(e.target.value);
+    }
+});
+
+function selecionarProdutoNovo(produtoId) {
+    const produto = produtosData.find(p => p.id === produtoId);
+    if (!produto) return;
+    
+    const modal = document.getElementById('modal-variacoes');
+    const container = document.getElementById('variacoes-container');
+    document.getElementById('modal-titulo').innerText = produto.nome;
+    
+    container.innerHTML = (produto.variacoes || []).map(v => {
+        const estoque = parseInt(v.estoque || 0);
+        return `
+            <div onclick="${estoque > 0 ? `finalizarSelecaoProdutoNovo('${produto.id}', '${v.sku_variacao}', '${v.cor}/${v.tamanho}')` : ''}"
+                style="cursor: ${estoque > 0 ? 'pointer' : 'not-allowed'}; opacity: ${estoque > 0 ? '1' : '0.5'}; padding: 10px; border-bottom: 1px solid #e2e8f0;">
+                <span>${v.cor || ''} - ${v.tamanho || ''}</span>
+                <small>Estoque: ${estoque}</small>
+            </div>
+        `;
+    }).join('');
+    
+    modal.style.display = 'flex';
+}
+
+function finalizarSelecaoProdutoNovo(produtoId, skuVariacao, variacaoInfo) {
+    const produto = produtosData.find(p => p.id === produtoId);
+    const variacao = produto?.variacoes?.find(v => v.sku_variacao === skuVariacao);
+    
+    if (!produto || !variacao) return;
+    
+    const preco = produto.preco_promocional && parseFloat(produto.preco_promocional) > 0 
+        ? parseFloat(produto.preco_promocional) 
+        : parseFloat(produto.preco);
+    
+    produtosNovosTroca.push({
+        produtoId: produto.id,
+        sku_variacao: skuVariacao,
+        variacaoInfo: variacaoInfo,
+        nome: produto.nome,
+        preco: preco,
+        quantidade: 1
+    });
+    
+    document.getElementById('modal-variacoes').style.display = 'none';
+    atualizarListaProdutosNovosTroca();
+}
+
+function atualizarListaProdutosNovosTroca() {
+    const container = document.getElementById('produto-selecionado-novo');
+    if (!container) return;
+    
+    if (produtosNovosTroca.length === 0) {
+        container.style.display = 'none';
+        container.innerHTML = '';
+        return;
+    }
+    
+    container.style.display = 'block';
+    let html = '<strong style="display:block; margin-bottom:5px; font-size:12px;">Produtos Novos Selecionados:</strong>';
+    
+    let totalNovo = 0;
+    produtosNovosTroca.forEach((item, idx) => {
+        totalNovo += item.preco;
+        html += `
+            <div style="display:flex; justify-content:space-between; align-items:center; background:#f0fdf4; padding:6px 10px; border-radius:6px; margin-bottom:4px; font-size:12px;">
+                <span>${item.nome} (${item.variacaoInfo})</span>
+                <div>
+                    <strong style="color:#10b981; margin-right:8px;">R$ ${item.preco.toFixed(2).replace('.', ',')}</strong>
+                    <button onclick="removerProdutoNovoTroca(${idx})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-weight:bold;">X</button>
+                </div>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+    
+    const valorNovoDisplay = document.getElementById('valor-novo-display');
+    if (valorNovoDisplay) valorNovoDisplay.innerText = `R$ ${totalNovo.toFixed(2).replace('.', ',')}`;
+    
+    calcularDiferenca();
+}
+
+function removerProdutoNovoTroca(index) {
+    produtosNovosTroca.splice(index, 1);
+    atualizarListaProdutosNovosTroca();
+}
+
+function calcularDiferenca() {
+    const valorRetorno = parseFloat(produtoParaTrocar?.preco || 0);
+    const valorNovo = produtosNovosTroca.reduce((acc, item) => acc + item.preco, 0);
+    const diferenca = valorNovo - valorRetorno;
+    
+    const diferencaEl = document.getElementById('diferenca-display');
+    const textoEl = document.getElementById('texto-diferenca');
+    const btnConfirmar = document.getElementById('btn-confirmar-troca');
+    
+    if (!diferencaEl || !textoEl || !btnConfirmar) return;
+    
+    if (produtosNovosTroca.length === 0) {
+        diferencaEl.innerText = 'R$ 0,00';
+        textoEl.innerText = 'Aguardando produtos...';
+        btnConfirmar.disabled = true;
+        return;
+    }
+
+    if (diferenca === 0) {
+        diferencaEl.innerText = 'R$ 0,00';
+        diferencaEl.style.color = '#10b981';
+        textoEl.innerText = 'Troca Igualada:';
+        btnConfirmar.disabled = false;
+    } else if (diferenca > 0) {
+        diferencaEl.innerText = `R$ ${diferenca.toFixed(2).replace('.', ',')}`;
+        diferencaEl.style.color = '#ef4444';
+        textoEl.innerText = 'Cliente Paga Diferença:';
+        btnConfirmar.disabled = false;
+    } else {
+        diferencaEl.innerText = `R$ ${Math.abs(diferenca).toFixed(2).replace('.', ',')}`;
+        diferencaEl.style.color = '#f59e0b';
+        textoEl.innerText = 'Adicione mais produtos (Falta):';
+        btnConfirmar.disabled = true;
+    }
+}
+
+// Botão principal de confirmação disparado pelo modal de troca
+function confirmarTroca() {
+    if (!vendaSelecionadaParaTroca || !vendaSelecionadaParaTroca.data) {
+        return alert("Erro: Dados da venda original não carregados.");
+    }
+    if (!produtoParaTrocar) {
+        return alert("Selecione o produto devolvido primeiro!");
+    }
+    if (produtosNovosTroca.length === 0) {
+        return alert("Selecione pelo menos um produto novo para a troca!");
+    }
+
+    // Validação de Prazo (3 dias)
+    const dataVenda = new Date(vendaSelecionadaParaTroca.data);
+    const dataAtual = new Date();
+    const diferencaTempo = Math.abs(dataAtual - dataVenda);
+    const diferencaDias = Math.ceil(diferencaTempo / (1000 * 60 * 60 * 24));
+    
+    window.senhaGerenteTroca = null;
+    if (diferencaDias > 3) {
+        const senha = prompt(`⚠️ Compra realizada há ${diferencaDias} dias.\nDigite a senha de gerente para liberar:`);
+        if (senha === null) return;
+        if (senha.trim() === "") return alert("Senha de liberação obrigatória!");
+        window.senhaGerenteTroca = senha;
+    }
+
+    const valorRetorno = parseFloat(produtoParaTrocar.preco || 0);
+    const valorNovo = produtosNovosTroca.reduce((acc, item) => acc + item.preco, 0);
+    const diferencaCalculada = valorNovo - valorRetorno;
+
+    if (diferencaCalculada > 0) {
+        // Se tem diferença, abre direto o modal de formas de pagamento
+        abrirModalPagamentoTroca(diferencaCalculada);
+    } else {
+        // Se for troca com valor igual (0) processa direto
+        processarEnvioServidor('troca_gratuita', 0);
+    }
+}
+
+// Abre/Cria o modal de pagamentos de forma dinâmica
+function abrirModalPagamentoTroca(valorDiferenca) {
+    window.valorDiferencaTroca = valorDiferenca;
+    let modal = document.getElementById('modal-pagamento-troca');
+    
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'modal-pagamento-troca';
+        modal.style.cssText = 'display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;';
+        document.body.appendChild(modal);
+    }
+    
+    modal.innerHTML = `
+        <div style="background:white; padding:25px; border-radius:12px; max-width:400px; width:90%; box-shadow:0 10px 40px rgba(0,0,0,0.2); font-family: sans-serif;">
+            <h3 style="margin-top:0; margin-bottom:15px; color:#1e293b;">💰 Receber Diferença</h3>
+            <p style="margin-bottom:15px; color:#666;">
+                Valor a pagar: <strong style="color:#ef4444; font-size:22px;">R$ ${valorDiferenca.toFixed(2).replace('.', ',')}</strong>
+            </p>
+            <p style="margin-bottom:10px; font-weight:600; color:#475569; font-size:13px;">Selecione como a cliente pagou:</p>
+            <div id="opcoes-pagamento-troca" style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
+                <div style="text-align:center; padding:10px; color:#999;">Carregando...</div>
+            </div>
+            <div style="text-align:right;">
+                <button onclick="fecharModalPagamentoTroca()" style="padding:10px 15px; background:#e4e4e7; border:none; border-radius:6px; cursor:pointer; margin-right:10px; font-weight:500;">Cancelar</button>
+                <button onclick="confirmarPagamentoTroca()" id="btn-confirmar-pagamento-troca" style="padding:10px 20px; background:#10b981; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold; opacity:0.5;" disabled>Confirmar Troca</button>
+            </div>
+        </div>
+    `;
+
+    modal.style.display = 'flex';
+    formaPagamentoTroca = null;
+
+    fetch('http://localhost:3000/config-pdv')
+        .then(res => res.json())
+        .then(dados => {
+            const container = document.getElementById('opcoes-pagamento-troca');
+            if (!container || !dados.formaPagamento) return;
+            
+            const icones = { "dinheiro": "💵", "pix": "📱", "cartao_credito": "💳", "cartao_debito": "💳" };
+            
+            container.innerHTML = dados.formaPagamento.map(forma => {
+                const icone = icones[forma.id] || "💰";
+                return `
+                    <div onclick="selecionarFormaPagamentoTroca('${forma.id}', this)" 
+                        style="padding:12px; border:2px solid #e2e8f0; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:10px; font-size:14px; transition:all 0.2s;"
+                        id="opcao-pagamento-troca-${forma.id}">
+                        <span style="font-size:18px;">${icone}</span>
+                        <strong>${forma.nome}</strong>
+                    </div>
+                `;
+            }).join('');
+        }).catch(err => console.error("Erro ao buscar formas de pagamento da troca:", err));
+}
+
+function selecionarFormaPagamentoTroca(formaId, elemento) {
+    formaPagamentoTroca = formaId;
+    
+    document.querySelectorAll('[id^="opcao-pagamento-troca-"]').forEach(el => {
+        el.style.borderColor = '#e2e8f0';
+        el.style.background = 'white';
+    });
+    
+    elemento.style.borderColor = '#10b981';
+    elemento.style.background = '#f0fdf4';
+    
+    const btn = document.getElementById('btn-confirmar-pagamento-troca');
+    if (btn) {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+    }
+}
+
+function fecharModalPagamentoTroca() {
+    const modal = document.getElementById('modal-pagamento-troca');
+    if (modal) modal.style.display = 'none';
+}
+
+function confirmarPagamentoTroca() {
+    if (!formaPagamentoTroca) return alert("Selecione uma forma de pagamento!");
+    
+    const diferenca = window.valorDiferencaTroca;
+    fecharModalPagamentoTroca();
+    
+    // Envia ao servidor salvando a forma correta selecionada e o valor
+    processarEnvioServidor(formaPagamentoTroca, diferenca);
+}
+
+async function processarEnvioServidor(formaPgto, valorDiferenca) {
+    const valorRetorno = parseFloat(produtoParaTrocar.preco || 0);
+    const valorNovo = produtosNovosTroca.reduce((acc, item) => acc + item.preco, 0);
+
+    const dadosTroca = {
+        vendaOriginalId: vendaSelecionadaParaTroca.id,
+        produtoRetorno: {
+            produtoId: produtoParaTrocar.produtoId,
+            sku_variacao: produtoParaTrocar.sku_variacao,
+            variacaoInfo: produtoParaTrocar.variacaoInfo,
+            preco: valorRetorno
+        },
+        produtosNovos: produtosNovosTroca,
+        totalNovos: valorNovo,
+        diferencaCaixa: valorDiferenca, 
+        valorRecebido: valorDiferenca, 
+        troco: 0,
+        formaPagamento: formaPgto, 
+        prazoUltrapassado: !!window.senhaGerenteTroca,
+        senhaGerente: window.senhaGerenteTroca || null,
+        tipo: valorDiferenca > 0 ? 'troca_com_diferenca' : 'troca_sem_diferenca',
+        // Descrição informativa para acréscimo de saldo do dia no backend
+        historicoCaixa: `Acréscimo de troca referente à venda ID: ${vendaSelecionadaParaTroca.id}`
+    };
+
+    try {
+        const response = await fetch('http://localhost:3000/processar-troca-pdv', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(dadosTroca)
+        });
+        
+        const result = await response.json();
+        
+        if (result.sucesso) {
+            let msgSucesso = `✅ Troca realizada com sucesso!\n🔄 Itens atualizados no estoque.`;
+            if (valorDiferenca > 0) {
+                msgSucesso += `\n💰 Acréscimo de R$ ${valorDiferenca.toFixed(2).replace('.', ',')} lançado no Saldo do Dia via ${formaPgto.toUpperCase()}!`;
+            }
+            alert(msgSucesso);
+            
+            fecharModalTroca();
+            fecharModalHistorico();
+            
+            await carregarProdutos();
+            await atualizarResumoDiario();
+            vendasCache = []; // Reseta cache para forçar recarregamento atualizado
+        } else {
+            alert("Erro ao processar troca: " + result.erro);
+        }
+    } catch (err) {
+        console.error("Erro na conexão da troca:", err);
+        alert("Erro de conexão com o servidor!");
+    }
+}
+
+function fecharModalTroca() {
+    document.getElementById('modal-troca').style.display = 'none';
+    vendaSelecionadaParaTroca = null;
+    produtoParaTrocar = null;
+    produtosNovosTroca = [];
+    window.senhaGerenteTroca = null;
+    window.valorDiferencaTroca = null;
+    
+    const inputBuscaNovo = document.getElementById('input-busca-produto-novo');
+    if (inputBuscaNovo) inputBuscaNovo.value = '';
+}
+
+// Vinculação global das novas funções criadas
+
 window.selecionarPagamento = selecionarPagamento;
 window.finalizarVenda = finalizarVenda;
 window.abrirModalHistorico = abrirModalHistorico;
 window.fecharModalHistorico = fecharModalHistorico;
-window.fecharModal = fecharModal; 
+window.fecharModal = fecharModal;
+window.iniciarTroca = iniciarTroca;
+window.selecionarProdutoRetorno = selecionarProdutoRetorno;
+window.selecionarProdutoNovo = selecionarProdutoNovo;
+window.finalizarSelecaoProdutoNovo = finalizarSelecaoProdutoNovo;
+window.confirmarTroca = confirmarTroca;
+window.fecharModalTroca = fecharModalTroca;
+window.fecharModalPagamentoTroca = fecharModalPagamentoTroca;
+window.confirmarPagamentoTroca = confirmarPagamentoTroca;
+window.removerProdutoNovoTroca = removerProdutoNovoTroca;

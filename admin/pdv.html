@@ -215,6 +215,89 @@
         </div>
     </div>
 
+    <!-- Modal Troca -->
+    <div id="modal-troca" class="modal-pdv" style="display:none;">
+        <div class="modal-content" style="max-width: 500px; width: 90%;">
+            <div class="modal-header">
+                <h2><i class="bi bi-arrow-repeat"></i> Trocar Produto</h2>
+                <button onclick="fecharModalTroca()" class="btn-close-modal">&times;</button>
+            </div>
+
+            <div style="padding: 15px;">
+                <!-- Produto a retornar -->
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #ef4444; margin-bottom: 10px;">📤 Produto a Retornar</h4>
+                    <div id="lista-produtos-troca"
+                        style="display: flex; flex-direction: column; gap: 8px; max-height: 150px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;">
+                        <p style="text-align: center; color: #999;">Clique em uma venda para selecionar</p>
+                    </div>
+                    <div id="produto-selecionado-retorno"
+                        style="margin-top: 10px; padding: 10px; background: #fef2f2; border-radius: 8px; display: none;">
+                        <strong style="color: #ef4444;">Retornar:</strong> <span id="nome-produto-retorno"></span>
+                        <div style="font-size: 12px; color: #666;">Valor: R$ <span id="valor-produto-retorno"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto novo -->
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #10b981; margin-bottom: 10px;">📥 Produto Novo</h4>
+                    <input type="text" id="input-busca-produto-novo" placeholder="Buscar produto novo..."
+                        style="width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px;">
+                    <div id="lista-produtos-novos"
+                        style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-height: 200px; overflow-y: auto;">
+                    </div>
+                    <div id="produto-selecionado-novo"
+                        style="margin-top: 10px; padding: 10px; background: #f0fdf4; border-radius: 8px; display: none;">
+                        <strong style="color: #10b981;">Enviar:</strong> <span id="nome-produto-novo"></span>
+                        <div style="font-size: 12px; color: #666;">Valor: R$ <span id="valor-produto-novo"></span></div>
+                    </div>
+                </div>
+
+                <!-- Differença -->
+                <div style="background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span>Valor Retorno:</span>
+                        <strong id="valor-retorno-display">R$ 0,00</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span>Valor Novo:</span>
+                        <strong id="valor-novo-display">R$ 0,00</strong>
+                    </div>
+                    <hr style="border-color: #e2e8f0;">
+                    <div style="display: flex; justify-content: space-between; font-size: 18px;">
+                        <span id="texto-diferenca">Diferença:</span>
+                        <strong id="diferenca-display">R$ 0,00</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer"
+                style="margin-top: 20px; text-align: right; display: flex; gap: 10px; justify-content: flex-end;">
+                <button onclick="fecharModalTroca()"
+                    style="padding: 10px 20px; background: #e4e4e7; border: none; border-radius: 6px; cursor: pointer;">
+                    Cancelar
+                </button>
+                <button onclick="confirmarTroca()" id="btn-confirmar-troca"
+                    style="padding: 10px 20px; background: #10b981; color: white; border: none; border-radius: 6px; cursor: pointer;"
+                    disabled>
+                    Confirmar Troca
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-pagamento-troca" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+    <div style="background:white; padding:20px; border-radius:12px; max-width:400px; width:90%;">
+        <h3 style="margin-bottom:15px;">💰 Pagamento da Diferença</h3>
+        <p style="margin-bottom:10px; color:#666;">Selecione a forma de pagamento:</p>
+        <div id="opcoes-pagamento-troca" style="display:flex; flex-direction:column; gap:10px; margin-bottom:15px;">
+        </div>
+        <button onclick="fecharModalPagamentoTroca()" style="padding:10px 20px; background:#e4e4e7; border:none; border-radius:6px; cursor:pointer; margin-right:10px;">Cancelar</button>
+        <button onclick="confirmarPagamentoTroca()" id="btn-confirmar-pagamento-troca" style="padding:10px 20px; background:#10b981; color:white; border:none; border-radius:6px; cursor:pointer;" disabled>Confirmar</button>
+    </div>
+</div>
+
     <div id="modal-variacoes" class="modal-pdv" style="display:none;">
         <div class="modal-content">
             <div class="modal-header">

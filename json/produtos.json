@@ -8685,7 +8685,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "BLU0002VNU"
         },
         {
@@ -8725,7 +8725,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:31:45.480Z",
-      "atualizado_em": "2026-05-21T19:08:47.189Z"
+      "atualizado_em": "2026-05-23T17:56:18.622Z"
     },
     {
       "id": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
@@ -11616,7 +11616,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CON0006PRU"
         }
       ],
@@ -11644,7 +11644,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T20:37:34.038Z",
-      "atualizado_em": "2026-05-22T19:57:49.153Z"
+      "atualizado_em": "2026-05-23T17:56:18.623Z"
     },
     {
       "id": "b6b9e535-68af-4b18-99e1-78060485932b",
