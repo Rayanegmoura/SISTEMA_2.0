@@ -2536,6 +2536,26 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 59.9,
       "troco": 0
+    },
+    {
+      "id": "0d4a6b7a-9882-4b34-815b-01b933afcdbc",
+      "data": "2026-05-23T18:17:50.488Z",
+      "itens": [
+        {
+          "produtoId": "c3d33421-c1cc-481c-87d6-4cd70a8f04b0",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0034OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 59.9,
+      "desconto": 0,
+      "total": 59.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 59.9,
+      "troco": 0
     }
   ]
 }
