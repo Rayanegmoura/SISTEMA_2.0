@@ -2676,6 +2676,34 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -44.9
+    },
+    {
+      "id": "cea48632-2f1e-4357-a014-2501dbbd02d4",
+      "data": "2026-05-25T19:46:33.790Z",
+      "itens": [
+        {
+          "produtoId": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
+          "nome": "Vestido Midi Tule",
+          "sku_variacao": "VEM0015ONU",
+          "variacaoInfo": "ONCINHA / ÚNICO",
+          "preco": 99.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "3a6b2c7e-1ef7-4658-b624-49b0fc603bb7",
+          "nome": "Vestido Tricot Modal ",
+          "sku_variacao": "VEM0012RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 129.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 229.8,
+      "desconto": 5,
+      "total": 224.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -224.8
     }
   ]
 }

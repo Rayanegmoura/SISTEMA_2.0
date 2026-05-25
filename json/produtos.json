@@ -8599,7 +8599,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0012RSCU"
         },
         {
@@ -8640,7 +8640,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T17:57:51.066Z",
-      "atualizado_em": "2026-05-15T21:59:51.945Z"
+      "atualizado_em": "2026-05-25T19:46:33.792Z"
     },
     {
       "id": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
@@ -10896,7 +10896,7 @@
         {
           "cor": "ONCINHA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0015ONU"
         },
         {
@@ -10951,7 +10951,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:50:55.354Z",
-      "atualizado_em": "2026-05-22T16:43:57.271Z"
+      "atualizado_em": "2026-05-25T19:46:33.792Z"
     },
     {
       "id": "bfe3d87b-8957-41e8-947f-a0bec293f954",
