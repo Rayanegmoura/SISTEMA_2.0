@@ -10914,7 +10914,7 @@
         {
           "cor": "COLORIDO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0015CLU"
         },
         {
@@ -10951,7 +10951,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:50:55.354Z",
-      "atualizado_em": "2026-05-25T19:46:33.792Z"
+      "atualizado_em": "2026-05-27T23:05:10.740Z"
     },
     {
       "id": "bfe3d87b-8957-41e8-947f-a0bec293f954",
