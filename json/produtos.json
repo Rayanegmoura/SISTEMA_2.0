@@ -12436,7 +12436,7 @@
         {
           "cor": "TELHA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CON0009TLU"
         },
         {
@@ -12469,7 +12469,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:40:53.286Z",
-      "atualizado_em": "2026-05-15T22:40:53.286Z"
+      "atualizado_em": "2026-05-27T23:06:20.152Z"
     },
     {
       "id": "e60bfd06-c53a-4c53-91fc-bacd87719028",
