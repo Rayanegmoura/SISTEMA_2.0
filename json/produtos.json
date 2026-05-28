@@ -8794,7 +8794,7 @@
         {
           "cor": "PRETO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011PRP"
         },
         {
@@ -8887,7 +8887,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:58:24.855Z",
-      "atualizado_em": "2026-05-15T14:21:30.939Z"
+      "atualizado_em": "2026-05-28T17:41:24.575Z"
     },
     {
       "id": "ff31249b-b34e-4289-ad01-e9fa8c42abc9",
@@ -11049,7 +11049,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0010VNU"
         }
       ],
@@ -11076,7 +11076,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:42:38.313Z",
-      "atualizado_em": "2026-05-22T14:42:10.424Z"
+      "atualizado_em": "2026-05-28T17:41:24.575Z"
     },
     {
       "id": "c4c3ce6f-225e-4340-a165-cb8f0ab3425d",
@@ -11097,7 +11097,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MAC0003PRU"
         },
         {
@@ -11141,7 +11141,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:51:41.275Z",
-      "atualizado_em": "2026-05-15T18:51:41.275Z"
+      "atualizado_em": "2026-05-28T17:41:24.576Z"
     },
     {
       "id": "154e68de-54cf-4804-a3a9-1cc81998bd20",
@@ -11551,7 +11551,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MAC0005NDU"
         }
       ],
@@ -11577,7 +11577,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T20:19:34.715Z",
-      "atualizado_em": "2026-05-15T20:20:00.127Z"
+      "atualizado_em": "2026-05-28T17:41:24.576Z"
     },
     {
       "id": "400b92a9-3400-4c58-b419-80200ec6782b",

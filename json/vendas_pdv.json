@@ -2764,6 +2764,50 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -54.9
+    },
+    {
+      "id": "27efef70-848b-4272-8b83-f618f9d33acd",
+      "data": "2026-05-28T17:41:24.575Z",
+      "itens": [
+        {
+          "produtoId": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
+          "nome": "Short Social",
+          "sku_variacao": "SHO0011PRP",
+          "variacaoInfo": "PRETO / P",
+          "preco": 64.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "4653e139-c690-42a7-8f85-0811c59df92e",
+          "nome": "Blusa Social Renda",
+          "sku_variacao": "BLU0010VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "c4c3ce6f-225e-4340-a165-cb8f0ab3425d",
+          "nome": "Macaquinho",
+          "sku_variacao": "MAC0003PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "fa57746f-1f15-4145-8b93-7c8d014f607e",
+          "nome": "Macaquinho Alfaiataria",
+          "sku_variacao": "MAC0005NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 124.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 334.6,
+      "desconto": 34.6,
+      "total": 300,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -300
     }
   ]
 }

@@ -194,7 +194,12 @@ function atualizarCarrinho() {
             return `
                 <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9;">
                     <div style="flex: 1;">
-                        <strong style="display: block; font-size: 14px; color: #1e293b;">${item.nome}</strong>
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <strong style="font-size: 14px; color: #1e293b;">${item.nome}</strong>
+                            <span style="background: #f1f5f9; color: #64748b; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-family: monospace;">
+                                ${item.sku_variacao || 'N/A'}
+                            </span>
+                        </div>
                         <small style="color: #64748b;">${item.variacaoInfo} (x${item.quantidade})</small>
                     </div>
                     <div style="text-align: right; min-width: 80px;">
@@ -600,27 +605,39 @@ async function finalizarVenda() {
             body: JSON.stringify(venda)
         });
 
-        const result = await response.json();
-        if (result.sucesso) {
-            const clienteTexto = clienteSelecionado ? `👤 ${clienteSelecionado.nome}` : '👤 Avulso';
-            alert(`✅ Venda #${result.vendaId.slice(-6).toUpperCase()} realizada!\n💰 Total: R$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`);
-            
-            // Limpa tudo
-            carrinho = [];
-            clienteSelecionado = null;
-            document.getElementById('input-desconto').value = '';
-            document.getElementById('valor-recebido').value = '';
-            document.getElementById('select-cliente').value = '';
-            atualizarInfoCliente();
-            
-            atualizarCarrinho();
-            carregarProdutos();
-            atualizarResumoDiario();
-            carregarClientes(); // Atualiza lista de clientes
+        // ✅ VERIFICA PRIMEIRO SE A RESPOSTA É OK
+        if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
         }
+
+        const result = await response.json();
+        
+        // ✅ SÓ MOSTRA ERRO SE O SERVIDOR RETORNOR {sucesso: false}
+        if (!result.sucesso) {
+            alert("❌ Erro ao registrar venda: " + (result.erro || "Erro desconhecido"));
+            return;
+        }
+
+        // ✅ SUCESSO TOTAL
+        const clienteTexto = clienteSelecionado ? `👤 ${clienteSelecionado.nome}` : '👤 Avulso';
+        alert(`✅ Venda #${result.vendaId.slice(-6).toUpperCase()} realizada!\n💰 Total: R$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`);
+        
+        // Limpa tudo
+        carrinho = [];
+        clienteSelecionado = null;
+        document.getElementById('input-desconto').value = '';
+        document.getElementById('valor-recebido').value = '';
+        
+        atualizarInfoCliente();
+        atualizarCarrinho();
+        carregarProdutos();
+        atualizarResumoDiario();
+        carregarClientes();
+        
     } catch (err) {
-        alert("Erro de conexão!");
-        console.error(err);
+        // ✅ SÓ ENTRA AQUI SE FOR ERRO DE CONEXÃO REAL
+        console.error("Erro de conexão:", err);
+        alert("⚠️ Erro de conexão com o servidor!\nA venda foi registrada no backend?");
     }
 }
 
