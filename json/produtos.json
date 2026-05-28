@@ -11819,7 +11819,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAI0005PRU"
         }
       ],
@@ -11847,7 +11847,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:32:50.643Z",
-      "atualizado_em": "2026-05-15T21:35:22.551Z"
+      "atualizado_em": "2026-05-28T17:01:20.502Z"
     },
     {
       "id": "0d571b91-de38-4f8b-ab15-8f10161e7b24",

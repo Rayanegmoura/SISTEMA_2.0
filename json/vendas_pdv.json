@@ -2744,6 +2744,26 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -139.9
+    },
+    {
+      "id": "cd75adbe-0042-44a6-ad97-7f8109dd44c1",
+      "data": "2026-05-28T17:01:20.460Z",
+      "itens": [
+        {
+          "produtoId": "61b83a91-f240-489a-a1bb-73d517a1b147",
+          "nome": "Saia Curta Poliamida",
+          "sku_variacao": "SAI0005PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 54.9,
+      "desconto": 0,
+      "total": 54.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -54.9
     }
   ]
 }
