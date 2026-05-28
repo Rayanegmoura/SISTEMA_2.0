@@ -578,7 +578,10 @@ function limparFormCliente() {
 }
 
 async function finalizarVenda() {
-    if (carrinho.length === 0) return alert("Carrinho vazio!");
+    if (carrinho.length === 0) {
+        mostrarNotificacao('Carrinho vazio!', 'aviso');
+        return;
+    }
 
     const total = parseFloat(document.getElementById('total-valor').innerText.replace('R$ ', '').replace(',', '.')) || 0;
     const recebido = parseFloat(document.getElementById('valor-recebido')?.value || 0) || 0;
@@ -605,22 +608,20 @@ async function finalizarVenda() {
             body: JSON.stringify(venda)
         });
 
-        // ✅ VERIFICA PRIMEIRO SE A RESPOSTA É OK
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
         }
 
         const result = await response.json();
         
-        // ✅ SÓ MOSTRA ERRO SE O SERVIDOR RETORNOR {sucesso: false}
         if (!result.sucesso) {
-            alert("❌ Erro ao registrar venda: " + (result.erro || "Erro desconhecido"));
+            mostrarNotificacao('Erro ao registrar venda!', 'erro');
             return;
         }
 
-        // ✅ SUCESSO TOTAL
-        const clienteTexto = clienteSelecionado ? `👤 ${clienteSelecionado.nome}` : '👤 Avulso';
-        alert(`✅ Venda #${result.vendaId.slice(-6).toUpperCase()} realizada!\n💰 Total: R$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`);
+        // ✅ SUCESSO - Notificação visual
+        const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
+        mostrarNotificacao(`Venda #${result.vendaId.slice(-6).toUpperCase()}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`, 'sucesso');
         
         // Limpa tudo
         carrinho = [];
@@ -635,11 +636,80 @@ async function finalizarVenda() {
         carregarClientes();
         
     } catch (err) {
-        // ✅ SÓ ENTRA AQUI SE FOR ERRO DE CONEXÃO REAL
         console.error("Erro de conexão:", err);
-        alert("⚠️ Erro de conexão com o servidor!\nA venda foi registrada no backend?");
+        mostrarNotificacao('Erro de conexão!', 'erro');
     }
 }
+
+// Função para mostrar notificação visual no centro da tela
+function mostrarNotificacao(mensagem, tipo = 'sucesso') {
+    // Remove notificação anterior se existir
+    const notifExistente = document.getElementById('notificacao-pdv');
+    if (notifExistente) notifExistente.remove();
+
+    const cores = {
+        sucesso: { bg: '#dcfce7', texto: '#166534', borda: '#22c55e' },
+        erro: { bg: '#fef2f2', texto: '#dc2626', borda: '#ef4444' },
+        aviso: { bg: '#fef3c7', texto: '#92400e', borda: '#f59e0b' },
+        info: { bg: '#eff6ff', texto: '#1d4ed8', borda: '#3b82f6' }
+    };
+
+    const estilo = cores[tipo] || cores.sucesso;
+
+    const notif = document.createElement('div');
+    notif.id = 'notificacao-pdv';
+    notif.style.cssText = `
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: ${estilo.bg};
+        color: ${estilo.texto};
+        padding: 20px 40px;
+        border-radius: 12px;
+        border: 2px solid ${estilo.borda};
+        font-size: 18px;
+        font-weight: 600;
+        font-family: sans-serif;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        z-index: 10000;
+        text-align: center;
+        min-width: 300px;
+        animation: notifAparecer 0.3s ease-out;
+    `;
+    
+    // Ícone berdasarkan tipo
+    const icones = {
+        sucesso: '✅',
+        erro: '❌',
+        aviso: '⚠️',
+        info: 'ℹ️'
+    };
+    
+    notif.innerHTML = `
+        <div style="font-size: 32px; margin-bottom: 10px;">${icones[tipo]}</div>
+        <div>${mensagem}</div>
+    `;
+
+    document.body.appendChild(notif);
+
+    // Remove após 2 segundos
+    setTimeout(() => {
+        notif.style.opacity = '0';
+        notif.style.transition = 'opacity 0.3s';
+        setTimeout(() => notif.remove(), 300);
+    }, 2000);
+}
+
+// Animação CSS (adicione no seu CSS ou via JS)
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes notifAparecer {
+        from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+        to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+`;
+document.head.appendChild(style);
 
 function fecharModal() {
     document.getElementById('modal-variacoes').style.display = 'none';
