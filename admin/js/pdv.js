@@ -48,16 +48,18 @@ function renderizarGradeProdutos(lista) {
 
     const temEstoque = (p) => p.variacoes.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) > 0;
 
-    const listaOrdenada = [...(lista || [])].sort((a, b) => {
+    const listaOrdenada = [...(lista || [])].reverse().sort((a, b) => {
         const estoqueA = temEstoque(a);
         const estoqueB = temEstoque(b);
         const pausadoA = a.status_produto === 'status_pausado';
         const pausadoB = b.status_produto === 'status_pausado';
+        
         if (estoqueA && !estoqueB) return -1;
         if (!estoqueA && estoqueB) return 1;
         if (!pausadoA && pausadoB) return -1;
         if (pausadoA && !pausadoB) return 1;
-        return 0;
+        
+        return 0; // Mantém a nova ordem invertida para os que empatarem
     });
 
     grid.innerHTML = listaOrdenada.map(p => {
