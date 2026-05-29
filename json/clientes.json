@@ -122,6 +122,19 @@
       "totalComprado": 0,
       "ultimaCompra": "2026-05-29",
       "statusId": 1
+    },
+    {
+      "id": "65240ab0-ac61-49ce-84db-5ef78e73c013",
+      "nome": "Julia",
+      "cpf": "",
+      "email": "",
+      "telefone": "(21) 96920-6789",
+      "endereco": "",
+      "dataNascimento": "",
+      "vip": 0,
+      "totalComprado": 0,
+      "ultimaCompra": "2026-05-29",
+      "statusId": 1
     }
   ]
 }
