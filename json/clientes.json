@@ -96,6 +96,19 @@
       "totalComprado": 0,
       "ultimaCompra": "2026-05-22",
       "statusId": 1
+    },
+    {
+      "id": "7662cf9b-a481-42c8-b5ea-a47f64c6bd89",
+      "nome": "Rayane Oliveira",
+      "cpf": "",
+      "email": "",
+      "telefone": "(21) 99465-0623",
+      "endereco": "",
+      "dataNascimento": "",
+      "vip": 0,
+      "totalComprado": 0,
+      "ultimaCompra": "2026-05-29",
+      "statusId": 1
     }
   ]
 }
