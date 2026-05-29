@@ -109,6 +109,19 @@
       "totalComprado": 0,
       "ultimaCompra": "2026-05-29",
       "statusId": 1
+    },
+    {
+      "id": "10b3c778-462c-4c03-aa81-5001eb160369",
+      "nome": "Larissa",
+      "cpf": "",
+      "email": "",
+      "telefone": "(21) 99045-3288",
+      "endereco": "",
+      "dataNascimento": "",
+      "vip": 0,
+      "totalComprado": 0,
+      "ultimaCompra": "2026-05-29",
+      "statusId": 1
     }
   ]
 }
