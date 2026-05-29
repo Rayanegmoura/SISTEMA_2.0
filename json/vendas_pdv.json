@@ -2876,6 +2876,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -149.8
+    },
+    {
+      "id": "015280a9-a357-47b3-924a-63a7145bda6a",
+      "data": "2026-05-29T21:13:18.945Z",
+      "itens": [
+        {
+          "produtoId": "488cbc98-7d21-4c31-88f7-efb8559abef3",
+          "nome": "Blusa Tule",
+          "sku_variacao": "BLU0007ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 49.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 49.9,
+      "desconto": 0,
+      "total": 49.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -49.9
     }
   ]
 }
