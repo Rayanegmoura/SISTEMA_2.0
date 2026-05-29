@@ -10837,7 +10837,7 @@
         {
           "cor": "CARAMELO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0008CRLU"
         },
         {
@@ -10875,7 +10875,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:33:44.445Z",
-      "atualizado_em": "2026-05-23T18:15:33.015Z"
+      "atualizado_em": "2026-05-29T19:42:39.749Z"
     },
     {
       "id": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
@@ -11880,7 +11880,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SAM0003PRU"
         },
         {
@@ -11913,7 +11913,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:35:04.624Z",
-      "atualizado_em": "2026-05-23T18:19:07.610Z"
+      "atualizado_em": "2026-05-29T19:42:39.749Z"
     },
     {
       "id": "09e4e73c-ba98-4db8-8e50-437ff5218539",

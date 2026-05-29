@@ -2848,6 +2848,34 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -124.9
+    },
+    {
+      "id": "af3e3fc8-9acf-4f1e-b063-130b4ae4dc51",
+      "data": "2026-05-29T19:42:39.747Z",
+      "itens": [
+        {
+          "produtoId": "0d571b91-de38-4f8b-ab15-8f10161e7b24",
+          "nome": "Saia Midi Poliamida",
+          "sku_variacao": "SAM0003PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 94.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "09115f29-9882-4b1f-9c9b-7bc227f60793",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0008CRLU",
+          "variacaoInfo": "CARAMELO / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 149.8,
+      "desconto": 0,
+      "total": 149.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -149.8
     }
   ]
 }
