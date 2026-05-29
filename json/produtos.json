@@ -8764,7 +8764,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011AZCGG"
         },
         {
@@ -8812,7 +8812,7 @@
         {
           "cor": "PRETO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011PRGG"
         },
         {
@@ -8836,7 +8836,7 @@
         {
           "cor": "NUDE",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011NDGG"
         },
         {
@@ -8860,7 +8860,7 @@
         {
           "cor": "MARROM",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011MRGG"
         }
       ],
