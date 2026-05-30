@@ -10412,7 +10412,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0034OFWU"
         },
         {
@@ -10445,7 +10445,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-10T17:37:47.937Z",
-      "atualizado_em": "2026-05-23T18:17:50.488Z"
+      "atualizado_em": "2026-05-29T21:59:01.161Z"
     },
     {
       "id": "6b1568a6-daf2-4389-bc30-b7eb33b1b5fb",
@@ -12442,7 +12442,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CON0009PRU"
         }
       ],
@@ -12469,7 +12469,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:40:53.286Z",
-      "atualizado_em": "2026-05-27T23:06:20.152Z"
+      "atualizado_em": "2026-05-30T15:20:45.846Z"
     },
     {
       "id": "e60bfd06-c53a-4c53-91fc-bacd87719028",
