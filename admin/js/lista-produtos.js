@@ -4,7 +4,19 @@ async function carregarDados() {
     try {
         const response = await fetch('http://localhost:3000/produtos');
         const dados = await response.json();
-        todosOsProdutos = dados.produtos;
+
+        if (!dados.produtos || !Array.isArray(dados.produtos)) {
+            console.error("Formato de dados inválido:", dados);
+            document.getElementById('lista-produtos-corpo').innerHTML = '<tr><td colspan="9">Erro ao carregar produtos.</td></tr>';
+            return;
+        }
+
+        let listaBruta = dados.produtos;
+        listaBruta.sort((a, b) => {
+            return new Date(b.criado_em) - new Date(a.criado_em);
+        });
+
+        todosOsProdutos = listaBruta;
 
         renderizarCategorias(dados.categorias);
         renderizarTabela(todosOsProdutos);
