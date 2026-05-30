@@ -10234,7 +10234,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "SAM0002OFWU"
         },
         {
@@ -10326,7 +10326,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-05-30T16:27:00.286Z"
+      "atualizado_em": "2026-05-30T16:56:52.013Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -11180,7 +11180,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0011MRU"
         }
       ],
@@ -11207,7 +11207,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:58:10.985Z",
-      "atualizado_em": "2026-05-15T19:00:23.406Z"
+      "atualizado_em": "2026-05-30T16:56:52.013Z"
     },
     {
       "id": "d8060e5a-ab48-4e42-94b5-a2ba125c3b4c",

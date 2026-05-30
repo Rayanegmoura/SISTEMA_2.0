@@ -3024,6 +3024,26 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -124.8
+    },
+    {
+      "id": "215d7874-3f17-46ff-a7fd-9512715d91ff",
+      "data": "2026-05-30T18:22:25.746Z",
+      "itens": [
+        {
+          "produtoId": "6c9a80f8-b174-4b24-a4f3-1a95d6cd97cc",
+          "nome": "Saia Midi Flores",
+          "sku_variacao": "SAM0001VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 39.9,
+      "desconto": 0,
+      "total": 39.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -39.9
     }
   ]
 }
