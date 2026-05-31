@@ -1411,7 +1411,7 @@
         {
           "cor": "NUDE",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0002NDM"
         },
         {
@@ -1474,7 +1474,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T03:22:17.290Z",
-      "atualizado_em": "2026-02-07T18:12:54.908Z"
+      "atualizado_em": "2026-05-31T18:39:16.956Z"
     },
     {
       "id": "fb458cb6-3565-460a-aabc-97c8d3ac467a",
@@ -10466,7 +10466,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BOD0008OFWU"
         },
         {
@@ -10506,7 +10506,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-10T17:41:46.199Z",
-      "atualizado_em": "2026-04-19T04:35:57.640Z"
+      "atualizado_em": "2026-05-31T18:39:16.956Z"
     },
     {
       "id": "0ec49e89-b8df-4402-bc0f-45f790916025",
@@ -11162,7 +11162,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0011OFWU"
         },
         {
@@ -11207,7 +11207,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:58:10.985Z",
-      "atualizado_em": "2026-05-30T16:56:52.013Z"
+      "atualizado_em": "2026-05-31T18:39:16.956Z"
     },
     {
       "id": "d8060e5a-ab48-4e42-94b5-a2ba125c3b4c",
