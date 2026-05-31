@@ -17,7 +17,7 @@
             --text-muted: #64748b;
             --border-color: #cbd5e1;
             
-            /* Status Colors from Sheet */
+            /* Status Colors */
             --color-feriado: #cbd5e1;
             --color-fechado: #000000;
             --color-zero: #475569;
@@ -55,7 +55,7 @@
 
         /* Top Title Banner */
         .header-banner {
-            background-color: #fca5a5; /* Soft reddish pink from image */
+            background-color: #fca5a5; 
             color: #000000;
             text-align: center;
             padding: 12px;
@@ -68,7 +68,7 @@
             text-transform: uppercase;
         }
 
-        /* Main Grid: Left (Table) and Right (Cards & Sidebar panels) */
+        /* Main Grid */
         .dashboard-grid {
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
@@ -201,6 +201,32 @@
             text-transform: uppercase;
             border-bottom: 1px solid var(--border-color);
             letter-spacing: 0.5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Add dynamic expense button style */
+        .btn-add {
+            position: absolute;
+            right: 8px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            width: 20px;
+            height: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .btn-add:hover {
+            background-color: #1d4ed8;
         }
 
         .panel-body {
@@ -256,7 +282,7 @@
             text-align: center;
         }
 
-        /* Info Header for company detail alignment */
+        /* Info Header */
         .company-bar {
             display: flex;
             justify-content: space-between;
@@ -270,13 +296,11 @@
 <body>
 
 <div class="container">
-    <!-- Header info tracking standard -->
     <div class="company-bar">
         <span><strong>Empresa:</strong> ER Fashion Moda Feminina</span>
         <span><strong>CNPJ:</strong> 52.151.773/0001-72</span>
     </div>
 
-    <!-- Main Banner Title -->
     <div class="header-banner">
         Faturamento do Mês
     </div>
@@ -297,15 +321,15 @@
                     </tr>
                 </thead>
                 <tbody id="sales-table-body">
-                    <!-- Static rows dynamically injected via Javascript or filled inline to maintain identical structure -->
+                    <!-- Dynamic Rows mapped from JSON -->
                 </tbody>
                 <tfoot>
                     <tr class="row-total">
                         <td>TOTAL</td>
-                        <td id="total-vendas">R$ 5.443,00</td>
-                        <td id="total-mercadoria">R$ 2.222,00</td>
-                        <td id="total-lucro">R$ 3.221,00</td>
-                        <td id="total-qnt">63</td>
+                        <td id="total-vendas">R$ 0,00</td>
+                        <td id="total-mercadoria">R$ 0,00</td>
+                        <td id="total-lucro">R$ 0,00</td>
+                        <td id="total-qnt">0</td>
                         <td>-</td>
                     </tr>
                 </tfoot>
@@ -320,25 +344,13 @@
                 <div class="panel">
                     <div class="panel-header">Resultados do Mês</div>
                     <div class="panel-body">
-                        <div class="kv-row">
-                            <span class="kv-label">📊 Melhor Dia</span>
-                            <span class="kv-value">22/5, sex.</span>
-                        </div>
-                        <div class="kv-row">
-                            <span class="kv-label">📉 Pior Dia</span>
-                            <span class="kv-value">13/5, qua.</span>
-                        </div>
-                        <div class="kv-row">
-                            <span class="kv-label">💰 Média</span>
-                            <span class="kv-value">R$ 247,41</span>
-                        </div>
-                        <div class="kv-row">
-                            <span class="kv-label">👔 Ticket Médio</span>
-                            <span class="kv-value">R$ 86,40</span>
-                        </div>
+                        <div class="kv-row"><span class="kv-label">📊 Melhor Dia</span><span class="kv-value" id="res-melhor-dia">-</span></div>
+                        <div class="kv-row"><span class="kv-label">📉 Pior Dia</span><span class="kv-value" id="res-pior-dia">-</span></div>
+                        <div class="kv-row"><span class="kv-label">💰 Média</span><span class="kv-value" id="res-media">R$ 0,00</span></div>
+                        <div class="kv-row"><span class="kv-label">👔 Ticket Médio</span><span class="kv-value" id="res-ticket-medio">R$ 0,00</span></div>
                         <div class="kv-row" style="background-color: #f8fafc;">
                             <span class="kv-label">💵 Lucro Acumulado</span>
-                            <span class="kv-value" style="color: #16a34a;">R$ 3.221,00</span>
+                            <span class="kv-value" style="color: #16a34a;" id="res-lucro-acumulado">R$ 0,00</span>
                         </div>
                     </div>
                 </div>
@@ -346,21 +358,8 @@
                 <!-- PANEL: TABELA DE METAS ATINGIDAS -->
                 <div class="panel">
                     <div class="panel-header">Metas Atingidas</div>
-                    <div class="panel-body">
-                        <div class="kv-row"><span>⚫ Zero</span><span class="kv-value">1</span></div>
-                        <div class="kv-row"><span>🔴 Abaixo</span><span class="kv-value">8</span></div>
-                        <div class="kv-row"><span>🟠 Meta 1</span><span class="kv-value">2</span></div>
-                        <div class="kv-row"><span>🟡 Meta 2</span><span class="kv-value">0</span></div>
-                        <div class="kv-row"><span>🟢 Meta 3</span><span class="kv-value">3</span></div>
-                        <div class="kv-row"><span>🔵 Meta 4</span><span class="kv-value">1</span></div>
-                        <div class="kv-row"><span>🟣 Meta 5</span><span class="kv-value">2</span></div>
-                        <div class="kv-row"><span>⭐ Master</span><span class="kv-value">7</span></div>
-                        <div class="kv-row" style="border-top: 1px solid var(--border-color); font-weight: bold;">
-                            <span>Total Metas Batidas</span><span class="kv-value" style="color: #16a34a;">8</span>
-                        </div>
-                        <div class="kv-row" style="font-weight: bold;">
-                            <span>Metas Não Batidas</span><span class="kv-value" style="color: #dc2626;">9</span>
-                        </div>
+                    <div class="panel-body" id="metas-container">
+                        <!-- Dynamic generated count lines -->
                     </div>
                 </div>
             </div>
@@ -371,15 +370,14 @@
                     <div class="panel-header">Movimentação do Mês</div>
                     <div class="panel-body">
                         <div style="text-align:center; padding: 4px; font-size:11px; color:var(--text-muted); text-transform:uppercase;">Total de Vendas</div>
-                        <div class="panel-highlight-blue">R$ 5.443,00</div>
-                        
+                        <div class="panel-highlight-blue" id="mov-total-vendas">R$ 0,00</div>
                         <div class="kv-row" style="border-top: 1px solid var(--border-color);">
                             <span class="kv-label">Mercadorias Vendidas</span>
-                            <span class="kv-value">R$ 2.222,00</span>
+                            <span class="kv-value" id="mov-total-mercadoria">R$ 0,00</span>
                         </div>
                         <div class="kv-row">
                             <span class="kv-label">Lucro sob Vendas</span>
-                            <span class="kv-value" style="color:#16a34a;">R$ 3.221,00</span>
+                            <span class="kv-value" style="color:#16a34a;" id="mov-total-lucro">R$ 0,00</span>
                         </div>
                     </div>
                 </div>
@@ -390,8 +388,8 @@
                 <div class="panel">
                     <div class="panel-header">Investimentos</div>
                     <div class="panel-body">
-                        <div class="kv-row"><span class="kv-label">Já Investido</span><span class="kv-value" style="color:#2563eb;">R$ 1.554,00</span></div>
-                        <div class="kv-row"><span class="kv-label">A Investir</span><span class="kv-value" style="color:#ea580c;">R$ 668,00</span></div>
+                        <div class="kv-row"><span class="kv-label">Já Investido</span><span class="kv-value" style="color:#2563eb;" id="inv-ja-investido">R$ 0,00</span></div>
+                        <div class="kv-row"><span class="kv-label">A Investir</span><span class="kv-value" style="color:#ea580c;" id="inv-a-investir">R$ 0,00</span></div>
                     </div>
                 </div>
 
@@ -399,8 +397,8 @@
                 <div class="panel">
                     <div class="panel-header">Total em Conta no Momento</div>
                     <div class="panel-body">
-                        <div class="panel-highlight-blue" style="background-color: #2563eb; height: 100%; display: flex; align-items: center; justify-content: center; padding: 22px 10px;">
-                            R$ 2.919,81
+                        <div class="panel-highlight-blue" style="background-color: #2563eb; height: 100%; display: flex; align-items: center; justify-content: center; padding: 22px 10px;" id="panel-total-conta">
+                            R$ 0,00
                         </div>
                     </div>
                 </div>
@@ -410,35 +408,39 @@
             <div class="panel">
                 <div class="panel-header">Prolabore</div>
                 <div class="panel-body">
-                    <div class="panel-highlight-blue" style="background-color: #1e40af;">R$ 2.251,81</div>
+                    <div class="panel-highlight-blue" style="background-color: #1e40af;" id="panel-prolabore">R$ 0,00</div>
                 </div>
             </div>
 
             <div class="panel-row-two">
                 <!-- PANEL: COMPRA DE MERCADORIA -->
                 <div class="panel">
-                    <div class="panel-header">Compra de Mercadoria</div>
+                    <div class="panel-header">
+                        Compra de Mercadoria
+                        <button class="btn-add" onclick="adicionarCustos('mercadoria')">+</button>
+                    </div>
                     <div class="panel-body">
                         <div class="kv-row" style="background-color: #f1f5f9; font-weight: bold;">
                             <span>Data / Detalhe</span><span>Valor</span>
                         </div>
-                        <div class="kv-row">
-                            <span style="font-size: 11px;">Viagem em 13 de Maio</span>
-                            <span class="kv-value">R$ 1.554,00</span>
+                        <div id="container-compra-mercadoria">
+                            <!-- Dynamic Content -->
                         </div>
                     </div>
                 </div>
 
                 <!-- PANEL: DESPESAS DO MÊS -->
                 <div class="panel">
-                    <div class="panel-header">Despesas do Mês</div>
+                    <div class="panel-header">
+                        Despesas do Mês
+                        <button class="btn-add" onclick="adicionarCustos('despesa')">+</button>
+                    </div>
                     <div class="panel-body">
-                        <div class="kv-row"><span>Salário Elis</span><span class="kv-value">R$ 348,19</span></div>
-                        <div class="kv-row"><span>MEI</span><span class="kv-value">R$ 77,00</span></div>
-                        <div class="kv-row"><span>Almoço</span><span class="kv-value">R$ 54,00</span></div>
-                        <div class="kv-row"><span>Bolsa Personalizada</span><span class="kv-value">R$ 490,00</span></div>
-                        <div class="panel-highlight-blue" style="font-size:14px; padding:8px; background-color: #dc2626;">
-                            Total Gasto: R$ 969,19
+                        <div id="container-despesas-mes">
+                            <!-- Dynamic Content -->
+                        </div>
+                        <div class="panel-highlight-blue" style="font-size:14px; padding:8px; background-color: #dc2626;" id="total-despesas-gasto">
+                            Total Gasto: R$ 0,00
                         </div>
                     </div>
                 </div>
@@ -446,12 +448,12 @@
 
             <!-- PANEL: CONTAS A PAGAR -->
             <div class="panel">
-                <div class="panel-header">Contas a Pagar</div>
-                <div class="panel-body">
-                    <div class="kv-row">
-                        <span style="font-size: 12px;">Mercado Livre - Empréstimo</span>
-                        <span class="kv-value" style="color: #dc2626;">R$ 675,00</span>
-                    </div>
+                <div class="panel-header">
+                    Contas a Pagar
+                    <button class="btn-add" onclick="adicionarCustos('contas')">+</button>
+                </div>
+                <div class="panel-body" id="container-contas-pagar">
+                    <!-- Dynamic Content -->
                 </div>
             </div>
 
@@ -466,130 +468,267 @@
 </div>
 
 <script>
-// Mock raw data parsed directly from the spreadsheet user provided
-const rawData = [
-    { dia: "01/5, sex.", vendas: "FERIADO", mercadoria: "FERIADO", lucro: "FERIADO", qtd: "FERIADO", meta: "FERIADO" },
-    { dia: "02/5, sáb.", vendas: 325.00, mercadoria: 135.00, lucro: 190.00, qtd: 7, meta: "META 5" },
-    { dia: "03/5, dom.", vendas: "FECHADO", mercadoria: "FECHADO", lucro: "FECHADO", qtd: "FECHADO", meta: "FECHADO" },
-    { dia: "04/5, seg.", vendas: 0.00, mercadoria: 0.00, lucro: 0.00, qtd: 0, meta: "ZERO" },
-    { dia: "05/5, ter.", vendas: 155.00, mercadoria: 60.00, lucro: 95.00, qtd: 1, meta: "META 1" },
-    { dia: "06/5, qua.", vendas: 75.00, mercadoria: 25.00, lucro: 50.00, qtd: 1, meta: "ABAIXO" },
-    { dia: "07/5, qui.", vendas: 103.00, mercadoria: 53.00, lucro: 50.00, qtd: 1, meta: "ABAIXO" },
-    { dia: "08/5, sex.", vendas: 265.00, mercadoria: 105.00, lucro: 160.00, qtd: 4, meta: "META 3" },
-    { dia: "09/5, sáb.", vendas: 350.00, mercadoria: 148.00, lucro: 202.00, qtd: 5, meta: "META 5" },
-    { dia: "10/5, dom.", vendas: "FECHADO", mercadoria: "FECHADO", lucro: "FECHADO", qtd: "FECHADO", meta: "FECHADO" },
-    { dia: "11/5, seg.", vendas: 260.00, mercadoria: 100.00, lucro: 160.00, qtd: 3, meta: "META 3" },
-    { dia: "12/5, ter.", vendas: 80.00, mercadoria: 30.00, lucro: 50.00, qtd: 1, meta: "ABAIXO" },
-    { dia: "13/5, qua.", vendas: 60.00, mercadoria: 35.00, lucro: 25.00, qtd: 1, meta: "ABAIXO" },
-    { dia: "14/5, qui.", vendas: 355.00, mercadoria: 136.00, lucro: 219.00, qtd: 3, meta: "MASTER" },
-    { dia: "15/5, sex.", vendas: 95.00, mercadoria: 35.00, lucro: 60.00, qtd: 2, meta: "ABAIXO" },
-    { dia: "16/5, sáb.", vendas: 120.00, mercadoria: 75.00, lucro: 45.00, qtd: 3, meta: "ABAIXO" },
-    { dia: "17/5, dom.", vendas: "FECHADO", mercadoria: "FECHADO", lucro: "FECHADO", qtd: "FECHADO", meta: "FECHADO" },
-    { dia: "18/5, seg.", vendas: 360.00, mercadoria: 140.00, lucro: 220.00, qtd: 2, meta: "MASTER" },
-    { dia: "19/5, ter.", vendas: 75.00, mercadoria: 45.00, lucro: 30.00, qtd: 2, meta: "ABAIXO" },
-    { dia: "20/5, qua.", vendas: 285.00, mercadoria: 105.00, lucro: 180.00, qtd: 3, meta: "META 4" },
-    { dia: "21/5, qui.", vendas: 355.00, mercadoria: 140.00, lucro: 215.00, qtd: 3, meta: "MASTER" },
-    { dia: "22/5, sex.", vendas: 625.00, mercadoria: 245.00, lucro: 380.00, qtd: 5, meta: "MASTER" },
-    { dia: "23/5, sáb.", vendas: 535.00, mercadoria: 223.00, lucro: 312.00, qtd: 10, meta: "MASTER" },
-    { dia: "24/5, dom.", vendas: "FECHADO", mercadoria: "FECHADO", lucro: "FECHADO", qtd: "FECHADO", meta: "FECHADO" },
-    { dia: "25/5, seg.", vendas: 230.00, mercadoria: 85.00, lucro: 145.00, qtd: 1, meta: "META 3" },
-    { dia: "26/5, ter.", vendas: 100.00, mercadoria: 40.00, lucro: 60.00, qtd: 1, meta: "ABAIXO" },
-    { dia: "27/5, qua.", vendas: 140.00, mercadoria: 60.00, lucro: 80.00, qtd: 1, meta: "META 1" },
-    { dia: "28/5, qui.", vendas: 495.00, mercadoria: 202.00, lucro: 293.00, qtd: 3, meta: "MASTER" },
-    { dia: "29/5, sex.", vendas: "", mercadoria: "", lucro: "", qtd: "", meta: "" },
-    { dia: "30/5, sáb.", vendas: "", mercadoria: "", lucro: "", qtd: "", meta: "" },
-    { dia: "31/5, dom.", vendas: "FECHADO", mercadoria: "FECHADO", lucro: "FECHADO", qtd: "FECHADO", meta: "FECHADO" }
-];
+// --- GLOBAL ARRAYS (They start empty to receive JSON updates or inputs) ---
+let databaseVendas = [];
+let compraMercadorias = [];
+let despesasMes = [];
+let contasAPagar = [];
+let salesChartInstance = null;
 
 function formatCurrency(val) {
     if (typeof val === 'string') return val;
     return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
 }
 
-// Render Table Rows
-const tableBody = document.getElementById("sales-table-body");
-rawData.forEach(row => {
-    const tr = document.createElement("tr");
-    
-    if (row.vendas === "FERIADO") tr.classList.add("row-feriado");
-    if (row.vendas === "FECHADO") tr.classList.add("row-fechado");
+// --- CORE SYSTEM RENDERING & CALCULATIONS ---
+function renderDashboard() {
+    renderTable();
+    calculateCards();
+    renderCustoLists();
+    renderChart();
+}
 
-    let badgeClass = "badge-zero";
-    if (row.meta) {
-        badgeClass = "badge-" + row.meta.toLowerCase().replace(" ", "");
-    }
+function renderTable() {
+    const tableBody = document.getElementById("sales-table-body");
+    tableBody.innerHTML = "";
 
-    const isSpecial = (row.vendas === "FERIADO" || row.vendas === "FECHADO");
+    let totalVendas = 0;
+    let totalMercadoria = 0;
+    let totalLucro = 0;
+    let totalQtd = 0;
 
-    tr.innerHTML = `
-        <td><strong>${row.dia}</strong></td>
-        <td>${isSpecial ? row.vendas : (row.vendas === "" ? "" : formatCurrency(row.vendas))}</td>
-        <td>${isSpecial ? row.mercadoria : (row.mercadoria === "" ? "" : formatCurrency(row.mercadoria))}</td>
-        <td>${isSpecial ? row.lucro : (row.lucro === "" ? "" : formatCurrency(row.lucro))}</td>
-        <td>${row.qtd}</td>
-        <td>
-            ${row.meta && !isSpecial && row.meta !== "" ? `<span class="badge ${badgeClass}">${row.meta}</span>` : (isSpecial ? row.meta : '')}
-        </td>
-    `;
-    tableBody.appendChild(tr);
-});
+    databaseVendas.forEach(row => {
+        const tr = document.createElement("tr");
+        if (row.vendas === "FERIADO") tr.classList.add("row-feriado");
+        if (row.vendas === "FECHADO") tr.classList.add("row-fechado");
 
-// Render Chart
-const chartLabels = rawData.map(r => r.dia.split(',')[0]);
-const salesData = rawData.map(r => (typeof r.vendas === 'number') ? r.vendas : 0);
-const costData = rawData.map(r => (typeof r.mercadoria === 'number') ? r.mercadoria : 0);
-const profitData = rawData.map(r => (typeof r.lucro === 'number') ? r.lucro : 0);
-const qtyData = rawData.map(r => (typeof r.qtd === 'number') ? r.qtd : 0);
+        const isSpecial = (row.vendas === "FERIADO" || row.vendas === "FECHADO");
+        let badgeClass = "badge-zero";
+        if (row.meta) badgeClass = "badge-" + row.meta.toLowerCase().replace(" ", "");
 
-const ctx = document.getElementById('salesChart').getContext('2d');
-new Chart(ctx, {
-    type: 'bar',
-    data: {
-        labels: chartLabels,
-        datasets: [
-            {
-                label: 'VENDAS',
-                data: salesData,
-                backgroundColor: '#22c55e',
-                order: 2
-            },
-            {
-                label: 'MERCADORIA',
-                data: costData,
-                borderColor: '#f97316',
-                borderWidth: 2,
-                type: 'line',
-                fill: false,
-                order: 1
-            },
-            {
-                label: 'LUCRO',
-                data: profitData,
-                borderColor: '#3b82f6',
-                borderWidth: 2,
-                type: 'line',
-                fill: false,
-                order: 1
+        // Sum calculations if numerical
+        if (typeof row.vendas === 'number') totalVendas += row.vendas;
+        if (typeof row.mercadoria === 'number') totalMercadoria += row.mercadoria;
+        if (typeof row.lucro === 'number') totalLucro += row.lucro;
+        if (typeof row.qtd === 'number') totalQtd += row.qtd;
+
+        tr.innerHTML = `
+            <td><strong>${row.dia}</strong></td>
+            <td>${isSpecial ? row.vendas : (row.vendas === "" ? "" : formatCurrency(row.vendas))}</td>
+            <td>${isSpecial ? row.mercadoria : (row.mercadoria === "" ? "" : formatCurrency(row.mercadoria))}</td>
+            <td>${isSpecial ? row.lucro : (row.lucro === "" ? "" : formatCurrency(row.lucro))}</td>
+            <td>${row.qtd}</td>
+            <td>
+                ${row.meta && !isSpecial && row.meta !== "" ? `<span class="badge ${badgeClass}">${row.meta}</span>` : (isSpecial ? row.meta : '')}
+            </td>
+        `;
+        tableBody.appendChild(tr);
+    });
+
+    // Update table footer elements
+    document.getElementById("total-vendas").innerText = formatCurrency(totalVendas);
+    document.getElementById("total-mercadoria").innerText = formatCurrency(totalMercadoria);
+    document.getElementById("total-lucro").innerText = formatCurrency(totalLucro);
+    document.getElementById("total-qnt").innerText = totalQtd;
+}
+
+function calculateCards() {
+    let totalVendas = 0, totalMercadoria = 0, totalLucro = 0, totalQtd = 0;
+    let validDaysCount = 0;
+    let melhorDiaVal = -1, melhorDiaTxt = "-";
+    let piorDiaVal = Infinity, piorDiaTxt = "-";
+
+    // Meta counts registry dictionary
+    let metaContagem = { "ZERO": 0, "ABAIXO": 0, "META 1": 0, "META 2": 0, "META 3": 0, "META 4": 0, "META 5": 0, "MASTER": 0 };
+    let metasBatidasCount = 0;
+    let metasNaoBatidasCount = 0;
+
+    databaseVendas.forEach(row => {
+        if (typeof row.vendas === 'number') {
+            totalVendas += row.vendas;
+            totalMercadoria += row.mercadoria;
+            totalLucro += row.lucro;
+            totalQtd += row.qtd;
+            validDaysCount++;
+
+            if (row.vendas > melhorDiaVal) { melhorDiaVal = row.vendas; melhorDiaTxt = row.dia; }
+            if (row.vendas < piorDiaVal) { piorDiaVal = row.vendas; piorDiaTxt = row.dia; }
+            
+            if(row.meta && metaContagem[row.meta.toUpperCase()] !== undefined) {
+                metaContagem[row.meta.toUpperCase()]++;
+                if(["META 1", "META 2", "META 3", "META 4", "META 5", "MASTER"].includes(row.meta.toUpperCase())) {
+                    metasBatidasCount++;
+                } else if (row.meta.toUpperCase() === "ABAIXO") {
+                    metasNaoBatidasCount++;
+                }
             }
-        ]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-            y: {
-                beginAtZero: true,
-                grid: { color: '#f1f5f9' }
-            },
-            x: {
-                grid: { display: false }
-            }
-        },
-        plugins: {
-            legend: { position: 'top' }
         }
+    });
+
+    // Update Results Sidebar panel
+    document.getElementById("res-melhor-dia").innerText = melhorDiaTxt;
+    document.getElementById("res-pior-dia").innerText = piorDiaTxt;
+    document.getElementById("res-media").innerText = formatCurrency(validDaysCount > 0 ? (totalVendas / validDaysCount) : 0);
+    document.getElementById("res-ticket-medio").innerText = formatCurrency(totalQtd > 0 ? (totalVendas / totalQtd) : 0);
+    document.getElementById("res-lucro-acumulado").innerText = formatCurrency(totalLucro);
+
+    // Update Metas elements dynamically
+    const metasContainer = document.getElementById("metas-container");
+    metasContainer.innerHTML = "";
+    const labelMap = { "ZERO": "⚫ Zero", "ABAIXO": "🔴 Abaixo", "META 1": "🟠 Meta 1", "META 2": "🟡 Meta 2", "META 3": "🟢 Meta 3", "META 4": "🔵 Meta 4", "META 5": "🟣 Meta 5", "MASTER": "⭐ Master" };
+    
+    for (let key in metaContagem) {
+        metasContainer.innerHTML += `<div class="kv-row"><span>${labelMap[key]}</span><span class="kv-value">${metaContagem[key]}</span></div>`;
     }
-});
+    metasContainer.innerHTML += `
+        <div class="kv-row" style="border-top: 1px solid var(--border-color); font-weight: bold;"><span>Total Metas Batidas</span><span class="kv-value" style="color: #16a34a;">${metasBatidasCount}</span></div>
+        <div class="kv-row" style="font-weight: bold;"><span>Metas Não Batidas</span><span class="kv-value" style="color: #dc2626;">${metasNaoBatidasCount}</span></div>
+    `;
+
+    // Movimentação do Mês panel mapping
+    document.getElementById("mov-total-vendas").innerText = formatCurrency(totalVendas);
+    document.getElementById("mov-total-mercadoria").innerText = formatCurrency(totalMercadoria);
+    document.getElementById("mov-total-lucro").innerText = formatCurrency(totalLucro);
+
+    // Dynamic calculations logic matching financial specs
+    let totalInvestidoMercadoria = compraMercadorias.reduce((acc, current) => acc + current.valor, 0);
+    let totalDespesasMes = despesasMes.reduce((acc, current) => acc + current.valor, 0);
+    let totalContasAPagar = contasAPagar.reduce((acc, current) => acc + current.valor, 0);
+
+    let prolaboreCalculado = totalLucro - totalDespesasMes;
+    let totalEmContaNoMomento = prolaboreCalculado + totalDespesasMes - totalInvestidoMercadoria;
+
+    document.getElementById("inv-ja-investido").innerText = formatCurrency(totalInvestidoMercadoria);
+    document.getElementById("inv-a-investir").innerText = formatCurrency(totalContasAPagar);
+    document.getElementById("panel-total-conta").innerText = formatCurrency(totalEmContaNoMomento);
+    document.getElementById("panel-prolabore").innerText = formatCurrency(prolaboreCalculado);
+}
+
+function renderCustoLists() {
+    // 1. Compra de mercadoria
+    const containerMercadoria = document.getElementById("container-compra-mercadoria");
+    containerMercadoria.innerHTML = "";
+    compraMercadorias.forEach(item => {
+        containerMercadoria.innerHTML += `
+            <div class="kv-row">
+                <span style="font-size: 11px;">${item.detalhe}</span>
+                <span class="kv-value">${formatCurrency(item.valor)}</span>
+            </div>`;
+    });
+
+    // 2. Despesas do mês
+    const containerDespesas = document.getElementById("container-despesas-mes");
+    // Clear elements except bottom result highlight total box
+    const totalBoxElement = document.getElementById("total-despesas-gasto");
+    containerDespesas.innerHTML = "";
+    let totalGastoDespesas = 0;
+    despesasMes.forEach(item => {
+        totalGastoDespesas += item.valor;
+        containerDespesas.innerHTML += `
+            <div class="kv-row"><span>${item.detalhe}</span><span class="kv-value">${formatCurrency(item.valor)}</span></div>`;
+    });
+    containerDespesas.appendChild(totalBoxElement);
+    totalBoxElement.innerText = `Total Gasto: ${formatCurrency(totalGastoDespesas)}`;
+
+    // 3. Contas a pagar
+    const containerContas = document.getElementById("container-contas-pagar");
+    containerContas.innerHTML = "";
+    contasAPagar.forEach(item => {
+        containerContas.innerHTML += `
+            <div class="kv-row">
+                <span style="font-size: 12px;">${item.detalhe}</span>
+                <span class="kv-value" style="color: #dc2626;">${formatCurrency(item.valor)}</span>
+            </div>`;
+    });
+}
+
+// --- ADD CUSTOS VIA USER INTERACTION BUTTONS BUTTON (+) ---
+function adicionarCustos(tipo) {
+    let detalhe = prompt("Insira a descrição / detalhe do item:");
+    if (!detalhe) return;
+    
+    let valorInput = prompt("Insira o valor em R$ (Ex: 150.50):");
+    let valor = parseFloat(valorInput);
+    if (isNaN(valor)) {
+        alert("Valor inválido inserido!");
+        return;
+    }
+
+    if (tipo === 'mercadoria') {
+        compraMercadorias.push({ detalhe: detalhe, valor: valor });
+    } else if (tipo === 'despesa') {
+        despesasMes.push({ detalhe: detalhe, valor: valor });
+    } else if (tipo === 'contas') {
+        contasAPagar.push({ detalhe: detalhe, valor: valor });
+    }
+
+    renderDashboard();
+}
+
+// --- DYNAMIC CHART MANAGEMENT ---
+function renderChart() {
+    const chartLabels = databaseVendas.map(r => r.dia.split(',')[0]);
+    const salesData = databaseVendas.map(r => (typeof r.vendas === 'number') ? r.vendas : 0);
+    const costData = databaseVendas.map(r => (typeof r.mercadoria === 'number') ? r.mercadoria : 0);
+    const profitData = databaseVendas.map(r => (typeof r.lucro === 'number') ? r.lucro : 0);
+
+    if (salesChartInstance) {
+        salesChartInstance.data.labels = chartLabels;
+        salesChartInstance.data.datasets[0].data = salesData;
+        salesChartInstance.data.datasets[1].data = costData;
+        salesChartInstance.data.datasets[2].data = profitData;
+        salesChartInstance.update();
+    } else {
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        salesChartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: chartLabels,
+                datasets: [
+                    { label: 'VENDAS', data: salesData, backgroundColor: '#22c55e', order: 2 },
+                    { label: 'MERCADORIA', data: costData, borderColor: '#f97316', borderWidth: 2, type: 'line', fill: false, order: 1 },
+                    { label: 'LUCRO', data: profitData, borderColor: '#3b82f6', borderWidth: 2, type: 'line', fill: false, order: 1 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                    x: { grid: { display: false } }
+                },
+                plugins: { legend: { position: 'top' } }
+            }
+        });
+    }
+}
+
+// --- FUNCTION TO INJECT AND LOAD JSON DATA DYNAMICALLY ---
+// Call this function passing your backend/spreadsheet responses!
+function carregarDadosIniciais(dadosVendas, dadosMercadorias = [], dadosDespesas = [], dadosContas = []) {
+    databaseVendas = dadosVendas || [];
+    compraMercadorias = dadosMercadorias || [];
+    despesasMes = dadosDespesas || [];
+    contasAPagar = dadosContas || [];
+    
+    renderDashboard();
+}
+
+// Initial System Setup on window clear load
+window.onload = function() {
+    renderDashboard();
+    
+    /* 
+       Exemplo de como carregar os dados via JS da sua API/JSON:
+       
+       const vendasDoMeuJson = [
+           { dia: "01/5, sex.", vendas: "FERIADO", mercadoria: "FERIADO", lucro: "FERIADO", qtd: "FERIADO", meta: "FERIADO" },
+           { dia: "02/5, sáb.", vendas: 325.00, mercadoria: 135.00, lucro: 190.00, qtd: 7, meta: "META 5" }
+       ];
+       
+       carregarDadosIniciais(vendasDoMeuJson);
+    */
+};
 </script>
 
 </body>

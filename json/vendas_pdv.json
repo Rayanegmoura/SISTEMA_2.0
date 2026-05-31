@@ -3044,6 +3044,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -39.9
+    },
+    {
+      "id": "670ecb79-42ad-41d1-8436-cb6f765b3408",
+      "data": "2026-05-31T18:38:08.961Z",
+      "itens": [
+        {
+          "produtoId": "8778f1ea-c59f-46de-b8da-eb9886ff118e",
+          "nome": "Cropped Manga",
+          "sku_variacao": "CRO0023PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 59.9,
+      "desconto": 20,
+      "total": 39.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 50,
+      "troco": 10.100000000000001
     }
   ]
 }
