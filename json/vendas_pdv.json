@@ -3120,6 +3120,26 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -229.7
+    },
+    {
+      "id": "c8a10e9b-0866-4084-b0f4-d13c3eceed31",
+      "data": "2026-06-01T20:41:12.094Z",
+      "itens": [
+        {
+          "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
+          "nome": "Vestido Midi Ribana",
+          "sku_variacao": "VEM0013PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 89.9,
+      "desconto": 0,
+      "total": 89.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -89.9
     }
   ]
 }
