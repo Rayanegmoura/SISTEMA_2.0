@@ -3160,6 +3160,62 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -44.9
+    },
+    {
+      "id": "a7e2717b-ac1e-4daf-b1eb-9ec6faa9ab26",
+      "data": "2026-06-03T19:02:28.050Z",
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 149.8,
+      "desconto": 0,
+      "total": 149.8,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -149.8
+    },
+    {
+      "id": "a6cb8d84-0a3e-4346-a8e8-938fcb961013",
+      "data": "2026-06-03T19:02:32.407Z",
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 149.8,
+      "desconto": 0,
+      "total": 149.8,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -149.8
     }
   ]
 }

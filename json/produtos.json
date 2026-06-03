@@ -10246,7 +10246,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 1,
           "sku_variacao": "SAM0002MRU"
         },
         {
@@ -10276,7 +10276,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": -1,
           "sku_variacao": "SAM0002VNU"
         },
         {
@@ -10326,7 +10326,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-05-30T16:56:52.013Z"
+      "atualizado_em": "2026-06-03T19:02:32.407Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
