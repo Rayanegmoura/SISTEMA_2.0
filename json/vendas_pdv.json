@@ -3190,32 +3190,24 @@
       "troco": -149.8
     },
     {
-      "id": "a6cb8d84-0a3e-4346-a8e8-938fcb961013",
-      "data": "2026-06-03T19:02:32.407Z",
+      "id": "49dfbfe4-362f-4379-ade0-41cb8752b1e4",
+      "data": "2026-06-03T19:06:02.016Z",
       "itens": [
         {
-          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
-          "nome": "Saia Midi Canelada",
-          "sku_variacao": "SAM0002VNU",
-          "variacaoInfo": "VINHO / ÚNICO",
-          "preco": 74.9,
-          "quantidade": 1
-        },
-        {
-          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
-          "nome": "Saia Midi Canelada",
-          "sku_variacao": "SAM0002MRU",
-          "variacaoInfo": "MARROM / ÚNICO",
-          "preco": 74.9,
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "sku_variacao": "CRO0012PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 24.9,
           "quantidade": 1
         }
       ],
-      "subtotal": 149.8,
+      "subtotal": 24.9,
       "desconto": 0,
-      "total": 149.8,
+      "total": 24.9,
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
-      "troco": -149.8
+      "troco": -24.9
     }
   ]
 }
