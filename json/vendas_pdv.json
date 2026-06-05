@@ -3228,6 +3228,42 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -24.9
+    },
+    {
+      "id": "14e3d62c-c3da-4ad8-b5c6-b94349c7e6ee",
+      "data": "2026-06-05T17:41:25.077Z",
+      "itens": [
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012BRGG",
+          "variacaoInfo": "BRANCO / GG",
+          "preco": 59.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "400b92a9-3400-4c58-b419-80200ec6782b",
+          "nome": "Conjunto Alfaiataria",
+          "sku_variacao": "CON0006VDEU",
+          "variacaoInfo": "VERDE ESCURO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social Lateral",
+          "sku_variacao": "BLU0002VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 209.70000000000002,
+      "desconto": 0,
+      "total": 209.7,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -209.7
     }
   ]
 }
