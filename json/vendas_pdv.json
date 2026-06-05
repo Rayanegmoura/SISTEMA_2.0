@@ -3208,6 +3208,26 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -24.9
+    },
+    {
+      "id": "90d6e77e-be1d-4170-b00e-de8f289c67e2",
+      "data": "2026-06-05T17:14:50.395Z",
+      "itens": [
+        {
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "sku_variacao": "CRO0012NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 24.9,
+      "desconto": 0,
+      "total": 24.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -24.9
     }
   ]
 }
