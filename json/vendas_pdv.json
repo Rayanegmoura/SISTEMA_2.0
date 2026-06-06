@@ -3464,6 +3464,26 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 100,
       "troco": 50.1
+    },
+    {
+      "id": "db9d9d8f-1511-42cc-9d11-2b59b5ec13d2",
+      "data": "2026-06-06T16:28:48.046Z",
+      "itens": [
+        {
+          "produtoId": "fa57746f-1f15-4145-8b93-7c8d014f607e",
+          "nome": "Macaquinho Alfaiataria",
+          "sku_variacao": "MAC0005VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 124.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 124.9,
+      "desconto": 0,
+      "total": 124.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -124.9
     }
   ]
 }
