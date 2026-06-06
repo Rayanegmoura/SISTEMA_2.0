@@ -9545,7 +9545,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 5,
+          "estoque": 4,
           "sku_variacao": "BOD0006PRU"
         },
         {
@@ -9578,7 +9578,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:02:51.489Z",
-      "atualizado_em": "2026-05-21T17:23:12.330Z"
+      "atualizado_em": "2026-06-06T14:23:36.480Z"
     },
     {
       "id": "f8062748-33a4-4b48-bd1e-c022459829a1",
