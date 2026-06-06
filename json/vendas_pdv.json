@@ -3660,6 +3660,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -59.9
+    },
+    {
+      "id": "b065de9c-166a-4091-94cf-34d6d5468422",
+      "data": "2026-06-06T20:24:34.999Z",
+      "itens": [
+        {
+          "produtoId": "09e4e73c-ba98-4db8-8e50-437ff5218539",
+          "nome": "Vestido Midi Tricot Modal ",
+          "sku_variacao": "VEM0019VDOU",
+          "variacaoInfo": "VERDE OLIVA / ÚNICO",
+          "preco": 129.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 129.9,
+      "desconto": 0,
+      "total": 129.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -129.9
     }
   ]
 }
