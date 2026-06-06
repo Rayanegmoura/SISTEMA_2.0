@@ -1,6 +1,6 @@
 let produtosData = [];
 let carrinho = [];
-let formaPagamentoSelecionada = 'dinheiro';
+let formaPagamentoSelecionada = null;
 let subtotalCarrinho = 0;
 let descontoAplicado = 0;
 let clienteSelecionado = null; // {id, nome, telefone}
@@ -585,6 +585,11 @@ async function finalizarVenda() {
         return;
     }
 
+    if (!formaPagamentoSelecionada) {
+        mostrarNotificacao('Por favor, selecione uma forma de pagamento!', 'erro');
+        return; // Bloqueia a execução do código se for null
+    }
+
     const total = parseFloat(document.getElementById('total-valor').innerText.replace('R$ ', '').replace(',', '.')) || 0;
     const recebido = parseFloat(document.getElementById('valor-recebido')?.value || 0) || 0;
     const troco = recebido - total;
@@ -630,8 +635,14 @@ async function finalizarVenda() {
         clienteSelecionado = null;
         document.getElementById('input-desconto').value = '';
         document.getElementById('valor-recebido').value = '';
-        
         vendasCache = [];
+        
+        formaPagamentoSelecionada = null;
+        document.getElementById('nome-forma-pagamento').innerText = 'Selecione...';
+        document.getElementById('nome-forma-pagamento').style.color = '#64748b';
+        document.getElementById('icon-forma-pagamento').innerHTML = '<i class="bi bi-wallet2"></i>';
+        document.querySelectorAll('.payment-option').forEach(opt => opt.removeAttribute('style'));
+
         atualizarInfoCliente();
         atualizarCarrinho();
         carregarProdutos();
