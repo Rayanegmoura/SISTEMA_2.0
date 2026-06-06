@@ -11952,7 +11952,7 @@
         {
           "cor": "VERDE OLIVA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0019VDOU"
         }
       ],
@@ -11980,7 +11980,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:20:45.724Z",
-      "atualizado_em": "2026-05-15T22:22:50.689Z"
+      "atualizado_em": "2026-06-06T20:24:34.999Z"
     },
     {
       "id": "ec56a4a7-e45b-4bb6-a9cd-08656d406726",

@@ -10037,7 +10037,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BOD0007NDU"
         }
       ],
@@ -10064,7 +10064,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:34:09.413Z",
-      "atualizado_em": "2026-05-21T17:23:12.330Z"
+      "atualizado_em": "2026-06-06T21:05:05.888Z"
     },
     {
       "id": "488cbc98-7d21-4c31-88f7-efb8559abef3",
