@@ -8527,7 +8527,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0027PRU"
         },
         {
@@ -8566,7 +8566,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T17:31:56.512Z",
-      "atualizado_em": "2026-06-02T19:25:01.117Z"
+      "atualizado_em": "2026-06-06T15:40:42.996Z"
     },
     {
       "id": "3a6b2c7e-1ef7-4658-b624-49b0fc603bb7",
