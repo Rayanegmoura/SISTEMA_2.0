@@ -3640,6 +3640,26 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 100,
       "troco": 10.099999999999994
+    },
+    {
+      "id": "0462fcfa-bc6b-4c12-99ff-e0b1b7be38fe",
+      "data": "2026-06-06T19:44:34.514Z",
+      "itens": [
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012PRP",
+          "variacaoInfo": "PRETO / P",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 59.9,
+      "desconto": 0,
+      "total": 59.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -59.9
     }
   ]
 }
