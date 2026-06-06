@@ -3580,6 +3580,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -124.9
+    },
+    {
+      "id": "bbb51de3-2fa6-4959-8c2d-38e4a47460fa",
+      "data": "2026-06-06T19:05:25.900Z",
+      "itens": [
+        {
+          "produtoId": "cd880d83-71cf-49d3-89c3-8d6834f4e484",
+          "nome": "Cropped OverSized",
+          "sku_variacao": "CRO0035VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 44.9,
+      "desconto": 0,
+      "total": 44.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 50,
+      "troco": 5.100000000000001
     }
   ]
 }
