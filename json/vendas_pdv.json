@@ -3600,6 +3600,26 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 50,
       "troco": 5.100000000000001
+    },
+    {
+      "id": "4debc69f-28cc-4ff1-9bd4-83c107ce8332",
+      "data": "2026-06-06T19:17:45.770Z",
+      "itens": [
+        {
+          "produtoId": "3fb30015-45ac-4b30-a517-08f6b6e24e12",
+          "nome": "Vestido Midi Tricot Modal ",
+          "sku_variacao": "VEM0021OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 149.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 149.9,
+      "desconto": 0,
+      "total": 149.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -149.9
     }
   ]
 }
