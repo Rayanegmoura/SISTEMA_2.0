@@ -631,6 +631,7 @@ async function finalizarVenda() {
         document.getElementById('input-desconto').value = '';
         document.getElementById('valor-recebido').value = '';
         
+        vendasCache = [];
         atualizarInfoCliente();
         atualizarCarrinho();
         carregarProdutos();
