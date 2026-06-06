@@ -3728,6 +3728,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -74.8
+    },
+    {
+      "id": "9b1d4b29-dd32-4a85-bc46-605cfe52d14c",
+      "data": "2026-06-06T22:05:46.849Z",
+      "itens": [
+        {
+          "produtoId": "748e49f3-fcc7-446c-8a6b-4d865b118cf7",
+          "nome": "Vestido Curto Tricot Modal",
+          "sku_variacao": "VEC0012VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 99.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 99.9,
+      "desconto": 0,
+      "total": 99.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -99.9
     }
   ]
 }
