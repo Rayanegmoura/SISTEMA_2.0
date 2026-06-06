@@ -9243,7 +9243,7 @@
         {
           "cor": "PRETO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0008PRP"
         },
         {
@@ -9301,7 +9301,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:45:13.613Z",
-      "atualizado_em": "2026-05-15T14:21:08.641Z"
+      "atualizado_em": "2026-06-06T15:41:42.451Z"
     },
     {
       "id": "305e5ab2-4959-403a-b7e9-e74978a9b464",
