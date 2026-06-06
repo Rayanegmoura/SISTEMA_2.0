@@ -3008,7 +3008,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0010PRU"
         },
         {
@@ -3065,7 +3065,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:16:40.323Z",
-      "atualizado_em": "2026-02-07T21:27:08.202Z"
+      "atualizado_em": "2026-06-06T21:34:43.553Z"
     },
     {
       "id": "3951b500-1847-4312-8324-137591547f8d",
@@ -9545,7 +9545,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 4,
+          "estoque": 3,
           "sku_variacao": "BOD0006PRU"
         },
         {
@@ -9578,7 +9578,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:02:51.489Z",
-      "atualizado_em": "2026-06-06T14:23:36.480Z"
+      "atualizado_em": "2026-06-06T21:34:43.553Z"
     },
     {
       "id": "f8062748-33a4-4b48-bd1e-c022459829a1",

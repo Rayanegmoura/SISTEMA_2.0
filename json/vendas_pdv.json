@@ -3700,6 +3700,34 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -79.9
+    },
+    {
+      "id": "5c15b6c3-7b1b-4fbc-9399-66d13bc51cd5",
+      "data": "2026-06-06T21:34:43.550Z",
+      "itens": [
+        {
+          "produtoId": "4542fcce-0bc2-4e4b-89ec-72772275790e",
+          "nome": "Cropped Aro Acetinado",
+          "sku_variacao": "CRO0010PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 34.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "48364d24-ca80-4c40-a358-02297f0c17b5",
+          "nome": "Body Tule",
+          "sku_variacao": "BOD0006PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 74.8,
+      "desconto": 0,
+      "total": 74.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -74.8
     }
   ]
 }
