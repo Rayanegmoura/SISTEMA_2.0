@@ -3620,6 +3620,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -149.9
+    },
+    {
+      "id": "407350dc-2303-4e18-80d4-dd49cb7bf853",
+      "data": "2026-06-06T19:31:26.914Z",
+      "itens": [
+        {
+          "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
+          "nome": "Vestido Midi Ribana",
+          "sku_variacao": "VEM0013MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 89.9,
+      "desconto": 0,
+      "total": 89.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 100,
+      "troco": 10.099999999999994
     }
   ]
 }
