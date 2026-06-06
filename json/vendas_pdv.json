@@ -3512,6 +3512,34 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -77.8
+    },
+    {
+      "id": "ed5af9d6-5e50-402f-9ac8-a821d34e0f2c",
+      "data": "2026-06-06T17:59:10.031Z",
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 149.8,
+      "desconto": 0,
+      "total": 149.8,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -149.8
     }
   ]
 }
