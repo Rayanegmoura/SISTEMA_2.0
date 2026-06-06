@@ -3540,6 +3540,26 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -149.8
+    },
+    {
+      "id": "b22538d4-d87a-49dc-85f7-512ec82a0a8d",
+      "data": "2026-06-06T18:00:10.774Z",
+      "itens": [
+        {
+          "produtoId": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
+          "nome": "Vestido Midi Tule",
+          "sku_variacao": "VEM0015MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 99.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 99.9,
+      "desconto": 0,
+      "total": 99.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -99.9
     }
   ]
 }
