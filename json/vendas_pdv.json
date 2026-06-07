@@ -3748,6 +3748,26 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -99.9
+    },
+    {
+      "id": "fb5fddc6-ea7c-4ae6-bb32-4ca6a3244d3c",
+      "data": "2026-06-07T02:11:43.387Z",
+      "itens": [
+        {
+          "produtoId": "400b92a9-3400-4c58-b419-80200ec6782b",
+          "nome": "Conjunto Alfaiataria",
+          "sku_variacao": "CON0006VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 89.9,
+      "desconto": 0,
+      "total": 89.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -89.9
     }
   ]
 }

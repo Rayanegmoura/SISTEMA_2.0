@@ -174,6 +174,9 @@ function adicionarAoCarrinho(produtoId, skuVariacao) {
     fecharModal();
     atualizarCarrinho();
     reproduzirSomSucesso();
+    
+    // ✅ ABRE O CHECKOUT AUTOMATICAMENTE APÓS ADICIONAR O PRODUTO
+    abrirCheckout();
 }
 
 function atualizarCarrinho() {
@@ -1420,6 +1423,367 @@ function fecharModalTroca() {
     const inputBuscaNovo = document.getElementById('input-busca-produto-novo');
     if (inputBuscaNovo) inputBuscaNovo.value = '';
 }
+
+
+// ==========================================================================
+// CHECKOUT OVERLAY COMPLETO (ABRE AUTOMATICAMENTE)
+// ==========================================================================
+
+let formaPagamentoCheckout = null;
+let checkoutDesconto = 0;
+
+/**
+ * Abre o checkoutoverlay de fechamento da venda
+ * Sincroniza com dados reais do carrinho e cliente
+ */
+function abrirCheckout() {
+    if (carrinho.length === 0) {
+        mostrarNotificacao('Carrinho vazio!', 'aviso');
+        return;
+    }
+
+    const listaContainer = document.getElementById('checkout-lista-produtos');
+    if (!listaContainer) return;
+    
+    listaContainer.innerHTML = '';
+    
+    let totalItens = 0;
+    let totalValor = 0;
+
+    carrinho.forEach((item, index) => {
+        totalItens += item.quantidade;
+        const valorItem = item.preco * item.quantidade;
+        totalValor += valorItem;
+        
+        const variacaoTxt = item.variacaoInfo ? ` (${item.variacaoInfo})` : '';
+        
+        const html = `
+            <div class="checkout-item-etiqueta">
+                <div style="display:flex; flex-direction:column; flex:1;">
+                    <strong style="color:#1e293b; font-size:14px;">${item.nome}</strong>
+                    <span style="color:#64748b; font-size:12px;">${item.quantidade}x de R$ ${item.preco.toFixed(2).replace('.', ',')}${variacaoTxt}</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <strong style="color:#0f172a; font-size:14px;">R$ ${valorItem.toFixed(2).replace('.', ',')}</strong>
+                    <button type="button" onclick="removerItemCheckout(${index})" 
+                        style="background:none; border:none; color:#ef4444; cursor:pointer; padding:4px; font-size:18px;" title="Remover">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+        listaContainer.insertAdjacentHTML('beforeend', html);
+    });
+
+    // Atualiza badge quantidade
+    document.getElementById('checkout-badge-qtd').innerText = `${totalItens} ${totalItens === 1 ? 'item' : 'itens'}`;
+
+    // Calcula subtotal
+    checkoutDesconto = 0;
+    document.getElementById('checkout-desconto').value = '';
+    document.getElementById('checkout-total-valor').innerText = `R$ ${totalValor.toFixed(2).replace('.', ',')}`;
+
+    // Cliente selecionado (busca do PDV principal)
+    const nomeCliente = clienteSelecionado ? clienteSelecionado.nome : 'Venda Avulsa';
+    document.getElementById('checkout-cliente-nome').innerHTML = 
+        `<i class="bi bi-person-check" style="margin-right:6px;"></i>${nomeCliente}`;
+
+    // Reseta pagamento
+    formaPagamentoCheckout = null;
+    document.getElementById('checkout-texto-atual').innerText = 'Selecione o pagamento...';
+    document.getElementById('checkout-icone-atual').innerHTML = '<i class="bi bi-wallet2"></i>';
+    
+    // Esconde troco
+    document.getElementById('checkout-secao-troco').style.display = 'none';
+    document.getElementById('checkout-recebido').value = '';
+    document.getElementById('checkout-box-troco').style.display = 'none';
+
+    // Abre modal
+    const overlay = document.getElementById('checkout-overlay');
+    overlay.style.display = 'flex';
+    
+    // Auto-foca
+    setTimeout(() => {
+        document.getElementById('checkout-codigo-manual')?.focus();
+    }, 200);
+}
+
+/**
+ * Remove item direto do checkout
+ */
+function removerItemCheckout(index) {
+    if (confirm('Remover este item do carrinho?')) {
+        carrinho.splice(index, 1);
+        atualizarCarrinho();
+        
+        if (carrinho.length === 0) {
+            fecharCheckout();
+        } else {
+            abrirCheckout();
+        }
+    }
+}
+
+/**
+ * Toggle dropdown pagamento
+ */
+function toggleDropdownCheckout() {
+    document.getElementById('checkout-dropdown-opcoes').classList.toggle('show');
+}
+
+/**
+ * Seleciona forma de pagamento
+ */
+function selecionarPagamentoCheckout(id, nome, icone) {
+    formaPagamentoCheckout = id;
+    document.getElementById('checkout-texto-atual').innerText = nome;
+    document.getElementById('checkout-icone-atual').innerHTML = `<i class="bi ${icone}"></i>`;
+    document.getElementById('checkout-dropdown-opcoes').classList.remove('show');
+
+    const secaoTroco = document.getElementById('checkout-secao-troco');
+    if (id === 'dinheiro') {
+        secaoTroco.style.display = 'flex';
+        setTimeout(() => {
+            document.getElementById('checkout-recebido')?.focus();
+        }, 100);
+    } else {
+        secaoTroco.style.display = 'none';
+        document.getElementById('checkout-recebido').value = '';
+        document.getElementById('checkout-box-troco').style.display = 'none';
+    }
+}
+
+/**
+ * Recalcula total com desconto
+ */
+function recalcularTotalCheckout() {
+    const valorBase = carrinho.reduce((acc, item) => acc + (item.preco * item.quantidade), 0);
+    checkoutDesconto = parseFloat(document.getElementById('checkout-desconto').value) || 0;
+    
+    const novoTotal = Math.max(0, valorBase - checkoutDesconto);
+    document.getElementById('checkout-total-valor').innerText = `R$ ${novoTotal.toFixed(2).replace('.', ',')}`;
+    
+    if (formaPagamentoCheckout === 'dinheiro') {
+        calcularTrocoCheckout();
+    }
+}
+
+/**
+ * Calcula troco
+ */
+function calcularTrocoCheckout() {
+    const textoTotal = document.getElementById('checkout-total-valor').innerText;
+    const total = parseFloat(textoTotal.replace('R$ ', '').replace(',', '.')) || 0;
+    const recebido = parseFloat(document.getElementById('checkout-recebido').value) || 0;
+    const troco = recebido - total;
+    
+    const boxTroco = document.getElementById('checkout-box-troco');
+    const txtTroco = document.getElementById('checkout-txt-troco');
+    
+    if (troco > 0) {
+        txtTroco.innerText = `R$ ${troco.toFixed(2).replace('.', ',')}`;
+        boxTroco.style.display = 'flex';
+    } else {
+        boxTroco.style.display = 'none';
+    }
+}
+
+/**
+ * Verifica código digitado
+ */
+function verificarCodigoNoCheckout(event) {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        const input = document.getElementById('checkout-codigo-manual');
+        const codigo = input.value.trim();
+        
+        if (codigo) {
+            // Busca produto por SKU de variação
+            for (const p of produtosData) {
+                const v = p.variacoes?.find(vi => vi.sku_variacao?.toLowerCase() === codigo.toLowerCase());
+                if (v) {
+                    adicionarAoCarrinho(p.id, v.sku_variacao);
+                    input.value = '';
+                    return;
+                }
+            }
+            alert('Produto não encontrado!');
+            input.value = '';
+        }
+    }
+}
+
+/**
+ * Abre menu para selecionar/cadastrar cliente dentro do checkout
+ */
+function abrirModalCliente() {
+    // Se já tem cliente selecionado, pergunta se quer trocar
+    if (clienteSelecionado) {
+        if (!confirm(`Trocar cliente atual (${clienteSelecionado.nome})?`)) {
+            return;
+        }
+        clienteSelecionado = null;
+    }
+
+    // Usa o prompt simples para buscar ou criar cliente
+    const input = prompt('Digite nome ou telefone do cliente (ou "novo" para cadastrar):');
+    
+    if (!input) return;
+    
+    if (input.toLowerCase() === 'novo') {
+        const nomeNovo = prompt('Nome do novo cliente:');
+        if (!nomeNovo) return;
+        
+        const telNovo = prompt('Telefone (opcional):');
+        
+        // Cadastra via API
+        fetch('http://localhost:3000/adicionar-cliente', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                nome: nomeNovo,
+                telefone: telNovo || '',
+                email: '',
+                endereco: '',
+                dataNascimento: '',
+                vip: 0,
+                totalComprado: 0,
+                ultimaCompra: new Date().toISOString().split('T')[0],
+                statusId: 1
+            })
+        })
+        .then(res => res.json())
+        .then(result => {
+            if (result.sucesso) {
+                clienteSelecionado = {
+                    id: result.cliente.id,
+                    nome: result.cliente.nome,
+                    telefone: result.cliente.telefone
+                };
+                document.getElementById('checkout-cliente-nome').innerHTML = 
+                    `<i class="bi bi-person-check" style="margin-right:6px;"></i>${clienteSelecionado.nome}`;
+                mostrarNotificacao(`Cliente ${clienteSelecionado.nome} cadastrado!`, 'sucesso');
+            }
+        });
+        return;
+    }
+
+    // Busca cliente existente
+    const termo = input.toLowerCase();
+    const clientes = clientesData.clientes || [];
+    const achado = clientes.find(c => 
+        c.nome?.toLowerCase().includes(termo) || 
+        c.telefone?.includes(termo)
+    );
+    
+    if (achado) {
+        clienteSelecionado = {
+            id: achado.id,
+            nome: achado.nome,
+            telefone: achado.telefone
+        };
+        document.getElementById('checkout-cliente-nome').innerHTML = 
+            `<i class="bi bi-person-check" style="margin-right:6px;"></i>${clienteSelecionado.nome}`;
+    } else {
+        alert('Cliente não encontrado. Digite "novo" para cadastrar.');
+    }
+}
+
+/**
+ * Confirma venda direto do checkout
+ */
+function confirmarVendaCheckout() {
+    if (!formaPagamentoCheckout) {
+        alert('Selecione a forma de pagamento!');
+        return;
+    }
+
+    const textoTotal = document.getElementById('checkout-total-valor').innerText;
+    const total = parseFloat(textoTotal.replace('R$ ', '').replace(',', '.')) || 0;
+    const recebido = parseFloat(document.getElementById('checkout-recebido').value) || 0;
+    const troco = Math.max(0, recebido - total);
+
+    const venda = {
+        itens: carrinho,
+        subtotal: carrinho.reduce((acc, item) => acc + (item.preco * item.quantidade), 0),
+        desconto: checkoutDesconto,
+        total: total,
+        formaPagamento: formaPagamentoCheckout,
+        clienteId: clienteSelecionado?.id || null,
+        clienteNome: clienteSelecionado?.nome || 'Venda Avulsa',
+        clienteTelefone: clienteSelecionado?.telefone || null,
+        valorRecebido: recebido,
+        troco: troco,
+        data: new Date().toISOString()
+    };
+
+    // Envia para o servidor
+    fetch('http://localhost:3000/finalizar-venda-pdv', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(venda)
+    })
+    .then(res => res.json())
+    .then(result => {
+        if (result.sucesso) {
+            const nome = clienteSelecionado ? clienteSelecionado.nome : 'Avulsa';
+            mostrarNotificacao(
+                `Venda #${result.vendaId.slice(-6).toUpperCase()}\nR$ ${total.toFixed(2).replace('.', ',')}\n${nome}`,
+                'sucesso'
+            );
+            
+            // Limpa tudo
+            carrinho = [];
+            clienteSelecionado = null;
+            atualizarCarrinho();
+            atualizarInfoCliente();
+            carregarProdutos();
+            atualizarResumoDiario();
+            
+            fecharCheckout();
+        } else {
+            alert('Erro ao registrar venda!');
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert('Erro de conexão!');
+    });
+}
+
+/**
+ * Fecha o checkout
+ */
+function fecharCheckout() {
+    document.getElementById('checkout-overlay').style.display = 'none';
+    document.getElementById('checkout-dropdown-opcoes').classList.remove('show');
+}
+
+// Hotkeys globais
+document.addEventListener('keydown', function(e) {
+    const overlay = document.getElementById('checkout-overlay');
+    
+    if (overlay && overlay.style.display === 'flex') {
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            fecharCheckout();
+        } else if (e.key === 'F5') {
+            e.preventDefault();
+            confirmarVendaCheckout();
+        }
+    }
+});
+
+// Vincula funções ao window
+window.abrirCheckout = abrirCheckout;
+window.fecharCheckout = fecharCheckout;
+window.toggleDropdownCheckout = toggleDropdownCheckout;
+window.selecionarPagamentoCheckout = selecionarPagamentoCheckout;
+window.recalcularTotalCheckout = recalcularTotalCheckout;
+window.calcularTrocoCheckout = calcularTrocoCheckout;
+window.verificarCodigoNoCheckout = verificarCodigoNoCheckout;
+window.confirmarVendaCheckout = confirmarVendaCheckout;
+window.abrirModalCliente = abrirModalCliente;
 
 // Vinculação global das novas funções criadas
 

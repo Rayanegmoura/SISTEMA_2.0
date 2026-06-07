@@ -179,7 +179,7 @@
                     </div>
                 </div>
 
-                <button class="btn-finish" onclick="finalizarVenda()">
+                <button class="btn-finish" onclick="abrirCheckout()">
                     <i class="bi bi-check-circle-fill"></i> FINALIZAR (F5)
                 </button>
             </div>
@@ -214,7 +214,106 @@
         </div>
     </div>
 
-    <!-- Modal Troca -->
+    <div id="checkout-overlay" class="checkout-overlay" style="display: none;">
+    <div class="checkout-modal">
+        
+        <div class="checkout-header">
+            <h2><i class="bi bi-shield-check"></i> Fechamento da Venda</h2>
+            <button class="btn-fechar-checkout" onclick="fecharCheckout()" title="Voltar ao caixa (Esc)">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="checkout-body">
+            
+            <div class="checkout-col-esquerda" style="display: flex; flex-direction: column; max-height: 65vh;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span class="checkout-label" style="margin: 0;">ITENS NO CARRINHO</span>
+                    <span id="checkout-badge-qtd" class="badge bg-secondary">0 itens</span>
+                </div>
+
+                <div id="checkout-lista-produtos" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; padding-right: 4px;">
+                    </div>
+
+                <div class="checkout-campo" style="margin-top: auto; border-top: 1px solid #e2e8f0; padding-top: 12px;">
+                    <label for="checkout-codigo-manual">Bipar ou Digitar Código de Barras</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <i class="bi bi-barcode" style="position: absolute; left: 12px; color: #94a3b8; font-size: 1.2rem;"></i>
+                        <input type="text" id="checkout-codigo-manual" placeholder="Digite o código e aperte Enter..." style="padding-left: 40px;" onkeydown="verificarCodigoNoCheckout(event)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-col-direita" style="display: flex; flex-direction: column; justify-content: space-between;">
+                
+                <div>
+                    <div class="checkout-cliente-status" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <div>
+                            <span id="checkout-cliente-nome">Cliente: Venda Avulsa</span>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-link p-0 text-decoration-none" onclick="abrirModalCliente()" style="font-weight: 600; font-size: 0.85rem; color: var(--primary);">
+                            <i class="bi bi-plus-circle"></i> Cliente
+                        </button>
+                    </div>
+
+                    <div class="checkout-totalizador" style="margin-bottom: 16px;">
+                        <span class="checkout-label">TOTAL A PAGAR</span>
+                        <strong id="checkout-total-valor">R$ 0,00</strong>
+                    </div>
+
+                    <div class="checkout-campo" style="margin-bottom: 16px;">
+                        <label for="checkout-desconto">Desconto (R$)</label>
+                        <input type="number" id="checkout-desconto" placeholder="0,00" oninput="recalcularTotalCheckout()">
+                    </div>
+
+                    <div class="checkout-pagamento-container" style="margin-bottom: 16px;">
+                        <label class="checkout-label-secao">Forma de Pagamento</label>
+                        <div class="checkout-pagamento-selecionado" onclick="toggleDropdownCheckout()">
+                            <div class="checkout-pagamento-icone" id="checkout-icone-atual">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+                            <strong id="checkout-texto-atual">Selecione o pagamento...</strong>
+                            <i class="bi bi-chevron-down ms-auto"></i>
+                        </div>
+
+                        <div id="checkout-dropdown-opcoes" class="checkout-dropdown-lista">
+                            <div class="checkout-opcao" onclick="selecionarPagamentoCheckout('dinheiro', 'Dinheiro', 'bi-cash-stack')">
+                                <i class="bi bi-cash-stack"></i> <span>Dinheiro</span>
+                            </div>
+                            <div class="checkout-opcao" onclick="selecionarPagamentoCheckout('cartao_credito', 'Cartão de Crédito', 'bi-credit-card')">
+                                <i class="bi bi-credit-card"></i> <span>Cartão de Crédito</span>
+                            </div>
+                            <div class="checkout-opcao" onclick="selecionarPagamentoCheckout('cartao_debito', 'Cartão de Débito', 'bi-credit-card-2-front')">
+                                <i class="bi bi-credit-card-2-front"></i> <span>Cartão de Débito</span>
+                            </div>
+                            <div class="checkout-opcao" onclick="selecionarPagamentoCheckout('pix', 'Pix', 'bi-qr-code')">
+                                <i class="bi bi-qr-code"></i> <span>Pix</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="checkout-secao-troco" style="display: none; flex-direction: column; gap: 12px; margin-bottom: 16px; background-color: #f8fafc; padding: 14px; border-radius: 10px; border: 1px solid #e2e8f0;">
+                        <div class="checkout-campo">
+                            <label for="checkout-recebido" style="font-weight: 600; color: #475569;">Valor Recebido em Dinheiro (R$)</label>
+                            <input type="number" id="checkout-recebido" placeholder="0,00" oninput="calcularTrocoCheckout()">
+                        </div>
+                        
+                        <div id="checkout-box-troco" class="checkout-box-troco" style="display: none;">
+                            <span>Troco do Cliente:</span>
+                            <strong id="checkout-txt-troco">R$ 0,00</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-checkout-finalizar" onclick="confirmarVendaCheckout()" style="margin-top: 12px;">
+                    <i class="bi bi-check-circle-fill"></i> CONFIRMAR E EMITIR (F5)
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+    <!-- ============== Modal Troca ============== -->
     <div id="modal-troca" class="modal-pdv" style="display:none;">
         <div class="modal-content" style="max-width: 500px; width: 90%;">
             <div class="modal-header">
