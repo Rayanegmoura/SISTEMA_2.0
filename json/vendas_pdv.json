@@ -3896,6 +3896,26 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -279.8
+    },
+    {
+      "id": "023c3599-df78-464e-9c2c-bfbb2c7fc424",
+      "data": "2026-06-08T21:21:57.318Z",
+      "itens": [
+        {
+          "produtoId": "6f798394-573f-42e8-978d-eb3d4eb0e145",
+          "nome": "Short Social Cinto",
+          "sku_variacao": "SHO0006FCP",
+          "variacaoInfo": "FÚCSIA / P",
+          "preco": 29.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 29.9,
+      "desconto": 0,
+      "total": 29.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -29.9
     }
   ]
 }
