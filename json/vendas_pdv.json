@@ -3868,6 +3868,34 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -59.9
+    },
+    {
+      "id": "dfa3d281-b4ac-41e4-ae22-44060f06d11e",
+      "data": "2026-06-08T21:19:53.830Z",
+      "itens": [
+        {
+          "produtoId": "19e81e79-ef75-4f97-a20c-8dbf877b722f",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0008MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 129.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "3fb30015-45ac-4b30-a517-08f6b6e24e12",
+          "nome": "Vestido Midi Tricot Modal ",
+          "sku_variacao": "VEM0021VDTU",
+          "variacaoInfo": "VERDE MILITAR / ÚNICO",
+          "preco": 149.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 279.8,
+      "desconto": 0,
+      "total": 279.8,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -279.8
     }
   ]
 }
