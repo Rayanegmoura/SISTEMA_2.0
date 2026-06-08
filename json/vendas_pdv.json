@@ -3808,6 +3808,26 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -44.9
+    },
+    {
+      "id": "a280e28a-9ad6-4aba-90ef-33fe28e24780",
+      "data": "2026-06-08T20:00:47.210Z",
+      "itens": [
+        {
+          "produtoId": "2e361383-bc33-46e4-a39f-e8ef3625ef23",
+          "nome": "Short Saia Jeans",
+          "sku_variacao": "SHS0003JE38",
+          "variacaoInfo": "JEANS / 38",
+          "preco": 79.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 79.9,
+      "desconto": 0,
+      "total": 79.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -79.9
     }
   ]
 }
