@@ -4095,7 +4095,7 @@
         {
           "cor": "JEANS",
           "tamanho": "38",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0003JE38"
         },
         {
@@ -4139,7 +4139,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:20:51.083Z",
-      "atualizado_em": "2026-03-07T21:46:07.252Z"
+      "atualizado_em": "2026-06-08T20:00:47.211Z"
     },
     {
       "id": "884e6046-1e8d-4cc1-803b-e40b070a3ce4",

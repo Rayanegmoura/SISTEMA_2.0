@@ -3828,6 +3828,26 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -79.9
+    },
+    {
+      "id": "3d7abc52-6b50-4f1d-8575-b56a068f62de",
+      "data": "2026-06-08T20:19:12.996Z",
+      "itens": [
+        {
+          "produtoId": "178d8377-1288-40b8-90f1-8a5589b35ef4",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0018OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 159.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 159.9,
+      "desconto": 0,
+      "total": 159.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -159.9
     }
   ]
 }
