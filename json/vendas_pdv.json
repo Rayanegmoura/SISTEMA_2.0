@@ -3748,6 +3748,26 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": -99.9
+    },
+    {
+      "id": "813f8fa5-ed9b-4f78-97ef-5fe3add418e1",
+      "data": "2026-06-08T14:28:42.314Z",
+      "itens": [
+        {
+          "produtoId": "41ed1fcd-6cc3-4370-aec6-ea9dfc636d20",
+          "nome": "Cropped OverSized",
+          "sku_variacao": "CRO0019PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 34.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 34.9,
+      "desconto": 0,
+      "total": 34.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -34.9
     }
   ]
 }

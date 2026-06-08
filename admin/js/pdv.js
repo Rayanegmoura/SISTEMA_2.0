@@ -843,7 +843,17 @@ async function abrirModalHistorico() {
     if (!modal || !listaVendas) return;
     
     modal.style.display = 'flex';
+
+    // ✅ CORREÇÃO: Garante a data de hoje no fuso local SEMPRE que o modal abrir
+    if (filtroData) {
+        const hoje = new Date();
+        const ano = hoje.getFullYear();
+        const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+        const dia = String(hoje.getDate()).padStart(2, '0');
+        filtroData.value = `${ano}-${mes}-${dia}`;
+    }
     
+    // Agora sim, se o cache já existir, renderiza direto com a data atualizada acima
     if (vendasCache.length > 0) {
         renderizarVendas();
         return;
@@ -856,15 +866,6 @@ async function abrirModalHistorico() {
         const vendasData = await resVendas.json();
         
         vendasCache = vendasData.vendas || [];
-        
-        // ✅ CORREÇÃO: Formata a data manualmente para evitar problema de fuso horário
-        if (filtroData) {
-            const hoje = new Date();
-            const ano = hoje.getFullYear();
-            const mes = String(hoje.getMonth() + 1).padStart(2, '0');
-            const dia = String(hoje.getDate()).padStart(2, '0');
-            filtroData.value = `${ano}-${mes}-${dia}`;
-        }
         
         renderizarVendas();
         
