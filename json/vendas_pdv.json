@@ -4064,6 +4064,26 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -149.9
+    },
+    {
+      "id": "bf9f9526-4524-4465-b001-43dc38e070d1",
+      "data": "2026-06-10T22:09:57.224Z",
+      "itens": [
+        {
+          "produtoId": "ec56a4a7-e45b-4bb6-a9cd-08656d406726",
+          "nome": "Vestido Midi Tricot Modal ",
+          "sku_variacao": "VEM0020MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 149.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 149.9,
+      "desconto": 0,
+      "total": 149.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -149.9
     }
   ]
 }
