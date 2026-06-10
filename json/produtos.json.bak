@@ -5812,7 +5812,7 @@
         {
           "cor": "FÚCSIA",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0006FCP"
         },
         {
@@ -5868,7 +5868,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:10:09.475Z",
-      "atualizado_em": "2026-04-24T00:32:25.532Z"
+      "atualizado_em": "2026-06-08T21:21:57.318Z"
     },
     {
       "id": "8f19597c-ba29-4a95-9ebb-244f9251e2cd",
