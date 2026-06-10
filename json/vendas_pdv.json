@@ -3919,7 +3919,7 @@
     },
     {
       "id": "e2b889b6-9d6f-4454-838a-33d023588198",
-      "data": "2026-06-10T17:03:32.283Z",
+      "data": "2026-06-09T17:03:32.283Z",
       "itens": [
         {
           "produtoId": "56122e83-c2b7-47ee-89ae-bfebe1b28f40",
@@ -3939,7 +3939,7 @@
     },
     {
       "id": "be544302-9bc1-4356-af00-72a1a047463d",
-      "data": "2026-06-10T17:03:59.404Z",
+      "data": "2026-06-09T17:03:59.404Z",
       "itens": [
         {
           "produtoId": "09115f29-9882-4b1f-9c9b-7bc227f60793",
@@ -3959,7 +3959,7 @@
     },
     {
       "id": "1cb983e7-78f8-4f15-913b-8b2b2c634b34",
-      "data": "2026-06-10T17:04:28.120Z",
+      "data": "2026-06-09T17:04:28.120Z",
       "itens": [
         {
           "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
@@ -3976,6 +3976,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -59.9
+    },
+    {
+      "id": "328c0ff8-35e1-416f-a75d-a1d1d0b54152",
+      "data": "2026-06-10T17:08:39.001Z",
+      "itens": [
+        {
+          "produtoId": "1ec66c94-9313-42d6-87bc-a730e2fca53b",
+          "nome": "Vestido Longo Flores",
+          "sku_variacao": "VEL0003AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 119.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 119.9,
+      "desconto": 0,
+      "total": 119.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -119.9
     }
   ]
 }
