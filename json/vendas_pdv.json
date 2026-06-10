@@ -4016,6 +4016,34 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": -24.9
+    },
+    {
+      "id": "b163bd84-03d3-4791-9290-a21752b9cfd3",
+      "data": "2026-06-10T20:31:27.390Z",
+      "itens": [
+        {
+          "produtoId": "09115f29-9882-4b1f-9c9b-7bc227f60793",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0008MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "a1985ec2-9f26-4b58-85bd-9bc49ee3b8f0",
+          "nome": "Saia Jeans",
+          "sku_variacao": "SAI0001JNC36",
+          "variacaoInfo": "JEANS CLARO / 36",
+          "preco": 79.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 134.8,
+      "desconto": 0,
+      "total": 134.8,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": -134.8
     }
   ]
 }

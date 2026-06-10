@@ -3829,7 +3829,7 @@
         {
           "cor": "JEANS CLARO",
           "tamanho": "36",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAI0001JNC36"
         },
         {
@@ -3915,7 +3915,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:11:37.775Z",
-      "atualizado_em": "2026-04-19T06:13:01.238Z"
+      "atualizado_em": "2026-06-10T20:31:27.390Z"
     },
     {
       "id": "45bb69f2-e981-47a3-a54e-e2735c68f866",
@@ -10825,7 +10825,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0008MRU"
         },
         {
@@ -10875,7 +10875,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:33:44.445Z",
-      "atualizado_em": "2026-06-10T17:03:59.404Z"
+      "atualizado_em": "2026-06-10T20:31:27.390Z"
     },
     {
       "id": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
