@@ -4104,6 +4104,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": -124.9
+    },
+    {
+      "id": "b6c17177-526a-4bec-be60-713fb5628c25",
+      "data": "2026-06-12T16:36:13.410Z",
+      "itens": [
+        {
+          "produtoId": "f704b43a-31f5-43f0-a111-a8304ae31189",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0006NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 39.9,
+      "desconto": 0,
+      "total": 39.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": -39.9
     }
   ]
 }

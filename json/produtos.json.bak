@@ -11677,7 +11677,7 @@
         {
           "cor": "MARROM",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0005MRG"
         },
         {
@@ -11724,7 +11724,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T20:50:44.009Z",
-      "atualizado_em": "2026-05-15T20:51:19.304Z"
+      "atualizado_em": "2026-06-12T14:19:35.518Z"
     },
     {
       "id": "178d8377-1288-40b8-90f1-8a5589b35ef4",
