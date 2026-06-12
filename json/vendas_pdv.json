@@ -4184,6 +4184,34 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 40,
       "troco": 0.10000000000000142
+    },
+    {
+      "id": "aeb5d7b0-5f4b-4e0e-a118-1b2f6f319b8e",
+      "data": "2026-06-12T22:05:53.518Z",
+      "itens": [
+        {
+          "produtoId": "48364d24-ca80-4c40-a358-02297f0c17b5",
+          "nome": "Body Tule",
+          "sku_variacao": "BOD0006PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "3a084525-c204-4006-b919-2cf32df3e0ac",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0005PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 79.8,
+      "desconto": 0,
+      "total": 79.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": -79.8
     }
   ]
 }
