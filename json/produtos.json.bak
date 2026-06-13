@@ -4027,7 +4027,7 @@
         {
           "cor": "PRETO",
           "tamanho": "40",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0002PR40"
         },
         {
@@ -4068,7 +4068,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:19:04.029Z",
-      "atualizado_em": "2026-03-07T21:45:54.202Z"
+      "atualizado_em": "2026-06-13T18:31:07.850Z"
     },
     {
       "id": "2e361383-bc33-46e4-a39f-e8ef3625ef23",
@@ -9551,7 +9551,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BOD0006MRU"
         }
       ],
@@ -9578,7 +9578,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:02:51.489Z",
-      "atualizado_em": "2026-06-12T22:05:53.519Z"
+      "atualizado_em": "2026-06-13T18:31:07.850Z"
     },
     {
       "id": "f8062748-33a4-4b48-bd1e-c022459829a1",
