@@ -1422,8 +1422,56 @@ function fecharModalTroca() {
     if (inputBuscaNovo) inputBuscaNovo.value = '';
 }
 
-// Vinculação global das novas funções criadas
+// Função para sincronizar o sistema com o GitHub no meio do expediente
+async function sincronizarSistema() {
+    const icone = document.getElementById('icone-sincronizar');
+    if (!icone) return;
 
+    // Adiciona efeito visual de rotação no ícone
+    icone.classList.add('bi-spin');
+    icone.style.transition = "transform 1s linear";
+    icone.style.display = "inline-block";
+    
+    // Cria uma animação CSS temporária se ela não existir
+    if (!document.getElementById('style-spin')) {
+        const style = document.createElement('style');
+        style.id = 'style-spin';
+        style.innerHTML = `@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } .bi-spin { animation: spin 1s linear infinite; }`;
+        document.head.appendChild(style);
+    }
+
+    try {
+        const response = await fetch('http://localhost:3000/api/atualizar-sistema');
+        
+        if (!response.ok) {
+            throw new Error(`Erro no servidor: ${response.status}`);
+        }
+        
+        const resultado = await response.json();
+
+        // Para a animação do ícone giratório
+        icone.classList.remove('bi-spin');
+
+        if (resultado.sucesso) {
+            if (resultado.jaAtualizado) {
+                // Alerta discreto informando que está tudo OK, sem dar F5 desnecessário
+                alert(`✨ Tudo pronto!\n${resultado.mensagem}`);
+            } else {
+                // Se trouxe mudanças, avisa e atualiza a tela
+                alert(`🔄 Sincronização Concluída:\n${resultado.mensagem}`);
+                window.location.reload();
+            }
+        } else {
+            throw new Error(resultado.erro || "Erro desconhecido no Git");
+        }
+    } catch (err) {
+        icone.classList.remove('bi-spin');
+        console.error("Erro ao atualizar o sistema:", err);
+        alert(`❌ Falha na sincronização.\n\nDetalhes: ${err.message}\n\nCertifique-se de que o servidor Node foi reiniciado no terminal.`);
+    }
+}
+
+// Vinculação global das funções para o HTML encontrar
 window.selecionarPagamento = selecionarPagamento;
 window.finalizarVenda = finalizarVenda;
 window.abrirModalHistorico = abrirModalHistorico;
@@ -1438,3 +1486,4 @@ window.fecharModalTroca = fecharModalTroca;
 window.fecharModalPagamentoTroca = fecharModalPagamentoTroca;
 window.confirmarPagamentoTroca = confirmarPagamentoTroca;
 window.removerProdutoNovoTroca = removerProdutoNovoTroca;
+window.sincronizarSistema = sincronizarSistema;

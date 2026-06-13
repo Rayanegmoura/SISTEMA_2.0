@@ -1672,6 +1672,34 @@ app.post('/processar-troca-pdv', (req, res) => {
 });
 
 // ==========================================
+//  ENDPOINT PARA ATUALIZAÇÃO REMOTA DO CAIXA
+// ==========================================
+const { exec } = require('child_process');
+
+app.get('/api/atualizar-sistema', (req, res) => {
+    console.log("🔄 Solicitação de atualização recebida pelo PDV...");
+    
+    // Executa o git pull para buscar atualizações do GitHub
+    exec('git pull', (error, stdout, stderr) => {
+        if (error) {
+            console.error(`❌ Erro ao rodar git pull: ${error}`);
+            return res.status(500).json({ sucesso: false, erro: error.message });
+        }
+        
+        console.log(`✅ Git Pull executado:\n${stdout}`);
+        
+        // Verifica se o terminal retornou que o repositório já está atualizado
+        const jaAtualizado = stdout.includes('Already up to date.') || stderr.includes('Already up to date.');
+        
+        res.json({ 
+            sucesso: true, 
+            jaAtualizado: jaAtualizado,
+            mensagem: jaAtualizado ? "O sistema já está na versão mais recente!" : "Novas atualizações foram baixadas com sucesso!" 
+        });
+    });
+});
+
+// ==========================================
 //  INICIALIZAÇÃO DO SERVIDOR
 // ==========================================
 app.listen(PORT, () => {

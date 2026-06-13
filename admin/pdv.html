@@ -34,11 +34,15 @@
                 <button class="btn-barcode-small"><i class="bi bi-upc-scan"></i></button>
             </div>
         </div>
-        <div class="header-direita">
-            <button class="btn-historico-mobile" onclick="abrirModalHistorico()">
-                <i class="bi bi-clock-history"></i>
-            </button>
-        </div>
+        <div class="header-direita" style="display: flex; gap: 10px; align-items: center;">
+    <button type="button" class="btn" onclick="sincronizarSistema()" title="Sincronizar Sistema (Git Pull)" style="background: #f1f5f9; color: #0ea5e9; border: none; padding: 8px 12px; border-radius: 8px; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s;">
+        <i class="bi bi-arrow-clockwise" id="icone-sincronizar"></i>
+    </button>
+    
+    <button class="btn-historico-mobile" onclick="abrirModalHistorico()">
+        <i class="bi bi-clock-history"></i>
+    </button>
+</div>
     </header>
 
     <main class="main-content">
