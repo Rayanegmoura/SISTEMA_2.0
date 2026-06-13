@@ -929,29 +929,34 @@ async function abrirModalHistorico() {
     
     // 5. Monta a lista de cards passando o ID correto
     vendasFiltradas.forEach(v => {
-        const nomeForma = v.formaPagamento || 'N/A';
-        const hora = new Date(v.data).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
-        
-        let itensHtml = '';
-        if (v.itens && v.itens.length > 0) {
-            itensHtml = '<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px;">';
-            v.itens.forEach(item => {
-                itensHtml += `
-                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed #e2e8f0;">
-                        <span>
-                            <strong>${item.quantidade || 1}x</strong> ${item.nome}
-                            <span style="color: #64748b;">(${item.variacaoInfo || '-'})</span>
-                        </span>
-                        <span style="color: #94a3b8; font-size: 11px; font-family: monospace;">
-                            ${item.sku_variacao || 'N/A'}
-                        </span>
-                    </div>
-                `;
-            });
-            itensHtml += '</div>';
-        } else {
-            itensHtml = '<div style="font-size: 12px; color: #999;">Sem itens</div>';
-        }
+    const nomeForma = v.formaPagamento || 'N/A';
+    const hora = new Date(v.data).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+    
+    let itensHtml = '';
+    if (v.itens && v.itens.length > 0) {
+        itensHtml = '<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px;">';
+        vends = v.itens.forEach(item => {
+            // Apenas calcula o total do item (quantidade x preço)
+            const precoTotal = (parseFloat(item.preco) || 0) * (item.quantidade || 1);
+
+            itensHtml += `
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed #e2e8f0;">
+                    <span>
+                        <strong>${item.quantidade || 1}x</strong> ${item.nome}
+                        <span style="color: #64748b;">(${item.variacaoInfo || '-'})</span>
+                    </span>
+                    
+                    <span style="color: #94a3b8; font-size: 11px; font-family: monospace; text-align: right;">
+                        ${item.sku_variacao || 'N/A'} <br>
+                        <strong style="color: #1e293b;">${precoTotal.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'})}</strong>
+                    </span>
+                </div>
+            `;
+        });
+        itensHtml += '</div>';
+    } else {
+        itensHtml = '<div style="font-size: 12px; color: #999;">Sem itens</div>';
+    }
         
         // ✅ AQUI: Passando o ID único da venda entre aspas simples
         html += `
