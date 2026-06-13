@@ -8137,7 +8137,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 4,
+          "estoque": 3,
           "sku_variacao": "SUT0001NDU"
         }
       ],
@@ -8163,7 +8163,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T18:17:05.221Z",
-      "atualizado_em": "2026-06-06T17:48:14.475Z"
+      "atualizado_em": "2026-06-13T15:42:29.256Z"
     },
     {
       "id": "062ce97c-0900-4687-ae13-910495bd33e9",
@@ -11946,7 +11946,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0019VNU"
         },
         {
@@ -11980,7 +11980,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:20:45.724Z",
-      "atualizado_em": "2026-06-06T20:24:34.999Z"
+      "atualizado_em": "2026-06-13T15:42:29.256Z"
     },
     {
       "id": "ec56a4a7-e45b-4bb6-a9cd-08656d406726",

@@ -1058,3 +1058,552 @@ label {
         display: block;
     }
 }
+
+/* ==========================================================================
+   MODO FOCO DO CARRINHO (TELA CHEIA COM BLUR)
+   ========================================================================== */
+
+/* Fundo escurecido que cobre o resto da tela */
+.cart-focus-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(9, 9, 11, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1499; /* Uma camada abaixo do carrinho */
+    display: none;
+    animation: fadeInFocus 0.3s ease-out;
+}
+
+.cart-focus-overlay.ativo {
+    display: block;
+}
+
+@keyframes fadeInFocus {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Container do carrinho em modo foco - fica ACIMA do overlay */
+.cart-container-focus {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    background-color: var(--surface);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    padding: 25px;
+    display: none;
+    flex-direction: column;
+    z-index: 1500; /* Acima do overlay */
+    border: 1px solid var(--border);
+    animation: scaleUpCart 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cart-container-focus.ativo {
+    display: flex;
+}
+
+@keyframes scaleUpCart {
+    from { transform: translate(-50%, -50%) scale(0.9); opacity: 0; }
+    to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* Cabeçalho do Carrinho no modo Foco */
+.cart-header-modo-foco {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--background);
+    margin-bottom: 15px;
+}
+
+.cart-header-modo-foco h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-minimizar-carrinho {
+    background: #f1f5f9;
+    border: none;
+    color: var(--text-sub);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.2s;
+}
+
+.btn-minimizar-carrinho:hover {
+    background: #e2e8f0;
+    color: var(--primary);
+}
+
+/* Itens do carrinho em modo foco - scrollável */
+#cart-items-focus {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+    max-height: 280px;
+    margin-bottom: 10px;
+}
+
+/* Campo de desconto em modo foco */
+.desconto-section-focus {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+/* Total em modo foco */
+.cart-footer-focus .final-price {
+    font-size: 26px;
+    background: var(--primary);
+    color: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.cart-footer-focus .final-price span:first-child {
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.cart-footer-focus .final-price #total-valor {
+    font-size: 28px;
+}
+
+/* Botão finalizar em modo foco */
+.btn-finish-focus {
+    width: 100%;
+    background: var(--success);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 18px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+
+.btn-finish-focus:hover {
+    background: #059669;
+}
+
+/* Payment section em modo foco */
+.payment-section-focus {
+    margin-top: 10px;
+}
+
+/* Barra de busca no modo foco */
+.search-box-focus {
+    display: flex;
+    align-items: center;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 15px;
+    gap: 8px;
+}
+
+.search-box-focus:focus-within {
+    background: white;
+    border-color: var(--primary);
+}
+
+.search-box-focus i {
+    color: var(--text-sub);
+}
+
+.search-box-focus input {
+    border: none;
+    background: transparent;
+    flex: 1;
+    height: 32px;
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+    padding-left: 8px;
+}
+
+.btn-barcode-focus {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--text-sub);
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-barcode-focus:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Total em modo foco - DESIGN MELHORADO */
+.cart-footer-focus .final-price {
+    font-size: 32px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white !important;
+    padding: 20px;
+    border-radius: 16px;
+    margin-top: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+
+.cart-footer-focus .final-price span:first-child {
+    font-size: 13px;
+    display: block;
+    margin-bottom: 5px;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cart-footer-focus .final-price #total-valor-focus {
+    font-size: 32px;
+    font-weight: 800;
+    color: white !important;
+    display: block;
+}
+
+/* Seção de cliente no modo foco */
+.cliente-section-focus {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+.cliente-section-focus .cliente-search-box {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    gap: 8px;
+}
+
+.cliente-section-focus input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+}
+
+.cliente-section-focus .cliente-info {
+    font-size: 12px;
+    color: var(--success);
+    margin-top: 8px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   MODAL DE VARIAÇÕES - DESIGN MELHORADO
+   ========================================================================== */
+
+.modal-pdv {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+/* Container principal */
+#modal-variacoes .modal-content {
+    background-color: white;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cabeçalho do modal */
+#modal-variacoes .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e4e4e7;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    flex-shrink: 0;
+}
+
+#modal-variacoes .modal-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e1e1e;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#modal-variacoes .modal-header h2 .produto-nome {
+    font-size: 20px;
+    color: #1e1e1e;
+}
+
+#modal-variacoes .modal-header h2 .produto-sku {
+    font-size: 11px;
+    color: #71717a;
+    font-family: monospace;
+    background: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    display: inline-block;
+}
+
+#modal-variacoes .modal-header button {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #71717a;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+#modal-variacoes .modal-header button:hover {
+    color: #ef4444;
+    background: #fef2f2;
+}
+
+/* Container das variações - área principal */
+#variacoes-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px;
+    overflow: hidden;
+    gap: 20px;
+}
+
+/* Abas de cores */
+#variacoes-container .cores-tabs-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-radius: 12px;
+    justify-content: center;
+}
+
+#variacoes-container .cor-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: white;
+    border: 2px solid #e4e4e7;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e1e1e;
+    transition: all 0.2s;
+}
+
+#variacoes-container .cor-tab:hover {
+    border-color: #bfa88f;
+    transform: translateY(-2px);
+}
+
+#variacoes-container .cor-tab.active {
+    background: #1e1e1e;
+    color: white;
+    border-color: #1e1e1e;
+}
+
+#variacoes-container .cor-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Grid de tamanhos */
+#variacoes-container .tamanhos-grid-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    overflow-y: auto;
+    align-content: start;
+    padding-right: 5px;
+}
+
+/* Card de tamanho */
+#variacoes-container .tamanho-card {
+    background: white;
+    border: 2px solid #e4e4e7;
+    border-radius: 14px;
+    padding: 16px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-height: 140px;
+    justify-content: center;
+}
+
+#variacoes-container .tamanho-card:hover {
+    border-color: #bfa88f;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+#variacoes-container .tamanho-card:active {
+    background: #1e1e1e;
+    border-color: #1e1e1e;
+    color: white;
+}
+
+#variacoes-container .tamanho-card.sem-estoque {
+    opacity: 0.35;
+    cursor: not-allowed;
+    background: #f8f8f8;
+}
+
+#variacoes-container .tamanho-card.sem-estoque:hover {
+    border-color: #e4e4e7;
+    transform: none;
+    box-shadow: none;
+}
+
+#variacoes-container .tamanho-nome {
+    font-size: 20px;
+    font-weight: 800;
+    color: inherit;
+}
+
+#variacoes-container .tamanho-sku {
+    font-size: 9px;
+    font-family: monospace;
+    color: #71717a;
+    background: #f1f5f9;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+#variacoes-container .tamanho-card:active .tamanho-sku {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+#variacoes-container .tamanho-preco {
+    font-size: 16px;
+    font-weight: 700;
+    color: #10b981;
+}
+
+#variacoes-container .tamanho-card:active .tamanho-preco {
+    color: white;
+}
+
+#variacoes-container .tamanho-qtd {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+#variacoes-container .tamanho-qtd.disponivel {
+    background: #dcfce7;
+    color: #166534;
+}
+
+#variacoes-container .tamanho-qtd.ultimas {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+#variacoes-container .tamanho-qtd.esgotado {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Footer com preço */
+#variacoes-container .variacoes-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #e4e4e7;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+#variacoes-container .variacoes-footer .preco-label {
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+#variacoes-container .variacoes-footer .preco-valor {
+    color: white;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+#variacoes-container .variacoes-footer .estoque-total {
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    text-align: right;
+}
+
+#variacoes-container .variacoes-footer .estoque-total strong {
+    color: white;
+    font-size: 16px;
+    display: block;
+}

@@ -6,6 +6,7 @@ let descontoAplicado = 0;
 let clienteSelecionado = null; // {id, nome, telefone}
 let clientesData = [];
 let mostrandoFormCliente = false;
+let cartFocusMode = false; 
 
 // Inicialização
 document.addEventListener('DOMContentLoaded', async function() {
@@ -112,27 +113,158 @@ function renderizarGradeProdutos(lista) {
 }
 
 // Modal variações
+// ==================================================================
+// MODAL DE VARIAÇÕES - DESIGN DEFINITIVO
+// ==================================================================
+
+let produtoModalAtual = null;
+
 function abrirVariacoes(produtoId) {
     const produto = produtosData.find(p => p.id === produtoId);
     if (!produto) return;
 
-    const modal = document.getElementById('modal-variacoes');
-    const container = document.getElementById('variacoes-container');
-    document.getElementById('modal-titulo').innerText = produto.nome;
+    produtoModalAtual = produto;
 
-    container.innerHTML = (produto.variacoes || []).map(v => {
-        const estoque = parseInt(v.estoque || 0);
-        return `
-            <div class="variacao-item ${estoque <= 0 ? 'sem-estoque' : ''}" 
-                 onclick="${estoque > 0 ? `adicionarAoCarrinho('${produto.id}', '${v.sku_variacao}')` : ''}"
-                 style="cursor: ${estoque > 0 ? 'pointer' : 'not-allowed'}; opacity: ${estoque > 0 ? '1' : '0.5'};">
-                <span>${v.cor || ''} - ${v.tamanho || ''}</span>
-                <small>Estoque: ${estoque}</small>
-            </div>
-        `;
-    }).join('');
+    const modal = document.getElementById('modal-variacoes');
+    const titulo = document.getElementById('modal-titulo');
+    const coresArea = document.getElementById('cores-tabs-area');
+    const tamanhosArea = document.getElementById('tamanhos-grid-area');
+    const precoDisplay = document.getElementById('preco-display');
+    const estoqueDisplay = document.getElementById('estoque-display');
+
+    // Define preço
+    const temPromo = produto.preco_promocional && parseFloat(produto.preco_promocional) > 0;
+    const preco = temPromo ? parseFloat(produto.preco_promocional) : parseFloat(produto.preco || 0);
+    const precoFormatado = preco.toFixed(2).replace('.', ',');
+
+    // Atualiza cabeçalho
+    titulo.innerText = produto.nome;
+    precoDisplay.innerText = 'R$ ' + precoFormatado;
+
+    // Agrupa por cor
+    const variacoes = produto.variacoes || [];
+    const coresUnicas = [...new Set(variacoes.map(v => v.cor).filter(Boolean))];
+
+    // Gera abas de cores
+    var htmlCores = '';
+    coresUnicas.forEach(function(cor, index) {
+        var vCor = variacoes.filter(function(v) { return v.cor === cor; });
+        var comEstoque = vCor.filter(function(v) { return parseInt(v.estoque || 0) > 0; }).length;
+        
+        var corLower = cor.toLowerCase();
+        var corColor = '#666666';
+        if (corLower.includes('preto') || corLower.includes('black')) corColor = '#1e1e1e';
+        else if (corLower.includes('branco') || corLower.includes('white')) corColor = '#f5f5f5';
+        else if (corLower.includes('vermelho') || corLower.includes('red')) corColor = '#dc2626';
+        else if (corLower.includes('azul') || corLower.includes('blue')) corColor = '#2563eb';
+        else if (corLower.includes('verde') || corLower.includes('green')) corColor = '#16a34a';
+        else if (corLower.includes('amarelo') || corLower.includes('yellow')) corColor = '#eab308';
+        else if (corLower.includes('rosa') || corLower.includes('pink')) corColor = '#ec4899';
+        else if (corLower.includes('cinza') || corLower.includes('gray')) corColor = '#6b7280';
+        
+        htmlCores += '<div class="cor-tab ' + (index === 0 ? 'active' : '') + '" ' +
+                     'onclick="trocarCor(\'' + cor.replace(/'/g, "\\'") + '\', this)" ' +
+                     'style="display:flex; align-items:center; gap:6px; padding:8px 14px; background:' + (index === 0 ? '#1e1e1e' : 'white') + '; border:2px solid ' + (index === 0 ? '#1e1e1e' : '#e4e4e7') + '; border-radius:18px; cursor:pointer; font-size:12px; font-weight:600; color:' + (index === 0 ? 'white' : '#1e1e1e') + '; transition:all 0.2s;">' +
+                     '<span style="width:11px; height:11px; border-radius:50%; border:1px solid rgba(0,0,0,0.15); background:' + corColor + ';"></span>' +
+                     '<span>' + cor + '</span>' +
+                     '<span style="font-size:10px;opacity:0.7">(' + comEstoque + ')</span>' +
+                     '</div>';
+    });
+    coresArea.innerHTML = htmlCores;
+
+    // Gera tamanhos da primeira cor
+    var primeiraCor = coresUnicas[0];
+    var variacoesPrimeiraCor = variacoes.filter(function(v) { return v.cor === primeiraCor; });
+    var htmlTamanhos = gerarTamanhos(variacoesPrimeiraCor, precoFormatado);
+    tamanhosArea.innerHTML = htmlTamanhos;
+
+    // Total com estoque
+    var totalEstoque = variacoes.filter(function(v) { return parseInt(v.estoque || 0) > 0; }).length;
+    estoqueDisplay.innerHTML = '<strong style="color:white; font-size:14px; display:block;">' + totalEstoque + '</strong>itens disponíveis';
 
     modal.style.display = 'flex';
+}
+
+function gerarTamanhos(variacoesDaCor, precoFormatado) {
+    if (!variacoesDaCor || variacoesDaCor.length === 0) {
+        return '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#999;font-size:14px;">Nenhuma variação</div>';
+    }
+
+    // Ordena por tamanho
+    var ordem = ['PP','P','M','G','GG','GGG'];
+    var ordenadas = variacoesDaCor.sort(function(a,b) {
+        var ia = ordem.indexOf((a.tamanho||'').toUpperCase());
+        var ib = ordem.indexOf((b.tamanho||'').toUpperCase());
+        if(ia!==-1 && ib!==-1) return ia-ib;
+        if(ia!==-1) return -1;
+        if(ib!==-1) return 1;
+        return (a.tamanho||'').localeCompare(b.tamanho||'');
+    });
+
+    var html = '';
+    ordenadas.forEach(function(v) {
+        var estoque = parseInt(v.estoque || 0);
+        var temEstoque = estoque > 0;
+        
+        var qtdClass = 'esgotado';
+        var qtdText = 'ESGOTADO';
+        var bgClass = '#fee2e7';
+        var colorText = '#dc2626';
+        if (temEstoque) {
+            if (estoque <= 3) {
+                qtdClass = 'ultimas';
+                qtdText = estoque + ' un.';
+                bgClass = '#fef3c7';
+                colorText = '#92400e';
+            } else {
+                qtdClass = 'disponivel';
+                qtdText = estoque + ' un.';
+                bgClass = '#dcfce7';
+                colorText = '#166534';
+            }
+        }
+        
+        var onclick = temEstoque ? 'onclick="adicionarAoCarrinho(\'' + produtoModalAtual.id + '\', \'' + v.sku_variacao + '\')"' : '';
+        var style = temEstoque ? '' : 'style="opacity:0.4;cursor:not-allowed"';
+        
+        html += '<div class="tamanho-card" ' + onclick + ' ' + style + ' ' +
+               'style="background:white; border:2px solid #e4e4e7; border-radius:12px; padding:14px 8px; text-align:center; cursor:pointer; transition:all 0.15s; display:flex; flex-direction:column; align-items:center; gap:4px; min-height:120px; justify-content:center;' + (!temEstoque ? 'opacity:0.4;cursor:not-allowed;background:#f8f8f8;' : '') + '">' +
+               '<span style="font-size:18px; font-weight:800;">' + (v.tamanho || '-') + '</span>' +
+               '<span style="font-size:8px; font-family:monospace; color:#71717a; background:#f1f5f9; padding:2px 5px; border-radius:3px;">' + (v.sku_variacao || '') + '</span>' +
+               '<span style="font-size:14px; font-weight:700; color:#10b981;">R$ ' + precoFormatado + '</span>' +
+               '<span style="font-size:10px; font-weight:600; padding:3px 6px; border-radius:5px; background:' + bgClass + '; color:' + colorText + ';">' + qtdText + '</span>' +
+               '</div>';
+    });
+    return html;
+}
+
+function trocarCor(cor, elemento) {
+    if (!produtoModalAtual) return;
+
+    // Atualiza tab ativa -.remove .active de todas e adiciona na clicada
+    var tabs = elemento.parentElement.querySelectorAll('.cor-tab');
+    tabs.forEach(function(tab) {
+        tab.style.background = 'white';
+        tab.style.borderColor = '#e4e4e7';
+        tab.style.color = '#1e1e1e';
+    });
+    elemento.style.background = '#1e1e1e';
+    elemento.style.borderColor = '#1e1e1e';
+    elemento.style.color = 'white';
+
+    // Atualiza grid de tamanhos
+    var precoFormatado = produtoModalAtual.preco_promocional && parseFloat(produtoModalAtual.preco_promocional) > 0 
+        ? parseFloat(produtoModalAtual.preco_promocional).toFixed(2).replace('.', ',')
+        : parseFloat(produtoModalAtual.preco || 0).toFixed(2).replace('.', ',');
+    
+    var sizesArea = document.getElementById('tamanhos-grid-area');
+    var variacoesDaCor = produtoModalAtual.variacoes.filter(function(v) { return v.cor === cor; });
+    sizesArea.innerHTML = gerarTamanhos(variacoesDaCor, precoFormatado);
+}
+
+function fecharModal() {
+    document.getElementById('modal-variacoes').style.display = 'none';
+    produtoModalAtual = null;
 }
 
 function adicionarAoCarrinho(produtoId, skuVariacao) {
@@ -174,6 +306,17 @@ function adicionarAoCarrinho(produtoId, skuVariacao) {
     fecharModal();
     atualizarCarrinho();
     reproduzirSomSucesso();
+    
+    // ============================================================
+    // LÓGICA DO MODO FOCO - Ativa quando adiciona o PRIMEIRO produto
+    // ============================================================
+    if (carrinho.length === 1 && !cartFocusMode) {
+        // Primeiro produto adicionado - ativa modo foco
+        ativarModoFocoCarrinho();
+    } else if (carrinho.length > 1 && cartFocusMode) {
+        // Já está em modo foco - Produtos adicionales vão direto
+        // Não precisa de ação adicional, já entra no carrinho
+    }
 }
 
 function atualizarCarrinho() {
@@ -1476,6 +1619,662 @@ async function sincronizarSistema() {
     }
 }
 
+// ============================================================
+// MODO FOCO DO CARRINHO (TELA CHEIA)
+// ============================================================
+
+function ativarModoFocoCarrinho() {
+    if (cartFocusMode) return;
+    cartFocusMode = true;
+
+    // Cria o overlay se não existir
+    let overlay = document.getElementById('cart-focus-overlay');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'cart-focus-overlay';
+        overlay.className = 'cart-focus-overlay';
+        document.body.appendChild(overlay);
+    }
+
+    // Cria o container do carrinho em modo foco
+    let containerFocus = document.getElementById('cart-container-focus');
+    if (!containerFocus) {
+        containerFocus = document.createElement('div');
+        containerFocus.id = 'cart-container-focus';
+        containerFocus.className = 'cart-container-focus';
+        
+        containerFocus.innerHTML = `
+            <div class="cart-header-modo-foco">
+                <h3><i class="bi bi-cart-check-fill"></i> Nova Venda</h3>
+                <button class="btn-minimizar-carrinho" onclick="desativarModoFocoCarrinho()" title="Minimizar (Esc)">
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+            </div>
+            
+            <!-- SEÇÃO CLIENTE NO MODO FOCO -->
+            <div class="cliente-section-focus">
+                <div class="cliente-search-box">
+                    <i class="bi bi-person" style="color: var(--text-sub);"></i>
+                    <input type="text" id="input-cliente-focus" placeholder="Buscar cliente..." autocomplete="off"
+                        oninput="buscarClienteFocus(this.value)">
+                    <span onclick="limparClienteFocus()" style="cursor: pointer; color: var(--danger); font-weight: bold;">&times;</span>
+                </div>
+                <div id="cliente-results-focus" style="display: none; max-height: 100px; overflow-y: auto; background: white; border: 1px solid var(--border); border-radius: 8px;"></div>
+                <div id="cliente-info-focus" class="cliente-info"></div>
+            </div>
+            
+            <!-- BARRA DE BUSCA NO MODO FOCO -->
+            <div class="search-box-focus">
+                <i class="bi bi-upc-scan"></i>
+                <input type="text" id="input-busca-focus" placeholder="Bipar código ou digitar (Enter)...">
+                <button class="btn-barcode-focus" onclick="document.getElementById('input-busca-focus').focus()">
+                    <i class="bi bi-keyboard"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items-focus"></div>
+            
+            <div class="desconto-section-focus">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <label style="font-size: 13px; color: var(--text-sub); min-width: 70px;">
+                        <i class="bi bi-tag-fill"></i> Desconto:
+                    </label>
+                    <input type="number" id="input-desconto-focus" placeholder="0,00"
+                        style="flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; text-align: right; font-weight: 600;"
+                        oninput="calcularTotalComDescontoFocus()" step="0.01" min="0">
+                    <span style="font-size: 12px; color: var(--text-sub);">R$</span>
+                </div>
+            </div>
+            
+            <div class="cart-footer cart-footer-focus">
+                <div class="row-total"><span>Subtotal:</span><strong id="subtotal-valor-focus">R$ 0,00</strong></div>
+                <div class="row-total" style="color: var(--danger);"><span>Desconto:</span><strong id="desconto-valor-focus">- R$ 0,00</strong></div>
+                <div class="row-total final-price"><span>Total:</span><span id="total-valor-focus">R$ 0,00</span></div>
+            </div>
+            
+            <div class="payment-section payment-section-focus">
+                <div class="payment-selected" onclick="togglePaymentMenuFocus()">
+                    <div class="payment-icon" id="icon-forma-pagamento-focus">
+                        <i class="bi bi-wallet2"></i> 
+                    </div>
+                    <div class="payment-text">
+                        <span class="payment-label">Forma de Pagamento</span>
+                        <strong id="nome-forma-pagamento-focus" style="color: #64748b; font-weight: 500;">Selecione...</strong>
+                    </div>
+                    <i class="bi bi-chevron-down" id="seta-pagamento-focus"></i>
+                </div>
+                <div class="payment-dropdown" id="payment-dropdown-focus">
+                    <div class="payment-option" data-tipo="dinheiro" onclick="selecionarPagamentoFocus('dinheiro')">
+                        <i class="bi bi-cash-stack"></i> Dinheiro
+                    </div>
+                    <div class="payment-option" data-tipo="pix" onclick="selecionarPagamentoFocus('pix')">
+                        <i class="bi bi-qr-code"></i> PIX
+                    </div>
+                    <div class="payment-option" data-tipo="cartao_credito" onclick="selecionarPagamentoFocus('cartao_credito')">
+                        <i class="bi bi-credit-card"></i> Cartão Crédito
+                    </div>
+                    <div class="payment-option" data-tipo="cartao_debito" onclick="selecionarPagamentoFocus('cartao_debito')">
+                        <i class="bi bi-credit-card-2-front"></i> Cartão Débito
+                    </div>
+                </div>
+                <div id="area-troco-focus" style="display: none; margin-top: 15px; background: #f1f5f9; padding: 15px; border-radius: 12px; border: 1px solid var(--border);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span style="font-size: 12px; font-weight: 600;">Valor Recebido:</span>
+                        <input type="number" id="valor-recebido-focus" placeholder="0,00"
+                            style="width: 100px; padding: 8px; border-radius: 6px; border: 1px solid var(--border); text-align: right; font-weight: 700;"
+                            oninput="calcularTrocoFocus()">
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; color: var(--success);">
+                        <span style="font-size: 12px; font-weight: 600;">Troco:</span>
+                        <strong id="valor-troco-focus" style="font-size: 16px;">R$ 0,00</strong>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-finish-focus" onclick="finalizarVenda()">
+                <i class="bi bi-check-circle-fill"></i> FINALIZAR (F5)
+            </button>
+        `;
+        
+        document.body.appendChild(containerFocus);
+    }
+
+    // Configura a busca no modo foco
+    configurarBuscaFocus();
+    configurarBuscaClienteFocus();
+
+    // Atualiza o carrinho no container de foco
+    atualizarCarrinhoFocus();
+
+    // Atualiza info do cliente se houver
+    atualizarInfoClienteFocus();
+
+    // Mostra o overlay e o container de foco
+    overlay.classList.add('ativo');
+    containerFocus.classList.add('ativo');
+
+    // Foca na barra de busca automaticamente
+    setTimeout(() => {
+        document.getElementById('input-busca-focus').focus();
+    }, 300);
+}
+
+function desativarModoFocoCarrinho() {
+    if (!cartFocusMode) return;
+    cartFocusMode = false;
+
+    const overlay = document.getElementById('cart-focus-overlay');
+    const containerFocus = document.getElementById('cart-container-focus');
+    
+    if (overlay) overlay.classList.remove('ativo');
+    if (containerFocus) containerFocus.classList.remove('ativo');
+}
+
+// ============================================================
+// BUSCA DE CLIENTE NO MODO FOCO
+// ============================================================
+
+function configurarBuscaClienteFocus() {
+    const inputBusca = document.getElementById('input-cliente-focus');
+    if (!inputBusca) return;
+
+    // Se já tem cliente selecionado, mostra o nome
+    if (clienteSelecionado) {
+        inputBusca.value = clienteSelecionado.nome;
+        inputBusca.disabled = true;
+    }
+
+    inputBusca.addEventListener('input', function() {
+        const termo = this.value.toLowerCase().trim();
+        const container = document.getElementById('cliente-results-focus');
+        
+        if (termo.length === 0) {
+            container.style.display = 'none';
+            container.innerHTML = '';
+            return;
+        }
+
+        const listaClientes = clientesData.clientes || [];
+        const filtrados = listaClientes.filter(c => 
+            (c.nome && c.nome.toLowerCase().includes(termo)) || 
+            (c.telefone && c.telefone.includes(termo))
+        );
+
+        if (filtrados.length === 0) {
+            container.innerHTML = '<div style="padding: 10px; color: var(--text-sub); font-size: 12px;">Nenhum cliente encontrado</div>';
+        } else {
+            container.innerHTML = filtrados.map(c => `
+                <div onclick="selecionarClienteFocus('${c.id}')" 
+                    style="padding: 8px 10px; cursor: pointer; border-bottom: 1px solid #f1f5f9; font-size: 13px;">
+                    <i class="bi bi-person-fill"></i> 
+                    <strong>${c.nome}</strong> 
+                    ${c.telefone ? `<span style="color: var(--text-sub); font-size:11px;">(${c.telefone})</span>` : ''}
+                </div>
+            `).join('');
+        }
+        
+        container.style.display = 'block';
+    });
+
+    // Fecha ao clicar fora
+    document.addEventListener('click', function(e) {
+        const container = document.getElementById('cliente-results-focus');
+        const input = document.getElementById('input-cliente-focus');
+        if (container && !input.contains(e.target) && !container.contains(e.target)) {
+            container.style.display = 'none';
+        }
+    });
+}
+
+function selecionarClienteFocus(id) {
+    const listaClientes = clientesData.clientes || [];
+    const cliente = listaClientes.find(c => c.id === id);
+    
+    if (cliente) {
+        clienteSelecionado = { id: cliente.id, nome: cliente.nome, telefone: cliente.telefone };
+        
+        const inputBusca = document.getElementById('input-cliente-focus');
+        const container = document.getElementById('cliente-results-focus');
+        
+        inputBusca.value = cliente.nome;
+        inputBusca.disabled = true;
+        container.style.display = 'none';
+        
+        atualizarInfoClienteFocus();
+    }
+}
+
+function limparClienteFocus() {
+    clienteSelecionado = null;
+    
+    const inputBusca = document.getElementById('input-cliente-focus');
+    inputBusca.value = '';
+    inputBusca.disabled = false;
+    inputBusca.focus();
+    
+    atualizarInfoClienteFocus();
+}
+
+function atualizarInfoClienteFocus() {
+    const infoEl = document.getElementById('cliente-info-focus');
+    if (!infoEl) return;
+    
+    if (clienteSelecionado) {
+        infoEl.innerHTML = `👤 Cliente: ${clienteSelecionado.nome}${clienteSelecionado.telefone ? ` (${clienteSelecionado.telefone})` : ''}`;
+    } else {
+        infoEl.innerHTML = 'Cliente avulso - sem cadastro';
+    }
+}
+
+function desativarModoFocoCarrinho() {
+    if (!cartFocusMode) return;
+    cartFocusMode = false;
+
+    const overlay = document.getElementById('cart-focus-overlay');
+    const containerFocus = document.getElementById('cart-container-focus');
+    
+    if (overlay) overlay.classList.remove('ativo');
+    if (containerFocus) containerFocus.classList.remove('ativo');
+}
+
+// ============================================================
+// ATUALIZAÇÃO DO CARRINHO EM MODO FOCO
+// ============================================================
+
+function atualizarCarrinhoFocus() {
+    const container = document.getElementById('cart-items-focus');
+    const inputDesconto = document.getElementById('input-desconto-focus');
+    
+    if (!container) return;
+
+    // Calcula o subtotal
+    subtotalCarrinho = carrinho.reduce((acc, item) => acc + (item.preco * item.quantidade), 0);
+    const desconto = parseFloat(inputDesconto?.value) || 0;
+    const total = Math.max(0, subtotalCarrinho - desconto);
+
+    // Atualiza os itens
+    container.innerHTML = carrinho.map((item, index) => {
+        const valorItem = item.preco * item.quantidade;
+        return `
+            <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9;">
+                <div style="flex: 1;">
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <strong style="font-size: 14px; color: #1e293b;">${item.nome}</strong>
+                        <span style="background: #f1f5f9; color: #64748b; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-family: monospace;">
+                            ${item.sku_variacao || 'N/A'}
+                        </span>
+                    </div>
+                    <small style="color: #64748b;">${item.variacaoInfo} (x${item.quantidade})</small>
+                </div>
+                <div style="text-align: right; min-width: 80px;">
+                    <strong style="display: block; font-size: 14px; color: #1e293b;">R$ ${valorItem.toFixed(2).replace('.', ',')}</strong>
+                    <button onclick="removerItem(${index}); atualizarCarrinho(); atualizarCarrinhoFocus();" style="background: none; border: none; color: #ef4444; cursor: pointer; padding: 4px; font-size: 16px;">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('') || '<div style="text-align:center; padding:20px; color:#94a3b8;">Carrinho vazio</div>';
+
+    // Atualiza os totais
+    const subtotalEl = document.getElementById('subtotal-valor-focus');
+    const descontoEl = document.getElementById('desconto-valor-focus');
+    const totalEl = document.getElementById('total-valor-focus');
+    
+    if (subtotalEl) subtotalEl.innerText = `R$ ${subtotalCarrinho.toFixed(2).replace('.', ',')}`;
+    if (descontoEl) descontoEl.innerText = `- R$ ${desconto.toFixed(2).replace('.', ',')}`;
+    if (totalEl) totalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    
+    // Atualiza também o badge de itens
+    const badge = document.querySelector('.badge-cart');
+    if (badge) {
+        const totalItens = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
+        badge.innerText = `${totalItens} ${totalItens === 1 ? 'Item' : 'Itens'}`;
+    }
+}
+
+// ============================================================
+// CÁLCULO DO TOTAL COM DESCONTO EM MODO FOCO
+// ============================================================
+
+function calcularTotalComDescontoFocus() {
+    const inputDesconto = document.getElementById('input-desconto-focus');
+    if (!inputDesconto) return;
+    
+    const desconto = parseFloat(inputDesconto.value) || 0;
+    const total = Math.max(0, subtotalCarrinho - desconto);
+    
+    // Sincroniza também com o carrinho original
+    const inputDescontoOriginal = document.getElementById('input-desconto');
+    if (inputDescontoOriginal) inputDescontoOriginal.value = inputDesconto.value;
+    descontoAplicado = desconto;
+    
+    // Atualiza os valores na tela de foco
+    const descontoEl = document.getElementById('desconto-valor-focus');
+    const totalEl = document.getElementById('total-valor-focus');
+    
+    if (descontoEl) descontoEl.innerText = `- R$ ${desconto.toFixed(2).replace('.', ',')}`;
+    if (totalEl) totalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+}
+
+// ============================================================
+// BUSCA NO MODO FOCO (para digitar código)
+// ============================================================
+
+function configurarBuscaFocus() {
+    const inputBusca = document.getElementById('input-busca-focus');
+    if (!inputBusca) return;
+
+    // Limpa eventos anteriores para evitar duplicação
+    inputBusca.removeEventListener('keydown', handleBuscaFocusKeydown);
+    inputBusca.removeEventListener('input', handleBuscaFocusInput);
+
+    inputBusca.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            const termo = inputBusca.value.toLowerCase().trim();
+            
+            if (!termo) return;
+
+            // Primeiro tenta encontrar por SKU de variação completo
+            for (const p of produtosData) {
+                const v = p.variacoes?.find(v => (v.sku_variacao || '').toLowerCase() === termo);
+                if (v) {
+                    adicionarAoCarrinho(p.id, v.sku_variacao);
+                    inputBusca.value = '';
+                    return;
+                }
+            }
+            
+            // Se não encontrou, busca por nomeparcial
+            const filtrados = produtosData.filter(p => 
+                p.nome.toLowerCase().includes(termo) || 
+                (p.sku || '').toLowerCase().includes(termo)
+            );
+            
+            if (filtrados.length === 1) {
+                // Se encontrou apenas 1, abre as variações
+                abrirVariacoes(filtrados[0].id);
+                inputBusca.value = '';
+            } else if (filtrados.length > 1) {
+                // Se encontrou muitos, mostra o primeiro em ordem
+                const p = filtrados[0];
+                const v = p.variacoes?.find(v => parseInt(v.estoque || 0) > 0);
+                if (v) {
+                    adicionarAoCarrinho(p.id, v.sku_variacao);
+                    inputBusca.value = '';
+                } else {
+                    alert("Produto sem estoque!");
+                }
+            } else {
+                alert("Produto não encontrado!");
+                inputBusca.value = '';
+            }
+        }
+    });
+}
+
+// Handlers separados para poder remover
+let handleBuscaFocusKeydown = null;
+let handleBuscaFocusInput = null;
+
+// ============================================================
+// PAGAMENTO EM MODO FOCO
+// ============================================================
+
+function togglePaymentMenuFocus() {
+    const dropdown = document.getElementById('payment-dropdown-focus');
+    const seta = document.getElementById('seta-pagamento-focus');
+    
+    if (dropdown.style.display === 'none' || dropdown.style.display === '') {
+        dropdown.style.display = 'block';
+        if(seta) seta.style.transform = 'rotate(180deg)';
+    } else {
+        dropdown.style.display = 'none';
+        if(seta) seta.style.transform = 'rotate(0deg)';
+    }
+}
+
+function selecionarPagamentoFocus(tipo) {
+    formaPagamentoSelecionada = tipo;
+    
+    // Atualiza visual
+    document.querySelectorAll('#payment-dropdown-focus .payment-option').forEach(opt => {
+        opt.style.background = 'transparent'; 
+    });
+    
+    const botaoClicado = document.querySelector(`#payment-dropdown-focus .payment-option[data-tipo="${tipo}"]`);
+    if (botaoClicado) {
+        botaoClicado.style.background = '#f0fdf4';
+        const nomeEl = document.getElementById('nome-forma-pagamento-focus');
+        if (nomeEl) nomeEl.innerText = botaoClicado.innerText.trim();
+        nomeEl.style.color = '#1e293b';
+    }
+
+    // Fecha o dropdown
+    const dropdown = document.getElementById('payment-dropdown-focus');
+    const seta = document.getElementById('seta-pagamento-focus');
+    if (dropdown) dropdown.style.display = 'none';
+    if (seta) seta.style.transform = 'rotate(0deg)';
+
+    // Lógica de Troco
+    const areaTroco = document.getElementById('area-troco-focus');
+    if (areaTroco) {
+        if (tipo === 'dinheiro') {
+            areaTroco.style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('valor-recebido-focus')?.focus();
+            }, 100);
+        } else {
+            areaTroco.style.display = 'none';
+            const input = document.getElementById('valor-recebido-focus');
+            if (input) input.value = '';
+            const labelTroco = document.getElementById('valor-troco-focus');
+            if (labelTroco) labelTroco.innerText = 'R$ 0,00';
+        }
+    }
+}
+
+function calcularTrocoFocus() {
+    const totalEl = document.getElementById('total-valor-focus');
+    const trocoEl = document.getElementById('valor-troco-focus');
+    const recebidoEl = document.getElementById('valor-recebido-focus');
+    
+    if (!totalEl || !trocoEl || !recebidoEl) return;
+    
+    const total = parseFloat(totalEl.innerText.replace('R$ ', '').replace(',', '.')) || 0;
+    const recebido = parseFloat(recebidoEl.value) || 0;
+    const troco = recebido - total;
+    
+    trocoEl.innerText = `R$ ${Math.max(0, troco).toFixed(2).replace('.', ',')}`;
+}
+
+// ============================================================
+// MODIFICAR A FUNÇÃO adicionarAoCarrinho
+// ============================================================
+
+function adicionarAoCarrinho(produtoId, skuVariacao) {
+    const produto = produtosData.find(p => p.id === produtoId);
+    const variacao = produto?.variacoes?.find(v => v.sku_variacao === skuVariacao);
+    
+    if (!produto || !variacao) {
+        alert("Produto não encontrado!");
+        return;
+    }
+
+    const precoParaCarrinho = (produto.preco_promocional && parseFloat(produto.preco_promocional) > 0) 
+        ? parseFloat(produto.preco_promocional) 
+        : parseFloat(produto.preco || 0);
+
+    const itemExistente = carrinho.find(item => item.sku_variacao === skuVariacao);
+    const estoqueDisponivel = parseInt(variacao.estoque || 0);
+
+    if (itemExistente) {
+        if (itemExistente.quantidade < estoqueDisponivel) {
+            itemExistente.quantidade++;
+        } else {
+            alert("Limite de estoque atingido!");
+            return;
+        }
+    } else {
+        const novoItem = {
+            produtoId: produto.id,
+            nome: produto.nome,
+            sku_variacao: skuVariacao,
+            variacaoInfo: `${variacao.cor || ''} / ${variacao.tamanho || ''}`,
+            preco: precoParaCarrinho,
+            quantidade: 1
+        };
+        carrinho.unshift(novoItem);
+    }
+
+    fecharModal();
+    atualizarCarrinho();      // Atualiza carrinho original
+    reproduzirSomSucesso();
+    
+    // Ativa modo foco se for o produto for adicionado
+    if (!cartFocusMode) {
+        ativarModoFocoCarrinho();
+    } else {
+        // Já está em modo foco - atualiza os itens
+        atualizarCarrinhoFocus();
+    }
+}
+
+// ============================================================
+// MODIFICAR A FUNÇÃO finalizarVenda
+// ============================================================
+
+// Guarda referência da função original
+const finalizarVendaOriginal = finalizarVenda;
+
+function finalizarVenda() {
+    if (carrinho.length === 0) {
+        mostrarNotificacao('Carrinho vazio!', 'aviso');
+        return;
+    }
+
+    if (!formaPagamentoSelecionada) {
+        mostrarNotificacao('Por favor, selecione uma forma de pagamento!', 'erro');
+        return;
+    }
+
+    const totalEl = document.getElementById('total-valor-focus') || document.getElementById('total-valor');
+    const recebidoEl = document.getElementById('valor-recebido-focus') || document.getElementById('valor-recebido');
+    
+    const total = parseFloat(totalEl?.innerText?.replace('R$ ', '')?.replace(',', '.')) || 0;
+    const recebido = parseFloat(recebidoEl?.value) || 0;
+    const troco = Math.max(0, recebido - total);
+
+    // Sincroniza o desconto do modo foco para o original
+    const inputDescontoFocus = document.getElementById('input-desconto-focus');
+    const inputDescontoOriginal = document.getElementById('input-desconto');
+    if (inputDescontoFocus && inputDescontoOriginal) {
+        inputDescontoOriginal.value = inputDescontoFocus.value;
+    }
+    descontoAplicado = parseFloat(inputDescontoFocus?.value) || 0;
+
+    const venda = {
+        itens: carrinho,
+        subtotal: subtotalCarrinho,
+        desconto: descontoAplicado,
+        total: total,
+        formaPagamento: formaPagamentoSelecionada,
+        clienteId: clienteSelecionado?.id || null,
+        clienteNome: clienteSelecionado?.nome || null,
+        clienteTelefone: clienteSelecionado?.telefone || null,
+        valorRecebido: recebido,
+        troco: troco,
+        data: new Date().toISOString()
+    };
+
+    fetch('http://localhost:3000/finalizar-venda-pdv', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(venda)
+    })
+    .then(response => response.json())
+    .then(result => {
+        if (result.sucesso) {
+            const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
+            mostrarNotificacao(`Venda #${result.vendaId.slice(-6).toUpperCase()}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`, 'sucesso');
+            
+            // Limpa tudo
+            carrinho = [];
+            clienteSelecionado = null;
+            formaPagamentoSelecionada = null;
+            
+            // Limpa campos
+            const inputDescontoFocus = document.getElementById('input-desconto-focus');
+            const inputDescontoOriginal = document.getElementById('input-desconto');
+            const recebidoFocus = document.getElementById('valor-recebido-focus');
+            const recebidoOriginal = document.getElementById('valor-recebido');
+            
+            if (inputDescontoFocus) inputDescontoFocus.value = '';
+            if (inputDescountOriginal) inputDescontoOriginal.value = '';
+            if (recebidoFocus) recebidoFocus.value = '';
+            if (recebidoOriginal) recebidoOriginal.value = '';
+            
+            // Sai do modo foco
+            if (cartFocusMode) {
+                desativarModoFocoCarrinho();
+            }
+            
+            // Recarrega tudo
+            atualizarCarrinho();
+            atualizarInfoCliente();
+            carregarProdutos();
+            atualizarResumoDiario();
+            carregarClientes();
+            vendasCache = [];
+        } else {
+            mostrarNotificacao('Erro ao registrar venda!', 'erro');
+        }
+    })
+    .catch(err => {
+        console.error("Erro de conexão:", err);
+        mostrarNotificacao('Erro de conexão!', 'erro');
+    });
+}
+
+// ============================================================
+// HOTKEYS ADICIONAIS
+// ============================================================
+
+document.addEventListener('keydown', function(e) {
+    // F5 - Finalizar
+    if (e.key === 'F5') {
+        e.preventDefault();
+        finalizarVenda();
+    }
+    
+    // Escape - Sair do modo foco
+    if (e.key === 'Escape' && cartFocusMode) {
+        desativarModoFocoCarrinho();
+    }
+    
+    // F2 - Focar na busca
+    if (e.key === 'F2') {
+        e.preventDefault();
+        if (cartFocusMode) {
+            document.getElementById('input-busca-focus')?.focus();
+        } else {
+            document.getElementById('input-busca')?.focus();
+        }
+    }
+});
+
+// ============================================================
+// VINcula as funções ao window para funcionar no HTML
+// ============================================================
+
+window.desativarModoFocoCarrinho = desativarModoFocoCarrinho;
+window.selecionarPagamentoFocus = selecionarPagamentoFocus;
+window.togglePaymentMenuFocus = togglePaymentMenuFocus;
+window.calcularTrocoFocus = calcularTrocoFocus;
+window.atualizarCarrinhoFocus = atualizarCarrinhoFocus;
+window.calcularTotalComDescontoFocus = calcularTotalComDescontoFocus;
+
 // Vinculação global das funções para o HTML encontrar
 window.selecionarPagamento = selecionarPagamento;
 window.finalizarVenda = finalizarVenda;
@@ -1492,3 +2291,16 @@ window.fecharModalPagamentoTroca = fecharModalPagamentoTroca;
 window.confirmarPagamentoTroca = confirmarPagamentoTroca;
 window.removerProdutoNovoTroca = removerProdutoNovoTroca;
 window.sincronizarSistema = sincronizarSistema;
+window.abrirVariacoes = abrirVariacoes;
+window.trocarCor = trocarCor;
+window.adicionarAoCarrinho = adicionarAoCarrinho;
+window.removerItem = removerItem;
+window.atualizarCarrinho = atualizarCarrinho;
+window.calcularTotalComDesconto = calcularTotalComDesconto;
+window.calcularTroco = calcularTroco;
+window.togglePaymentMenu = togglePaymentMenu;
+window.selecionarPagamentoFocus = selecionarPagamentoFocus;
+window.togglePaymentMenuFocus = togglePaymentMenuFocus;
+window.desativarModoFocoCarrinho = desativarModoFocoCarrinho;
+window.atualizarCarrinhoFocus = atualizarCarrinhoFocus;
+window.filtrarVendasPorData = filtrarVendasPorData;

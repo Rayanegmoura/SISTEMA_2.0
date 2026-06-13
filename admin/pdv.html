@@ -301,15 +301,43 @@
     </div>
 </div>
 
-    <div id="modal-variacoes" class="modal-pdv" style="display:none;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="modal-titulo">Selecione a Variação</h2>
-                <button onclick="fecharModal()">&times;</button>
+    <!-- Modal Variações - NOVO DESIGN -->
+<div id="modal-variacoes" class="modal-pdv" style="display:none;">
+    <div class="modal-content" style="max-width: 700px; display:flex; flex-direction:column; max-height:90vh;">
+        <!-- Cabeçalho -->
+        <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid #e4e4e7; background:linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); flex-shrink:0;">
+            <div>
+                <h2 id="modal-titulo" style="font-size:18px; font-weight:700; color:#1e1e1e;">Selecione a Variação</h2>
             </div>
-            <div id="variacoes-container" class="variacoes-grid"></div>
+            <button onclick="fecharModal()" style="background:none; border:none; font-size:28px; color:#71717a; cursor:pointer; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%;">&times;</button>
+        </div>
+        
+        <!-- Container principal -->
+        <div style="flex:1; display:flex; flex-direction:column; padding:16px; overflow:hidden; gap:16px;">
+            
+            <!-- Abas de cores -->
+            <div id="cores-tabs-area" style="display:flex; flex-wrap:wrap; gap:8px; padding:10px 14px; background:#f8fafc; border-radius:10px; justify-content:center;">
+                <!-- JS injeta as abas aqui -->
+            </div>
+            
+            <!-- Grid de tamanhos -->
+            <div id="tamanhos-grid-area" style="flex:1; display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; overflow-y:auto; align-content:start; padding-right:4px; min-height:150px;">
+                <!-- JS injeta os cards aqui -->
+            </div>
+            
+            <!-- Footer com preço -->
+            <div id="variacoes-footer-area" style="padding:14px 20px; border-top:1px solid #e4e4e7; background:linear-gradient(135deg, #10b981 0%, #059669 100%); display:flex; justify-content:space-between; align-items:center; flex-shrink:0;">
+                <div>
+                    <div style="color:rgba(255,255,255,0.85); font-size:11px; text-transform:uppercase;">PREÇO</div>
+                    <div id="preco-display" style="color:white; font-size:24px; font-weight:800;">R$ 0,00</div>
+                </div>
+                <div id="estoque-display" style="color:rgba(255,255,255,0.85); font-size:11px; text-align:right;">
+                    <strong style="color:white; font-size:14px; display:block;">0</strong>itens disponíveis
+                </div>
+            </div>
         </div>
     </div>
+</div>
 
 </body>
 
