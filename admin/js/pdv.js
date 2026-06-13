@@ -722,7 +722,12 @@ function limparFormCliente() {
     document.getElementById('cliente-telefone').value = '';
 }
 
+// Versão corrigida - substitua a função finalizarVenda existente no seu pdv.js
+
 async function finalizarVenda() {
+    // ============================================
+    // 1. VALIDAÇÕES INICIAIS
+    // ============================================
     if (carrinho.length === 0) {
         mostrarNotificacao('Carrinho vazio!', 'aviso');
         return;
@@ -730,12 +735,18 @@ async function finalizarVenda() {
 
     if (!formaPagamentoSelecionada) {
         mostrarNotificacao('Por favor, selecione uma forma de pagamento!', 'erro');
-        return; // Bloqueia a execução do código se for null
+        return;
     }
 
-    const total = parseFloat(document.getElementById('total-valor').innerText.replace('R$ ', '').replace(',', '.')) || 0;
-    const recebido = parseFloat(document.getElementById('valor-recebido')?.value || 0) || 0;
-    const troco = recebido - total;
+    // ============================================
+    // 2. PREPARA DADOS DA VENDA
+    // ============================================
+    const totalEl = document.getElementById('total-valor');
+    const recebidoEl = document.getElementById('valor-recebido');
+    
+    const total = totalEl ? parseFloat(totalEl.innerText.replace('R$ ', '').replace(',', '.')) || 0 : 0;
+    const recebido = recibidoEl ? parseFloat(recebidoEl.value) || 0 : 0;
+    const troco = Math.max(0, recebido - total);
 
     const venda = {
         itens: carrinho,
@@ -752,49 +763,104 @@ async function finalizarVenda() {
     };
 
     try {
+        // ============================================
+        // 3. ENVIA PARA O SERVIDOR
+        // ============================================
         const response = await fetch('http://localhost:3000/finalizar-venda-pdv', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(venda)
         });
 
+        // ============================================
+        // 4. TRATA RESPOSTA COM SEGURANÇA
+        // ============================================
+        let result;
+        try {
+            result = await response.json();
+        } catch (e) {
+            // Se falhar em parsear JSON, tenta pegar texto
+            const text = await response.text();
+            console.error("Resposta inválida do servidor:", text);
+            throw new Error(`Servidor retornou erro ${response.status}`);
+        }
+
+        // ============================================
+        // 5. VERIFICA STATUS DA RESPOSTA
+        // ============================================
         if (!response.ok) {
-            throw new Error(`Erro HTTP: ${response.status}`);
+            console.error("Erro HTTP:", response.status, result);
+            throw new Error(result.erro || result.message || `Erro HTTP: ${response.status}`);
         }
 
-        const result = await response.json();
-        
-        if (!result.sucesso) {
-            mostrarNotificacao('Erro ao registrar venda!', 'erro');
-            return;
+        // ============================================
+        // 6. VERIFICA CAMPO SUCESSO
+        // ============================================
+        if (!result) {
+            console.error("Resposta vazia ou null:", result);
+            throw new Error("Resposta inválida do servidor");
         }
 
-        // ✅ SUCESSO - Notificação visual
+        if (result.sucesso === false) {
+            console.error("Venda rejeitada pelo servidor:", result);
+            throw new Error(result.erro || result.message || "Erro ao processar venda");
+        }
+
+        // ============================================
+        // 7. SUCESSO - ATUALIZA INTERFACE
+        // ============================================
         const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
-        mostrarNotificacao(`Venda #${result.vendaId.slice(-6).toUpperCase()}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`, 'sucesso');
+        const vendaId = result.vendaId || result.id || 'N/A';
         
-        // Limpa tudo
+        mostrarNotificacao(
+            `Venda #${vendaId.slice(-6).toUpperCase()}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`, 
+            'sucesso'
+        );
+        
+        // Limpa o carrinho com segurança
         carrinho = [];
         clienteSelecionado = null;
-        document.getElementById('input-desconto').value = '';
-        document.getElementById('valor-recebido').value = '';
-        vendasCache = [];
         
+        // Limpa campos de desconto e troco
+        const inputDesconto = document.getElementById('input-desconto');
+        const inputRecebido = document.getElementById('valor-recebido');
+        if (inputDesconto) inputDesconto.value = '';
+        if (inputRecebido) inputRecebido.value = '';
+        
+        // Reseta forma de pagamento
         formaPagamentoSelecionada = null;
-        document.getElementById('nome-forma-pagamento').innerText = 'Selecione...';
-        document.getElementById('nome-forma-pagamento').style.color = '#64748b';
-        document.getElementById('icon-forma-pagamento').innerHTML = '<i class="bi bi-wallet2"></i>';
-        document.querySelectorAll('.payment-option').forEach(opt => opt.removeAttribute('style'));
+        const nomeEl = document.getElementById('nome-forma-pagamento');
+        if (nomeEl) {
+            nomeEl.innerText = 'Selecione...';
+            nomeEl.style.color = '#64748b';
+        }
+        
+        // Reseta ícones e estilos
+        const iconEl = document.getElementById('icon-forma-pagamento');
+        if (iconEl) iconEl.innerHTML = '<i class="bi bi-wallet2"></i>';
+        
+        document.querySelectorAll('.payment-option').forEach(opt => {
+            opt.removeAttribute('style');
+        });
 
+        // Atualiza telas
         atualizarInfoCliente();
         atualizarCarrinho();
         carregarProdutos();
         atualizarResumoDiario();
         carregarClientes();
-        
+        vendasCache = [];
+
     } catch (err) {
-        console.error("Erro de conexão:", err);
-        mostrarNotificacao('Erro de conexão!', 'erro');
+        // ============================================
+        // 8. TRATAMENTO DE ERROS
+        // ============================================
+        console.error("Erro detalhado:", err);
+        
+        mostrarNotificacao(
+            err.message || 'Erro ao registrar venda!', 
+            'erro'
+        );
     }
 }
 

@@ -4242,30 +4242,30 @@
       "troco": 0
     },
     {
-      "id": "71d7bc44-4cda-42d5-a44d-f67694e97415",
-      "data": "2026-06-13T15:43:25.307Z",
+      "id": "18a73a35-a546-4e59-95e1-78cb657c90ef",
+      "data": "2026-06-13T18:31:07.850Z",
       "itens": [
         {
-          "produtoId": "09e4e73c-ba98-4db8-8e50-437ff5218539",
-          "nome": "Vestido Midi Tricot Modal ",
-          "sku_variacao": "VEM0019VNU",
-          "variacaoInfo": "VINHO / ÚNICO",
-          "preco": 129.9,
+          "produtoId": "e4ec81bc-2b8e-4987-aa8e-32d9b721a23a",
+          "nome": "Short Saia Jeans",
+          "sku_variacao": "SHS0002PR40",
+          "variacaoInfo": "PRETO / 40",
+          "preco": 79.9,
           "quantidade": 1
         },
         {
-          "produtoId": "c096fc2d-0b7f-4e69-9dd3-613644685363",
-          "nome": "Fita Adesiva ",
-          "sku_variacao": "SUT0001NDU",
-          "variacaoInfo": "NUDE / ÚNICO",
-          "preco": 22.9,
+          "produtoId": "48364d24-ca80-4c40-a358-02297f0c17b5",
+          "nome": "Body Tule",
+          "sku_variacao": "BOD0006MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 39.9,
           "quantidade": 1
         }
       ],
-      "subtotal": 152.8,
+      "subtotal": 119.80000000000001,
       "desconto": 0,
-      "total": 152.8,
-      "formaPagamento": "cartao_debito",
+      "total": 119.8,
+      "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
     }
