@@ -2591,7 +2591,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0005PRU"
         },
         {
@@ -2644,7 +2644,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T18:52:16.013Z",
-      "atualizado_em": "2026-04-30T13:50:12.135Z"
+      "atualizado_em": "2026-06-12T22:05:53.519Z"
     },
     {
       "id": "f704b43a-31f5-43f0-a111-a8304ae31189",
@@ -8137,7 +8137,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 4,
+          "estoque": 3,
           "sku_variacao": "SUT0001NDU"
         }
       ],
@@ -8163,7 +8163,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T18:17:05.221Z",
-      "atualizado_em": "2026-06-06T17:48:14.475Z"
+      "atualizado_em": "2026-06-13T15:42:29.256Z"
     },
     {
       "id": "062ce97c-0900-4687-ae13-910495bd33e9",
@@ -9545,7 +9545,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BOD0006PRU"
         },
         {
@@ -9578,7 +9578,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:02:51.489Z",
-      "atualizado_em": "2026-06-12T20:01:04.492Z"
+      "atualizado_em": "2026-06-12T22:05:53.519Z"
     },
     {
       "id": "f8062748-33a4-4b48-bd1e-c022459829a1",
@@ -11946,7 +11946,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0019VNU"
         },
         {
@@ -11980,7 +11980,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:20:45.724Z",
-      "atualizado_em": "2026-06-06T20:24:34.999Z"
+      "atualizado_em": "2026-06-13T15:42:29.256Z"
     },
     {
       "id": "ec56a4a7-e45b-4bb6-a9cd-08656d406726",

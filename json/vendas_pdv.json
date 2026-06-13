@@ -4240,6 +4240,34 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "71d7bc44-4cda-42d5-a44d-f67694e97415",
+      "data": "2026-06-13T15:43:25.307Z",
+      "itens": [
+        {
+          "produtoId": "09e4e73c-ba98-4db8-8e50-437ff5218539",
+          "nome": "Vestido Midi Tricot Modal ",
+          "sku_variacao": "VEM0019VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 129.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "c096fc2d-0b7f-4e69-9dd3-613644685363",
+          "nome": "Fita Adesiva ",
+          "sku_variacao": "SUT0001NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 22.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 152.8,
+      "desconto": 0,
+      "total": 152.8,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
