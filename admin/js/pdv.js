@@ -812,52 +812,66 @@ async function finalizarVenda() {
         const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
         const vendaId = result.vendaId || result.id || 'N/A';
         
-        // Exibe a notificação de sucesso na tela
         mostrarNotificacao(
             `Venda #${vendaId.slice(-6).toUpperCase()}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`,
             'sucesso'
         );
 
-        // 1. Limpa o array e atualiza os estados do carrinho na memória
+        // 1. Limpa o carrinho e reseta os controles na memória
         carrinho = [];
         clienteSelecionado = null;
-        formaPagamentoSelecionada = null;
-        descontoAplicado = 0;
         subtotalCarrinho = 0;
+        descontoAplicado = 0;
 
-        // 2. Limpa os inputs da tela para não sobrarem valores da venda antiga
+        // 2. DESATIVA O MODO FOCO DO CARRINHO VISUALMENTE
+        cartFocusMode = false; // Reseta a variável de controle do sistema
+        if (typeof desativarModoFocoCarrinho === 'function') {
+            desativarModoFocoCarrinho(); // Fecha o design lateral se a função existir
+        } else {
+            // Caso sua função tenha outro nome, ou as classes estejam direto no HTML,
+            // forçamos a remoção da classe ativa do carrinho para ele fechar:
+            document.body.classList.remove('cart-focus-active');
+            const carrinhoContainer = document.getElementById('carrinho-container') || document.querySelector('.cart-container');
+            if (carrinhoContainer) {
+                carrinhoContainer.classList.remove('active');
+                carrinhoContainer.removeAttribute('style'); // Remove estilos inline remanescentes
+            }
+        }
+
+        // 3. Limpa os inputs numéricos de desconto e troco
         const inputDesconto = document.getElementById('input-desconto');
         const inputRecebido = document.getElementById('valor-recebido');
         if (inputDesconto) inputDesconto.value = '';
         if (inputRecebido) inputRecebido.value = '';
 
-        // 3. Reseta o texto da forma de pagamento
+        // 4. Reseta os textos e estados da forma de pagamento
+        formaPagamentoSelecionada = null;
         const nomeEl = document.getElementById('nome-forma-pagamento');
         if (nomeEl) {
             nomeEl.innerText = 'Selecione...';
             nomeEl.style.color = '#64748b';
         }
 
-        // 4. Remove estilos visuais de seleção das formas de pagamento
+        const iconEl = document.getElementById('icon-forma-pagamento');
+        if (iconEl) iconEl.innerHTML = '<i class="bi bi-wallet2"></i>';
+        
         document.querySelectorAll('.payment-option').forEach(opt => {
             opt.removeAttribute('style');
         });
 
-        // 5. Força a atualização visual completa do carrinho (vai renderizar "Carrinho vazio")
+        // 5. Atualiza todos os elementos visuais do PDV para o estado original
         atualizarInfoCliente();
         atualizarCarrinho();
         carregarProdutos();
         atualizarResumoDiario();
         carregarClientes();
         vendasCache = [];
-        
-        // 6. DESATIVAR MODO FOCO / ATUALIZAR PÁGINA:
-        // Como o JavaScript exibe a notificação por 2 segundos antes de sumir, 
-        // vamos dar um pequeno intervalo de 2.2 segundos e recarregar a página.
-        // Isso garante que o Modo Foco suma e a tela limpe perfeitamente para a próxima funcionária usar.
+
+        // 6. Coloca o cursor de volta na barra de busca para a próxima venda automaticamente
         setTimeout(() => {
-            window.location.reload(); 
-        }, 2200);
+            const inputBusca = document.getElementById('input-busca');
+            if (inputBusca) inputBusca.focus();
+        }, 300);
 
     } catch (err) {
         // ============================================
