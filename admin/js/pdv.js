@@ -2214,7 +2214,10 @@ function adicionarAoCarrinho(produtoId, skuVariacao) {
 // Guarda referência da função original
 const finalizarVendaOriginal = finalizarVenda;
 
-function finalizarVenda() {
+async function finalizarVenda() {
+    // ============================================
+    // 1. VALIDAÇÕES INICIAIS
+    // ============================================
     if (carrinho.length === 0) {
         mostrarNotificacao('Carrinho vazio!', 'aviso');
         return;
@@ -2225,20 +2228,15 @@ function finalizarVenda() {
         return;
     }
 
-    const totalEl = document.getElementById('total-valor-focus') || document.getElementById('total-valor');
-    const recebidoEl = document.getElementById('valor-recebido-focus') || document.getElementById('valor-recebido');
+    // ============================================
+    // 2. PREPARA DADOS DA VENDA
+    // ============================================
+    const totalEl = document.getElementById('total-valor');
+    const recebidoEl = document.getElementById('valor-recebido');
     
-    const total = parseFloat(totalEl?.innerText?.replace('R$ ', '')?.replace(',', '.')) || 0;
-    const recebido = parseFloat(recebidoEl?.value) || 0;
+    const total = totalEl ? parseFloat(totalEl.innerText.replace('R$ ', '').replace(',', '.')) || 0 : 0;
+    const recebido = recebidoEl ? parseFloat(recebidoEl.value) || 0 : 0;
     const troco = Math.max(0, recebido - total);
-
-    // Sincroniza o desconto do modo foco para o original
-    const inputDescontoFocus = document.getElementById('input-desconto-focus');
-    const inputDescontoOriginal = document.getElementById('input-desconto');
-    if (inputDescontoFocus && inputDescontoOriginal) {
-        inputDescontoOriginal.value = inputDescontoFocus.value;
-    }
-    descontoAplicado = parseFloat(inputDescontoFocus?.value) || 0;
 
     const venda = {
         itens: carrinho,
@@ -2254,53 +2252,121 @@ function finalizarVenda() {
         data: new Date().toISOString()
     };
 
-    fetch('http://localhost:3000/finalizar-venda-pdv', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(venda)
-    })
-    .then(response => response.json())
-    .then(result => {
-        if (result.sucesso) {
-            const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
-            mostrarNotificacao(`Venda #${result.vendaId.slice(-6).toUpperCase()}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`, 'sucesso');
-            
-            // Limpa tudo
+    // 💡 GUARDAMOS O CARRINHO ANTES DE ENVIAR PARA CASOS DE LIMPEZA EM SUCESSO PARCIAL
+    const itensVendidos = [...carrinho];
+
+    try {
+        // ============================================
+        // 3. ENVIA PARA O SERVIDOR
+        // ============================================
+        const response = await fetch('http://localhost:3000/finalizar-venda-pdv', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(venda)
+        });
+
+        // 🔍 SE O SERVIDOR DEVOLVEU OK (Status 200 a 299), A VENDA FOI COMPUTADA!
+        if (response.ok) {
+            // Se o servidor deu OK, limpamos o carrinho na hora para evitar duplicidade
             carrinho = [];
-            clienteSelecionado = null;
-            formaPagamentoSelecionada = null;
-            
-            // Limpa campos
-            const inputDescontoFocus = document.getElementById('input-desconto-focus');
-            const inputDescontoOriginal = document.getElementById('input-desconto');
-            const recebidoFocus = document.getElementById('valor-recebido-focus');
-            const recebidoOriginal = document.getElementById('valor-recebido');
-            
-            if (inputDescontoFocus) inputDescontoFocus.value = '';
-            if (inputDescountOriginal) inputDescontoOriginal.value = '';
-            if (recebidoFocus) recebidoFocus.value = '';
-            if (recebidoOriginal) recebidoOriginal.value = '';
-            
-            // Sai do modo foco
-            if (cartFocusMode) {
-                desativarModoFocoCarrinho();
-            }
-            
-            // Recarrega tudo
             atualizarCarrinho();
-            atualizarInfoCliente();
-            carregarProdutos();
-            atualizarResumoDiario();
-            carregarClientes();
-            vendasCache = [];
-        } else {
-            mostrarNotificacao('Erro ao registrar venda!', 'erro');
         }
-    })
-    .catch(err => {
-        console.error("Erro de conexão:", err);
-        mostrarNotificacao('Erro de conexão!', 'erro');
+
+        // ============================================
+        // 4. TRATA RESPOSTA COM SEGURANÇA
+        // ============================================
+        let result;
+        try {
+            result = await response.json();
+        } catch (e) {
+            // Se cair aqui, a venda foi salva (response.ok), mas o JSON falhou ou sumiu
+            if (response.ok) {
+                concluirInterfaceSucesso(total);
+                return; // Encerra com sucesso simulado
+            }
+            const text = await response.text();
+            console.error("Resposta inválida do servidor:", text);
+            throw new Error(`Servidor retornou erro ${response.status}`);
+        }
+
+        // ============================================
+        // 5. VERIFICA STATUS DA RESPOSTA SE NÃO CONCLUIU ANTES
+        // ============================================
+        if (!response.ok) {
+            // Se deu erro real, devolvemos os itens pro carrinho se ele foi limpo antes
+            if (carrinho.length === 0) {
+                carrinho = itensVendidos;
+                atualizarCarrinho();
+            }
+            console.error("Erro HTTP:", response.status, result);
+            throw new Error(result.erro || result.message || `Erro HTTP: ${response.status}`);
+        }
+
+        if (result && result.sucesso === false) {
+            if (carrinho.length === 0) {
+                carrinho = itensVendidos;
+                atualizarCarrinho();
+            }
+            console.error("Venda rejeitada pelo servidor:", result);
+            throw new Error(result.erro || result.message || "Erro ao processar venda");
+        }
+
+        // ============================================
+        // 7. SUCESSO TOTAL - FINALIZA
+        // ============================================
+        const vendaId = result.vendaId || result.id || 'N/A';
+        concluirInterfaceSucesso(total, vendaId);
+
+    } catch (err) {
+        // ============================================
+        // 8. TRATAMENTO DE ERROS DE CONEXÃO
+        // ============================================
+        console.error("Erro detalhado:", err);
+        
+        // Mensagem amigável para o operador se a venda foi gravada mas a rede oscilou
+        mostrarNotificacao(
+            err.message || 'Erro de conexão, mas verifique o histórico se a venda foi computada!', 
+            'erro'
+        );
+    }
+}
+
+// Função auxiliar para evitar repetição de código de limpeza visual
+function concluirInterfaceSucesso(total, vendaId = 'N/A') {
+    const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
+    const idFormatado = vendaId !== 'N/A' ? `#${vendaId.slice(-6).toUpperCase()}` : '';
+    
+    mostrarNotificacao(
+        `Venda ${idFormatado}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`, 
+        'sucesso'
+    );
+
+    // Limpa estados residuais
+    carrinho = [];
+    clienteSelecionado = null;
+    
+    const inputDesconto = document.getElementById('input-desconto');
+    const inputRecebido = document.getElementById('valor-recebido');
+    if (inputDesconto) inputDesconto.value = '';
+    if (inputRecebido) inputRecebido.value = '';
+
+    formaPagamentoSelecionada = null;
+    const nomeEl = document.getElementById('nome-forma-pagamento');
+    if (nomeEl) {
+        nomeEl.innerText = 'Selecione...';
+        nomeEl.style.color = '#64748b';
+    }
+
+    document.querySelectorAll('.payment-option').forEach(opt => {
+        opt.removeAttribute('style');
     });
+
+    atualizarInfoCliente();
+    atualizarCarrinho();
+    carregarProdutos();
+    atualizarResumoDiario();
+    carregarClientes();
+    vendasCache = [];
 }
 
 // ============================================================
