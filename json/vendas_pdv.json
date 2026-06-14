@@ -4290,26 +4290,6 @@
       "troco": 0
     },
     {
-      "id": "be8659b1-f181-468d-9522-ddd4978062a7",
-      "data": "2026-06-13T12:36:50.688Z",
-      "itens": [
-        {
-          "produtoId": "f704b43a-31f5-43f0-a111-a8304ae31189",
-          "nome": "Cropped Tricot Modal",
-          "sku_variacao": "CRO0006VDBU",
-          "variacaoInfo": "VERDE BANDEIRA / ÚNICO",
-          "preco": 39.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 39.9,
-      "desconto": 0,
-      "total": 39.9,
-      "formaPagamento": "cartao_credito",
-      "valor_recebido": 0,
-      "troco": 0
-    },
-    {
       "id": "c641a5a4-6d07-404b-9e11-662e759ed7bc",
       "data": "2026-06-13T12:37:15.315Z",
       "itens": [
