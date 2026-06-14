@@ -4328,6 +4328,26 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "a5648b0e-2d82-4a25-9cab-caf0bb04e955",
+      "data": "2026-06-14T12:56:04.940Z",
+      "itens": [
+        {
+          "produtoId": "c096fc2d-0b7f-4e69-9dd3-613644685363",
+          "nome": "Fita Adesiva ",
+          "sku_variacao": "SUT0001NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 22.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 22.9,
+      "desconto": 0,
+      "total": 22.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

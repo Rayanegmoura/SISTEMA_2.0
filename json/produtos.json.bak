@@ -2919,7 +2919,7 @@
         {
           "cor": "VERDE BANDEIRA",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0009VDBU"
         },
         {
@@ -2987,7 +2987,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:08:45.747Z",
-      "atualizado_em": "2026-06-08T14:29:47.539Z"
+      "atualizado_em": "2026-06-14T12:37:15.315Z"
     },
     {
       "id": "4542fcce-0bc2-4e4b-89ec-72772275790e",

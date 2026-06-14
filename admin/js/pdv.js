@@ -812,44 +812,52 @@ async function finalizarVenda() {
         const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
         const vendaId = result.vendaId || result.id || 'N/A';
         
+        // Exibe a notificação de sucesso na tela
         mostrarNotificacao(
-            `Venda #${vendaId.slice(-6).toUpperCase()}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`, 
+            `Venda #${vendaId.slice(-6).toUpperCase()}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`,
             'sucesso'
         );
-        
-        // Limpa o carrinho com segurança
+
+        // 1. Limpa o array e atualiza os estados do carrinho na memória
         carrinho = [];
         clienteSelecionado = null;
-        
-        // Limpa campos de desconto e troco
+        formaPagamentoSelecionada = null;
+        descontoAplicado = 0;
+        subtotalCarrinho = 0;
+
+        // 2. Limpa os inputs da tela para não sobrarem valores da venda antiga
         const inputDesconto = document.getElementById('input-desconto');
         const inputRecebido = document.getElementById('valor-recebido');
         if (inputDesconto) inputDesconto.value = '';
         if (inputRecebido) inputRecebido.value = '';
-        
-        // Reseta forma de pagamento
-        formaPagamentoSelecionada = null;
+
+        // 3. Reseta o texto da forma de pagamento
         const nomeEl = document.getElementById('nome-forma-pagamento');
         if (nomeEl) {
             nomeEl.innerText = 'Selecione...';
             nomeEl.style.color = '#64748b';
         }
-        
-        // Reseta ícones e estilos
-        const iconEl = document.getElementById('icon-forma-pagamento');
-        if (iconEl) iconEl.innerHTML = '<i class="bi bi-wallet2"></i>';
-        
+
+        // 4. Remove estilos visuais de seleção das formas de pagamento
         document.querySelectorAll('.payment-option').forEach(opt => {
             opt.removeAttribute('style');
         });
 
-        // Atualiza telas
+        // 5. Força a atualização visual completa do carrinho (vai renderizar "Carrinho vazio")
         atualizarInfoCliente();
         atualizarCarrinho();
         carregarProdutos();
         atualizarResumoDiario();
         carregarClientes();
         vendasCache = [];
+        
+        // 6. DESATIVAR MODO FOCO / ATUALIZAR PÁGINA:
+        // Como o JavaScript exibe a notificação por 2 segundos antes de sumir, 
+        // vamos dar um pequeno intervalo de 2.2 segundos e recarregar a página.
+        // Isso garante que o Modo Foco suma e a tela limpe perfeitamente para a próxima funcionária usar.
+        setTimeout(() => {
+            window.location.reload(); 
+        }, 2200);
 
     } catch (err) {
         // ============================================
