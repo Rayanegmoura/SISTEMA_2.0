@@ -10825,25 +10825,25 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "BLU0008PRU"
         },
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "BLU0008MRU"
         },
         {
-          "cor": "NUDE",
+          "cor": "AZUL SERENITY",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "BLU0008NDU"
+          "estoque": 1,
+          "sku_variacao": "BLU0008AZSU"
         },
         {
           "cor": "CARAMELO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "BLU0008CRLU"
         },
         {
@@ -10855,8 +10855,20 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "BLU0008VNU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0008NDU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0008VMU"
         }
       ],
       "medidas": {
@@ -10881,7 +10893,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:33:44.445Z",
-      "atualizado_em": "2026-06-10T20:31:27.390Z"
+      "atualizado_em": "2026-06-15T20:59:16.344Z"
     },
     {
       "id": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
