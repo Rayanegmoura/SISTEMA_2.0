@@ -2695,7 +2695,7 @@
         {
           "cor": "VERDE BANDEIRA",
           "tamanho": "ÚNICO",
-          "estoque": -1,
+          "estoque": 0,
           "sku_variacao": "CRO0006VDBU"
         },
         {
@@ -8137,7 +8137,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "SUT0001NDU"
         }
       ],
@@ -8163,7 +8163,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T18:17:05.221Z",
-      "atualizado_em": "2026-06-13T15:43:25.307Z"
+      "atualizado_em": "2026-06-14T12:56:04.940Z"
     },
     {
       "id": "062ce97c-0900-4687-ae13-910495bd33e9",
