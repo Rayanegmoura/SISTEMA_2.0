@@ -4328,6 +4328,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "21ca4d83-4952-46ea-9e75-d74e9e84f206",
+      "data": "2026-06-15T21:32:35.525Z",
+      "itens": [
+        {
+          "produtoId": "d8060e5a-ab48-4e42-94b5-a2ba125c3b4c",
+          "nome": "Calça Cirrê Cinto",
+          "sku_variacao": "CAL0004PRG",
+          "variacaoInfo": "PRETO / G",
+          "preco": 109.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 109.9,
+      "desconto": 0,
+      "total": 109.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

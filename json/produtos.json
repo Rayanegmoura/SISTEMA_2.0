@@ -10264,25 +10264,25 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 5,
           "sku_variacao": "SAM0002OFWU"
         },
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 3,
           "sku_variacao": "SAM0002PRU"
         },
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 6,
           "sku_variacao": "SAM0002MRU"
         },
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 4,
           "sku_variacao": "SAM0002NDU"
         },
         {
@@ -10306,7 +10306,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SAM0002VNU"
         },
         {
@@ -10356,7 +10356,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-06-06T17:59:10.032Z"
+      "atualizado_em": "2026-06-15T21:29:26.699Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -11288,7 +11288,7 @@
         {
           "cor": "PRETO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0004PRG"
         },
         {
@@ -11320,7 +11320,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T19:32:33.791Z",
-      "atualizado_em": "2026-05-21T17:53:10.887Z"
+      "atualizado_em": "2026-06-15T21:32:35.526Z"
     },
     {
       "id": "71fa923c-6cd4-460f-8629-67e584a780b7",
