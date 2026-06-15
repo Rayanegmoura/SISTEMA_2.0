@@ -1820,7 +1820,7 @@
       "categoria_id": "VEM",
       "subcategoria": "",
       "sku": "VEM0001",
-      "preco_compra": 50,
+      "preco_compra": 45,
       "preco": 124.9,
       "preco_promocional": 0,
       "tags": [
@@ -1902,7 +1902,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:16:33.043Z",
-      "atualizado_em": "2026-06-15T21:10:39.525Z"
+      "atualizado_em": "2026-06-15T21:11:10.066Z"
     },
     {
       "id": "35e41451-9ed7-4029-870d-9b974db10cd3",
