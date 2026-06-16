@@ -85,6 +85,14 @@
       "nome": "SUTIA"
     },
     {
+      "id": "CAS",
+      "nome": "CASACO"
+    },
+    {
+      "id": "JAQ",
+      "nome": "JAQUETA"
+    },
+    {
       "id": "SAN",
       "nome": "SANDÁLIAS"
     }
@@ -10938,32 +10946,38 @@
         {
           "cor": "ONCINHA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 3,
           "sku_variacao": "VEM0015ONU"
         },
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "VEM0015MRU"
+        },
+        {
+          "cor": "CARAMELO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0015CRLU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "VEM0015AZU"
         },
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 3,
           "sku_variacao": "VEM0015VNU"
         },
         {
-          "cor": "COLORIDO",
+          "cor": "CORAL",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0015CLU"
-        },
-        {
-          "cor": "PRETO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0015PRU"
+          "estoque": 1,
+          "sku_variacao": "VEM0015CRU"
         }
       ],
       "medidas": {
@@ -10993,7 +11007,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:50:55.354Z",
-      "atualizado_em": "2026-06-06T18:00:10.774Z"
+      "atualizado_em": "2026-06-16T14:38:21.784Z"
     },
     {
       "id": "bfe3d87b-8957-41e8-947f-a0bec293f954",
