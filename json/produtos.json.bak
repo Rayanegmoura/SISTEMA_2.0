@@ -12607,6 +12607,12 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEM0024PRU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0024VNU"
         }
       ],
       "medidas": {
@@ -12629,7 +12635,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-16T14:25:48.029Z",
-      "atualizado_em": "2026-06-16T14:25:48.030Z"
+      "atualizado_em": "2026-06-16T14:26:17.419Z"
     }
   ]
 }
