@@ -9583,7 +9583,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 15,
           "sku_variacao": "BOD0006PRU"
         },
         {
@@ -9591,6 +9591,12 @@
           "tamanho": "ÚNICO",
           "estoque": 0,
           "sku_variacao": "BOD0006MRU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 5,
+          "sku_variacao": "BOD0006VNU"
         }
       ],
       "medidas": {
@@ -9616,7 +9622,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:02:51.489Z",
-      "atualizado_em": "2026-06-13T18:31:07.850Z"
+      "atualizado_em": "2026-06-16T17:23:24.542Z"
     },
     {
       "id": "f8062748-33a4-4b48-bd1e-c022459829a1",
@@ -11093,7 +11099,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 3,
           "sku_variacao": "BLU0010PRU"
         },
         {
@@ -11105,7 +11111,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 3,
           "sku_variacao": "BLU0010VNU"
         }
       ],
@@ -11132,7 +11138,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:42:38.313Z",
-      "atualizado_em": "2026-05-28T17:41:24.575Z"
+      "atualizado_em": "2026-06-16T17:15:19.817Z"
     },
     {
       "id": "c4c3ce6f-225e-4340-a165-cb8f0ab3425d",
