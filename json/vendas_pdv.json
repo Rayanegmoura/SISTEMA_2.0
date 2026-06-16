@@ -4348,6 +4348,26 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "41ca3cf5-0741-4e72-a55b-d2e257b88e6b",
+      "data": "2026-06-16T17:13:41.932Z",
+      "itens": [
+        {
+          "produtoId": "154e68de-54cf-4804-a3a9-1cc81998bd20",
+          "nome": "Blusa Tule",
+          "sku_variacao": "BLU0011OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 49.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 49.9,
+      "desconto": 0,
+      "total": 49.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

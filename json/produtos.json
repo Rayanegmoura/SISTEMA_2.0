@@ -11218,7 +11218,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0011OFWU"
         },
         {
@@ -11263,7 +11263,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:58:10.985Z",
-      "atualizado_em": "2026-05-31T18:39:16.956Z"
+      "atualizado_em": "2026-06-16T17:13:41.934Z"
     },
     {
       "id": "d8060e5a-ab48-4e42-94b5-a2ba125c3b4c",

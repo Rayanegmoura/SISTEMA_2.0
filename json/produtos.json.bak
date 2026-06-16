@@ -12650,6 +12650,69 @@
       "observacoes": "",
       "criado_em": "2026-06-16T14:25:48.029Z",
       "atualizado_em": "2026-06-16T14:26:17.419Z"
+    },
+    {
+      "id": "7c172598-9be3-4335-8ca7-b19b8fdc6df1",
+      "nome": "Casaco Tricot Modal",
+      "colecao": "",
+      "categoria_id": "CAS",
+      "subcategoria": "",
+      "sku": "CAS0001",
+      "preco_compra": 30,
+      "preco": 74.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CAS0001VNU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CAS0001MRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CAS0001PRU"
+        },
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CAS0001OFWU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-06-16T17:08:44.975Z",
+      "atualizado_em": "2026-06-16T17:08:44.975Z"
     }
   ]
 }
