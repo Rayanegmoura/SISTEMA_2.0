@@ -12579,6 +12579,57 @@
       "observacoes": "",
       "criado_em": "2026-05-15T22:41:56.946Z",
       "atualizado_em": "2026-05-15T22:41:56.946Z"
+    },
+    {
+      "id": "1baf8bfe-3d1b-464b-83b9-3e3a5b0b1b05",
+      "nome": "Vestido Midi Poliamida",
+      "colecao": "",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0024",
+      "preco_compra": 50,
+      "preco": 139.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "d0646ca7-f416-4bde-b819-ebb2d4357bbb",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0024MRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0024PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-06-16T14:25:48.029Z",
+      "atualizado_em": "2026-06-16T14:25:48.030Z"
     }
   ]
 }
