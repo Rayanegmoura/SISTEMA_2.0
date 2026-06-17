@@ -2944,7 +2944,9 @@
       "preco_compra": 15,
       "preco": 39.9,
       "preco_promocional": 0,
-      "tags": [],
+      "tags": [
+        ""
+      ],
       "fornecedor": "",
       "descricao": "",
       "variacoes": [
@@ -2955,34 +2957,22 @@
           "sku_variacao": "CRO0009VDBU"
         },
         {
-          "cor": "VERMELHO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "CRO0009VMU"
-        },
-        {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "CRO0009BRU"
-        },
-        {
-          "cor": "CORAL",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "CRO0009CRU"
         },
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "CRO0009PRU"
         },
         {
-          "cor": "PINK",
+          "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "CRO0009PKU"
+          "estoque": 2,
+          "sku_variacao": "CRO0009VNU"
         },
         {
           "cor": "NUDE",
@@ -3019,7 +3009,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:08:45.747Z",
-      "atualizado_em": "2026-06-14T12:37:15.315Z"
+      "atualizado_em": "2026-06-16T17:32:21.329Z"
     },
     {
       "id": "4542fcce-0bc2-4e4b-89ec-72772275790e",

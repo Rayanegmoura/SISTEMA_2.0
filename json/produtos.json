@@ -12709,6 +12709,69 @@
       "observacoes": "",
       "criado_em": "2026-06-16T17:08:44.975Z",
       "atualizado_em": "2026-06-16T17:08:44.975Z"
+    },
+    {
+      "id": "3f8894cb-5f66-4452-a90f-7cca1f9ac249",
+      "nome": "Cropped Tricot Modal",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0036",
+      "preco_compra": 20,
+      "preco": 49.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0036BRU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0036VNU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0036PRU"
+        },
+        {
+          "cor": "CARAMELO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0036CRLU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-06-17T15:06:24.694Z",
+      "atualizado_em": "2026-06-17T15:06:24.695Z"
     }
   ]
 }
