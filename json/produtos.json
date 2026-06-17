@@ -12859,6 +12859,93 @@
       "observacoes": "",
       "criado_em": "2026-06-17T15:22:35.381Z",
       "atualizado_em": "2026-06-17T15:22:35.381Z"
+    },
+    {
+      "id": "7a78b891-16d8-4e9e-aca5-285dfe9fc54a",
+      "nome": "Short de Napa",
+      "colecao": "",
+      "categoria_id": "SHO",
+      "subcategoria": "",
+      "sku": "SHO0015",
+      "preco_compra": 25,
+      "preco": 64.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "361dc4ea-6ae3-4495-afc2-4c00c4737487",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0015PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0015PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0015PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0015PRGG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0015MRP"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0015MRM"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0015MRG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0015MRGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-06-17T15:24:18.597Z",
+      "atualizado_em": "2026-06-17T15:24:18.597Z"
     }
   ]
 }
