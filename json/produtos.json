@@ -12946,6 +12946,117 @@
       "observacoes": "",
       "criado_em": "2026-06-17T15:24:18.597Z",
       "atualizado_em": "2026-06-17T15:24:18.597Z"
+    },
+    {
+      "id": "023e43b0-963f-4efa-bb59-80e4865b4880",
+      "nome": "Calça Cargo Alfaiataria",
+      "colecao": "",
+      "categoria_id": "CAL",
+      "subcategoria": "",
+      "sku": "CAL0006",
+      "preco_compra": 50,
+      "preco": 129.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "CAL0006BRP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "CAL0006BRM"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "CAL0006BRG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "CAL0006BRGG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "CAL0006MRP"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "CAL0006MRM"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "CAL0006MRG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "CAL0006MRGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "CAL0006PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "CAL0006PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "CAL0006PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "CAL0006PRGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-06-17T16:18:37.086Z",
+      "atualizado_em": "2026-06-17T16:18:37.086Z"
     }
   ]
 }
