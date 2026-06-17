@@ -10621,31 +10621,31 @@
         {
           "cor": "BRANCO",
           "tamanho": "P",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0012BRP"
         },
         {
           "cor": "BRANCO",
           "tamanho": "M",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0012BRM"
         },
         {
           "cor": "BRANCO",
           "tamanho": "G",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0012BRG"
         },
         {
           "cor": "BRANCO",
           "tamanho": "GG",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0012BRGG"
         },
         {
           "cor": "NUDE",
           "tamanho": "P",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0012NDP"
         },
         {
@@ -10663,7 +10663,7 @@
         {
           "cor": "NUDE",
           "tamanho": "GG",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0012NDGG"
         },
         {
@@ -10675,7 +10675,7 @@
         {
           "cor": "MARROM",
           "tamanho": "M",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0012MRM"
         },
         {
@@ -10687,31 +10687,31 @@
         {
           "cor": "MARROM",
           "tamanho": "GG",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0012MRGG"
         },
         {
           "cor": "PRETO",
           "tamanho": "P",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SHO0012PRP"
         },
         {
           "cor": "PRETO",
           "tamanho": "M",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SHO0012PRM"
         },
         {
           "cor": "PRETO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 3,
           "sku_variacao": "SHO0012PRG"
         },
         {
           "cor": "PRETO",
           "tamanho": "GG",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SHO0012PRGG"
         }
       ],
@@ -10737,7 +10737,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-06-06T19:44:34.514Z"
+      "atualizado_em": "2026-06-17T15:20:34.121Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
@@ -12772,6 +12772,93 @@
       "observacoes": "",
       "criado_em": "2026-06-17T15:06:24.694Z",
       "atualizado_em": "2026-06-17T15:06:24.695Z"
+    },
+    {
+      "id": "efb64450-316b-43d0-8205-bafed6c361b6",
+      "nome": "Short de Napa ",
+      "colecao": "",
+      "categoria_id": "SHO",
+      "subcategoria": "",
+      "sku": "SHO0014",
+      "preco_compra": 20,
+      "preco": 54.9,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "361dc4ea-6ae3-4495-afc2-4c00c4737487",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 2,
+          "sku_variacao": "SHO0014PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 2,
+          "sku_variacao": "SHO0014PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 2,
+          "sku_variacao": "SHO0014PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 2,
+          "sku_variacao": "SHO0014PRGG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0014MRP"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0014MRM"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0014MRG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0014MRGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-06-17T15:22:35.381Z",
+      "atualizado_em": "2026-06-17T15:22:35.381Z"
     }
   ]
 }
