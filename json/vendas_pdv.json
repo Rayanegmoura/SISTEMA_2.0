@@ -4388,6 +4388,26 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "fcc4c16c-b3bd-43c5-bd49-0e8eb0bc12aa",
+      "data": "2026-06-18T20:32:30.114Z",
+      "itens": [
+        {
+          "produtoId": "c4c3ce6f-225e-4340-a165-cb8f0ab3425d",
+          "nome": "Macaquinho",
+          "sku_variacao": "MAC0003VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 89.9,
+      "desconto": 0,
+      "total": 89.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
