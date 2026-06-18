@@ -4408,6 +4408,34 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "6f7c7866-2f6a-42c3-94ae-0d6b4dcede38",
+      "data": "2026-06-18T21:14:36.748Z",
+      "itens": [
+        {
+          "produtoId": "e88fd9b4-8462-4aa9-983a-f2ddf020ef1b",
+          "nome": "Cropped OverSized Adidas",
+          "sku_variacao": "CRO0030MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 34.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "efb64450-316b-43d0-8205-bafed6c361b6",
+          "nome": "Short de Napa ",
+          "sku_variacao": "SHO0014MRGG",
+          "variacaoInfo": "MARROM / GG",
+          "preco": 54.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 89.8,
+      "desconto": 0,
+      "total": 89.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
