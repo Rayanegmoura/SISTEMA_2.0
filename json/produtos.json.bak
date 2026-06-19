@@ -12621,7 +12621,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0024VNU"
         }
       ],
@@ -12645,7 +12645,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-16T14:25:48.029Z",
-      "atualizado_em": "2026-06-16T14:26:17.419Z"
+      "atualizado_em": "2026-06-19T14:49:36.831Z"
     },
     {
       "id": "7c172598-9be3-4335-8ca7-b19b8fdc6df1",

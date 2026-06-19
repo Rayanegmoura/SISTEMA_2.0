@@ -9,6 +9,7 @@ let mostrandoFormCliente = false;
 let cartFocusMode = false; 
 
 // Inicialização
+// Inicialização
 document.addEventListener('DOMContentLoaded', async function() {
     await Promise.all([
         carregarProdutos(),
@@ -18,11 +19,26 @@ document.addEventListener('DOMContentLoaded', async function() {
     configurarBusca();
     atualizarResumoDiario();
     
-    // Hotkeys
+    // 1. Dá foco imediato ao campo de busca assim que o sistema abre
+    const inputBusca = document.getElementById('input-busca');
+    if (inputBusca) inputBusca.focus();
+    
+    // 2. Garante que se o operador clicar fora por engano, o foco volta após 3 segundos
+    document.addEventListener('click', function(e) {
+        // Se não clicou em nenhum botão, link ou outro input importante, devolve o foco para a busca
+        const tagsIgnorar = ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'];
+        if (!tagsIgnorar.includes(e.target.tagName)) {
+            setTimeout(() => {
+                if (inputBusca) inputBusca.focus();
+            }, 500); // Meio segundo após o clique fora, o foco retorna sozinho
+        }
+    });
+
+    // Hotkeys existentes
     document.addEventListener('keydown', function(e) {
         if (e.key === 'F2') {
             e.preventDefault();
-            document.getElementById('input-busca').focus();
+            if (inputBusca) inputBusca.focus();
         } else if (e.key === 'F5') {
             e.preventDefault();
             finalizarVenda();
@@ -838,6 +854,10 @@ async function finalizarVenda() {
             }
         }
 
+        // 🌟 ADICIONA ESTA LINHA AQUI ABAIXO PARA FECHAR O DROPDOWN/MODAL DE PAGAMENTO:
+        const dropdownPagamento = document.getElementById('payment-dropdown');
+        if (dropdownPagamento) dropdownPagamento.style.display = 'none';
+
         // 3. Limpa os inputs numéricos de desconto e troco
         const inputDesconto = document.getElementById('input-desconto');
         const inputRecebido = document.getElementById('valor-recebido');
@@ -971,6 +991,7 @@ function configurarBusca() {
     const inputBusca = document.getElementById('input-busca');
     if (!inputBusca) return;
 
+    // 1. Filtro visual na grade enquanto o operador digita manualmente
     inputBusca.addEventListener('input', function(e) {
         const termo = e.target.value.toLowerCase().trim();
         const filtrados = produtosData.filter(p => {
@@ -982,22 +1003,39 @@ function configurarBusca() {
         renderizarGradeProdutos(filtrados);
     });
 
+    // 2. Lógica exata para o Leitor de Código de Barras (Gatilho no Enter)
     inputBusca.addEventListener('keydown', function(e) {
         if (e.key === 'Enter') {
-            e.preventDefault();
-            const termo = e.target.value.toLowerCase().trim();
+            e.preventDefault(); // Impede o comportamento padrão de recarregar a página
             
+            const termo = e.target.value.trim(); // Mantém o formato original para segurança
+            if (!termo) return;
+
+            let produtoEncontrado = null;
+            let variacaoEncontrada = null;
+
+            // Busca ignorando maiúsculas/minúsculas de forma robusta
             for (const p of produtosData) {
-                const v = p.variacoes?.find(v => (v.sku_variacao || '').toLowerCase() === termo);
+                const v = p.variacoes?.find(v => (v.sku_variacao || '').trim().toLowerCase() === termo.toLowerCase());
                 if (v) {
-                    adicionarAoCarrinho(p.id, v.sku_variacao);
-                    e.target.value = '';
-                    renderizarGradeProdutos(produtosData);
-                    return;
+                    produtoEncontrado = p;
+                    variacaoEncontrada = v;
+                    break;
                 }
             }
-            alert("Produto não encontrado!");
-            e.target.value = '';
+
+            if (produtoEncontrado && variacaoEncontrada) {
+                // Passamos o SKU original da variação encontrada para evitar erros no strict equal (===)
+                adicionarAoCarrinho(produtoEncontrado.id, variacaoEncontrada.sku_variacao);
+                
+                // Limpa o campo de busca imediatamente para o próximo bipe
+                e.target.value = '';
+                renderizarGradeProdutos(produtosData);
+            } else {
+                alert(`Produto com o código "${termo}" não foi encontrado!`);
+                e.target.value = '';
+                inputBusca.focus();
+            }
         }
     });
 }
