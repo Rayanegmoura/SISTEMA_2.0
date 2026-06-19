@@ -854,10 +854,6 @@ async function finalizarVenda() {
             }
         }
 
-        // 🌟 ADICIONA ESTA LINHA AQUI ABAIXO PARA FECHAR O DROPDOWN/MODAL DE PAGAMENTO:
-        const dropdownPagamento = document.getElementById('payment-dropdown');
-        if (dropdownPagamento) dropdownPagamento.style.display = 'none';
-
         // 3. Limpa os inputs numéricos de desconto e troco
         const inputDesconto = document.getElementById('input-desconto');
         const inputRecebido = document.getElementById('valor-recebido');
