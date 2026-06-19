@@ -3982,9 +3982,9 @@
       "data": "2026-06-10T17:08:39.001Z",
       "itens": [
         {
-          "produtoId": "1ec66c94-9313-42d6-87bc-a730e2fca53b",
+          "produtoId": "ff31249b-b34e-4289-ad01-e9fa8c42abc9",
           "nome": "Vestido Longo Flores",
-          "sku_variacao": "VEL0003AZU",
+          "sku_variacao": "VEL0005AZU",
           "variacaoInfo": "AZUL / ÚNICO",
           "preco": 129.9,
           "quantidade": 1
@@ -4434,6 +4434,26 @@
       "desconto": 0,
       "total": 89.8,
       "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
+    },
+    {
+      "id": "aff53065-945c-4353-a147-1ea5ebc8c265",
+      "data": "2026-06-19T14:49:36.829Z",
+      "itens": [
+        {
+          "produtoId": "1baf8bfe-3d1b-464b-83b9-3e3a5b0b1b05",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0024VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 139.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 139.9,
+      "desconto": 0,
+      "total": 139.9,
+      "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
     }
