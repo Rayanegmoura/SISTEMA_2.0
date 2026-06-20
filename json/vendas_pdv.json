@@ -4476,6 +4476,34 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "4584a5af-7182-44f4-a4d8-be6dfdb0ff3a",
+      "data": "2026-06-20T14:27:58.095Z",
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "4fbdfbde-6323-48a4-9dc9-b23f333dde85",
+          "nome": "Body Poliamida ",
+          "sku_variacao": "BOD0005OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 79.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 154.8,
+      "desconto": 0,
+      "total": 154.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
