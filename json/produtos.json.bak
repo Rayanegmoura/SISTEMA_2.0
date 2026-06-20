@@ -8458,7 +8458,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BOD0005OFWU"
         },
         {
@@ -8504,7 +8504,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T03:14:12.077Z",
-      "atualizado_em": "2026-04-20T00:56:04.631Z"
+      "atualizado_em": "2026-06-20T14:27:58.095Z"
     },
     {
       "id": "4c451391-3ee8-4457-9b7a-cbbbfc7c399c",
@@ -10280,7 +10280,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 6,
+          "estoque": 5,
           "sku_variacao": "SAM0002MRU"
         },
         {
@@ -10360,7 +10360,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-06-15T21:29:26.699Z"
+      "atualizado_em": "2026-06-20T14:27:58.095Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
