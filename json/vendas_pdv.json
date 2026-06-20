@@ -4524,6 +4524,42 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "04cfdfeb-b2cf-4a8c-b196-43f335a422e5",
+      "data": "2026-06-20T19:44:51.119Z",
+      "itens": [
+        {
+          "produtoId": "efb64450-316b-43d0-8205-bafed6c361b6",
+          "nome": "Short de Napa ",
+          "sku_variacao": "SHO0014PRGG",
+          "variacaoInfo": "PRETO / GG",
+          "preco": 54.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "4fbdfbde-6323-48a4-9dc9-b23f333dde85",
+          "nome": "Body Poliamida ",
+          "sku_variacao": "BOD0005MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 79.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "cd880d83-71cf-49d3-89c3-8d6834f4e484",
+          "nome": "Cropped OverSized",
+          "sku_variacao": "CRO0035NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 179.70000000000002,
+      "desconto": 5,
+      "total": 174.7,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
