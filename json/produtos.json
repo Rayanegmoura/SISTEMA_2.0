@@ -12634,8 +12634,11 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1782139028154-IMG_1001.jpg",
+      "imagens": [
+        "uploads/produtos/1782139028154-IMG_1001.jpg",
+        "uploads/produtos/1782139028161-IMG_1002.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -12645,7 +12648,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-16T14:25:48.029Z",
-      "atualizado_em": "2026-06-19T14:49:36.831Z"
+      "atualizado_em": "2026-06-22T14:37:08.133Z"
     },
     {
       "id": "7c172598-9be3-4335-8ca7-b19b8fdc6df1",
@@ -12760,8 +12763,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1782139007747-IMG_1004.jpg",
+      "imagens": [
+        "uploads/produtos/1782139007747-IMG_1004.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -12771,7 +12776,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-17T15:06:24.694Z",
-      "atualizado_em": "2026-06-17T15:06:24.695Z"
+      "atualizado_em": "2026-06-22T14:36:47.727Z"
     },
     {
       "id": "efb64450-316b-43d0-8205-bafed6c361b6",
