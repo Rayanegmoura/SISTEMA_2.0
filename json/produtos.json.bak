@@ -10942,7 +10942,7 @@
         {
           "cor": "ONCINHA",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "VEM0015ONU"
         },
         {
@@ -11003,7 +11003,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:50:55.354Z",
-      "atualizado_em": "2026-06-16T14:38:21.784Z"
+      "atualizado_em": "2026-06-22T21:36:11.744Z"
     },
     {
       "id": "bfe3d87b-8957-41e8-947f-a0bec293f954",

@@ -13029,7 +13029,7 @@
         {
           "cor": "PRETO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0006PRP"
         },
         {
@@ -13075,7 +13075,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-17T16:18:37.086Z",
-      "atualizado_em": "2026-06-22T14:36:22.135Z"
+      "atualizado_em": "2026-06-23T19:02:31.434Z"
     }
   ]
 }
