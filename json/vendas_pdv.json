@@ -4628,6 +4628,26 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "b8c668a9-5b4d-4dcc-9d17-6bd38db49464",
+      "data": "2026-06-24T18:22:37.552Z",
+      "itens": [
+        {
+          "produtoId": "0ec49e89-b8df-4402-bc0f-45f790916025",
+          "nome": "Body Poliamida",
+          "sku_variacao": "BOD0009OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 79.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 79.9,
+      "desconto": 0,
+      "total": 79.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
