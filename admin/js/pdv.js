@@ -2392,12 +2392,19 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
     const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
     const idFormatado = vendaId !== 'N/A' ? `#${vendaId.slice(-6).toUpperCase()}` : '';
     
+    // 1. Mostra a notificação de sucesso para o operador
     mostrarNotificacao(
         `Venda ${idFormatado}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`, 
         'sucesso'
     );
 
-    // Limpa estados residuais
+    // 2. SOLUÇÃO RÁPIDA: Aguarda 2 segundos (tempo da animação da notificação) e recarrega a página
+    setTimeout(() => {
+        window.location.reload();
+    }, 2000);
+
+    // O código abaixo se torna opcional já que a página vai atualizar, 
+    // mas mantemos aqui por segurança caso o recarregamento falhe por algum motivo.
     carrinho = [];
     clienteSelecionado = null;
     
