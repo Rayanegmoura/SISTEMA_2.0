@@ -64,122 +64,134 @@ function renderizarTabela(produtos) {
     tbody.innerHTML = '';
 
     if (produtos.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">Nenhum produto encontrado.</td></tr>';
+        // Mudei o colspan para 10, já que adicionamos uma coluna extra (a da seta)
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;">Nenhum produto encontrado.</td></tr>';
         return;
     }
 
     produtos.forEach(p => {
         const estoqueTotal = p.variacoes.reduce((acc, v) => acc + parseInt(v.estoque || 0), 0);
 
-        // 1. Lógica de Status (Adicionado Esgotado)
+        // 1. Lógica de Status
         let statusClass = 'status-normal';
         let statusTexto = 'Normal';
         if (estoqueTotal <= 0) { statusClass = 'status-critical'; statusTexto = 'Esgotado'; }
         else if (estoqueTotal <= 2) { statusClass = 'status-critical'; statusTexto = 'Crítico'; }
         else if (estoqueTotal < 5) { statusClass = 'status-low'; statusTexto = 'Baixo'; }
 
-        // 2. Lógica de Preço (Promoção com visual De/Por)
+        // 2. Lógica de Preço
         const isPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
         let htmlPreco = `<span class="price-text">${formatarMoeda(p.preco)}</span>`;
-
         if (isPromo) {
             htmlPreco = `
             <div style="display: flex; flex-direction: column; line-height: 1.1;">
-                <small style="text-decoration: line-through; color: var(--text-sub); font-size: 0.85em;">
-                    ${formatarMoeda(p.preco)}
-                </small>
-                <strong style="color: #e74c3c;">
-                    ${formatarMoeda(p.preco_promocional)}
-                </strong>
+                <small style="text-decoration: line-through; color: var(--text-sub); font-size: 0.85em;">${formatarMoeda(p.preco)}</small>
+                <strong style="color: #e74c3c;">${formatarMoeda(p.preco_promocional)}</strong>
             </div>`;
         }
 
-        // Usar status_produto (ativo = visível, pausado = invisível, arquivado = especial)
         const isPausado = p.status_produto === 'status_pausado';
         const isArquivado = p.status_produto === 'status_arquivado';
+        const idDetalhes = `detalhes-${p.id}`; // ID para a linha de expansão
+
+        // Linha Principal
         const tr = document.createElement('tr');
-
-        // Aplica as cores de fundo e opacidade para pausado ou esgotado
-        if (isPausado || isArquivado) {
-            tr.classList.add('linha-pausada');
-        } else if (estoqueTotal <= 0) {
-            tr.style.opacity = '0.5';
-            tr.style.backgroundColor = '#f9f9f9';
-        } else if (isPromo) {
-            tr.style.backgroundColor = '#fffafb';
-        }
-
-        // Lógica do ícone do Olho baseada em status_produto
-        let iconeOlho = 'bi-eye';
-        let corOlho = '';
-        let tituloOlho = 'Ativar/Desativar Visibilidade';
-
-        if (p.status_produto === 'status_pausado') {
-            iconeOlho = 'bi-eye-slash';
-            corOlho = 'color: var(--text-sub);';
-            tituloOlho = 'Produto pausado (clique para ativar)';
-        } else if (p.status_produto === 'status_arquivado') {
-            iconeOlho = 'bi-archive';
-            corOlho = 'color: var(--danger);';
-            tituloOlho = 'Produto arquivado (não editável)';
-        } else {
-            tituloOlho = 'Produto ativo (clique para pausar)';
-        }
-
-        const detalhesEstoque = p.variacoes.map(v => `${v.nome}: ${v.estoque}`).join('\n');
+        
+        // Aplica as classes de estilo que você já usava
+        if (isPausado || isArquivado) tr.classList.add('linha-pausada');
+        else if (estoqueTotal <= 0) { tr.style.opacity = '0.5'; tr.style.backgroundColor = '#f9f9f9'; }
+        else if (isPromo) { tr.style.backgroundColor = '#fffafb'; }
 
         tr.innerHTML = `
-    <td>${p.id.substring(0, 8)}</td>
-    <td style="color:var(--text-sub)"><strong>${p.sku}</strong></td>
-    <td>
-        <div style="display:flex; align-items:center; gap:10px;">
-            <img src="http://localhost:3000/${p.imagem_principal}" 
-                 onerror="this.src='https://placehold.co/40x40?text=S/F'" 
-                 width="35" height="35" style="border-radius:6px; object-fit:cover;">
-            <strong>${p.nome}</strong>
-        </div>
-    </td>
-    <td>${p.categoria_id}</td>
-    <td>${htmlPreco}</td>
-    <td style="color:var(--text-sub)">${formatarMoeda(p.preco_compra)}</td>
-    <td class="stock-info">
-        <strong>${estoqueTotal}</strong> <small>un</small>
-    </td>
-    <td><span class="status-badge ${statusClass}">${statusTexto}</span></td>
-    <td>
-        <div style="display:flex; gap:5px;">
-            <button class="btn-action" title="Imprimir" onclick="imprimir('${p.id}')">
-                <i class="bi bi-printer"></i>
-            </button>
+            <td>
+                <button class="btn-action" onclick="toggleDetalhes('${idDetalhes}')">
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+            </td>
+            <td>${p.id.substring(0, 8)}</td>
+            <td style="color:var(--text-sub)"><strong>${p.sku}</strong></td>
+            <td>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <img src="http://localhost:3000/${p.imagem_principal}" onerror="this.src='https://placehold.co/40x40?text=S/F'" width="35" height="35" style="border-radius:6px; object-fit:cover;">
+                    <strong>${p.nome}</strong>
+                </div>
+            </td>
+            <td>${p.categoria_id}</td>
+            <td>${htmlPreco}</td>
+            <td style="color:var(--text-sub)">${formatarMoeda(p.preco_compra)}</td>
+            <td class="stock-info"><strong>${estoqueTotal}</strong> <small>un</small></td>
+            <td><span class="status-badge ${statusClass}">${statusTexto}</span></td>
+            <td>
+                <div style="display:flex; gap:5px;">
+                    <button class="btn-action" title="Imprimir" onclick="imprimir('${p.id}')"><i class="bi bi-printer"></i></button>
+                    <button class="btn-action" title="Estoque" onclick="abrirModalEstoque('${p.id}')"><i class="bi bi-box-seam"></i></button>
+                    <button class="btn-action" title="Promoção" onclick="abrirPromocao('${p.id}')"><i class="bi bi-tag" style="${isPromo ? 'color: var(--warning)' : ''}"></i></button>
+                    <button class="btn-action" title="Marketing" onclick="abrirModalMarketing('${p.id}')"><i class="bi bi-megaphone" style="${p.status_postagem === 'sim' ? 'color: #0d6efd' : ''}"></i></button>
+                    <button class="btn-action" title="Status" onclick="alterarStatus('${p.id}')" ${isArquivado ? 'disabled' : ''}><i class="bi ${p.status_produto === 'status_pausado' ? 'bi-eye-slash' : 'bi-eye'}" style="${p.status_produto === 'status_pausado' ? 'color: var(--text-sub);' : ''}"></i></button>
+                    <button class="btn-action" title="Editar" onclick="editarProduto('${p.id}')" ${isArquivado ? 'disabled' : ''}><i class="bi bi-pencil"></i></button>
+                    <button class="btn-action" title="Excluir" onclick="deletarProduto('${p.id}')" style="color:var(--danger)" ${isArquivado ? 'disabled' : ''}><i class="bi bi-trash3"></i></button>
+                </div>
+            </td>
+        `;
+        tbody.appendChild(tr);
 
-            <button class="btn-action" title="Estoque" onclick="abrirModalEstoque('${p.id}')">
-                <i class="bi bi-box-seam"></i>
-            </button>
+       // 1. Precisamos garantir que estas variáveis existem antes de montar a tabela
+const tamanhos = [...new Set(p.variacoes.map(v => v.tamanho))];
+const cores = [...new Set(p.variacoes.map(v => v.cor))];
 
-            <button class="btn-action" title="Promoção" onclick="abrirPromocao('${p.id}')">
-                <i class="bi bi-tag" style="${isPromo ? 'color: var(--warning)' : ''}"></i>
-            </button>
+// 2. Agora montamos o elemento com as listas corretas
+const trDetalhes = document.createElement('tr');
+trDetalhes.id = idDetalhes;
+trDetalhes.style.display = 'none';
 
-            <button class="btn-action" title="Marketing/Redes Sociais" onclick="abrirModalMarketing('${p.id}')">
-                <i class="bi bi-megaphone" style="${p.status_postagem === 'sim' ? 'color: #0d6efd' : ''}"></i>
-            </button>
-
-            <button class="btn-action" title="${tituloOlho}" onclick="alterarStatus('${p.id}')" ${isArquivado ? 'disabled' : ''}>
-                <i class="bi ${iconeOlho}" style="${corOlho}"></i>
-            </button>
-
-            <button class="btn-action" title="Editar" onclick="editarProduto('${p.id}')" ${isArquivado ? 'disabled' : ''}>
-                <i class="bi bi-pencil"></i>
-            </button>
-
-            <button class="btn-action" title="Excluir" onclick="deletarProduto('${p.id}')" style="color:var(--danger)" ${isArquivado ? 'disabled' : ''}>
-                <i class="bi bi-trash3"></i>
-            </button>
-        </div>
+trDetalhes.innerHTML = `
+    <td colspan="10" style="background-color: #ffffff; padding: 20px;">
+        <table style="width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0;">
+            <thead>
+                <tr style="background-color: #f8fafc; font-size: 0.75rem; color: #64748b; text-transform: uppercase;">
+                    <th style="padding: 12px; border: 1px solid #e2e8f0; text-align: center;">Tam</th>
+                    ${cores.map(cor => `
+                        <th style="padding: 12px; border: 1px solid #e2e8f0; text-align: center;">${cor}</th>
+                    `).join('')}
+                </tr>
+            </thead>
+            <tbody>
+                ${tamanhos.map(tamanho => `
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #e2e8f0; font-weight: 700; color: #1e293b; text-align: center;">
+                            ${tamanho}
+                        </td>
+                        ${cores.map(cor => {
+                            const variacao = p.variacoes.find(v => v.tamanho === tamanho && v.cor === cor);
+                            return `
+                                <td style="padding: 12px; border: 1px solid #e2e8f0; text-align: center; color: #334155;">
+                                    ${variacao ? variacao.estoque : '-'}
+                                </td>
+                            `;
+                        }).join('')}
+                    </tr>
+                `).join('')}
+            </tbody>
+        </table>
     </td>
 `;
-        tbody.appendChild(tr);
+
+tbody.appendChild(trDetalhes);
     });
+}
+
+function toggleDetalhes(id) {
+    const linha = document.getElementById(id);
+    const btn = event.currentTarget;
+    const icone = btn.querySelector('i');
+    
+    if (linha.style.display === 'none') {
+        linha.style.display = 'table-row';
+        icone.classList.replace('bi-chevron-down', 'bi-chevron-up');
+    } else {
+        linha.style.display = 'none';
+        icone.classList.replace('bi-chevron-up', 'bi-chevron-down');
+    }
 }
 
 // Função alterarStatus ATUALIZADA (com tratamento para arquivado)
@@ -234,13 +246,24 @@ function atualizarCards(produtos) {
 }
 
 // Busca
+// Busca atualizada
 document.getElementById('inputBusca').addEventListener('input', (e) => {
     const termo = e.target.value.toLowerCase();
-    const filtrados = todosOsProdutos.filter(p =>
-        p.nome.toLowerCase().includes(termo) ||
-        p.sku.toLowerCase().includes(termo) ||
-        p.id.toLowerCase().includes(termo)
-    );
+
+    const filtrados = todosOsProdutos.filter(p => {
+        // Verifica se o SKU do produto pai, nome ou ID correspondem
+        const matchBase = p.nome.toLowerCase().includes(termo) ||
+            p.sku.toLowerCase().includes(termo) ||
+            p.id.toLowerCase().includes(termo);
+
+        // Verifica se alguma das variações possui o SKU pesquisado
+        const matchVariacao = p.variacoes && p.variacoes.some(v =>
+            v.sku_variacao && v.sku_variacao.toLowerCase().includes(termo)
+        );
+
+        return matchBase || matchVariacao;
+    });
+
     renderizarTabela(filtrados);
 });
 
@@ -894,9 +917,9 @@ function criarEtiquetaHTML(produto, variacao) {
             </div>
             
             <div class="etiqueta-detalhes">
-                <div class="produto-nome">${nomeProduto> 13 ? nomeProduto.substring(0,13) + '.' : nomeProduto}</div>
+                <div class="produto-nome">${nomeProduto > 13 ? nomeProduto.substring(0, 13) + '.' : nomeProduto}</div>
                 <div class="etiqueta-preco">${precoNormalFormatado}</div>
-                <div class="produto-detalhes">${cor.length > 13 ? cor.substring(0,13) + '.' : cor}</div>
+                <div class="produto-detalhes">${cor.length > 13 ? cor.substring(0, 13) + '.' : cor}</div>
                 <div class="produto-tamanho">TAM: ${tamanho}</div>
             </div>
             
