@@ -659,6 +659,48 @@ app.post('/adicionar-cliente', (req, res) => {
     }
 });
 
+// ROTA NO SEU BACK-END (Exemplo usando Express e um banco em memória/JSON ou SQL)
+app.put('/clientes/atualizar-gasto/:id', async (req, res) => {
+    try {
+        const clienteId = req.params.id;
+        const { valorNovaCompra } = req.body; // Recebe apenas o valor da nova compra do Front-end
+
+        // 1. Busca a cliente direto no Banco de Dados (Garante o histórico passado real)
+        const cliente = await db.buscarClientePorId(clienteId); 
+        if (!cliente) {
+            return res.status(404).json({ sucesso: false, erro: "Cliente não encontrada" });
+        }
+
+        // 2. SOMA PERFEITA: Passado + Futuro
+        const totalPassado = parseFloat(cliente.totalComprado || 0);
+        const novoTotalComprado = totalPassado + parseFloat(valorNovaCompra);
+        const novaQuantidadeCompras = parseInt(cliente.quantidade_compras || 0) + 1;
+
+        // 3. Lógica VIP e Pontos (Math.floor para não arredondar pra cima)
+        let vipId = 0;
+        if (novoTotalComprado >= 8000) vipId = 5;       // Rubi
+        else if (novoTotalComprado >= 5500) vipId = 4;  // Diamante
+        else if (novoTotalComprado >= 2800) vipId = 3;  // Ouro
+        else if (novoTotalComprado >= 1200) vipId = 2;  // Prata
+        else if (novoTotalComprado >= 320) vipId = 1;   // Bronze
+
+        const pontos = Math.floor(novoTotalComprado);
+
+        // 4. Salva tudo atualizado de volta no seu Banco de Dados
+        await db.atualizarCliente(clienteId, {
+            totalComprado: novoTotalComprado,
+            quantidade_compras: novaQuantidadeCompras,
+            vip: vipId,
+            pontos: pontos
+        });
+
+        res.json({ sucesso: true, mensagem: "Histórico e VIP atualizados com sucesso!" });
+
+    } catch (error) {
+        res.status(500).json({ sucesso: false, erro: error.message });
+    }
+});
+
 // ==========================================
 //  ENDPOINT PUT PARA EDITAR CLIENTE
 // ==========================================

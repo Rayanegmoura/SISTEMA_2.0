@@ -6,11 +6,11 @@ let descontoAplicado = 0;
 let clienteSelecionado = null; // {id, nome, telefone}
 let clientesData = [];
 let mostrandoFormCliente = false;
-let cartFocusMode = false; 
+let cartFocusMode = false;
 
 // Inicialização
 // Inicialização
-document.addEventListener('DOMContentLoaded', async function() {
+document.addEventListener('DOMContentLoaded', async function () {
     await Promise.all([
         carregarProdutos(),
         carregarClientes(),
@@ -18,13 +18,13 @@ document.addEventListener('DOMContentLoaded', async function() {
     ]);
     configurarBusca();
     atualizarResumoDiario();
-    
+
     // 1. Dá foco imediato ao campo de busca assim que o sistema abre
     const inputBusca = document.getElementById('input-busca');
     if (inputBusca) inputBusca.focus();
-    
+
     // 2. Garante que se o operador clicar fora por engano, o foco volta após 3 segundos
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', function (e) {
         // Se não clicou em nenhum botão, link ou outro input importante, devolve o foco para a busca
         const tagsIgnorar = ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'];
         if (!tagsIgnorar.includes(e.target.tagName)) {
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     });
 
     // Hotkeys existentes
-    document.addEventListener('keydown', function(e) {
+    document.addEventListener('keydown', function (e) {
         if (e.key === 'F2') {
             e.preventDefault();
             if (inputBusca) inputBusca.focus();
@@ -70,12 +70,12 @@ function renderizarGradeProdutos(lista) {
         const estoqueB = temEstoque(b);
         const pausadoA = a.status_produto === 'status_pausado';
         const pausadoB = b.status_produto === 'status_pausado';
-        
+
         if (estoqueA && !estoqueB) return -1;
         if (!estoqueA && estoqueB) return 1;
         if (!pausadoA && pausadoB) return -1;
         if (pausadoA && !pausadoB) return 1;
-        
+
         return 0; // Mantém a nova ordem invertida para os que empatarem
     });
 
@@ -83,7 +83,7 @@ function renderizarGradeProdutos(lista) {
         const esgotado = !temEstoque(p);
         const pausado = p.status_produto === 'status_pausado';
         const estiloEsgotado = esgotado ? 'filter: grayscale(1); opacity: 0.4; cursor: not-allowed;' : 'cursor: pointer;';
-        
+
         // Lógica de Preço Promocional
         const temPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
         const precoHTML = temPromo ? `
@@ -163,10 +163,10 @@ function abrirVariacoes(produtoId) {
 
     // Gera abas de cores
     var htmlCores = '';
-    coresUnicas.forEach(function(cor, index) {
-        var vCor = variacoes.filter(function(v) { return v.cor === cor; });
-        var comEstoque = vCor.filter(function(v) { return parseInt(v.estoque || 0) > 0; }).length;
-        
+    coresUnicas.forEach(function (cor, index) {
+        var vCor = variacoes.filter(function (v) { return v.cor === cor; });
+        var comEstoque = vCor.filter(function (v) { return parseInt(v.estoque || 0) > 0; }).length;
+
         var corLower = cor.toLowerCase();
         var corColor = '#666666';
         if (corLower.includes('preto') || corLower.includes('black')) corColor = '#1e1e1e';
@@ -177,25 +177,25 @@ function abrirVariacoes(produtoId) {
         else if (corLower.includes('amarelo') || corLower.includes('yellow')) corColor = '#eab308';
         else if (corLower.includes('rosa') || corLower.includes('pink')) corColor = '#ec4899';
         else if (corLower.includes('cinza') || corLower.includes('gray')) corColor = '#6b7280';
-        
+
         htmlCores += '<div class="cor-tab ' + (index === 0 ? 'active' : '') + '" ' +
-                     'onclick="trocarCor(\'' + cor.replace(/'/g, "\\'") + '\', this)" ' +
-                     'style="display:flex; align-items:center; gap:6px; padding:8px 14px; background:' + (index === 0 ? '#1e1e1e' : 'white') + '; border:2px solid ' + (index === 0 ? '#1e1e1e' : '#e4e4e7') + '; border-radius:18px; cursor:pointer; font-size:12px; font-weight:600; color:' + (index === 0 ? 'white' : '#1e1e1e') + '; transition:all 0.2s;">' +
-                     '<span style="width:11px; height:11px; border-radius:50%; border:1px solid rgba(0,0,0,0.15); background:' + corColor + ';"></span>' +
-                     '<span>' + cor + '</span>' +
-                     '<span style="font-size:10px;opacity:0.7">(' + comEstoque + ')</span>' +
-                     '</div>';
+            'onclick="trocarCor(\'' + cor.replace(/'/g, "\\'") + '\', this)" ' +
+            'style="display:flex; align-items:center; gap:6px; padding:8px 14px; background:' + (index === 0 ? '#1e1e1e' : 'white') + '; border:2px solid ' + (index === 0 ? '#1e1e1e' : '#e4e4e7') + '; border-radius:18px; cursor:pointer; font-size:12px; font-weight:600; color:' + (index === 0 ? 'white' : '#1e1e1e') + '; transition:all 0.2s;">' +
+            '<span style="width:11px; height:11px; border-radius:50%; border:1px solid rgba(0,0,0,0.15); background:' + corColor + ';"></span>' +
+            '<span>' + cor + '</span>' +
+            '<span style="font-size:10px;opacity:0.7">(' + comEstoque + ')</span>' +
+            '</div>';
     });
     coresArea.innerHTML = htmlCores;
 
     // Gera tamanhos da primeira cor
     var primeiraCor = coresUnicas[0];
-    var variacoesPrimeiraCor = variacoes.filter(function(v) { return v.cor === primeiraCor; });
+    var variacoesPrimeiraCor = variacoes.filter(function (v) { return v.cor === primeiraCor; });
     var htmlTamanhos = gerarTamanhos(variacoesPrimeiraCor, precoFormatado);
     tamanhosArea.innerHTML = htmlTamanhos;
 
     // Total com estoque
-    var totalEstoque = variacoes.filter(function(v) { return parseInt(v.estoque || 0) > 0; }).length;
+    var totalEstoque = variacoes.filter(function (v) { return parseInt(v.estoque || 0) > 0; }).length;
     estoqueDisplay.innerHTML = '<strong style="color:white; font-size:14px; display:block;">' + totalEstoque + '</strong>itens disponíveis';
 
     modal.style.display = 'flex';
@@ -207,21 +207,21 @@ function gerarTamanhos(variacoesDaCor, precoFormatado) {
     }
 
     // Ordena por tamanho
-    var ordem = ['PP','P','M','G','GG','GGG'];
-    var ordenadas = variacoesDaCor.sort(function(a,b) {
-        var ia = ordem.indexOf((a.tamanho||'').toUpperCase());
-        var ib = ordem.indexOf((b.tamanho||'').toUpperCase());
-        if(ia!==-1 && ib!==-1) return ia-ib;
-        if(ia!==-1) return -1;
-        if(ib!==-1) return 1;
-        return (a.tamanho||'').localeCompare(b.tamanho||'');
+    var ordem = ['PP', 'P', 'M', 'G', 'GG', 'GGG'];
+    var ordenadas = variacoesDaCor.sort(function (a, b) {
+        var ia = ordem.indexOf((a.tamanho || '').toUpperCase());
+        var ib = ordem.indexOf((b.tamanho || '').toUpperCase());
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return (a.tamanho || '').localeCompare(b.tamanho || '');
     });
 
     var html = '';
-    ordenadas.forEach(function(v) {
+    ordenadas.forEach(function (v) {
         var estoque = parseInt(v.estoque || 0);
         var temEstoque = estoque > 0;
-        
+
         var qtdClass = 'esgotado';
         var qtdText = 'ESGOTADO';
         var bgClass = '#fee2e7';
@@ -239,17 +239,17 @@ function gerarTamanhos(variacoesDaCor, precoFormatado) {
                 colorText = '#166534';
             }
         }
-        
+
         var onclick = temEstoque ? 'onclick="adicionarAoCarrinho(\'' + produtoModalAtual.id + '\', \'' + v.sku_variacao + '\')"' : '';
         var style = temEstoque ? '' : 'style="opacity:0.4;cursor:not-allowed"';
-        
+
         html += '<div class="tamanho-card" ' + onclick + ' ' + style + ' ' +
-               'style="background:white; border:2px solid #e4e4e7; border-radius:12px; padding:14px 8px; text-align:center; cursor:pointer; transition:all 0.15s; display:flex; flex-direction:column; align-items:center; gap:4px; min-height:120px; justify-content:center;' + (!temEstoque ? 'opacity:0.4;cursor:not-allowed;background:#f8f8f8;' : '') + '">' +
-               '<span style="font-size:18px; font-weight:800;">' + (v.tamanho || '-') + '</span>' +
-               '<span style="font-size:8px; font-family:monospace; color:#71717a; background:#f1f5f9; padding:2px 5px; border-radius:3px;">' + (v.sku_variacao || '') + '</span>' +
-               '<span style="font-size:14px; font-weight:700; color:#10b981;">R$ ' + precoFormatado + '</span>' +
-               '<span style="font-size:10px; font-weight:600; padding:3px 6px; border-radius:5px; background:' + bgClass + '; color:' + colorText + ';">' + qtdText + '</span>' +
-               '</div>';
+            'style="background:white; border:2px solid #e4e4e7; border-radius:12px; padding:14px 8px; text-align:center; cursor:pointer; transition:all 0.15s; display:flex; flex-direction:column; align-items:center; gap:4px; min-height:120px; justify-content:center;' + (!temEstoque ? 'opacity:0.4;cursor:not-allowed;background:#f8f8f8;' : '') + '">' +
+            '<span style="font-size:18px; font-weight:800;">' + (v.tamanho || '-') + '</span>' +
+            '<span style="font-size:8px; font-family:monospace; color:#71717a; background:#f1f5f9; padding:2px 5px; border-radius:3px;">' + (v.sku_variacao || '') + '</span>' +
+            '<span style="font-size:14px; font-weight:700; color:#10b981;">R$ ' + precoFormatado + '</span>' +
+            '<span style="font-size:10px; font-weight:600; padding:3px 6px; border-radius:5px; background:' + bgClass + '; color:' + colorText + ';">' + qtdText + '</span>' +
+            '</div>';
     });
     return html;
 }
@@ -259,7 +259,7 @@ function trocarCor(cor, elemento) {
 
     // Atualiza tab ativa -.remove .active de todas e adiciona na clicada
     var tabs = elemento.parentElement.querySelectorAll('.cor-tab');
-    tabs.forEach(function(tab) {
+    tabs.forEach(function (tab) {
         tab.style.background = 'white';
         tab.style.borderColor = '#e4e4e7';
         tab.style.color = '#1e1e1e';
@@ -269,12 +269,12 @@ function trocarCor(cor, elemento) {
     elemento.style.color = 'white';
 
     // Atualiza grid de tamanhos
-    var precoFormatado = produtoModalAtual.preco_promocional && parseFloat(produtoModalAtual.preco_promocional) > 0 
+    var precoFormatado = produtoModalAtual.preco_promocional && parseFloat(produtoModalAtual.preco_promocional) > 0
         ? parseFloat(produtoModalAtual.preco_promocional).toFixed(2).replace('.', ',')
         : parseFloat(produtoModalAtual.preco || 0).toFixed(2).replace('.', ',');
-    
+
     var sizesArea = document.getElementById('tamanhos-grid-area');
-    var variacoesDaCor = produtoModalAtual.variacoes.filter(function(v) { return v.cor === cor; });
+    var variacoesDaCor = produtoModalAtual.variacoes.filter(function (v) { return v.cor === cor; });
     sizesArea.innerHTML = gerarTamanhos(variacoesDaCor, precoFormatado);
 }
 
@@ -286,15 +286,15 @@ function fecharModal() {
 function adicionarAoCarrinho(produtoId, skuVariacao) {
     const produto = produtosData.find(p => p.id === produtoId);
     const variacao = produto?.variacoes?.find(v => v.sku_variacao === skuVariacao);
-    
+
     if (!produto || !variacao) {
         alert("Produto não encontrado!");
         return;
     }
 
     // Define qual preço usar: Promocional ou Normal
-    const precoParaCarrinho = (produto.preco_promocional && parseFloat(produto.preco_promocional) > 0) 
-        ? parseFloat(produto.preco_promocional) 
+    const precoParaCarrinho = (produto.preco_promocional && parseFloat(produto.preco_promocional) > 0)
+        ? parseFloat(produto.preco_promocional)
         : parseFloat(produto.preco || 0);
 
     const itemExistente = carrinho.find(item => item.sku_variacao === skuVariacao);
@@ -322,7 +322,7 @@ function adicionarAoCarrinho(produtoId, skuVariacao) {
     fecharModal();
     atualizarCarrinho();
     reproduzirSomSucesso();
-    
+
     // ============================================================
     // LÓGICA DO MODO FOCO - Ativa quando adiciona o PRIMEIRO produto
     // ============================================================
@@ -338,11 +338,11 @@ function adicionarAoCarrinho(produtoId, skuVariacao) {
 function atualizarCarrinho() {
     const container = document.getElementById('cart-items');
     const badge = document.querySelector('.badge-cart');
-    
+
     if (!container || !badge) return;
-    
+
     subtotalCarrinho = carrinho.reduce((acc, item) => acc + (item.preco * item.quantidade), 0);
-    
+
     const totalItens = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
     badge.innerText = `${totalItens} ${totalItens === 1 ? 'Item' : 'Itens'}`;
 
@@ -381,18 +381,18 @@ function atualizarCarrinho() {
 function calcularTotalComDesconto() {
     const inputDesconto = document.getElementById('input-desconto');
     if (!inputDesconto) return;
-    
+
     descontoAplicado = parseFloat(inputDesconto.value) || 0;
     const totalComDesconto = Math.max(0, subtotalCarrinho - descontoAplicado);
-    
+
     const subtotalFormatado = `R$ ${subtotalCarrinho.toFixed(2).replace('.', ',')}`;
     const descontoFormatado = `R$ ${descontoAplicado.toFixed(2).replace('.', ',')}`;
     const totalFormatado = `R$ ${totalComDesconto.toFixed(2).replace('.', ',')}`;
-    
+
     const subtotalEl = document.getElementById('subtotal-valor');
     const descontoEl = document.getElementById('desconto-valor');
     const totalEl = document.getElementById('total-valor');
-    
+
     if (subtotalEl) subtotalEl.innerText = subtotalFormatado;
     if (descontoEl) descontoEl.innerText = `- ${descontoFormatado}`;
     if (totalEl) totalEl.innerText = totalFormatado;
@@ -433,39 +433,39 @@ function carregarFormasPagamento() {
 function togglePaymentMenu() {
     const dropdown = document.getElementById('payment-dropdown');
     const seta = document.getElementById('seta-pagamento');
-    
+
     if (dropdown.style.display === 'none' || dropdown.style.display === '') {
         dropdown.style.display = 'block';
-        if(seta) seta.style.transform = 'rotate(180deg)';
+        if (seta) seta.style.transform = 'rotate(180deg)';
     } else {
         dropdown.style.display = 'none';
-        if(seta) seta.style.transform = 'rotate(0deg)';
+        if (seta) seta.style.transform = 'rotate(0deg)';
     }
 }
 
 // Fecha o menu se clicar fora
-document.addEventListener('click', function(e) {
+document.addEventListener('click', function (e) {
     const dropdown = document.getElementById('payment-dropdown');
     const btnPayment = document.querySelector('.payment-selected');
-    
+
     if (dropdown && dropdown.style.display === 'block') {
         if (!dropdown.contains(e.target) && !btnPayment.contains(e.target)) {
             dropdown.style.display = 'none';
             const seta = document.getElementById('seta-pagamento');
-            if(seta) seta.style.transform = 'rotate(0deg)';
+            if (seta) seta.style.transform = 'rotate(0deg)';
         }
     }
 });
 
 function selecionarPagamento(tipo) {
     formaPagamentoSelecionada = tipo;
-    
+
     // ✅ CORREÇÃO: Usa a classe correta que existe no seu HTML
     document.querySelectorAll('.payment-option').forEach(opt => {
         opt.classList.remove('active'); // Opcional: se quiser adicionar estilo CSS para item ativo
-        opt.style.background = 'transparent'; 
+        opt.style.background = 'transparent';
     });
-    
+
     const botaoClicado = document.querySelector(`.payment-option[data-tipo="${tipo}"]`);
     if (botaoClicado) {
         botaoClicado.style.background = '#f0fdf4'; // Verde claro para indicar seleção
@@ -483,7 +483,7 @@ function selecionarPagamento(tipo) {
     // Lógica de Troco
     // ✅ CORREÇÃO: Seleciona apenas um elemento para evitar erro de ID duplicada
     // Primeiro tenta pega o primeiro que encontrar (o que está dentro do card de pagamento)
-    const areasTroco = document.getElementsByClassName('troco-area'); 
+    const areasTroco = document.getElementsByClassName('troco-area');
     const areaTroco = areasTroco.length > 0 ? areasTroco[0] : document.getElementById('area-troco');
 
     if (areaTroco) {
@@ -491,14 +491,14 @@ function selecionarPagamento(tipo) {
             areaTroco.style.display = 'block';
             setTimeout(() => {
                 const inputRecebido = document.getElementById('valor-recebido');
-                if(inputRecebido) inputRecebido.focus();
+                if (inputRecebido) inputRecebido.focus();
             }, 100);
         } else {
             areaTroco.style.display = 'none';
             const input = document.getElementById('valor-recebido');
-            if(input) input.value = '';
+            if (input) input.value = '';
             const labelTroco = document.getElementById('valor-troco');
-            if(labelTroco) labelTroco.innerText = 'R$ 0,00';
+            if (labelTroco) labelTroco.innerText = 'R$ 0,00';
         }
     }
 }
@@ -507,13 +507,13 @@ function calcularTroco() {
     const totalEl = document.getElementById('total-valor');
     const trocoEl = document.getElementById('valor-troco');
     const recebidoEl = document.getElementById('valor-recebido');
-    
+
     if (!totalEl || !trocoEl || !recebidoEl) return;
-    
+
     const total = parseFloat(totalEl.innerText.replace('R$ ', '').replace(',', '.')) || 0;
     const recebido = parseFloat(recebidoEl.value) || 0;
     const troco = recebido - total;
-    
+
     trocoEl.innerText = `R$ ${Math.max(0, troco).toFixed(2).replace('.', ',')}`;
 }
 
@@ -532,13 +532,13 @@ async function carregarClientes() {
 function configurarBuscaCliente() {
     const inputBusca = document.getElementById('input-busca-cliente');
     const containerResultados = document.getElementById('cliente-results');
-    
+
     if (!inputBusca || !containerResultados) return;
 
     // Escuta tudo o que o operador digita no campo de cliente
-    inputBusca.addEventListener('input', function() {
+    inputBusca.addEventListener('input', function () {
         const termo = inputBusca.value.trim().toLowerCase();
-        
+
         if (termo.length === 0) {
             containerResultados.style.display = 'none';
             containerResultados.innerHTML = '';
@@ -546,10 +546,10 @@ function configurarBuscaCliente() {
         }
 
         const listaClientes = clientesData.clientes || [];
-        
+
         // Filtra por Nome ou Telefone de forma inteligente
-        const filtrados = listaClientes.filter(c => 
-            (c.nome && c.nome.toLowerCase().includes(termo)) || 
+        const filtrados = listaClientes.filter(c =>
+            (c.nome && c.nome.toLowerCase().includes(termo)) ||
             (c.telefone && c.telefone.includes(termo))
         );
 
@@ -563,13 +563,13 @@ function configurarBuscaCliente() {
                 </div>
             `).join('');
         }
-        
+
         containerResultados.style.display = 'block';
     }
-);
+    );
 
     // Fecha a janelinha suspensa se clicar em qualquer outro lugar do sistema
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', function (e) {
         if (!inputBusca.contains(e.target) && !containerResultados.contains(e.target)) {
             containerResultados.style.display = 'none';
         }
@@ -580,41 +580,41 @@ function configurarBuscaCliente() {
 function selecionarClientePorId(id) {
     const listaClientes = clientesData.clientes || [];
     const cliente = listaClientes.find(c => c.id === id);
-    
+
     if (cliente) {
         clienteSelecionado = { id: cliente.id, nome: cliente.nome, telefone: cliente.telefone };
-        
+
         const inputBusca = document.getElementById('input-busca-cliente');
         const botaoLimpar = document.getElementById('limpar-busca-cliente');
-        
+
         // Trava o nome do cliente selecionado no próprio input e estiliza
         inputBusca.value = cliente.nome;
         inputBusca.disabled = true;
         inputBusca.style.backgroundColor = "#f0fdf4"; // Fundo sutil esverdeado de sucesso
         inputBusca.style.fontWeight = "600";
-        
+
         if (botaoLimpar) botaoLimpar.style.display = 'block';
-        
+
         atualizarInfoCliente();
     }
-    
+
     document.getElementById('cliente-results').style.display = 'none';
 }
 
 // Reseta o campo para buscar outro cliente ou deixar como avulso
 function resetarSelecaoCliente() {
     clienteSelecionado = null;
-    
+
     const inputBusca = document.getElementById('input-busca-cliente');
     const botaoLimpar = document.getElementById('limpar-busca-cliente');
-    
+
     inputBusca.value = '';
     inputBusca.disabled = false;
     inputBusca.style.backgroundColor = "transparent";
     inputBusca.style.fontWeight = "normal";
-    
+
     if (botaoLimpar) botaoLimpar.style.display = 'none';
-    
+
     atualizarInfoCliente();
     inputBusca.focus();
 }
@@ -623,7 +623,7 @@ function resetarSelecaoCliente() {
 function atualizarInfoCliente() {
     const infoEl = document.getElementById('cliente-info');
     if (!infoEl) return;
-    
+
     if (clienteSelecionado) {
         infoEl.innerHTML = `👤 Selecionado: ${clienteSelecionado.nome}${clienteSelecionado.telefone ? ` (${clienteSelecionado.telefone})` : ''}`;
         infoEl.style.color = 'var(--success)';
@@ -638,7 +638,7 @@ function toggleClienteForm() {
     const form = document.getElementById('form-novo-cliente');
     const existente = document.getElementById('cliente-existente');
     const btn = document.getElementById('btn-novo-cliente');
-    
+
     if (mostrandoFormCliente) {
         // Esconder form
         form.style.display = 'none';
@@ -656,7 +656,7 @@ function toggleClienteForm() {
 }
 
 // Listener para aplicar a máscara de telefone dinamicamente ao digitar
-document.addEventListener('input', function(e) {
+document.addEventListener('input', function (e) {
     if (e.target && e.target.id === 'cliente-telefone') {
         let input = e.target;
         let valor = input.value.replace(/\D/g, ""); // Remove tudo o que não for número
@@ -683,13 +683,13 @@ document.addEventListener('input', function(e) {
 async function salvarNovoCliente() {
     const nome = document.getElementById('cliente-nome').value.trim();
     const telefone = document.getElementById('cliente-telefone').value.trim();
-    
+
     if (!nome) {
         alert("Nome do cliente é obrigatório!");
         document.getElementById('cliente-nome').focus();
         return;
     }
-    
+
     try {
         const novoCliente = {
             nome: nome,
@@ -711,9 +711,9 @@ async function salvarNovoCliente() {
 
         const result = await response.json();
         if (result.sucesso) {
-            clienteSelecionado = {id: result.cliente.id, nome: result.cliente.nome, telefone: result.cliente.telefone};
+            clienteSelecionado = { id: result.cliente.id, nome: result.cliente.nome, telefone: result.cliente.telefone };
             alert(`✅ Cliente "${nome}" cadastrado com sucesso!`);
-            
+
             // Recarrega clientes e fecha form
             await carregarClientes();
             toggleClienteForm();
@@ -759,7 +759,7 @@ async function finalizarVenda() {
     // ============================================
     const totalEl = document.getElementById('total-valor');
     const recebidoEl = document.getElementById('valor-recebido');
-    
+
     const total = totalEl ? parseFloat(totalEl.innerText.replace('R$ ', '').replace(',', '.')) || 0 : 0;
     const recebido = recibidoEl ? parseFloat(recebidoEl.value) || 0 : 0;
     const troco = Math.max(0, recebido - total);
@@ -827,11 +827,16 @@ async function finalizarVenda() {
         // ============================================
         const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
         const vendaId = result.vendaId || result.id || 'N/A';
-        
+
         mostrarNotificacao(
             `Venda #${vendaId.slice(-6).toUpperCase()}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`,
             'sucesso'
         );
+
+        if (clienteSelecionado && clienteSelecionado.id) {
+            console.log("Atualizando métricas do cliente:", clienteSelecionado.nome);
+            await registrarNovaCompraCliente(clienteSelecionado.id, total);
+        }
 
         // 1. Limpa o carrinho e reseta os controles na memória
         carrinho = [];
@@ -870,7 +875,7 @@ async function finalizarVenda() {
 
         const iconEl = document.getElementById('icon-forma-pagamento');
         if (iconEl) iconEl.innerHTML = '<i class="bi bi-wallet2"></i>';
-        
+
         document.querySelectorAll('.payment-option').forEach(opt => {
             opt.removeAttribute('style');
         });
@@ -894,9 +899,9 @@ async function finalizarVenda() {
         // 8. TRATAMENTO DE ERROS
         // ============================================
         console.error("Erro detalhado:", err);
-        
+
         mostrarNotificacao(
-            err.message || 'Erro ao registrar venda!', 
+            err.message || 'Erro ao registrar venda!',
             'erro'
         );
     }
@@ -938,7 +943,7 @@ function mostrarNotificacao(mensagem, tipo = 'sucesso') {
         min-width: 300px;
         animation: notifAparecer 0.3s ease-out;
     `;
-    
+
     // Ícone berdasarkan tipo
     const icones = {
         sucesso: '✅',
@@ -946,7 +951,7 @@ function mostrarNotificacao(mensagem, tipo = 'sucesso') {
         aviso: '⚠️',
         info: 'ℹ️'
     };
-    
+
     notif.innerHTML = `
         <div style="font-size: 32px; margin-bottom: 10px;">${icones[tipo]}</div>
         <div>${mensagem}</div>
@@ -988,7 +993,7 @@ function configurarBusca() {
     if (!inputBusca) return;
 
     // 1. Filtro visual na grade enquanto o operador digita manualmente
-    inputBusca.addEventListener('input', function(e) {
+    inputBusca.addEventListener('input', function (e) {
         const termo = e.target.value.toLowerCase().trim();
         const filtrados = produtosData.filter(p => {
             const nomeMatch = p.nome.toLowerCase().includes(termo);
@@ -1000,10 +1005,10 @@ function configurarBusca() {
     });
 
     // 2. Lógica exata para o Leitor de Código de Barras (Gatilho no Enter)
-    inputBusca.addEventListener('keydown', function(e) {
+    inputBusca.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') {
             e.preventDefault(); // Impede o comportamento padrão de recarregar a página
-            
+
             const termo = e.target.value.trim(); // Mantém o formato original para segurança
             if (!termo) return;
 
@@ -1023,7 +1028,7 @@ function configurarBusca() {
             if (produtoEncontrado && variacaoEncontrada) {
                 // Passamos o SKU original da variação encontrada para evitar erros no strict equal (===)
                 adicionarAoCarrinho(produtoEncontrado.id, variacaoEncontrada.sku_variacao);
-                
+
                 // Limpa o campo de busca imediatamente para o próximo bipe
                 e.target.value = '';
                 renderizarGradeProdutos(produtosData);
@@ -1044,7 +1049,7 @@ function reproduzirSomSucesso() {
 
         oscillator.type = 'sine';
         oscillator.frequency.setValueAtTime(880, context.currentTime);
-        
+
         gain.gain.setValueAtTime(0.1, context.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.1);
 
@@ -1061,7 +1066,7 @@ async function atualizarResumoDiario() {
     try {
         const response = await fetch('http://localhost:3000/vendas-pdv');
         const vendasData = await response.json();
-        
+
         const vendas = vendasData.vendas || [];
 
         // ✅ CORREÇÃO: Gera a data de hoje no formato yyyy-mm-dd respeitando o fuso horário local
@@ -1070,7 +1075,7 @@ async function atualizarResumoDiario() {
         const mes = String(hojeLocal.getMonth() + 1).padStart(2, '0');
         const dia = String(hojeLocal.getDate()).padStart(2, '0');
         const hojeFormatado = `${ano}-${mes}-${dia}`;
-        
+
         // Filtra comparando apenas a parte da data convertida para o fuso local
         const vendasHoje = vendas.filter(v => {
             if (!v.data) return false;
@@ -1080,7 +1085,7 @@ async function atualizarResumoDiario() {
             const mesV = String(dataLocalVenda.getMonth() + 1).padStart(2, '0');
             const diaV = String(dataLocalVenda.getDate()).padStart(2, '0');
             const dataVendaFormatada = `${anoV}-${mesV}-${diaV}`;
-            
+
             return dataVendaFormatada === hojeFormatado;
         });
 
@@ -1091,7 +1096,7 @@ async function atualizarResumoDiario() {
         if (totalEl) {
             totalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
         }
-        
+
     } catch (err) {
         console.error("Erro ao atualizar resumo:", err);
     }
@@ -1104,9 +1109,9 @@ async function abrirModalHistorico() {
     const modal = document.getElementById('modal-historico');
     const listaVendas = document.getElementById('lista-vendas-dia');
     const filtroData = document.getElementById('filtro-data');
-    
+
     if (!modal || !listaVendas) return;
-    
+
     modal.style.display = 'flex';
 
     // ✅ CORREÇÃO: Garante a data de hoje no fuso local SEMPRE que o modal abrir
@@ -1117,23 +1122,23 @@ async function abrirModalHistorico() {
         const dia = String(hoje.getDate()).padStart(2, '0');
         filtroData.value = `${ano}-${mes}-${dia}`;
     }
-    
+
     // Agora sim, se o cache já existir, renderiza direto com a data atualizada acima
     if (vendasCache.length > 0) {
         renderizarVendas();
         return;
     }
-    
+
     listaVendas.innerHTML = '<p style="text-align:center; padding:40px; color:#666;">Carregando...</p>';
-    
+
     try {
         const resVendas = await fetch('http://localhost:3000/vendas-pdv');
         const vendasData = await resVendas.json();
-        
+
         vendasCache = vendasData.vendas || [];
-        
+
         renderizarVendas();
-        
+
     } catch (err) {
         console.error("Erro ao carregar histórico:", err);
         listaVendas.innerHTML = '<p style="text-align:center; color:#ef4444; padding:20px;">Erro ao carregar vendas. Tente novamente.</p>';
@@ -1141,15 +1146,15 @@ async function abrirModalHistorico() {
 }
 
 
-    function renderizarVendas() {
+function renderizarVendas() {
     const listaVendas = document.getElementById('lista-vendas-dia');
     const filtroData = document.getElementById('filtro-data');
-    
+
     if (!listaVendas) return;
-    
+
     // 1. Pega o valor da data selecionada
     let dataSelecionada = filtroData?.value || '';
-    
+
     if (!dataSelecionada) {
         const hoje = new Date();
         const ano = hoje.getFullYear();
@@ -1157,32 +1162,32 @@ async function abrirModalHistorico() {
         const dia = String(hoje.getDate()).padStart(2, '0');
         dataSelecionada = `${ano}-${mes}-${dia}`;
     }
-    
+
     // 2. Filtra as vendas comparando apenas o ano-mes-dia (respeitando o fuso local)
     const vendasFiltradas = vendasCache.filter(v => {
         if (!v.data) return false;
         const dataVenda = v.data.split('T')[0];
         return dataVenda === dataSelecionada;
     });
-    
+
     // 3. Ordena da mais recente para a mais antiga
     vendasFiltradas.sort((a, b) => new Date(b.data) - new Date(a.data));
-    
+
     if (vendasFiltradas.length === 0) {
         listaVendas.innerHTML = '<p style="text-align:center; padding:40px; color:#94a3b8;"><i class="bi bi-inbox" style="font-size:48px; display:block; margin-bottom:15px;"></i>Nenhuma venda encontrada</p>';
         return;
     }
-    
+
     // 4. Calcula o total do dia perfeitamente
     let totalDia = 0;
     vendasFiltradas.forEach(v => {
         totalDia += parseFloat(v.total || 0);
     });
-    
+
     // Formata a data para o cabeçalho (pt-BR)
     const partes = dataSelecionada.split('-');
     const dataFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
-    
+
     let html = `
         <div style="margin-bottom: 25px;">
             <div style="background: #000; color: white; padding: 12px 15px; border-radius: 12px; margin-bottom: 15px; font-weight: 600; font-size: 14px;">
@@ -1191,20 +1196,20 @@ async function abrirModalHistorico() {
                 <div style="font-size: 11px; opacity: 0.9; margin-top: 4px;">${vendasFiltradas.length} venda${vendasFiltradas.length === 1 ? '' : 's'}</div>
             </div>
     `;
-    
+
     // 5. Monta a lista de cards passando o ID correto
     vendasFiltradas.forEach(v => {
-    const nomeForma = v.formaPagamento || 'N/A';
-    const hora = new Date(v.data).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
-    
-    let itensHtml = '';
-    if (v.itens && v.itens.length > 0) {
-        itensHtml = '<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px;">';
-        vends = v.itens.forEach(item => {
-            // Apenas calcula o total do item (quantidade x preço)
-            const precoTotal = (parseFloat(item.preco) || 0) * (item.quantidade || 1);
+        const nomeForma = v.formaPagamento || 'N/A';
+        const hora = new Date(v.data).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
-            itensHtml += `
+        let itensHtml = '';
+        if (v.itens && v.itens.length > 0) {
+            itensHtml = '<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px;">';
+            vends = v.itens.forEach(item => {
+                // Apenas calcula o total do item (quantidade x preço)
+                const precoTotal = (parseFloat(item.preco) || 0) * (item.quantidade || 1);
+
+                itensHtml += `
                 <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed #e2e8f0;">
                     <span>
                         <strong>${item.quantidade || 1}x</strong> ${item.nome}
@@ -1213,16 +1218,16 @@ async function abrirModalHistorico() {
                     
                     <span style="color: #94a3b8; font-size: 11px; font-family: monospace; text-align: right;">
                         ${item.sku_variacao || 'N/A'} <br>
-                        <strong style="color: #1e293b;">${precoTotal.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'})}</strong>
+                        <strong style="color: #1e293b;">${precoTotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong>
                     </span>
                 </div>
             `;
-        });
-        itensHtml += '</div>';
-    } else {
-        itensHtml = '<div style="font-size: 12px; color: #999;">Sem itens</div>';
-    }
-        
+            });
+            itensHtml += '</div>';
+        } else {
+            itensHtml = '<div style="font-size: 12px; color: #999;">Sem itens</div>';
+        }
+
         // ✅ AQUI: Passando o ID único da venda entre aspas simples
         html += `
             <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; margin-bottom: 10px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer;" 
@@ -1249,7 +1254,7 @@ async function abrirModalHistorico() {
             </div>
         `;
     });
-    
+
     html += '</div>';
     listaVendas.innerHTML = html;
 }
@@ -1267,12 +1272,12 @@ function fecharModalHistorico() {
 // ============== TROCA DE PRODUTOS ==============
 let vendaSelecionadaParaTroca = null;
 let produtoParaTrocar = null;
-let produtosNovosTroca = []; 
+let produtosNovosTroca = [];
 let formaPagamentoTroca = null; // Armazena a forma selecionada no fluxo de troca
 
 function iniciarTroca(vendaId) {
     vendaSelecionadaParaTroca = vendasCache.find(v => v.id == vendaId || (v.id && v.id.toString() === vendaId.toString()));
-    
+
     if (!vendaSelecionadaParaTroca) {
         console.error("Venda não encontrada no cache para o ID:", vendaId);
         alert("Erro: Não foi possível abrir esta venda.");
@@ -1280,16 +1285,16 @@ function iniciarTroca(vendaId) {
     }
 
     produtoParaTrocar = null;
-    produtosNovosTroca = []; 
+    produtosNovosTroca = [];
     formaPagamentoTroca = null;
-    
+
     document.getElementById('modal-troca').style.display = 'flex';
-    
+
     const listaRetorno = document.getElementById('lista-produtos-troca');
     listaRetorno.innerHTML = '';
-    
+
     const itensVenda = vendaSelecionadaParaTroca.itens || [];
-    
+
     if (itensVenda.length === 0) {
         listaRetorno.innerHTML = '<p style="text-align:center; padding:10px; color:#64748b;">Nenhum produto nesta venda.</p>';
     } else {
@@ -1308,58 +1313,58 @@ function iniciarTroca(vendaId) {
             `;
         });
     }
-    
+
     renderizarProdutosNovos();
-    
-    if(document.getElementById('produto-selecionado-retorno')) document.getElementById('produto-selecionado-retorno').style.display = 'none';
-    if(document.getElementById('produto-selecionado-novo')) document.getElementById('produto-selecionado-novo').style.display = 'none';
-    if(document.getElementById('valor-retorno-display')) document.getElementById('valor-retorno-display').innerText = 'R$ 0,00';
-    if(document.getElementById('valor-novo-display')) document.getElementById('valor-novo-display').innerText = 'R$ 0,00';
-    if(document.getElementById('diferenca-display')) document.getElementById('diferenca-display').innerText = 'R$ 0,00';
-    if(document.getElementById('btn-confirmar-troca')) document.getElementById('btn-confirmar-troca').disabled = true;
+
+    if (document.getElementById('produto-selecionado-retorno')) document.getElementById('produto-selecionado-retorno').style.display = 'none';
+    if (document.getElementById('produto-selecionado-novo')) document.getElementById('produto-selecionado-novo').style.display = 'none';
+    if (document.getElementById('valor-retorno-display')) document.getElementById('valor-retorno-display').innerText = 'R$ 0,00';
+    if (document.getElementById('valor-novo-display')) document.getElementById('valor-novo-display').innerText = 'R$ 0,00';
+    if (document.getElementById('diferenca-display')) document.getElementById('diferenca-display').innerText = 'R$ 0,00';
+    if (document.getElementById('btn-confirmar-troca')) document.getElementById('btn-confirmar-troca').disabled = true;
 }
 
 function selecionarProdutoRetorno(sku) {
     const item = vendaSelecionadaParaTroca.itens.find(i => i.sku_variacao === sku);
     if (!item) return;
-    
+
     produtoParaTrocar = item;
-    
+
     document.querySelectorAll('[id^="item-retorno-"]').forEach(el => {
         el.style.background = 'white';
         el.style.borderColor = '#e2e8f0';
     });
     document.getElementById(`item-retorno-${sku}`).style.background = '#fef2f2';
     document.getElementById(`item-retorno-${sku}`).style.borderColor = '#ef4444';
-    
+
     document.getElementById('produto-selecionado-retorno').style.display = 'block';
     document.getElementById('nome-produto-retorno').innerText = `${item.nome} (${item.variacaoInfo})`;
     document.getElementById('valor-produto-retorno').innerText = parseFloat(item.preco).toFixed(2).replace('.', ',');
     document.getElementById('valor-retorno-display').innerText = `R$ ${parseFloat(item.preco).toFixed(2).replace('.', ',')}`;
-    
+
     calcularDiferenca();
 }
 
 function renderizarProdutosNovos(busca = '') {
     const container = document.getElementById('lista-produtos-novos');
     const termo = busca.toLowerCase();
-    
+
     const filtrados = produtosData.filter(p => {
         const temEstoque = p.variacoes?.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) > 0;
         if (!temEstoque) return false;
-        
+
         const nomeMatch = p.nome?.toLowerCase().includes(termo);
         const skuBaseMatch = p.sku?.toLowerCase().includes(termo);
         const skuVariacaoMatch = p.variacoes?.some(v => v.sku_variacao?.toLowerCase().includes(termo));
-        
+
         return nomeMatch || skuBaseMatch || skuVariacaoMatch;
     }).slice(0, 20);
-    
+
     container.innerHTML = filtrados.map(p => {
-        const preco = p.preco_promocional && parseFloat(p.preco_promocional) > 0 
-            ? parseFloat(p.preco_promocional) 
+        const preco = p.preco_promocional && parseFloat(p.preco_promocional) > 0
+            ? parseFloat(p.preco_promocional)
             : parseFloat(p.preco);
-        
+
         return `
             <div onclick="selecionarProdutoNovo('${p.id}')" 
                 style="padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; text-align: center;">
@@ -1371,7 +1376,7 @@ function renderizarProdutosNovos(busca = '') {
     }).join('');
 }
 
-document.addEventListener('input', function(e) {
+document.addEventListener('input', function (e) {
     if (e.target && e.target.id === 'input-busca-produto-novo') {
         renderizarProdutosNovos(e.target.value);
     }
@@ -1380,11 +1385,11 @@ document.addEventListener('input', function(e) {
 function selecionarProdutoNovo(produtoId) {
     const produto = produtosData.find(p => p.id === produtoId);
     if (!produto) return;
-    
+
     const modal = document.getElementById('modal-variacoes');
     const container = document.getElementById('variacoes-container');
     document.getElementById('modal-titulo').innerText = produto.nome;
-    
+
     container.innerHTML = (produto.variacoes || []).map(v => {
         const estoque = parseInt(v.estoque || 0);
         return `
@@ -1395,20 +1400,20 @@ function selecionarProdutoNovo(produtoId) {
             </div>
         `;
     }).join('');
-    
+
     modal.style.display = 'flex';
 }
 
 function finalizarSelecaoProdutoNovo(produtoId, skuVariacao, variacaoInfo) {
     const produto = produtosData.find(p => p.id === produtoId);
     const variacao = produto?.variacoes?.find(v => v.sku_variacao === skuVariacao);
-    
+
     if (!produto || !variacao) return;
-    
-    const preco = produto.preco_promocional && parseFloat(produto.preco_promocional) > 0 
-        ? parseFloat(produto.preco_promocional) 
+
+    const preco = produto.preco_promocional && parseFloat(produto.preco_promocional) > 0
+        ? parseFloat(produto.preco_promocional)
         : parseFloat(produto.preco);
-    
+
     produtosNovosTroca.push({
         produtoId: produto.id,
         sku_variacao: skuVariacao,
@@ -1417,7 +1422,7 @@ function finalizarSelecaoProdutoNovo(produtoId, skuVariacao, variacaoInfo) {
         preco: preco,
         quantidade: 1
     });
-    
+
     document.getElementById('modal-variacoes').style.display = 'none';
     atualizarListaProdutosNovosTroca();
 }
@@ -1425,16 +1430,16 @@ function finalizarSelecaoProdutoNovo(produtoId, skuVariacao, variacaoInfo) {
 function atualizarListaProdutosNovosTroca() {
     const container = document.getElementById('produto-selecionado-novo');
     if (!container) return;
-    
+
     if (produtosNovosTroca.length === 0) {
         container.style.display = 'none';
         container.innerHTML = '';
         return;
     }
-    
+
     container.style.display = 'block';
     let html = '<strong style="display:block; margin-bottom:5px; font-size:12px;">Produtos Novos Selecionados:</strong>';
-    
+
     let totalNovo = 0;
     produtosNovosTroca.forEach((item, idx) => {
         totalNovo += item.preco;
@@ -1448,12 +1453,12 @@ function atualizarListaProdutosNovosTroca() {
             </div>
         `;
     });
-    
+
     container.innerHTML = html;
-    
+
     const valorNovoDisplay = document.getElementById('valor-novo-display');
     if (valorNovoDisplay) valorNovoDisplay.innerText = `R$ ${totalNovo.toFixed(2).replace('.', ',')}`;
-    
+
     calcularDiferenca();
 }
 
@@ -1466,13 +1471,13 @@ function calcularDiferenca() {
     const valorRetorno = parseFloat(produtoParaTrocar?.preco || 0);
     const valorNovo = produtosNovosTroca.reduce((acc, item) => acc + item.preco, 0);
     const diferenca = valorNovo - valorRetorno;
-    
+
     const diferencaEl = document.getElementById('diferenca-display');
     const textoEl = document.getElementById('texto-diferenca');
     const btnConfirmar = document.getElementById('btn-confirmar-troca');
-    
+
     if (!diferencaEl || !textoEl || !btnConfirmar) return;
-    
+
     if (produtosNovosTroca.length === 0) {
         diferencaEl.innerText = 'R$ 0,00';
         textoEl.innerText = 'Aguardando produtos...';
@@ -1515,7 +1520,7 @@ function confirmarTroca() {
     const dataAtual = new Date();
     const diferencaTempo = Math.abs(dataAtual - dataVenda);
     const diferencaDias = Math.ceil(diferencaTempo / (1000 * 60 * 60 * 24));
-    
+
     window.senhaGerenteTroca = null;
     if (diferencaDias > 3) {
         const senha = prompt(`⚠️ Compra realizada há ${diferencaDias} dias.\nDigite a senha de gerente para liberar:`);
@@ -1541,14 +1546,14 @@ function confirmarTroca() {
 function abrirModalPagamentoTroca(valorDiferenca) {
     window.valorDiferencaTroca = valorDiferenca;
     let modal = document.getElementById('modal-pagamento-troca');
-    
+
     if (!modal) {
         modal = document.createElement('div');
         modal.id = 'modal-pagamento-troca';
         modal.style.cssText = 'display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;';
         document.body.appendChild(modal);
     }
-    
+
     modal.innerHTML = `
         <div style="background:white; padding:25px; border-radius:12px; max-width:400px; width:90%; box-shadow:0 10px 40px rgba(0,0,0,0.2); font-family: sans-serif;">
             <h3 style="margin-top:0; margin-bottom:15px; color:#1e293b;">💰 Receber Diferença</h3>
@@ -1574,9 +1579,9 @@ function abrirModalPagamentoTroca(valorDiferenca) {
         .then(dados => {
             const container = document.getElementById('opcoes-pagamento-troca');
             if (!container || !dados.formaPagamento) return;
-            
+
             const icones = { "dinheiro": "💵", "pix": "📱", "cartao_credito": "💳", "cartao_debito": "💳" };
-            
+
             container.innerHTML = dados.formaPagamento.map(forma => {
                 const icone = icones[forma.id] || "💰";
                 return `
@@ -1593,15 +1598,15 @@ function abrirModalPagamentoTroca(valorDiferenca) {
 
 function selecionarFormaPagamentoTroca(formaId, elemento) {
     formaPagamentoTroca = formaId;
-    
+
     document.querySelectorAll('[id^="opcao-pagamento-troca-"]').forEach(el => {
         el.style.borderColor = '#e2e8f0';
         el.style.background = 'white';
     });
-    
+
     elemento.style.borderColor = '#10b981';
     elemento.style.background = '#f0fdf4';
-    
+
     const btn = document.getElementById('btn-confirmar-pagamento-troca');
     if (btn) {
         btn.disabled = false;
@@ -1616,10 +1621,10 @@ function fecharModalPagamentoTroca() {
 
 function confirmarPagamentoTroca() {
     if (!formaPagamentoTroca) return alert("Selecione uma forma de pagamento!");
-    
+
     const diferenca = window.valorDiferencaTroca;
     fecharModalPagamentoTroca();
-    
+
     // Envia ao servidor salvando a forma correta selecionada e o valor
     processarEnvioServidor(formaPagamentoTroca, diferenca);
 }
@@ -1638,10 +1643,10 @@ async function processarEnvioServidor(formaPgto, valorDiferenca) {
         },
         produtosNovos: produtosNovosTroca,
         totalNovos: valorNovo,
-        diferencaCaixa: valorDiferenca, 
-        valorRecebido: valorDiferenca, 
+        diferencaCaixa: valorDiferenca,
+        valorRecebido: valorDiferenca,
         troco: 0,
-        formaPagamento: formaPgto, 
+        formaPagamento: formaPgto,
         prazoUltrapassado: !!window.senhaGerenteTroca,
         senhaGerente: window.senhaGerenteTroca || null,
         tipo: valorDiferenca > 0 ? 'troca_com_diferenca' : 'troca_sem_diferenca',
@@ -1655,19 +1660,19 @@ async function processarEnvioServidor(formaPgto, valorDiferenca) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(dadosTroca)
         });
-        
+
         const result = await response.json();
-        
+
         if (result.sucesso) {
             let msgSucesso = `✅ Troca realizada com sucesso!\n🔄 Itens atualizados no estoque.`;
             if (valorDiferenca > 0) {
                 msgSucesso += `\n💰 Acréscimo de R$ ${valorDiferenca.toFixed(2).replace('.', ',')} lançado no Saldo do Dia via ${formaPgto.toUpperCase()}!`;
             }
             alert(msgSucesso);
-            
+
             fecharModalTroca();
             fecharModalHistorico();
-            
+
             await carregarProdutos();
             await atualizarResumoDiario();
             vendasCache = []; // Reseta cache para forçar recarregamento atualizado
@@ -1687,7 +1692,7 @@ function fecharModalTroca() {
     produtosNovosTroca = [];
     window.senhaGerenteTroca = null;
     window.valorDiferencaTroca = null;
-    
+
     const inputBuscaNovo = document.getElementById('input-busca-produto-novo');
     if (inputBuscaNovo) inputBuscaNovo.value = '';
 }
@@ -1701,7 +1706,7 @@ async function sincronizarSistema() {
     icone.classList.add('bi-spin');
     icone.style.transition = "transform 1s linear";
     icone.style.display = "inline-block";
-    
+
     // Cria uma animação CSS temporária se ela não existir
     if (!document.getElementById('style-spin')) {
         const style = document.createElement('style');
@@ -1712,11 +1717,11 @@ async function sincronizarSistema() {
 
     try {
         const response = await fetch('http://localhost:3000/api/atualizar-sistema');
-        
+
         if (!response.ok) {
             throw new Error(`Erro no servidor: ${response.status}`);
         }
-        
+
         const resultado = await response.json();
 
         // Para a animação do ícone giratório
@@ -1764,7 +1769,7 @@ function ativarModoFocoCarrinho() {
         containerFocus = document.createElement('div');
         containerFocus.id = 'cart-container-focus';
         containerFocus.className = 'cart-container-focus';
-        
+
         containerFocus.innerHTML = `
             <div class="cart-header-modo-foco">
                 <h3><i class="bi bi-cart-check-fill"></i> Nova Venda</h3>
@@ -1857,7 +1862,7 @@ function ativarModoFocoCarrinho() {
                 <i class="bi bi-check-circle-fill"></i> FINALIZAR (F5)
             </button>
         `;
-        
+
         document.body.appendChild(containerFocus);
     }
 
@@ -1887,7 +1892,7 @@ function desativarModoFocoCarrinho() {
 
     const overlay = document.getElementById('cart-focus-overlay');
     const containerFocus = document.getElementById('cart-container-focus');
-    
+
     if (overlay) overlay.classList.remove('ativo');
     if (containerFocus) containerFocus.classList.remove('ativo');
 }
@@ -1906,10 +1911,10 @@ function configurarBuscaClienteFocus() {
         inputBusca.disabled = true;
     }
 
-    inputBusca.addEventListener('input', function() {
+    inputBusca.addEventListener('input', function () {
         const termo = this.value.toLowerCase().trim();
         const container = document.getElementById('cliente-results-focus');
-        
+
         if (termo.length === 0) {
             container.style.display = 'none';
             container.innerHTML = '';
@@ -1917,8 +1922,8 @@ function configurarBuscaClienteFocus() {
         }
 
         const listaClientes = clientesData.clientes || [];
-        const filtrados = listaClientes.filter(c => 
-            (c.nome && c.nome.toLowerCase().includes(termo)) || 
+        const filtrados = listaClientes.filter(c =>
+            (c.nome && c.nome.toLowerCase().includes(termo)) ||
             (c.telefone && c.telefone.includes(termo))
         );
 
@@ -1934,12 +1939,12 @@ function configurarBuscaClienteFocus() {
                 </div>
             `).join('');
         }
-        
+
         container.style.display = 'block';
     });
 
     // Fecha ao clicar fora
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', function (e) {
         const container = document.getElementById('cliente-results-focus');
         const input = document.getElementById('input-cliente-focus');
         if (container && !input.contains(e.target) && !container.contains(e.target)) {
@@ -1951,36 +1956,36 @@ function configurarBuscaClienteFocus() {
 function selecionarClienteFocus(id) {
     const listaClientes = clientesData.clientes || [];
     const cliente = listaClientes.find(c => c.id === id);
-    
+
     if (cliente) {
         clienteSelecionado = { id: cliente.id, nome: cliente.nome, telefone: cliente.telefone };
-        
+
         const inputBusca = document.getElementById('input-cliente-focus');
         const container = document.getElementById('cliente-results-focus');
-        
+
         inputBusca.value = cliente.nome;
         inputBusca.disabled = true;
         container.style.display = 'none';
-        
+
         atualizarInfoClienteFocus();
     }
 }
 
 function limparClienteFocus() {
     clienteSelecionado = null;
-    
+
     const inputBusca = document.getElementById('input-cliente-focus');
     inputBusca.value = '';
     inputBusca.disabled = false;
     inputBusca.focus();
-    
+
     atualizarInfoClienteFocus();
 }
 
 function atualizarInfoClienteFocus() {
     const infoEl = document.getElementById('cliente-info-focus');
     if (!infoEl) return;
-    
+
     if (clienteSelecionado) {
         infoEl.innerHTML = `👤 Cliente: ${clienteSelecionado.nome}${clienteSelecionado.telefone ? ` (${clienteSelecionado.telefone})` : ''}`;
     } else {
@@ -1994,7 +1999,7 @@ function desativarModoFocoCarrinho() {
 
     const overlay = document.getElementById('cart-focus-overlay');
     const containerFocus = document.getElementById('cart-container-focus');
-    
+
     if (overlay) overlay.classList.remove('ativo');
     if (containerFocus) containerFocus.classList.remove('ativo');
 }
@@ -2006,7 +2011,7 @@ function desativarModoFocoCarrinho() {
 function atualizarCarrinhoFocus() {
     const container = document.getElementById('cart-items-focus');
     const inputDesconto = document.getElementById('input-desconto-focus');
-    
+
     if (!container) return;
 
     // Calcula o subtotal
@@ -2042,11 +2047,11 @@ function atualizarCarrinhoFocus() {
     const subtotalEl = document.getElementById('subtotal-valor-focus');
     const descontoEl = document.getElementById('desconto-valor-focus');
     const totalEl = document.getElementById('total-valor-focus');
-    
+
     if (subtotalEl) subtotalEl.innerText = `R$ ${subtotalCarrinho.toFixed(2).replace('.', ',')}`;
     if (descontoEl) descontoEl.innerText = `- R$ ${desconto.toFixed(2).replace('.', ',')}`;
     if (totalEl) totalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
-    
+
     // Atualiza também o badge de itens
     const badge = document.querySelector('.badge-cart');
     if (badge) {
@@ -2062,19 +2067,19 @@ function atualizarCarrinhoFocus() {
 function calcularTotalComDescontoFocus() {
     const inputDesconto = document.getElementById('input-desconto-focus');
     if (!inputDesconto) return;
-    
+
     const desconto = parseFloat(inputDesconto.value) || 0;
     const total = Math.max(0, subtotalCarrinho - desconto);
-    
+
     // Sincroniza também com o carrinho original
     const inputDescontoOriginal = document.getElementById('input-desconto');
     if (inputDescontoOriginal) inputDescontoOriginal.value = inputDesconto.value;
     descontoAplicado = desconto;
-    
+
     // Atualiza os valores na tela de foco
     const descontoEl = document.getElementById('desconto-valor-focus');
     const totalEl = document.getElementById('total-valor-focus');
-    
+
     if (descontoEl) descontoEl.innerText = `- R$ ${desconto.toFixed(2).replace('.', ',')}`;
     if (totalEl) totalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
 }
@@ -2091,11 +2096,11 @@ function configurarBuscaFocus() {
     inputBusca.removeEventListener('keydown', handleBuscaFocusKeydown);
     inputBusca.removeEventListener('input', handleBuscaFocusInput);
 
-    inputBusca.addEventListener('keydown', function(e) {
+    inputBusca.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') {
             e.preventDefault();
             const termo = inputBusca.value.toLowerCase().trim();
-            
+
             if (!termo) return;
 
             // Primeiro tenta encontrar por SKU de variação completo
@@ -2107,13 +2112,13 @@ function configurarBuscaFocus() {
                     return;
                 }
             }
-            
+
             // Se não encontrou, busca por nomeparcial
-            const filtrados = produtosData.filter(p => 
-                p.nome.toLowerCase().includes(termo) || 
+            const filtrados = produtosData.filter(p =>
+                p.nome.toLowerCase().includes(termo) ||
                 (p.sku || '').toLowerCase().includes(termo)
             );
-            
+
             if (filtrados.length === 1) {
                 // Se encontrou apenas 1, abre as variações
                 abrirVariacoes(filtrados[0].id);
@@ -2147,24 +2152,24 @@ let handleBuscaFocusInput = null;
 function togglePaymentMenuFocus() {
     const dropdown = document.getElementById('payment-dropdown-focus');
     const seta = document.getElementById('seta-pagamento-focus');
-    
+
     if (dropdown.style.display === 'none' || dropdown.style.display === '') {
         dropdown.style.display = 'block';
-        if(seta) seta.style.transform = 'rotate(180deg)';
+        if (seta) seta.style.transform = 'rotate(180deg)';
     } else {
         dropdown.style.display = 'none';
-        if(seta) seta.style.transform = 'rotate(0deg)';
+        if (seta) seta.style.transform = 'rotate(0deg)';
     }
 }
 
 function selecionarPagamentoFocus(tipo) {
     formaPagamentoSelecionada = tipo;
-    
+
     // Atualiza visual
     document.querySelectorAll('#payment-dropdown-focus .payment-option').forEach(opt => {
-        opt.style.background = 'transparent'; 
+        opt.style.background = 'transparent';
     });
-    
+
     const botaoClicado = document.querySelector(`#payment-dropdown-focus .payment-option[data-tipo="${tipo}"]`);
     if (botaoClicado) {
         botaoClicado.style.background = '#f0fdf4';
@@ -2201,13 +2206,13 @@ function calcularTrocoFocus() {
     const totalEl = document.getElementById('total-valor-focus');
     const trocoEl = document.getElementById('valor-troco-focus');
     const recebidoEl = document.getElementById('valor-recebido-focus');
-    
+
     if (!totalEl || !trocoEl || !recebidoEl) return;
-    
+
     const total = parseFloat(totalEl.innerText.replace('R$ ', '').replace(',', '.')) || 0;
     const recebido = parseFloat(recebidoEl.value) || 0;
     const troco = recebido - total;
-    
+
     trocoEl.innerText = `R$ ${Math.max(0, troco).toFixed(2).replace('.', ',')}`;
 }
 
@@ -2218,14 +2223,14 @@ function calcularTrocoFocus() {
 function adicionarAoCarrinho(produtoId, skuVariacao) {
     const produto = produtosData.find(p => p.id === produtoId);
     const variacao = produto?.variacoes?.find(v => v.sku_variacao === skuVariacao);
-    
+
     if (!produto || !variacao) {
         alert("Produto não encontrado!");
         return;
     }
 
-    const precoParaCarrinho = (produto.preco_promocional && parseFloat(produto.preco_promocional) > 0) 
-        ? parseFloat(produto.preco_promocional) 
+    const precoParaCarrinho = (produto.preco_promocional && parseFloat(produto.preco_promocional) > 0)
+        ? parseFloat(produto.preco_promocional)
         : parseFloat(produto.preco || 0);
 
     const itemExistente = carrinho.find(item => item.sku_variacao === skuVariacao);
@@ -2253,7 +2258,7 @@ function adicionarAoCarrinho(produtoId, skuVariacao) {
     fecharModal();
     atualizarCarrinho();      // Atualiza carrinho original
     reproduzirSomSucesso();
-    
+
     // Ativa modo foco se for o produto for adicionado
     if (!cartFocusMode) {
         ativarModoFocoCarrinho();
@@ -2289,7 +2294,7 @@ async function finalizarVenda() {
     // ============================================
     const totalEl = document.getElementById('total-valor');
     const recebidoEl = document.getElementById('valor-recebido');
-    
+
     const total = totalEl ? parseFloat(totalEl.innerText.replace('R$ ', '').replace(',', '.')) || 0 : 0;
     const recebido = recebidoEl ? parseFloat(recebidoEl.value) || 0 : 0;
     const troco = Math.max(0, recebido - total);
@@ -2378,10 +2383,10 @@ async function finalizarVenda() {
         // 8. TRATAMENTO DE ERROS DE CONEXÃO
         // ============================================
         console.error("Erro detalhado:", err);
-        
+
         // Mensagem amigável para o operador se a venda foi gravada mas a rede oscilou
         mostrarNotificacao(
-            err.message || 'Erro de conexão, mas verifique o histórico se a venda foi computada!', 
+            err.message || 'Erro de conexão, mas verifique o histórico se a venda foi computada!',
             'erro'
         );
     }
@@ -2391,10 +2396,10 @@ async function finalizarVenda() {
 function concluirInterfaceSucesso(total, vendaId = 'N/A') {
     const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
     const idFormatado = vendaId !== 'N/A' ? `#${vendaId.slice(-6).toUpperCase()}` : '';
-    
+
     // 1. Mostra a notificação de sucesso para o operador
     mostrarNotificacao(
-        `Venda ${idFormatado}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`, 
+        `Venda ${idFormatado}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`,
         'sucesso'
     );
 
@@ -2407,7 +2412,7 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
     // mas mantemos aqui por segurança caso o recarregamento falhe por algum motivo.
     carrinho = [];
     clienteSelecionado = null;
-    
+
     const inputDesconto = document.getElementById('input-desconto');
     const inputRecebido = document.getElementById('valor-recebido');
     if (inputDesconto) inputDesconto.value = '';
@@ -2432,22 +2437,78 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
     vendasCache = [];
 }
 
+// FUNÇÃO NO FRONT-END (Sem depender de variáveis globais frágeis)
+async function registrarNovaCompraCliente(clienteId, valorNovaCompra) {
+    try {
+        // 1. Vai buscar os dados atualizados dessa cliente específica na API
+        const responseCliente = await fetch(`${API_URL}/clientes/${clienteId}`);
+        const cliente = await responseCliente.json();
+
+        if (!cliente || responseCliente.status !== 200) {
+            console.error("Não foi possível resgatar o histórico da cliente.");
+            return;
+        }
+
+        // 2. Soma o total antigo com o valor da nova compra atual
+        const totalAcumulado = parseFloat(cliente.totalComprado || 0) + parseFloat(valorNovaCompra);
+        const qtdComprasAtualizada = parseInt(cliente.quantidade_compras || 0) + 1;
+
+        // 3. Aplica as regras de negócio de pontos e nível VIP
+        let vipId = 0;
+        if (totalAcumulado >= 8000) vipId = 5;
+        else if (totalAcumulado >= 5500) vipId = 4;
+        else if (totalAcumulado >= 2800) vipId = 3;
+        else if (totalAcumulado >= 1200) vipId = 2;
+        else if (totalAcumulado >= 320) vipId = 1;
+
+        const pontosGanhos = Math.floor(totalAcumulado); // Respeitando o Math.floor
+
+        // 4. Monta o payload limpo para enviar de volta para o servidor
+        const dadosProntos = {
+            totalComprado: totalAcumulado,
+            quantidade_compras: qtdComprasAtualizada,
+            vip: vipId,
+            pontos: pontosGanhos
+        };
+
+        // 5. Envia para a rota padrão de edição de cliente que você já tem funcionando
+        const responseUpdate = await fetch(`${API_URL}/clientes/editar/${clienteId}`, {
+            method: 'PUT', // ou 'POST' dependendo de como está o seu back-end
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(dadosProntos)
+        });
+
+        const resultado = await responseUpdate.json();
+
+        if (resultado.sucesso || responseUpdate.ok) {
+            console.log("Histórico recalculado com sucesso!");
+            // Recarrega a tabela de clientes na tela para atualizar os pontos e badges dinamicamente
+            if (typeof carregarClientes === 'function') await carregarClientes();
+        } else {
+            alert("Erro ao salvar os novos valores da cliente.");
+        }
+
+    } catch (error) {
+        console.error("Erro crítico ao processar pontos/gastos:", error);
+    }
+}
+
 // ============================================================
 // HOTKEYS ADICIONAIS
 // ============================================================
 
-document.addEventListener('keydown', function(e) {
+document.addEventListener('keydown', function (e) {
     // F5 - Finalizar
     if (e.key === 'F5') {
         e.preventDefault();
         finalizarVenda();
     }
-    
+
     // Escape - Sair do modo foco
     if (e.key === 'Escape' && cartFocusMode) {
         desativarModoFocoCarrinho();
     }
-    
+
     // F2 - Focar na busca
     if (e.key === 'F2') {
         e.preventDefault();

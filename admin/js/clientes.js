@@ -256,6 +256,62 @@ function uuidv4() {
     });
 }
 
+// FUNÇÃO NO FRONT-END (Sem depender de variáveis globais frágeis)
+async function registrarNovaCompraCliente(clienteId, valorNovaCompra) {
+    try {
+        // 1. Vai buscar os dados atualizados dessa cliente específica na API
+        const responseCliente = await fetch(`${API_URL}/clientes/${clienteId}`);
+        const cliente = await responseCliente.json();
+
+        if (!cliente || responseCliente.status !== 200) {
+            console.error("Não foi possível resgatar o histórico da cliente.");
+            return;
+        }
+
+        // 2. Soma o total antigo com o valor da nova compra atual
+        const totalAcumulado = parseFloat(cliente.totalComprado || 0) + parseFloat(valorNovaCompra);
+        const qtdComprasAtualizada = parseInt(cliente.quantidade_compras || 0) + 1;
+
+        // 3. Aplica as regras de negócio de pontos e nível VIP
+        let vipId = 0;
+        if (totalAcumulado >= 8000) vipId = 5;
+        else if (totalAcumulado >= 5500) vipId = 4;
+        else if (totalAcumulado >= 2800) vipId = 3;
+        else if (totalAcumulado >= 1200) vipId = 2;
+        else if (totalAcumulado >= 320) vipId = 1;
+
+        const pontosGanhos = Math.floor(totalAcumulado); // Respeitando o Math.floor
+
+        // 4. Monta o payload limpo para enviar de volta para o servidor
+        const dadosProntos = {
+            totalComprado: totalAcumulado,
+            quantidade_compras: qtdComprasAtualizada,
+            vip: vipId,
+            pontos: pontosGanhos
+        };
+
+        // 5. Envia para a rota padrão de edição de cliente que você já tem funcionando
+        const responseUpdate = await fetch(`${API_URL}/clientes/editar/${clienteId}`, {
+            method: 'PUT', // ou 'POST' dependendo de como está o seu back-end
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(dadosProntos)
+        });
+
+        const resultado = await responseUpdate.json();
+
+        if (resultado.sucesso || responseUpdate.ok) {
+            console.log("Histórico recalculado com sucesso!");
+            // Recarrega a tabela de clientes na tela para atualizar os pontos e badges dinamicamente
+            if (typeof carregarClientes === 'function') await carregarClientes();
+        } else {
+            alert("Erro ao salvar os novos valores da cliente.");
+        }
+
+    } catch (error) {
+        console.error("Erro crítico ao processar pontos/gastos:", error);
+    }
+}
+
 // Carregar status no modal ao carregar a página
 window.onload = async () => {
     try {
