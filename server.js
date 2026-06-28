@@ -577,7 +577,9 @@ function lerClientes() {
                     { "id": 0, "nome": "Não VIP" },
                     { "id": 1, "nome": "VIP Bronze" },
                     { "id": 2, "nome": "VIP Prata" },
-                    { "id": 3, "nome": "VIP Ouro" }
+                    { "id": 3, "nome": "VIP Ouro" },
+                    { "id": 4, "nome": "VIP Diamante" },
+                    { "id": 5, "nome": "VIP Rubi" }
                 ],
                 status: [
                     { "id": 1, "nome": "Ativo" },
@@ -597,6 +599,102 @@ function lerClientes() {
 }
 
 // ==========================================
+// LÓGICA DE RECALCULAR PONTOS E NÍVEL VIP (CORRIGIDA)
+// ==========================================
+function calcularFidelidadeCliente(totalComprado) {
+    let vipId = 0; // Não VIP
+    
+    // Checagem em ordem decrescente para evitar conflitos de faixas
+    if (totalComprado >= 8000) {
+        vipId = 5; // VIP Rubi
+    } else if (totalComprado >= 5500) {
+        vipId = 4; // VIP Diamante
+    } else if (totalComprado >= 2800) {
+        vipId = 3; // VIP Ouro
+    } else if (totalComprado >= 1200) {
+        vipId = 2; // VIP Prata
+    } else if (totalComprado >= 320) {
+        vipId = 1; // VIP Bronze
+    }
+
+    // Math.floor garante que R$ 89,9
+    const pontos = parseFloat(totalComprado.toFixed(2));
+
+    return { vipId, pontos };
+}
+
+// ==========================================
+//  ENDPOINT POST PARA ADICIONAR CLIENTE (COM COMMIT AUTOMÁTICO)
+// ==========================================
+app.post('/adicionar-cliente', (req, res) => {
+    try {
+        const dados = lerClientes();
+        const c = req.body;
+
+        const totalComprado = parseFloat(c.totalComprado) || 0;
+        const fidelidade = calcularFidelidadeCliente(totalComprado);
+
+        const novoCliente = {
+            id: uuidv4(),
+            nome: c.nome || "Sem Nome",
+            cpf: c.cpf || "",
+            email: c.email || "",
+            telefone: c.telefone || "",
+            endereco: c.endereco || "",
+            dataNascimento: c.dataNascimento || "",
+            totalComprado: totalComprado,
+            quantidade_compras: parseInt(c.quantidade_compras) || (totalComprado > 0 ? 1 : 0),
+            pontos: fidelidade.pontos,
+            vip: fidelidade.vipId, // ID calculado dinamicamente
+            ultimaCompra: c.ultimaCompra || "",
+            statusId: c.statusId || 1
+        };
+
+        dados.clientes.push(novoCliente);
+        salvarClientes(dados);
+        commitInteligente('CLIENTE', `Novo: ${novoCliente.nome}`, novoCliente.id);
+        res.json({ sucesso: true, cliente: novoCliente });
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao salvar cliente" });
+    }
+});
+
+// ==========================================
+//  ENDPOINT PUT PARA EDITAR CLIENTE
+// ==========================================
+app.put('/editar-cliente/:id', (req, res) => {
+    try {
+        const idParaEditar = req.params.id;
+        const novosDados = req.body;
+        let dados = lerClientes();
+
+        const index = dados.clientes.findIndex(c => String(c.id) === String(idParaEditar));
+
+        if (index !== -1) {
+            const totalComprado = parseFloat(novosDados.totalComprado) || 0;
+            const fidelidade = calcularFidelidadeCliente(totalComprado);
+
+            dados.clientes[index] = {
+                ...dados.clientes[index],
+                ...novosDados,
+                totalComprado: totalComprado,
+                pontos: fidelidade.pontos,
+                vip: fidelidade.vipId, // Atualiza dinamicamente o ID do nível
+                id: idParaEditar
+            };
+            
+            salvarClientes(dados);
+            commitInteligente('CLIENTE', `Editou: ${dados.clientes[index].nome}`, idParaEditar);
+            res.json({ sucesso: true });
+        } else {
+            res.status(404).json({ sucesso: false, erro: "Cliente não encontrado para edição" });
+        }
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: "Erro ao editar" });
+    }
+});
+
+// ==========================================
 //  FUNÇÃO AUXILIAR PARA SALVAR CLIENTES
 // ==========================================
 function salvarClientes(dados) {
@@ -613,39 +711,6 @@ function salvarClientes(dados) {
 app.get('/clientes', (req, res) => {
     const dados = lerClientes();
     res.json(dados);
-});
-
-// ==========================================
-//  ENDPOINT POST PARA ADICIONAR CLIENTE (COM COMMIT AUTOMÁTICO)
-// ==========================================
-app.post('/adicionar-cliente', (req, res) => {
-    try {
-        const dados = lerClientes();
-        const c = req.body;
-
-        const novoCliente = {
-            id: uuidv4(),
-            nome: c.nome || "Sem Nome",
-            cpf: c.cpf || "",
-            email: c.email || "",
-            telefone: c.telefone || "",
-            endereco: c.endereco || "",
-            dataNascimento: c.dataNascimento || "",
-            vip: c.vip || 0,
-            totalComprado: c.totalComprado || 0,
-            ultimaCompra: c.ultimaCompra || "",
-            statusId: c.statusId || 1
-        };
-
-        dados.clientes.push(novoCliente);
-        salvarClientes(dados);
-
-        commitInteligente('CLIENTE', `Novo: ${novoCliente.nome}`, novoCliente.id);
-
-        res.json({ sucesso: true, cliente: novoCliente });
-    } catch (err) {
-        res.status(500).json({ sucesso: false, erro: "Erro ao salvar cliente" });
-    }
 });
 
 // ==========================================
@@ -670,35 +735,6 @@ app.delete('/excluir-cliente/:id', (req, res) => {
         res.json({ sucesso: true });
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: "Erro ao excluir" });
-    }
-});
-
-// ==========================================
-//  ENDPOINT PUT PARA EDITAR CLIENTE
-// ==========================================
-app.put('/editar-cliente/:id', (req, res) => {
-    try {
-        const idParaEditar = req.params.id;
-        const novosDados = req.body;
-        let dados = lerClientes();
-
-        const index = dados.clientes.findIndex(c => String(c.id) === String(idParaEditar));
-
-        if (index !== -1) {
-            dados.clientes[index] = {
-                ...dados.clientes[index],
-                ...novosDados,
-                id: idParaEditar
-            };
-            salvarClientes(dados);
-            commitInteligente('CLIENTE', `Editou: ${dados.clientes[index].nome}`, idParaEditar);
-
-            res.json({ sucesso: true });
-        } else {
-            res.status(404).json({ sucesso: false, erro: "Cliente não encontrado para edição" });
-        }
-    } catch (err) {
-        res.status(500).json({ sucesso: false, erro: "Erro ao editar" });
     }
 });
 
@@ -1029,11 +1065,13 @@ app.post('/finalizar-venda-pdv', (req, res) => {
     try {
         const dadosPdv = lerPdv();
         const dadosProdutos = lerProdutos();
+        const dadosClientes = lerClientes(); // Lendo os clientes cadastrados
         const venda = req.body;
 
         const novaVenda = {
             id: uuidv4(),
             data: new Date().toISOString(),
+            clienteId: venda.clienteId || null, // Recebe o id do cliente adicionado
             itens: venda.itens,
             subtotal: venda.subtotal,
             desconto: venda.desconto || 0,
@@ -1043,10 +1081,33 @@ app.post('/finalizar-venda-pdv', (req, res) => {
             troco: venda.troco
         };
 
-        // Atualiza estoque
+        // Lógica de Atualização Automática do Cliente
+        if (venda.clienteId) {
+            const cIdx = dadosClientes.clientes.findIndex(c => String(c.id) === String(venda.clienteId));
+            if (cIdx !== -1) {
+                let cliente = dadosClientes.clientes[cIdx];
+                
+                // 1. Soma o valor da venda em total_compras (totalComprado)
+                cliente.totalComprado = (parseFloat(cliente.totalComprado) || 0) + parseFloat(venda.total);
+                
+                // 2. Incrementa quantidade_compras
+                cliente.quantidade_compras = (parseInt(cliente.quantidade_compras) || 0) + 1;
+                
+                // 3. Atualiza ultima_compra (Formato YYYY-MM-DD)
+                cliente.ultimaCompra = new Date().toISOString().split('T')[0];
+                
+                // 4. Recalcula nível e adiciona pontos arredondados
+                const novaFidelidade = calcularFidelidadeCliente(cliente.totalComprado);
+                cliente.vip = novaFidelidade.vipId;
+                cliente.pontos = novaFidelidade.pontos;
+
+                console.log(`[FIDELIDADE] Cliente ${cliente.nome} atualizado! Total: R$ ${cliente.totalComprado} | Pontos: ${cliente.pontos}`);
+            }
+        }
+
+        // Atualiza estoque dos produtos
         venda.itens.forEach(itemVenda => {
             const produto = dadosProdutos.produtos.find(p => String(p.id) === String(itemVenda.produtoId));
-
             if (produto) {
                 const skuAlvo = itemVenda.sku_variacao;
                 const qtd = parseInt(itemVenda.quantidade);
@@ -1063,17 +1124,16 @@ app.post('/finalizar-venda-pdv', (req, res) => {
 
         dadosPdv.vendas.push(novaVenda);
 
-        // Salva primeiro
+        // Salva os arquivos atualizados
         salvarPdv(dadosPdv);
         salvarProdutos(dadosProdutos);
+        salvarClientes(dadosClientes); // Salva as alterações do cliente
 
-        // ✅ RETORNA PRIMEIRO DEPOIS SAVE (sem esperar o git)
         res.json({
             sucesso: true,
             vendaId: novaVenda.id
         });
 
-        // Depois tenta o backup (sem travar a resposta)
         commitInteligente('VENDA', `PDV R$ ${(venda.total || 0).toLocaleString('pt-BR')}`, novaVenda.id);
 
     } catch (err) {
