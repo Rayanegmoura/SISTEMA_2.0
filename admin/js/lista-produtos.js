@@ -135,44 +135,49 @@ function renderizarTabela(produtos) {
         `;
         tbody.appendChild(tr);
 
-       // 1. Precisamos garantir que estas variáveis existem antes de montar a tabela
+       // A lógica de extração permanece a mesma
 const tamanhos = [...new Set(p.variacoes.map(v => v.tamanho))];
 const cores = [...new Set(p.variacoes.map(v => v.cor))];
 
-// 2. Agora montamos o elemento com as listas corretas
 const trDetalhes = document.createElement('tr');
 trDetalhes.id = idDetalhes;
 trDetalhes.style.display = 'none';
 
 trDetalhes.innerHTML = `
-    <td colspan="10" style="background-color: #ffffff; padding: 20px;">
-        <table style="width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0;">
-            <thead>
-                <tr style="background-color: #f8fafc; font-size: 0.75rem; color: #64748b; text-transform: uppercase;">
-                    <th style="padding: 12px; border: 1px solid #e2e8f0; text-align: center;">Tam</th>
-                    ${cores.map(cor => `
-                        <th style="padding: 12px; border: 1px solid #e2e8f0; text-align: center;">${cor}</th>
-                    `).join('')}
-                </tr>
-            </thead>
-            <tbody>
-                ${tamanhos.map(tamanho => `
-                    <tr>
-                        <td style="padding: 12px; border: 1px solid #e2e8f0; font-weight: 700; color: #1e293b; text-align: center;">
-                            ${tamanho}
-                        </td>
-                        ${cores.map(cor => {
-                            const variacao = p.variacoes.find(v => v.tamanho === tamanho && v.cor === cor);
-                            return `
-                                <td style="padding: 12px; border: 1px solid #e2e8f0; text-align: center; color: #334155;">
-                                    ${variacao ? variacao.estoque : '-'}
-                                </td>
-                            `;
-                        }).join('')}
+    <td colspan="10" style="background-color: #ffffff; padding: 25px;">
+        <div style="border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: #f8fafc; font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                        <th style="padding: 16px; text-align: center; border-bottom: 2px solid #e2e8f0;">Tam</th>
+                        ${cores.map(cor => `
+                            <th style="padding: 16px; text-align: center; border-bottom: 2px solid #e2e8f0;">${cor}</th>
+                        `).join('')}
                     </tr>
-                `).join('')}
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    ${tamanhos.map(tamanho => `
+                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <td style="padding: 16px; text-align: center; font-weight: 600; color: #1e293b; background-color: #fcfcfd;">
+                                ${tamanho}
+                            </td>
+                            ${cores.map(cor => {
+                                const variacao = p.variacoes.find(v => v.tamanho === tamanho && v.cor === cor);
+                                const estoque = variacao ? variacao.estoque : 0;
+                                const isEsgotado = estoque === 0;
+
+                                // Design moderno: uso de cores mais suaves (pastel) para destaque de esgotado
+                                const cellStyle = isEsgotado 
+                                    ? 'padding: 16px; text-align: center; color: #ef4444; font-weight: 700; background-color: #fef2f2;' 
+                                    : 'padding: 16px; text-align: center; color: #334155;';
+
+                                return `<td style="${cellStyle}">${estoque}</td>`;
+                            }).join('')}
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>
     </td>
 `;
 
