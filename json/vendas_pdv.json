@@ -4890,6 +4890,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "6107ee26-ee39-4324-9c82-096e72d2130a",
+      "data": "2026-07-02T21:00:39.731Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "a947afaa-b017-491e-844e-1e9ba424a3a2",
+          "nome": "Saia Cargo",
+          "sku_variacao": "SAI0002ND36",
+          "variacaoInfo": "NUDE / 36",
+          "preco": 79.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 79.9,
+      "desconto": 30,
+      "total": 79.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

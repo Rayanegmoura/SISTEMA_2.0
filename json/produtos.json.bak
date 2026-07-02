@@ -11226,7 +11226,7 @@
         {
           "cor": "VERDE OLIVA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0011VDOU"
         },
         {
@@ -11259,7 +11259,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:58:10.985Z",
-      "atualizado_em": "2026-06-16T17:13:41.934Z"
+      "atualizado_em": "2026-07-02T20:26:00.752Z"
     },
     {
       "id": "d8060e5a-ab48-4e42-94b5-a2ba125c3b4c",
