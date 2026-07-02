@@ -4756,6 +4756,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "178b8fdd-ef40-49bf-8082-baf95b7a12b3",
+      "data": "2026-07-02T14:59:59.906Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "dff96ce7-1c7b-4ee3-9baf-491845a37667",
+          "nome": "Cropped Morcego",
+          "sku_variacao": "CRO0014AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 49.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 49.9,
+      "desconto": 30,
+      "total": 49.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

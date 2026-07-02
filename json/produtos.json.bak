@@ -10770,7 +10770,7 @@
         {
           "cor": "PRETO",
           "tamanho": "G1",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0013PRG1"
         },
         {
@@ -10826,7 +10826,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:57:59.799Z",
-      "atualizado_em": "2026-05-12T17:12:07.180Z"
+      "atualizado_em": "2026-06-27T17:41:09.974Z"
     },
     {
       "id": "09115f29-9882-4b1f-9c9b-7bc227f60793",
