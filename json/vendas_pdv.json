@@ -4869,6 +4869,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "d9bc49a5-898c-4612-b413-ed68aa55cb54",
+      "data": "2026-07-02T20:26:00.751Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "154e68de-54cf-4804-a3a9-1cc81998bd20",
+          "nome": "Blusa Tule",
+          "sku_variacao": "BLU0011VDOU",
+          "variacaoInfo": "VERDE OLIVA / ÚNICO",
+          "preco": 49.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 49.9,
+      "desconto": 0,
+      "total": 49.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
