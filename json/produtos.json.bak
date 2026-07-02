@@ -4629,7 +4629,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": -1,
           "sku_variacao": "CRO0014AZCU"
         },
         {
@@ -4663,7 +4663,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:41:57.048Z",
-      "atualizado_em": "2026-02-08T03:41:57.048Z"
+      "atualizado_em": "2026-07-02T14:59:59.908Z"
     },
     {
       "id": "53c17afb-1a3e-4fe3-a181-a0a779ac2c82",
