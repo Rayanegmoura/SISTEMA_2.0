@@ -4819,6 +4819,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "baa794d7-0835-4631-98a4-d0701295bcea",
+      "data": "2026-07-02T19:28:42.032Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "cd880d83-71cf-49d3-89c3-8d6834f4e484",
+          "nome": "Cropped OverSized",
+          "sku_variacao": "CRO0035VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 119.80000000000001,
+      "desconto": 0,
+      "total": 119.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
