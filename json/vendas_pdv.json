@@ -4932,6 +4932,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "817e5dcd-f742-492b-92e8-5b1ccdd2110d",
+      "data": "2026-07-03T15:26:07.588Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "c9c8e2bf-4fc6-457e-a092-4849809dfc0e",
+          "nome": "Short Saia Alfaiataria",
+          "sku_variacao": "SHS0008PRM",
+          "variacaoInfo": "PRETO / M",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 59.9,
+      "desconto": 0,
+      "total": 59.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
