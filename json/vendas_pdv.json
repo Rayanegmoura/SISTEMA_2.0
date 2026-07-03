@@ -4911,6 +4911,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "522f37fc-932c-4497-8a11-ab380d91eec4",
+      "data": "2026-07-03T15:23:46.388Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
+          "nome": "Vestido Midi Drapeado",
+          "sku_variacao": "VEM0001PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 124.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 124.9,
+      "desconto": 0,
+      "total": 124.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

@@ -4344,7 +4344,7 @@
         {
           "cor": "NUDE",
           "tamanho": "36",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAI0002ND36"
         },
         {
@@ -4468,7 +4468,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:27:27.855Z",
-      "atualizado_em": "2026-02-09T20:16:54.237Z"
+      "atualizado_em": "2026-07-02T21:00:39.732Z"
     },
     {
       "id": "d91b8428-2490-4cc5-9b22-64de6aaacbcd",
