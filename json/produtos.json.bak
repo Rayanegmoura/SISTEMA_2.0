@@ -8206,7 +8206,7 @@
         {
           "cor": "NUDE",
           "tamanho": "M",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "SUT0002NDM"
         },
         {
@@ -8238,7 +8238,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T18:46:19.186Z",
-      "atualizado_em": "2026-05-15T14:23:11.123Z"
+      "atualizado_em": "2026-07-03T17:50:35.460Z"
     },
     {
       "id": "4ff9b8be-d02a-4154-8167-35b3be1ec0ee",
@@ -8707,7 +8707,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0002VNU"
         },
         {
@@ -8753,7 +8753,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:31:45.480Z",
-      "atualizado_em": "2026-07-02T19:58:31.083Z"
+      "atualizado_em": "2026-07-03T17:50:35.460Z"
     },
     {
       "id": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
@@ -10853,7 +10853,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0008PRU"
         },
         {
@@ -10921,7 +10921,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:33:44.445Z",
-      "atualizado_em": "2026-06-15T20:59:16.344Z"
+      "atualizado_em": "2026-07-03T17:50:35.460Z"
     },
     {
       "id": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
