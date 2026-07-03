@@ -4953,6 +4953,43 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "2d6762ee-6eee-4a16-9fd9-c65ed0c63192",
+      "data": "2026-07-03T17:50:35.460Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "062ce97c-0900-4687-ae13-910495bd33e9",
+          "nome": "Sutiã Adesivo Up",
+          "sku_variacao": "SUT0002NDM",
+          "variacaoInfo": "NUDE / M",
+          "preco": 24.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social Lateral",
+          "sku_variacao": "BLU0002VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 59.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "09115f29-9882-4b1f-9c9b-7bc227f60793",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0008PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 139.7,
+      "desconto": 0,
+      "total": 139.7,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
