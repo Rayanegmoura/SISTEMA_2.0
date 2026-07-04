@@ -5011,6 +5011,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "8dce9410-d281-405e-9cc9-d2094e3fbfb4",
+      "data": "2026-07-04T16:35:37.977Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "1aad6701-18eb-4f5b-add7-82d6df4cc010",
+          "nome": "Saia de Napa",
+          "sku_variacao": "SAI0003PRG",
+          "variacaoInfo": "PRETO / G",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 59.9,
+      "desconto": 39.9,
+      "total": 59.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
