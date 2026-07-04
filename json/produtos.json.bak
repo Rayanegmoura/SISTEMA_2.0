@@ -1619,7 +1619,7 @@
         {
           "cor": "PRETO",
           "tamanho": "GG",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CAL0003PRGG"
         }
       ],
@@ -1647,7 +1647,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T05:30:32.022Z",
-      "atualizado_em": "2026-05-15T19:19:40.192Z"
+      "atualizado_em": "2026-07-04T18:31:53.081Z"
     },
     {
       "id": "4545eaa6-25b0-4389-a854-cdebebe09dbe",
@@ -10274,13 +10274,13 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SAM0002PRU"
         },
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 5,
+          "estoque": 4,
           "sku_variacao": "SAM0002MRU"
         },
         {
@@ -10360,7 +10360,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-07-02T19:28:42.035Z"
+      "atualizado_em": "2026-07-04T18:31:53.081Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -12675,13 +12675,13 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAS0001MRU"
         },
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAS0001PRU"
         },
         {
@@ -12715,7 +12715,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-16T17:08:44.975Z",
-      "atualizado_em": "2026-06-22T14:37:30.409Z"
+      "atualizado_em": "2026-07-04T18:31:53.082Z"
     },
     {
       "id": "3f8894cb-5f66-4452-a90f-7cca1f9ac249",
