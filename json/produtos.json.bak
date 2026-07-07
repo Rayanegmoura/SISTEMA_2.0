@@ -1870,7 +1870,7 @@
         {
           "cor": "AZUL MARINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0001AZMU"
         },
         {
@@ -1910,7 +1910,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:16:33.043Z",
-      "atualizado_em": "2026-07-03T15:23:46.390Z"
+      "atualizado_em": "2026-07-04T19:11:31.128Z"
     },
     {
       "id": "35e41451-9ed7-4029-870d-9b974db10cd3",

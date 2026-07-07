@@ -5127,6 +5127,43 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "c0267c57-35a4-4e7f-b47e-54df44993169",
+      "data": "2026-07-07T20:47:59.445Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5941fcd7-f294-4a01-b683-3b391e0130cf",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0016MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 139.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "4fbdfbde-6323-48a4-9dc9-b23f333dde85",
+          "nome": "Body Poliamida ",
+          "sku_variacao": "BOD0005OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 79.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "023e43b0-963f-4efa-bb59-80e4865b4880",
+          "nome": "Calça Cargo Alfaiataria",
+          "sku_variacao": "CAL0006MRGG",
+          "variacaoInfo": "MARROM / GG",
+          "preco": 129.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 349.70000000000005,
+      "desconto": 0,
+      "total": 349.7,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
