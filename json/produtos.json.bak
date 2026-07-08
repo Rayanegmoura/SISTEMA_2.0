@@ -10972,7 +10972,7 @@
         {
           "cor": "CORAL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0015CRU"
         }
       ],
@@ -11003,7 +11003,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:50:55.354Z",
-      "atualizado_em": "2026-06-22T21:36:11.744Z"
+      "atualizado_em": "2026-07-08T15:27:37.430Z"
     },
     {
       "id": "bfe3d87b-8957-41e8-947f-a0bec293f954",
