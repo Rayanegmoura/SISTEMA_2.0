@@ -5164,6 +5164,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "f21c05f5-1278-43df-9e58-6d0cc7344690",
+      "data": "2026-07-08T15:27:37.429Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
+          "nome": "Vestido Midi Tule",
+          "sku_variacao": "VEM0015CRU",
+          "variacaoInfo": "CORAL / ÚNICO",
+          "preco": 99.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 99.9,
+      "desconto": 0,
+      "total": 99.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

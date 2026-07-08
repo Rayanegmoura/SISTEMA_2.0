@@ -8458,7 +8458,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BOD0005OFWU"
         },
         {
@@ -8504,7 +8504,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T03:14:12.077Z",
-      "atualizado_em": "2026-06-20T19:44:51.119Z"
+      "atualizado_em": "2026-07-07T20:47:59.446Z"
     },
     {
       "id": "4c451391-3ee8-4457-9b7a-cbbbfc7c399c",
@@ -11434,7 +11434,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEM0016MRU"
         }
       ],
@@ -11461,7 +11461,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T19:59:04.732Z",
-      "atualizado_em": "2026-06-16T14:12:57.344Z"
+      "atualizado_em": "2026-07-07T20:47:59.446Z"
     },
     {
       "id": "341c6419-67ef-4183-92f6-15f4c9b04ef9",
@@ -13023,7 +13023,7 @@
         {
           "cor": "MARROM",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0006MRGG"
         },
         {
@@ -13075,7 +13075,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-17T16:18:37.086Z",
-      "atualizado_em": "2026-06-23T19:02:31.434Z"
+      "atualizado_em": "2026-07-07T20:47:59.446Z"
     }
   ]
 }
