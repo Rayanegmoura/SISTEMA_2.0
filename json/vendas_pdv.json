@@ -5206,6 +5206,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "c70608d4-2ebe-42f6-a844-1ad05c552c86",
+      "data": "2026-07-09T15:24:13.138Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "c46da469-f5d2-4087-be52-ee412e32897c",
+          "nome": "Short Saia de Napa Premium",
+          "sku_variacao": "SHS0004MRM",
+          "variacaoInfo": "MARROM / M",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 59.9,
+      "desconto": 39.9,
+      "total": 59.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
