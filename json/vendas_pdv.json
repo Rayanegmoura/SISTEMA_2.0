@@ -5353,6 +5353,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "6e7d9957-d634-485e-bc0f-5757534d4b2f",
+      "data": "2026-07-10T22:36:38.933Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social Lateral",
+          "sku_variacao": "BLU0002MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 59.9,
+      "desconto": 0,
+      "total": 59.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
