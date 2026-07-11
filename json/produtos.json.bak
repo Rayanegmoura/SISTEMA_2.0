@@ -2400,7 +2400,7 @@
         {
           "cor": "CORAL",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0002CRU"
         },
         {
@@ -2445,7 +2445,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:23:29.685Z",
-      "atualizado_em": "2026-05-15T13:02:20.804Z"
+      "atualizado_em": "2026-07-11T19:21:14.297Z"
     },
     {
       "id": "a7457f8e-b793-43ad-8395-cf847a9a3583",
@@ -9050,7 +9050,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": -1,
           "sku_variacao": "CRO0029OFWU"
         },
         {
@@ -9090,7 +9090,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:02:47.734Z",
-      "atualizado_em": "2026-04-24T00:04:52.591Z"
+      "atualizado_em": "2026-07-11T19:21:14.297Z"
     },
     {
       "id": "e88fd9b4-8462-4aa9-983a-f2ddf020ef1b",

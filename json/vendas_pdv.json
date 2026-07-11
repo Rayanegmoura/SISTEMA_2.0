@@ -5487,6 +5487,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "f1789098-af26-4927-844b-900075faa4a8",
+      "data": "2026-07-11T19:52:22.827Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "023e43b0-963f-4efa-bb59-80e4865b4880",
+          "nome": "Calça Cargo Alfaiataria",
+          "sku_variacao": "CAL0006MRP",
+          "variacaoInfo": "MARROM / P",
+          "preco": 129.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 129.9,
+      "desconto": 0,
+      "total": 129.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
