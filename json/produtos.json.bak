@@ -2971,7 +2971,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0009VNU"
         },
         {
@@ -3009,7 +3009,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:08:45.747Z",
-      "atualizado_em": "2026-06-16T17:32:21.329Z"
+      "atualizado_em": "2026-07-11T18:10:38.488Z"
     },
     {
       "id": "4542fcce-0bc2-4e4b-89ec-72772275790e",
