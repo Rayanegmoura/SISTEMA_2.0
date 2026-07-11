@@ -13005,7 +13005,7 @@
         {
           "cor": "MARROM",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0006MRP"
         },
         {
@@ -13075,7 +13075,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-17T16:18:37.086Z",
-      "atualizado_em": "2026-07-07T20:47:59.446Z"
+      "atualizado_em": "2026-07-11T19:52:22.828Z"
     }
   ]
 }
