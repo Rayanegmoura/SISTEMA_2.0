@@ -1011,9 +1011,13 @@ function renderizarVendas() {
 
     // 4. Calcula o total do dia perfeitamente
     let totalDia = 0;
-    vendasFiltradas.forEach(v => {
-        totalDia += parseFloat(v.total || 0);
-    });
+
+vendasFiltradas.forEach(v => {
+    const subtotal = parseFloat(v.subtotal || v.total || 0);
+    const desconto = parseFloat(v.desconto || 0);
+
+    totalDia += subtotal - desconto;
+});
 
     // Formata a data para o cabeçalho (pt-BR)
     const partes = dataSelecionada.split('-');
@@ -1077,9 +1081,19 @@ function renderizarVendas() {
                         </div>
                     </div>
                     <div style="text-align: right;">
-                        ${v.desconto > 0 ? `<div style="font-size: 12px; color: #ef4444; margin-bottom: 2px;">-${v.desconto.toFixed(2).replace('.', ',')}</div>` : ''}
-                        <strong style="color: #10b981; font-size: 18px;">R$ ${parseFloat(v.total || 0).toFixed(2).replace('.', ',')}</strong>
+                        ${v.desconto > 0 ? `
+                    <div style="font-size: 12px; color: #ef4444; margin-bottom: 2px;">
+                        Desconto de R$ ${parseFloat(v.desconto || 0).toFixed(2).replace('.', ',')} no pagamento
                     </div>
+    ` : ''}
+    
+    <strong style="color: #10b981; font-size: 18px;">
+        R$ ${(
+                parseFloat(v.subtotal || v.total || 0) -
+                parseFloat(v.desconto || 0)
+            ).toFixed(2).replace('.', ',')}
+    </strong>
+</div>
                 </div>
                 ${itensHtml}
             </div>
