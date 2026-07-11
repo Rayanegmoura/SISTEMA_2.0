@@ -68,5 +68,28 @@
     }
   ],
   "pedidos": [
+    {
+      "id": "5e3a12db-7373-40cb-a258-3b4ba31559c6",
+      "clienteId": "2626f074-1591-495f-904b-7b517e757b3a",
+      "data": "2026-07-11",
+      "vendedor": "ER Fashion - Matriz",
+      "itens": [
+        {
+          "produtoId": "acb831c6-32ee-4861-bcf6-2f55c40a7139",
+          "sku_variacao": "CON0008PRU",
+          "precoUnitario": 149.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 149.9,
+      "frete": 0,
+      "cupom": "",
+      "desconto": 0,
+      "total": 149.9,
+      "tipoEnvio": "retirada_loja",
+      "formaPagamento": "pix",
+      "statusPagamento": "Pago",
+      "status": "confirmado"
+    }
   ]
 }
