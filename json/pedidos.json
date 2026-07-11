@@ -89,7 +89,7 @@
       "tipoEnvio": "retirada_loja",
       "formaPagamento": "pix",
       "statusPagamento": "Pago",
-      "status": "confirmado"
+      "status": "aguardando"
     }
   ]
 }
