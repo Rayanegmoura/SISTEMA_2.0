@@ -5529,6 +5529,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "6add3a12-636a-48cc-b6e5-59e8d9d4c795",
+      "data": "2026-07-11T20:52:37.845Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "884e6046-1e8d-4cc1-803b-e40b070a3ce4",
+          "nome": "Short Jeans",
+          "sku_variacao": "SHO0002JE36",
+          "variacaoInfo": "JEANS / 36",
+          "preco": 79.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 79.9,
+      "desconto": 29.91,
+      "total": 79.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

@@ -4188,7 +4188,7 @@
         {
           "cor": "JEANS",
           "tamanho": "36",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0002JE36"
         },
         {
@@ -4239,7 +4239,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:22:24.593Z",
-      "atualizado_em": "2026-02-08T03:22:24.593Z"
+      "atualizado_em": "2026-07-11T20:52:37.845Z"
     },
     {
       "id": "fcf590a8-c433-4be4-96ab-b82b7b4f930e",
