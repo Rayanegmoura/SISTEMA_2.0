@@ -5458,6 +5458,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "d1943c2e-8d61-4a04-b733-b6f9cfb254c9",
+      "data": "2026-07-11T19:21:14.297Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "9d765949-d070-414b-81fe-f71150decbc2",
+          "nome": "Cropped OverSized",
+          "sku_variacao": "CRO0029OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 34.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "d77639b6-3ccd-4880-abba-8d184ea31f66",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0002CRU",
+          "variacaoInfo": "CORAL / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 74.8,
+      "desconto": 0,
+      "total": 74.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
