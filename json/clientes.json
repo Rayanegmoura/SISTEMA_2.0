@@ -130,6 +130,21 @@
       "totalComprado": 0,
       "ultimaCompra": "2026-05-29",
       "statusId": 1
+    },
+    {
+      "id": "2626f074-1591-495f-904b-7b517e757b3a",
+      "nome": "Kaillane Sousa",
+      "cpf": "",
+      "email": "",
+      "telefone": "(21) 98169-1025",
+      "endereco": "",
+      "dataNascimento": "",
+      "totalComprado": 0,
+      "quantidade_compras": 0,
+      "pontos": 0,
+      "vip": 0,
+      "ultimaCompra": "2026-07-11",
+      "statusId": 1
     }
   ]
 }
