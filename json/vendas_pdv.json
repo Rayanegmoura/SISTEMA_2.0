@@ -5592,6 +5592,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "de8fcde8-cec0-4b06-945f-c972defae778",
+      "data": "2026-07-13T17:12:45.784Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "1eed4db3-e5fc-48be-a336-6d5e87eaa3a5",
+          "nome": "Calça Cirrê Botão",
+          "sku_variacao": "CAL0003PRM",
+          "variacaoInfo": "PRETO / M",
+          "preco": 89.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social Lateral",
+          "sku_variacao": "BLU0002TLU",
+          "variacaoInfo": "TELHA / ÚNICO",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 149.8,
+      "desconto": 0,
+      "total": 149.8,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
