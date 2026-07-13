@@ -5621,6 +5621,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "1e7d4683-ae57-4aa5-ac65-c86ab1e3e8ad",
+      "data": "2026-07-13T20:01:01.966Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "7c172598-9be3-4335-8ca7-b19b8fdc6df1",
+          "nome": "Casaco Tricot Modal",
+          "sku_variacao": "CAS0001OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 74.9,
+      "desconto": 0,
+      "total": 74.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
