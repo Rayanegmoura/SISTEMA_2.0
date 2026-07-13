@@ -12440,7 +12440,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CON0008PRU"
         },
         {
@@ -12473,7 +12473,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:36:37.302Z",
-      "atualizado_em": "2026-05-15T22:36:37.302Z"
+      "atualizado_em": "2026-07-11T22:00:41.618Z"
     },
     {
       "id": "a7fcf150-7d39-4a9d-8428-c3b65fd7b910",
