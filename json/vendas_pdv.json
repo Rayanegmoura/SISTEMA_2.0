@@ -5642,6 +5642,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "2b49e4a2-a01c-4b79-b98c-4cc7f3f4bbea",
+      "data": "2026-07-15T21:44:28.273Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012PRGG",
+          "variacaoInfo": "PRETO / GG",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 59.9,
+      "desconto": 0,
+      "total": 59.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

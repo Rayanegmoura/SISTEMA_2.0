@@ -12687,7 +12687,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAS0001OFWU"
         }
       ],
@@ -12715,7 +12715,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-16T17:08:44.975Z",
-      "atualizado_em": "2026-07-04T18:31:53.082Z"
+      "atualizado_em": "2026-07-13T20:01:01.966Z"
     },
     {
       "id": "3f8894cb-5f66-4452-a90f-7cca1f9ac249",
