@@ -5666,7 +5666,7 @@
     },
     {
       "id": "5efe8e0e-8445-4dab-a45a-f80ca32e3043",
-      "data": "2026-07-15T22:17:46.224Z",
+      "data": "2026-07-16T22:17:46.224Z",
       "clienteId": null,
       "itens": [
         {
@@ -5682,6 +5682,27 @@
       "desconto": 0,
       "total": 124.9,
       "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
+    },
+    {
+      "id": "a2b35a4e-0af2-4461-9d5a-3e90374c2dd0",
+      "data": "2026-07-16T16:54:49.084Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "48364d24-ca80-4c40-a358-02297f0c17b5",
+          "nome": "Body Tule",
+          "sku_variacao": "BOD0006PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 39.9,
+      "desconto": 0,
+      "total": 39.9,
+      "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
     }
