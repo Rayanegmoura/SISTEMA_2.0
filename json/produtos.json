@@ -4969,7 +4969,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0004BRP"
         },
         {
@@ -5082,7 +5082,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T16:59:19.117Z",
-      "atualizado_em": "2026-07-09T15:24:13.139Z"
+      "atualizado_em": "2026-07-17T22:04:24.580Z"
     },
     {
       "id": "1aad6701-18eb-4f5b-add7-82d6df4cc010",

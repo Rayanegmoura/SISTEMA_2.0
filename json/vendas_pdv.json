@@ -5747,6 +5747,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "bb1a0bbe-8c07-4703-afe2-b57e22292628",
+      "data": "2026-07-17T22:04:24.578Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "c46da469-f5d2-4087-be52-ee412e32897c",
+          "nome": "Short Saia de Napa Premium",
+          "sku_variacao": "SHS0004BRP",
+          "variacaoInfo": "BRANCO / P",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 59.9,
+      "desconto": 39.9,
+      "total": 59.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
