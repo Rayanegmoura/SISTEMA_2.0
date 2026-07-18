@@ -5805,6 +5805,35 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "82db0536-4816-415e-8cce-d5602fc2b3cd",
+      "data": "2026-07-18T15:19:15.833Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "48364d24-ca80-4c40-a358-02297f0c17b5",
+          "nome": "Body Tule",
+          "sku_variacao": "BOD0006PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "1eed4db3-e5fc-48be-a336-6d5e87eaa3a5",
+          "nome": "Calça Cirrê Botão",
+          "sku_variacao": "CAL0003PRG",
+          "variacaoInfo": "PRETO / G",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 129.8,
+      "desconto": 0,
+      "total": 129.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

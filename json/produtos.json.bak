@@ -9123,7 +9123,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0030MRU"
         },
         {
@@ -9155,7 +9155,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:09:30.559Z",
-      "atualizado_em": "2026-06-20T20:12:42.603Z"
+      "atualizado_em": "2026-07-18T14:47:03.015Z"
     },
     {
       "id": "dcbe77e9-3dd4-4f9d-a538-335b4319ed2f",
@@ -10280,7 +10280,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "SAM0002MRU"
         },
         {
@@ -10360,7 +10360,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-07-10T21:12:54.106Z"
+      "atualizado_em": "2026-07-18T14:47:03.015Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -10681,7 +10681,7 @@
         {
           "cor": "MARROM",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012MRG"
         },
         {
@@ -10737,7 +10737,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-07-15T21:44:28.275Z"
+      "atualizado_em": "2026-07-18T14:47:03.015Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
