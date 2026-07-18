@@ -5834,6 +5834,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "2887c56c-c775-4651-9514-744dad2e3626",
+      "data": "2026-07-18T16:48:38.862Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "023e43b0-963f-4efa-bb59-80e4865b4880",
+          "nome": "Calça Cargo Alfaiataria",
+          "sku_variacao": "CAL0006BRG",
+          "variacaoInfo": "BRANCO / G",
+          "preco": 129.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 129.9,
+      "desconto": 0,
+      "total": 129.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
