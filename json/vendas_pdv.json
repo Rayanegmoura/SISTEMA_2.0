@@ -5897,6 +5897,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "0f3efdad-33a8-45ab-8ba0-06c0abefe721",
+      "data": "2026-07-18T18:04:39.066Z",
+      "clienteId": "b9643e17-35a4-42c7-ab02-0e0218f41f33",
+      "itens": [
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social Lateral",
+          "sku_variacao": "BLU0002VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 59.9,
+      "desconto": 0,
+      "total": 59.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

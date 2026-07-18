@@ -6527,7 +6527,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0007AZCP"
         },
         {
@@ -6603,7 +6603,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:27:52.405Z",
-      "atualizado_em": "2026-05-09T18:39:37.349Z"
+      "atualizado_em": "2026-07-18T17:49:42.481Z"
     },
     {
       "id": "1ec66c94-9313-42d6-87bc-a730e2fca53b",

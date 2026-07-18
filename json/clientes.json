@@ -49,9 +49,11 @@
       "endereco": "",
       "dataNascimento": "",
       "vip": 0,
-      "totalComprado": 0,
-      "ultimaCompra": "2026-05-18",
-      "statusId": 1
+      "totalComprado": 59.9,
+      "ultimaCompra": "2026-07-18",
+      "statusId": 1,
+      "quantidade_compras": 1,
+      "pontos": 59.9
     },
     {
       "id": "e08bfa1d-4859-4970-9493-46fce63944f4",
