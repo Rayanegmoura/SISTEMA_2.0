@@ -5939,6 +5939,51 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "6013856f-422f-407b-9713-9e0a6e224add",
+      "data": "2026-07-20T20:36:16.050Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
+          "nome": "Biquini de Fita",
+          "sku_variacao": "MOP0001VDPG",
+          "variacaoInfo": "VERDE PETRÓLEO / G",
+          "preco": 24.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
+          "nome": "Biquini de Fita",
+          "sku_variacao": "MOP0001VDPP",
+          "variacaoInfo": "VERDE PETRÓLEO / P",
+          "preco": 24.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "1a06e375-3da6-4efc-bdb3-eed5bcf9e085",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0009BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "a7457f8e-b793-43ad-8395-cf847a9a3583",
+          "nome": "Cropped Crochê",
+          "sku_variacao": "CRO0003AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 59.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 149.6,
+      "desconto": 9.8,
+      "total": 139.8,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

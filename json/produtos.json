@@ -504,7 +504,7 @@
         {
           "cor": "VERDE PETRÓLEO",
           "tamanho": "P",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "MOP0001VDPP"
         },
         {
@@ -516,7 +516,7 @@
         {
           "cor": "VERDE PETRÓLEO",
           "tamanho": "G",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "MOP0001VDPG"
         },
         {
@@ -600,7 +600,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:10:22.753Z",
-      "atualizado_em": "2026-04-30T13:50:12.135Z"
+      "atualizado_em": "2026-07-20T20:36:16.052Z"
     },
     {
       "id": "c3bd01aa-1a25-4d54-be20-c7bd9807dbbb",
@@ -2472,7 +2472,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0003AZU"
         },
         {
@@ -2524,7 +2524,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:33:29.857Z",
-      "atualizado_em": "2026-02-07T18:44:01.590Z"
+      "atualizado_em": "2026-07-20T20:36:16.052Z"
     },
     {
       "id": "7a68da96-f770-4d63-803e-5c3045e2f6d1",
@@ -2959,7 +2959,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0009BRU"
         },
         {
@@ -3009,7 +3009,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:08:45.747Z",
-      "atualizado_em": "2026-07-11T18:10:38.488Z"
+      "atualizado_em": "2026-07-20T20:36:16.052Z"
     },
     {
       "id": "4542fcce-0bc2-4e4b-89ec-72772275790e",
