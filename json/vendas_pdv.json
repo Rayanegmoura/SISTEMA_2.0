@@ -5984,6 +5984,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "31240a7e-a8ce-4133-a013-bca37d56e36d",
+      "data": "2026-07-21T20:45:31.559Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "4bbb2934-719a-4a8e-be0b-0f879f4cf71f",
+          "nome": "Short Social Cinto",
+          "sku_variacao": "SHO0010RSCM",
+          "variacaoInfo": "ROSA CLARO / M",
+          "preco": 29.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 29.9,
+      "desconto": 0,
+      "total": 29.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
