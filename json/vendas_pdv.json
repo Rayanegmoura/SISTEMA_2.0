@@ -6042,6 +6042,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "738a0a68-1cdc-458e-ae32-b57c8a36a408",
+      "data": "2026-07-23T20:50:34.259Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "e88fd9b4-8462-4aa9-983a-f2ddf020ef1b",
+          "nome": "Cropped OverSized Adidas",
+          "sku_variacao": "CRO0030VDMU",
+          "variacaoInfo": "VERDE MENTA / ÚNICO",
+          "preco": 34.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 34.9,
+      "desconto": 0,
+      "total": 34.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
