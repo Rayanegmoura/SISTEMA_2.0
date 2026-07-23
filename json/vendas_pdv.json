@@ -6005,6 +6005,43 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "79986649-7878-4668-80e7-9a75675d425d",
+      "data": "2026-07-23T19:37:46.194Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "1a06e375-3da6-4efc-bdb3-eed5bcf9e085",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0009PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "1a06e375-3da6-4efc-bdb3-eed5bcf9e085",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0009NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 39.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 74.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 154.7,
+      "desconto": 0,
+      "total": 154.7,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

@@ -6402,7 +6402,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0010RSCM"
         },
         {
@@ -6488,7 +6488,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:19:56.600Z",
-      "atualizado_em": "2026-04-24T00:33:18.416Z"
+      "atualizado_em": "2026-07-21T20:45:31.561Z"
     },
     {
       "id": "b02df9d9-eb48-48c4-9c53-526c2c5451f7",
