@@ -9129,7 +9129,7 @@
         {
           "cor": "VERDE MENTA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0030VDMU"
         }
       ],
@@ -9155,7 +9155,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:09:30.559Z",
-      "atualizado_em": "2026-07-18T14:47:03.015Z"
+      "atualizado_em": "2026-07-23T20:50:34.259Z"
     },
     {
       "id": "dcbe77e9-3dd4-4f9d-a538-335b4319ed2f",

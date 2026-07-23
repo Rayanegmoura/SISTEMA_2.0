@@ -6063,6 +6063,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "f56ea8ed-ce71-45a1-a326-8f9b860e54e3",
+      "data": "2026-07-23T21:15:46.307Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "1eed4db3-e5fc-48be-a336-6d5e87eaa3a5",
+          "nome": "Calça Cirrê Botão",
+          "sku_variacao": "CAL0003PRP",
+          "variacaoInfo": "PRETO / P",
+          "preco": 89.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 89.9,
+      "desconto": 0,
+      "total": 89.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
