@@ -6084,6 +6084,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "5e88f170-11d2-40d1-9a3f-b48b2229b9de",
+      "data": "2026-07-24T20:18:00.604Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "71fa923c-6cd4-460f-8629-67e584a780b7",
+          "nome": "Macaquinho Alfaiataria",
+          "sku_variacao": "MAC0004AZMU",
+          "variacaoInfo": "AZUL MARINHO / ÚNICO",
+          "preco": 124.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 124.9,
+      "desconto": 0,
+      "total": 124.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

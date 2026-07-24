@@ -1601,7 +1601,7 @@
         {
           "cor": "PRETO",
           "tamanho": "P",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CAL0003PRP"
         },
         {
@@ -1647,7 +1647,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T05:30:32.022Z",
-      "atualizado_em": "2026-07-18T15:19:15.834Z"
+      "atualizado_em": "2026-07-23T21:15:46.307Z"
     },
     {
       "id": "4545eaa6-25b0-4389-a854-cdebebe09dbe",
