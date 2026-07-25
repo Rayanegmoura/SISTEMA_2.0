@@ -6218,6 +6218,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "e69e56fb-48e6-4a66-bab1-5be3440c4f2b",
+      "data": "2026-07-25T16:09:07.069Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
+          "nome": "Vestido Midi Tule",
+          "sku_variacao": "VEM0015VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 99.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 99.9,
+      "desconto": 0,
+      "total": 99.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

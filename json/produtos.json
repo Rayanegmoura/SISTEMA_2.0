@@ -10966,7 +10966,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "VEM0015VNU"
         },
         {
@@ -11003,7 +11003,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:50:55.354Z",
-      "atualizado_em": "2026-07-08T16:32:55.392Z"
+      "atualizado_em": "2026-07-25T16:09:07.069Z"
     },
     {
       "id": "bfe3d87b-8957-41e8-947f-a0bec293f954",
