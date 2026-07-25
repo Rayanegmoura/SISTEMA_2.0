@@ -6192,7 +6192,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0009VMM"
         },
         {
@@ -6351,7 +6351,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:14:00.763Z",
-      "atualizado_em": "2026-04-24T00:30:57.534Z"
+      "atualizado_em": "2026-07-25T12:54:49.878Z"
     },
     {
       "id": "4bbb2934-719a-4a8e-be0b-0f879f4cf71f",
@@ -6515,7 +6515,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0007ARMM"
         },
         {
@@ -6603,7 +6603,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:27:52.405Z",
-      "atualizado_em": "2026-07-18T17:49:42.481Z"
+      "atualizado_em": "2026-07-25T12:54:49.878Z"
     },
     {
       "id": "1ec66c94-9313-42d6-87bc-a730e2fca53b",
