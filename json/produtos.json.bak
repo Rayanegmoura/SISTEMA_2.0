@@ -11292,7 +11292,7 @@
         {
           "cor": "PRETO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0004PRM"
         },
         {
@@ -11330,7 +11330,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T19:32:33.791Z",
-      "atualizado_em": "2026-06-15T21:32:35.526Z"
+      "atualizado_em": "2026-07-25T13:55:26.249Z"
     },
     {
       "id": "71fa923c-6cd4-460f-8629-67e584a780b7",
