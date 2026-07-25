@@ -6197,6 +6197,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "ef199df4-8f1c-4219-bcdc-5994d7cc6f0d",
+      "data": "2026-07-25T16:08:30.584Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "172a5cb6-3c58-4922-8fce-d0c589f2c38e",
+          "nome": "Cropped Bata",
+          "sku_variacao": "CRO0031AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 44.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 44.9,
+      "desconto": 0,
+      "total": 44.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
