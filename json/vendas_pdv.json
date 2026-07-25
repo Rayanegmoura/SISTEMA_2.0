@@ -6176,6 +6176,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "588db539-49f4-4c1e-b5e6-a423ece848c7",
+      "data": "2026-07-25T16:06:19.435Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "3fb30015-45ac-4b30-a517-08f6b6e24e12",
+          "nome": "Vestido Midi Tricot Modal ",
+          "sku_variacao": "VEM0021VDCU",
+          "variacaoInfo": "VERDE CLARO / ÚNICO",
+          "preco": 149.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 149.9,
+      "desconto": 0,
+      "total": 149.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
