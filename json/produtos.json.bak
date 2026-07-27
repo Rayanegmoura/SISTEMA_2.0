@@ -11357,7 +11357,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MAC0004VNU"
         },
         {
@@ -11401,7 +11401,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T19:47:02.809Z",
-      "atualizado_em": "2026-07-24T20:18:00.607Z"
+      "atualizado_em": "2026-07-27T13:42:03.136Z"
     },
     {
       "id": "5941fcd7-f294-4a01-b683-3b391e0130cf",
