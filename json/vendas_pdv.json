@@ -6386,6 +6386,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "221aa51c-b47f-4d69-bad5-d0b0dba48a94",
+      "data": "2026-07-27T18:06:12.131Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "4fbdfbde-6323-48a4-9dc9-b23f333dde85",
+          "nome": "Body Poliamida ",
+          "sku_variacao": "BOD0005PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 79.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 79.9,
+      "desconto": 0,
+      "total": 79.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

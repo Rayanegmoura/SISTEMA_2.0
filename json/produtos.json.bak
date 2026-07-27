@@ -10310,7 +10310,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0002VNU"
         },
         {
@@ -10360,7 +10360,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-07-23T19:37:46.196Z"
+      "atualizado_em": "2026-07-27T16:39:57.929Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
