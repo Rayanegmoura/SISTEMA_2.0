@@ -1846,7 +1846,7 @@
         {
           "cor": "TELHA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0001TLU"
         },
         {
@@ -1910,7 +1910,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:16:33.043Z",
-      "atualizado_em": "2026-07-15T22:17:46.226Z"
+      "atualizado_em": "2026-07-28T17:28:32.219Z"
     },
     {
       "id": "35e41451-9ed7-4029-870d-9b974db10cd3",

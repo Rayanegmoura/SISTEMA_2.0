@@ -6449,6 +6449,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "3110cee9-18e2-458e-80f9-bd13a595cf81",
+      "data": "2026-07-28T19:20:01.956Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "023e43b0-963f-4efa-bb59-80e4865b4880",
+          "nome": "Calça Cargo Alfaiataria",
+          "sku_variacao": "CAL0006PRG",
+          "variacaoInfo": "PRETO / G",
+          "preco": 129.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 129.9,
+      "desconto": 0,
+      "total": 129.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
