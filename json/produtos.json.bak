@@ -2400,7 +2400,7 @@
         {
           "cor": "CORAL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0002CRU"
         },
         {
@@ -2445,7 +2445,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:23:29.685Z",
-      "atualizado_em": "2026-07-11T19:21:14.297Z"
+      "atualizado_em": "2026-07-29T16:55:55.259Z"
     },
     {
       "id": "a7457f8e-b793-43ad-8395-cf847a9a3583",
