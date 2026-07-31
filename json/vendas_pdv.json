@@ -6512,6 +6512,35 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "a63e3236-05ff-4fcb-a95f-826826eb6fba",
+      "data": "2026-07-31T19:04:21.473Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "09115f29-9882-4b1f-9c9b-7bc227f60793",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0008BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "09115f29-9882-4b1f-9c9b-7bc227f60793",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0008VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 109.8,
+      "desconto": 0,
+      "total": 109.8,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
