@@ -4031,7 +4031,7 @@
         {
           "cor": "PRETO",
           "tamanho": "34",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0002PR34"
         },
         {
@@ -4090,7 +4090,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:19:04.029Z",
-      "atualizado_em": "2026-06-13T18:31:07.850Z"
+      "atualizado_em": "2026-08-01T14:06:28.563Z"
     },
     {
       "id": "2e361383-bc33-46e4-a39f-e8ef3625ef23",

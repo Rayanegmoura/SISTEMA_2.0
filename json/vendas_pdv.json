@@ -6541,6 +6541,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "2244cd47-7ca7-4730-8fb3-4c259538939d",
+      "data": "2026-08-01T14:06:28.562Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "e4ec81bc-2b8e-4987-aa8e-32d9b721a23a",
+          "nome": "Short Saia Jeans",
+          "sku_variacao": "SHS0002PR34",
+          "variacaoInfo": "PRETO / 34",
+          "preco": 79.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 79.9,
+      "desconto": 29.9,
+      "total": 79.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
