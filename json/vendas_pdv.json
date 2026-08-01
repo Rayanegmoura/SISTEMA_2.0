@@ -6562,6 +6562,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "6f73882c-c281-4344-8de8-778f453fe0c4",
+      "data": "2026-08-01T15:10:52.511Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "efb64450-316b-43d0-8205-bafed6c361b6",
+          "nome": "Short de Napa ",
+          "sku_variacao": "SHO0014PRG",
+          "variacaoInfo": "PRETO / G",
+          "preco": 54.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 54.9,
+      "desconto": 0,
+      "total": 54.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
