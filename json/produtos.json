@@ -13168,6 +13168,69 @@
       "observacoes": "",
       "criado_em": "2026-08-05T18:57:08.949Z",
       "atualizado_em": "2026-08-05T18:57:08.949Z"
+    },
+    {
+      "id": "df4f391f-fdc9-4824-84f9-7e9e2ed825ec",
+      "nome": "Cropped Tricot Moda",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0038",
+      "preco_compra": 20,
+      "preco": 50,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "AREIA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0038ARU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0038AZCU"
+        },
+        {
+          "cor": "AZUL SERENITY",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0038AZSU"
+        },
+        {
+          "cor": "TELHA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0038TLU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-08-05T18:59:30.367Z",
+      "atualizado_em": "2026-08-05T18:59:30.367Z"
     }
   ]
 }
