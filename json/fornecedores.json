@@ -593,6 +593,19 @@
       "ultima-compra": "05/08/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "2ddc995f-df75-4999-a57a-2a68b3c2d2d8",
+      "nome": "Dennise Confecções",
+      "telefone": "11946151203",
+      "celular": "",
+      "localizacao": "Rua Barão de Ladário, 930 - Brás",
+      "instagram": "dennise_modas_e_confecçoes",
+      "produto_principal": "Body Poliamida",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "05/08/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
