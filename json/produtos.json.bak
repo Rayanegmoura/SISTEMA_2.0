@@ -109,6 +109,11 @@
       "hex": "linear-gradient(45deg, #3d2316, #73412a, #eec67c)"
     },
     {
+      "nome": "AREIA",
+      "sigla": "AR",
+      "hex": "#CBBD93"
+    },
+    {
       "nome": "ROSA",
       "sigla": "RS",
       "hex": "#FFC0CB"
@@ -11090,7 +11095,7 @@
       "subcategoria": "",
       "sku": "BLU0010",
       "preco_compra": 20,
-      "preco": 54.9,
+      "preco": 50,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -11140,7 +11145,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:42:38.313Z",
-      "atualizado_em": "2026-07-09T19:56:08.066Z"
+      "atualizado_em": "2026-08-05T18:06:45.509Z"
     },
     {
       "id": "c4c3ce6f-225e-4340-a165-cb8f0ab3425d",

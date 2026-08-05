@@ -109,6 +109,11 @@
       "hex": "linear-gradient(45deg, #3d2316, #73412a, #eec67c)"
     },
     {
+      "nome": "AREIA",
+      "sigla": "AR",
+      "hex": "#CBBD93"
+    },
+    {
       "nome": "ROSA",
       "sigla": "RS",
       "hex": "#FFC0CB"
@@ -13100,6 +13105,69 @@
       "observacoes": "",
       "criado_em": "2026-06-17T16:18:37.086Z",
       "atualizado_em": "2026-08-05T17:49:40.070Z"
+    },
+    {
+      "id": "01eb71e7-3cd8-434e-a075-b5a92698e124",
+      "nome": "Cropped Tricot Modal",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0037",
+      "preco_compra": 20,
+      "preco": 50,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "AREIA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0037ARU"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0037PKU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0037PRU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0037AZCU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-08-05T18:57:08.949Z",
+      "atualizado_em": "2026-08-05T18:57:08.949Z"
     }
   ]
 }
