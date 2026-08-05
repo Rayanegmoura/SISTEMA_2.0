@@ -3210,7 +3210,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "CRO0012OFWU"
         },
         {
@@ -3273,7 +3273,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-08-05T17:48:32.553Z"
+      "atualizado_em": "2026-08-05T17:49:40.070Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
@@ -13041,7 +13041,7 @@
         {
           "cor": "MARROM",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0006MRG"
         },
         {
@@ -13099,7 +13099,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-17T16:18:37.086Z",
-      "atualizado_em": "2026-07-28T19:20:01.957Z"
+      "atualizado_em": "2026-08-05T17:49:40.070Z"
     }
   ]
 }

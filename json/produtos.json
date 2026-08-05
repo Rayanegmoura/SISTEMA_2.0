@@ -3175,7 +3175,7 @@
       "subcategoria": "Linha Basic",
       "sku": "CRO0012",
       "preco_compra": 10,
-      "preco": 24.9,
+      "preco": 25,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -3273,7 +3273,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-08-05T17:49:40.070Z"
+      "atualizado_em": "2026-08-05T17:50:54.255Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
