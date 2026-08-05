@@ -4200,7 +4200,7 @@
         {
           "cor": "JEANS",
           "tamanho": "40",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0002JE40"
         },
         {
@@ -4239,7 +4239,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:22:24.593Z",
-      "atualizado_em": "2026-07-11T20:52:37.845Z"
+      "atualizado_em": "2026-08-05T15:38:38.035Z"
     },
     {
       "id": "fcf590a8-c433-4be4-96ab-b82b7b4f930e",
@@ -4272,7 +4272,7 @@
         {
           "cor": "JEANS",
           "tamanho": "38",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0003JE38"
         },
         {
@@ -4317,7 +4317,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-08T03:23:34.676Z",
-      "atualizado_em": "2026-02-08T03:23:34.676Z"
+      "atualizado_em": "2026-08-05T15:38:38.035Z"
     },
     {
       "id": "a947afaa-b017-491e-844e-1e9ba424a3a2",
@@ -8277,7 +8277,7 @@
         {
           "cor": "CORAL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0009CRU"
         }
       ],
@@ -8307,7 +8307,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T19:27:50.543Z",
-      "atualizado_em": "2026-04-30T19:40:18.412Z"
+      "atualizado_em": "2026-08-05T15:38:38.035Z"
     },
     {
       "id": "9031c0f5-9250-48b9-a539-0f414f438d36",
