@@ -3192,7 +3192,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "CRO0012PRU"
         },
         {
@@ -3208,22 +3208,22 @@
           "sku_variacao": "CRO0012VDTU"
         },
         {
-          "cor": "NUDE",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "CRO0012NDU"
-        },
-        {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 3,
           "sku_variacao": "CRO0012OFWU"
         },
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "CRO0012VNU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0012MRU"
         },
         {
           "cor": "CARAMELO",
@@ -3232,10 +3232,22 @@
           "sku_variacao": "CRO0012CRLU"
         },
         {
-          "cor": "MARROM ESCURO",
+          "cor": "AZUL MARINHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "CRO0012MREU"
+          "estoque": 1,
+          "sku_variacao": "CRO0012AZMU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0012ARMU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0012AZU"
         }
       ],
       "medidas": {
@@ -3261,7 +3273,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-06-10T18:25:21.439Z"
+      "atualizado_em": "2026-08-05T17:48:32.553Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",

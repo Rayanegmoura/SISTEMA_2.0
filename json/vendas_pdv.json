@@ -6670,6 +6670,35 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "9c023546-f6b1-47ec-8bf9-4615233dddff",
+      "data": "2026-08-05T17:49:40.069Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "sku_variacao": "CRO0012OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 24.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "023e43b0-963f-4efa-bb59-80e4865b4880",
+          "nome": "Calça Cargo Alfaiataria",
+          "sku_variacao": "CAL0006MRG",
+          "variacaoInfo": "MARROM / G",
+          "preco": 129.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 154.8,
+      "desconto": 0,
+      "total": 154.8,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
