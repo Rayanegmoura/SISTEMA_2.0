@@ -664,6 +664,16 @@
     font-weight: 900;
 }
 
+.etiqueta-pagamento{
+    width: 100%;
+    font-size: 7px !important;
+    font-weight: 700;
+    color: #444;
+    text-transform: uppercase;
+    margin-top: 1px;
+    margin-bottom: -5px;
+}
+
 /* Nome do Produto */
 .produto-nome {
     font-size: 9px !important;
