@@ -641,9 +641,10 @@
     margin-bottom: 1mm;
 }
 .loja-nome {
-    font-size: 7px;
+    font-size: 5px;
     font-weight: bold;
     text-transform: uppercase;
+    margin-top: -5px
 }
 .loja-cnpj {
     font-size: 6px;
