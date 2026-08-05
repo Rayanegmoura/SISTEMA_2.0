@@ -10889,7 +10889,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0008NDU"
         },
         {
@@ -10921,7 +10921,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:33:44.445Z",
-      "atualizado_em": "2026-07-31T19:04:21.475Z"
+      "atualizado_em": "2026-08-05T15:45:10.201Z"
     },
     {
       "id": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",

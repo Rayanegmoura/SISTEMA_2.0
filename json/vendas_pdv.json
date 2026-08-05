@@ -6649,6 +6649,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "f9af24c7-e131-439e-b10f-dc868441a285",
+      "data": "2026-08-05T15:45:10.201Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "09115f29-9882-4b1f-9c9b-7bc227f60793",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0008NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 54.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 54.9,
+      "desconto": 0,
+      "total": 54.9,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
