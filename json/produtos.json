@@ -11809,7 +11809,7 @@
       "subcategoria": "",
       "sku": "VEM0018",
       "preco_compra": 65,
-      "preco": 159.9,
+      "preco": 160,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -11820,13 +11820,13 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "VEM0018OFWU"
         },
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "VEM0018PRU"
         },
         {
@@ -11861,7 +11861,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:08:45.320Z",
-      "atualizado_em": "2026-07-16T19:04:55.789Z"
+      "atualizado_em": "2026-08-05T19:56:14.521Z"
     },
     {
       "id": "61b83a91-f240-489a-a1bb-73d517a1b147",
