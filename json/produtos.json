@@ -9517,8 +9517,8 @@
       "categoria_id": "VEL",
       "subcategoria": "",
       "sku": "VEL0006",
-      "preco_compra": 40,
-      "preco": 119.9,
+      "preco_compra": 50,
+      "preco": 125,
       "preco_promocional": 0,
       "tags": [
         "Sem Tag"
@@ -9539,10 +9539,22 @@
           "sku_variacao": "VEL0006TLU"
         },
         {
-          "cor": "AZUL CLARO",
+          "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEL0006AZCU"
+          "estoque": 1,
+          "sku_variacao": "VEL0006AZU"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0006RSU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0006ARMU"
         }
       ],
       "medidas": {
@@ -9569,7 +9581,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T23:46:06.124Z",
-      "atualizado_em": "2026-04-09T20:12:57.715Z"
+      "atualizado_em": "2026-08-05T20:38:12.943Z"
     },
     {
       "id": "48364d24-ca80-4c40-a358-02297f0c17b5",

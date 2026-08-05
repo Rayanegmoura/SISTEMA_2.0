@@ -9517,8 +9517,8 @@
       "categoria_id": "VEL",
       "subcategoria": "",
       "sku": "VEL0006",
-      "preco_compra": 40,
-      "preco": 119.9,
+      "preco_compra": 50,
+      "preco": 125,
       "preco_promocional": 0,
       "tags": [
         "Sem Tag"
@@ -9539,10 +9539,16 @@
           "sku_variacao": "VEL0006TLU"
         },
         {
-          "cor": "AZUL CLARO",
+          "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEL0006AZCU"
+          "estoque": 1,
+          "sku_variacao": "VEL0006AZU"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0006RSU"
         }
       ],
       "medidas": {
@@ -9569,7 +9575,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T23:46:06.124Z",
-      "atualizado_em": "2026-04-09T20:12:57.715Z"
+      "atualizado_em": "2026-08-05T20:29:09.189Z"
     },
     {
       "id": "48364d24-ca80-4c40-a358-02297f0c17b5",
@@ -13231,6 +13237,75 @@
       "observacoes": "",
       "criado_em": "2026-08-05T18:59:30.367Z",
       "atualizado_em": "2026-08-05T18:59:30.367Z"
+    },
+    {
+      "id": "5bc39d9c-750f-4796-8c96-93c9f1e6be12",
+      "nome": "Body Poliamida",
+      "colecao": "",
+      "categoria_id": "BOD",
+      "subcategoria": "",
+      "sku": "BOD0010",
+      "preco_compra": 20,
+      "preco": 60,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "2ddc995f-df75-4999-a57a-2a68b3c2d2d8",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0010OFWU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0010ARMU"
+        },
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0010VDCU"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0010VDTU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0010PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-08-05T20:07:38.357Z",
+      "atualizado_em": "2026-08-05T20:07:38.358Z"
     }
   ]
 }
