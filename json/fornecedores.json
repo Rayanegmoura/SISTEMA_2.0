@@ -580,6 +580,19 @@
       "ultima-compra": "03/08/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "f6997c3b-4f09-40ee-b635-af2f568d3cdb",
+      "nome": "Camila Modas",
+      "telefone": "11916085281",
+      "celular": "",
+      "localizacao": "Av. Vautier, 67 - Frente Shop A1",
+      "instagram": "modas_camila1233",
+      "produto_principal": "Blusa Social Bico",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "05/08/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
