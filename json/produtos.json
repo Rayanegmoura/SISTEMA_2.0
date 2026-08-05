@@ -5616,7 +5616,7 @@
         {
           "cor": "VERDE ÁGUA",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0006VDAM"
         },
         {
@@ -5777,7 +5777,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:08:32.743Z",
-      "atualizado_em": "2026-05-17T22:29:45.432Z"
+      "atualizado_em": "2026-08-05T15:43:09.219Z"
     },
     {
       "id": "6f798394-573f-42e8-978d-eb3d4eb0e145",
@@ -11944,7 +11944,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0003ARMU"
         }
       ],
@@ -11971,7 +11971,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:35:04.624Z",
-      "atualizado_em": "2026-05-30T15:47:36.789Z"
+      "atualizado_em": "2026-08-05T15:43:09.219Z"
     },
     {
       "id": "09e4e73c-ba98-4db8-8e50-437ff5218539",
