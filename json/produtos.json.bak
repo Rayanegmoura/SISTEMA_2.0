@@ -12687,7 +12687,7 @@
       "subcategoria": "",
       "sku": "CAS0001",
       "preco_compra": 30,
-      "preco": 50,
+      "preco": 75,
       "preco_promocional": 50,
       "tags": [
         "Coleção Nova"
@@ -12744,7 +12744,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-16T17:08:44.975Z",
-      "atualizado_em": "2026-08-06T15:09:35.453Z"
+      "atualizado_em": "2026-08-06T15:10:05.674Z"
     },
     {
       "id": "3f8894cb-5f66-4452-a90f-7cca1f9ac249",
