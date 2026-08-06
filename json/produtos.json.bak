@@ -13375,6 +13375,69 @@
       "observacoes": "",
       "criado_em": "2026-08-05T20:45:50.082Z",
       "atualizado_em": "2026-08-05T20:45:50.082Z"
+    },
+    {
+      "id": "3491b427-91f6-4469-91ca-1f2461449334",
+      "nome": "Vestido Longo",
+      "colecao": "",
+      "categoria_id": "VEL",
+      "subcategoria": "",
+      "sku": "VEL0009",
+      "preco_compra": 55,
+      "preco": 140,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "4c2d250c-49b9-4c5a-8753-2595583f5d93",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0009AZCU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0009RSCU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0009ARMU"
+        },
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0009VDCU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-08-05T21:36:19.356Z",
+      "atualizado_em": "2026-08-05T21:36:19.365Z"
     }
   ]
 }

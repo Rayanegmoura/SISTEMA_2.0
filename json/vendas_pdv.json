@@ -6699,6 +6699,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "3d349d11-af97-4ee0-9c25-57e23cdd09cb",
+      "data": "2026-08-06T13:43:06.256Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012NDG",
+          "variacaoInfo": "NUDE / G",
+          "preco": 59.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social Lateral",
+          "sku_variacao": "BLU0002RSU",
+          "variacaoInfo": "ROSA / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 109.9,
+      "desconto": 0,
+      "total": 109.9,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
