@@ -11871,8 +11871,8 @@
       "subcategoria": "",
       "sku": "SAI0005",
       "preco_compra": 22,
-      "preco": 45,
-      "preco_promocional": 0,
+      "preco": 55,
+      "preco_promocional": 45,
       "tags": [
         "Coleção Nova"
       ],
@@ -11922,7 +11922,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:32:50.643Z",
-      "atualizado_em": "2026-08-06T15:03:10.644Z"
+      "atualizado_em": "2026-08-06T15:03:36.676Z"
     },
     {
       "id": "0d571b91-de38-4f8b-ab15-8f10161e7b24",
