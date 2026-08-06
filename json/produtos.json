@@ -11286,7 +11286,7 @@
       "subcategoria": "",
       "sku": "CAL0004",
       "preco_compra": 45,
-      "preco": 90,
+      "preco": 110,
       "preco_promocional": 90,
       "tags": [
         "Coleção Nova"
@@ -11347,7 +11347,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T19:32:33.791Z",
-      "atualizado_em": "2026-08-06T14:51:06.045Z"
+      "atualizado_em": "2026-08-06T14:52:09.253Z"
     },
     {
       "id": "71fa923c-6cd4-460f-8629-67e584a780b7",
