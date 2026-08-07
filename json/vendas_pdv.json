@@ -6791,6 +6791,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "546f6bbf-5760-435d-a911-21d87a9f4e1b",
+      "data": "2026-08-07T21:00:02.944Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "7789f047-0025-4089-9a89-2a3967d22982",
+          "nome": "Short Alfaiataria Plus Size",
+          "sku_variacao": "SHO0013MRG1",
+          "variacaoInfo": "MARROM / G1",
+          "preco": 74.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 74.9,
+      "desconto": 0,
+      "total": 74.9,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
