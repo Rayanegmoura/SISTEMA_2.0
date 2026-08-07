@@ -6749,6 +6749,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "e62a00fc-25d2-4a30-b515-77d2c3b14b43",
+      "data": "2026-08-07T20:03:30.229Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "91e80d37-28ed-4137-8499-677562a31f4b",
+          "nome": "Body Poliamida",
+          "sku_variacao": "BOD0011AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 80,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 80,
+      "desconto": 0,
+      "total": 80,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
