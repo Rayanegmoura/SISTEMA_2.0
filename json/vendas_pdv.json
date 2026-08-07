@@ -6728,6 +6728,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "9acc6e22-6409-4d25-a976-a71c19220af8",
+      "data": "2026-08-07T19:19:31.018Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "e60bfd06-c53a-4c53-91fc-bacd87719028",
+          "nome": "Conjunto Midi Tricot Modal",
+          "sku_variacao": "CON0010PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 149.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 149.9,
+      "desconto": 0,
+      "total": 149.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

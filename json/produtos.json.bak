@@ -10506,7 +10506,7 @@
       "subcategoria": "",
       "sku": "BOD0008",
       "preco_compra": 30,
-      "preco": 79.9,
+      "preco": 80,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -10557,7 +10557,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-10T17:41:46.199Z",
-      "atualizado_em": "2026-07-10T19:41:16.458Z"
+      "atualizado_em": "2026-08-06T16:32:07.997Z"
     },
     {
       "id": "0ec49e89-b8df-4402-bc0f-45f790916025",
