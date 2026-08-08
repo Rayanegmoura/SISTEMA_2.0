@@ -12197,7 +12197,7 @@
       "subcategoria": "",
       "sku": "VEM0022",
       "preco_compra": 45,
-      "preco": 129.9,
+      "preco": 120,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -12233,7 +12233,7 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "uploads/produtos/1778884190941-IMG_0994.jpg",
+      "imagem_principal": "uploads/produtos/1778884190938-IMG_0993.jpg",
       "imagens": [
         "uploads/produtos/1778884190938-IMG_0993.jpg",
         "uploads/produtos/1778884190941-IMG_0994.jpg",
@@ -12248,7 +12248,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:29:50.919Z",
-      "atualizado_em": "2026-05-15T22:29:50.919Z"
+      "atualizado_em": "2026-08-08T18:32:51.817Z"
     },
     {
       "id": "bd29ba9a-4ad7-42cb-8b03-ec365a947562",
