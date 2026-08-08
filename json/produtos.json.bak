@@ -12566,7 +12566,7 @@
       "subcategoria": "",
       "sku": "CON0010",
       "preco_compra": 60,
-      "preco": 149.9,
+      "preco": 150,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -12617,7 +12617,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:41:56.946Z",
-      "atualizado_em": "2026-08-07T19:19:31.019Z"
+      "atualizado_em": "2026-08-08T18:23:13.495Z"
     },
     {
       "id": "1baf8bfe-3d1b-464b-83b9-3e3a5b0b1b05",
