@@ -11220,7 +11220,7 @@
       "subcategoria": "",
       "sku": "BLU0011",
       "preco_compra": 18,
-      "preco": 49.9,
+      "preco": 45,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -11276,7 +11276,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:58:10.985Z",
-      "atualizado_em": "2026-07-02T20:26:00.752Z"
+      "atualizado_em": "2026-08-08T18:49:53.837Z"
     },
     {
       "id": "d8060e5a-ab48-4e42-94b5-a2ba125c3b4c",
