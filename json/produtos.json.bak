@@ -12010,7 +12010,7 @@
       "subcategoria": "",
       "sku": "VEM0019",
       "preco_compra": 45,
-      "preco": 129.9,
+      "preco": 120,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -12067,7 +12067,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:20:45.724Z",
-      "atualizado_em": "2026-06-13T15:43:25.307Z"
+      "atualizado_em": "2026-08-08T18:36:47.324Z"
     },
     {
       "id": "ec56a4a7-e45b-4bb6-a9cd-08656d406726",
