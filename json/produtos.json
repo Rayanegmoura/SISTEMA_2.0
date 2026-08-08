@@ -10948,7 +10948,7 @@
       "subcategoria": "",
       "sku": "VEM0015",
       "preco_compra": 40,
-      "preco": 99.9,
+      "preco": 100,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -11020,7 +11020,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:50:55.354Z",
-      "atualizado_em": "2026-07-25T19:25:46.855Z"
+      "atualizado_em": "2026-08-08T18:59:08.828Z"
     },
     {
       "id": "bfe3d87b-8957-41e8-947f-a0bec293f954",
