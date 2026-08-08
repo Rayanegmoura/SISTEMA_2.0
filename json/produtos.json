@@ -10764,63 +10764,14 @@
       "subcategoria": "",
       "sku": "SHO0013",
       "preco_compra": 30,
-      "preco": 74.9,
+      "preco": 75,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
       ],
       "fornecedor": "361dc4ea-6ae3-4495-afc2-4c00c4737487",
       "descricao": "",
-      "variacoes": [
-        {
-          "cor": "BRANCO",
-          "tamanho": "G1",
-          "estoque": 1,
-          "sku_variacao": "SHO0013BRG1"
-        },
-        {
-          "cor": "BRANCO",
-          "tamanho": "G2",
-          "estoque": 1,
-          "sku_variacao": "SHO0013BRG2"
-        },
-        {
-          "cor": "PRETO",
-          "tamanho": "G1",
-          "estoque": 0,
-          "sku_variacao": "SHO0013PRG1"
-        },
-        {
-          "cor": "PRETO",
-          "tamanho": "G2",
-          "estoque": 1,
-          "sku_variacao": "SHO0013PRG2"
-        },
-        {
-          "cor": "MARROM",
-          "tamanho": "G1",
-          "estoque": 0,
-          "sku_variacao": "SHO0013MRG1"
-        },
-        {
-          "cor": "MARROM",
-          "tamanho": "G2",
-          "estoque": 1,
-          "sku_variacao": "SHO0013MRG2"
-        },
-        {
-          "cor": "NUDE",
-          "tamanho": "G1",
-          "estoque": 1,
-          "sku_variacao": "SHO0013NDG1"
-        },
-        {
-          "cor": "NUDE",
-          "tamanho": "G2",
-          "estoque": 1,
-          "sku_variacao": "SHO0013NDG2"
-        }
-      ],
+      "variacoes": [],
       "medidas": {
         "peso_produto": 0,
         "busto": "",
@@ -10843,7 +10794,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:57:59.799Z",
-      "atualizado_em": "2026-08-07T21:00:02.944Z"
+      "atualizado_em": "2026-08-08T19:30:27.154Z"
     },
     {
       "id": "09115f29-9882-4b1f-9c9b-7bc227f60793",
