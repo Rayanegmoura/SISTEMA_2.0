@@ -2988,7 +2988,7 @@
         {
           "cor": "AMARELO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0009ARU"
         }
       ],
@@ -3014,7 +3014,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:08:45.747Z",
-      "atualizado_em": "2026-07-25T18:50:02.012Z"
+      "atualizado_em": "2026-08-08T21:20:46.883Z"
     },
     {
       "id": "4542fcce-0bc2-4e4b-89ec-72772275790e",
