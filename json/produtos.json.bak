@@ -11603,7 +11603,7 @@
       "subcategoria": "",
       "sku": "MAC0005",
       "preco_compra": 50,
-      "preco": 124.9,
+      "preco": 125,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -11652,7 +11652,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T20:19:34.715Z",
-      "atualizado_em": "2026-06-06T16:28:48.046Z"
+      "atualizado_em": "2026-08-08T18:38:13.791Z"
     },
     {
       "id": "400b92a9-3400-4c58-b419-80200ec6782b",
