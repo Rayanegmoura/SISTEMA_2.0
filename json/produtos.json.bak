@@ -12385,7 +12385,7 @@
       "subcategoria": "",
       "sku": "CON0007",
       "preco_compra": 55,
-      "preco": 149.9,
+      "preco": 140,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -12436,7 +12436,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:35:26.779Z",
-      "atualizado_em": "2026-05-15T22:35:26.779Z"
+      "atualizado_em": "2026-08-08T18:26:51.953Z"
     },
     {
       "id": "acb831c6-32ee-4861-bcf6-2f55c40a7139",
