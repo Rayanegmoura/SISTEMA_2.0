@@ -6851,7 +6851,7 @@
       "subcategoria": "",
       "sku": "VEM0011",
       "preco_compra": 45,
-      "preco": 99.9,
+      "preco": 100,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -6915,7 +6915,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:31:19.605Z",
-      "atualizado_em": "2026-02-28T00:53:48.024Z"
+      "atualizado_em": "2026-08-10T17:59:51.278Z"
     },
     {
       "id": "d862d111-8256-4ebc-a97f-12866f38f4eb",

@@ -6896,6 +6896,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "f1f87908-dc50-4213-8dde-aa4412219126",
+      "data": "2026-08-10T18:28:02.067Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "71fa923c-6cd4-460f-8629-67e584a780b7",
+          "nome": "Macaquinho Alfaiataria",
+          "sku_variacao": "MAC0004VDTU",
+          "variacaoInfo": "VERDE MILITAR / ÚNICO",
+          "preco": 125,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 125,
+      "desconto": 0,
+      "total": 125,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
