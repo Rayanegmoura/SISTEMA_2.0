@@ -8959,7 +8959,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0005AZU"
         }
       ],
@@ -8985,7 +8985,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T20:44:10.084Z",
-      "atualizado_em": "2026-04-24T00:36:59.998Z"
+      "atualizado_em": "2026-08-10T17:25:18.827Z"
     },
     {
       "id": "73a31c32-0148-443e-a35c-09037593028b",
@@ -9006,7 +9006,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0028OFWU"
         },
         {
@@ -9046,7 +9046,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T20:59:56.062Z",
-      "atualizado_em": "2026-05-15T13:02:20.804Z"
+      "atualizado_em": "2026-08-10T17:24:17.197Z"
     },
     {
       "id": "9d765949-d070-414b-81fe-f71150decbc2",
@@ -9067,7 +9067,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": -1,
+          "estoque": 0,
           "sku_variacao": "CRO0029OFWU"
         },
         {
@@ -9107,7 +9107,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:02:47.734Z",
-      "atualizado_em": "2026-07-11T19:21:14.297Z"
+      "atualizado_em": "2026-08-10T17:24:52.970Z"
     },
     {
       "id": "e88fd9b4-8462-4aa9-983a-f2ddf020ef1b",
@@ -9182,7 +9182,7 @@
       "subcategoria": "",
       "sku": "BLU0003",
       "preco_compra": 20,
-      "preco": 49.9,
+      "preco": 50,
       "preco_promocional": 0,
       "tags": [
         "Sem Tag"
@@ -9249,7 +9249,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:26:19.208Z",
-      "atualizado_em": "2026-06-06T15:53:24.391Z"
+      "atualizado_em": "2026-08-10T17:23:32.713Z"
     },
     {
       "id": "c9c8e2bf-4fc6-457e-a092-4849809dfc0e",
