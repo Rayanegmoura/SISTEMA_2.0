@@ -1497,7 +1497,7 @@
       "subcategoria": "POLIAMIDA",
       "sku": "VEC0001",
       "preco_compra": 45,
-      "preco": 89.9,
+      "preco": 90,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -1579,7 +1579,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T04:55:32.878Z",
-      "atualizado_em": "2026-05-18T18:08:40.892Z"
+      "atualizado_em": "2026-08-10T19:23:42.764Z"
     },
     {
       "id": "1eed4db3-e5fc-48be-a336-6d5e87eaa3a5",
