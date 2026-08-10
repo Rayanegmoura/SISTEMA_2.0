@@ -9259,7 +9259,7 @@
       "subcategoria": "",
       "sku": "SHS0008",
       "preco_compra": 20,
-      "preco": 59.9,
+      "preco": 50,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -9346,7 +9346,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:45:13.613Z",
-      "atualizado_em": "2026-07-03T15:26:07.588Z"
+      "atualizado_em": "2026-08-10T17:22:39.873Z"
     },
     {
       "id": "305e5ab2-4959-403a-b7e9-e74978a9b464",
