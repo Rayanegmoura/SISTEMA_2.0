@@ -10137,7 +10137,7 @@
       "subcategoria": "",
       "sku": "BLU0007",
       "preco_compra": 20,
-      "preco": 49.9,
+      "preco": 50,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -10203,7 +10203,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:42:55.302Z",
-      "atualizado_em": "2026-05-29T21:13:18.945Z"
+      "atualizado_em": "2026-08-10T17:07:06.543Z"
     },
     {
       "id": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
