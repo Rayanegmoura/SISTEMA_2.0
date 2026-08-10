@@ -6851,7 +6851,7 @@
       "subcategoria": "",
       "sku": "VEM0011",
       "preco_compra": 45,
-      "preco": 99.9,
+      "preco": 100,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -6915,7 +6915,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:31:19.605Z",
-      "atualizado_em": "2026-02-28T00:53:48.024Z"
+      "atualizado_em": "2026-08-10T17:59:51.278Z"
     },
     {
       "id": "d862d111-8256-4ebc-a97f-12866f38f4eb",
@@ -7099,7 +7099,7 @@
         {
           "cor": "COLORIDO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0001CLU"
         },
         {
@@ -7131,7 +7131,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-28T01:33:13.846Z",
-      "atualizado_em": "2026-04-24T00:35:56.025Z"
+      "atualizado_em": "2026-08-10T17:59:21.479Z"
     },
     {
       "id": "31d36b3d-e7d0-4af6-99df-a3fc3fe2ae32",

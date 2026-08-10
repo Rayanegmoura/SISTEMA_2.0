@@ -7099,7 +7099,7 @@
         {
           "cor": "COLORIDO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0001CLU"
         },
         {
@@ -7131,7 +7131,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-28T01:33:13.846Z",
-      "atualizado_em": "2026-04-24T00:35:56.025Z"
+      "atualizado_em": "2026-08-10T17:59:21.479Z"
     },
     {
       "id": "31d36b3d-e7d0-4af6-99df-a3fc3fe2ae32",
@@ -8165,7 +8165,7 @@
       "subcategoria": "",
       "sku": "SUT0001",
       "preco_compra": 8,
-      "preco": 22.9,
+      "preco": 20,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -8202,7 +8202,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T18:17:05.221Z",
-      "atualizado_em": "2026-06-14T12:56:04.940Z"
+      "atualizado_em": "2026-08-10T17:56:34.116Z"
     },
     {
       "id": "062ce97c-0900-4687-ae13-910495bd33e9",
