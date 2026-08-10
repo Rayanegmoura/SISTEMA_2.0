@@ -10387,8 +10387,8 @@
       "subcategoria": "",
       "sku": "VEM0014",
       "preco_compra": 50,
-      "preco": 149.9,
-      "preco_promocional": 79.9,
+      "preco": 50,
+      "preco_promocional": 50,
       "tags": [
         ""
       ],
@@ -10430,7 +10430,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:32:16.326Z",
-      "atualizado_em": "2026-06-06T14:07:00.660Z"
+      "atualizado_em": "2026-08-10T17:05:30.683Z"
     },
     {
       "id": "c3d33421-c1cc-481c-87d6-4cd70a8f04b0",
