@@ -6875,6 +6875,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "520216f5-0fa1-4bce-b352-5e2ec3fcb8f9",
+      "data": "2026-08-10T16:05:15.577Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "023e43b0-963f-4efa-bb59-80e4865b4880",
+          "nome": "Calça Cargo Alfaiataria",
+          "sku_variacao": "CAL0006PRM",
+          "variacaoInfo": "PRETO / M",
+          "preco": 130,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 130,
+      "desconto": 0,
+      "total": 130,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
