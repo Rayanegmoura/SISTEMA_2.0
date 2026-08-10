@@ -8334,7 +8334,7 @@
       "subcategoria": "",
       "sku": "VEC0010",
       "preco_compra": 35,
-      "preco": 99.9,
+      "preco": 90,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -8392,7 +8392,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T19:51:17.660Z",
-      "atualizado_em": "2026-06-12T16:36:28.429Z"
+      "atualizado_em": "2026-08-10T17:51:43.686Z"
     },
     {
       "id": "92f8d19e-c8e4-463a-96b3-e99206915c1a",
