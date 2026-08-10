@@ -8212,7 +8212,7 @@
       "subcategoria": "",
       "sku": "SUT0002",
       "preco_compra": 10,
-      "preco": 24.9,
+      "preco": 25,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -8255,7 +8255,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T18:46:19.186Z",
-      "atualizado_em": "2026-07-03T17:50:35.460Z"
+      "atualizado_em": "2026-08-10T17:55:31.500Z"
     },
     {
       "id": "4ff9b8be-d02a-4154-8167-35b3be1ec0ee",
