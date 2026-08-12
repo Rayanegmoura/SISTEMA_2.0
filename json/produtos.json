@@ -4690,7 +4690,7 @@
       "subcategoria": "Tricot Modal",
       "sku": "CRO0015",
       "preco_compra": 15,
-      "preco": 39.9,
+      "preco": 40,
       "preco_promocional": 0,
       "tags": [
         "Sem Tag"
@@ -4770,7 +4770,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-09T20:47:36.348Z",
-      "atualizado_em": "2026-05-17T22:28:56.872Z"
+      "atualizado_em": "2026-08-12T17:43:33.674Z"
     },
     {
       "id": "29db9cc8-b09c-4ad0-93a6-0dd25ae0a8f3",
@@ -4827,7 +4827,7 @@
         {
           "cor": "PRETO",
           "tamanho": "G2",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0005PRG2"
         },
         {
@@ -4875,7 +4875,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "G2",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0005BRG2"
         },
         {
@@ -4893,7 +4893,7 @@
         {
           "cor": "NUDE",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0005NDP"
         },
         {
@@ -4959,7 +4959,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T16:58:04.899Z",
-      "atualizado_em": "2026-02-16T18:27:33.436Z"
+      "atualizado_em": "2026-08-12T17:43:18.891Z"
     },
     {
       "id": "c46da469-f5d2-4087-be52-ee412e32897c",
@@ -5046,7 +5046,7 @@
         {
           "cor": "MARROM",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0004MRG"
         },
         {
@@ -5099,7 +5099,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T16:59:19.117Z",
-      "atualizado_em": "2026-07-17T22:04:24.580Z"
+      "atualizado_em": "2026-08-12T17:38:42.436Z"
     },
     {
       "id": "1aad6701-18eb-4f5b-add7-82d6df4cc010",

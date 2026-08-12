@@ -4827,7 +4827,7 @@
         {
           "cor": "PRETO",
           "tamanho": "G2",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0005PRG2"
         },
         {
@@ -4875,7 +4875,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "G2",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0005BRG2"
         },
         {
@@ -4893,7 +4893,7 @@
         {
           "cor": "NUDE",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0005NDP"
         },
         {
@@ -4959,7 +4959,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T16:58:04.899Z",
-      "atualizado_em": "2026-02-16T18:27:33.436Z"
+      "atualizado_em": "2026-08-12T17:43:18.891Z"
     },
     {
       "id": "c46da469-f5d2-4087-be52-ee412e32897c",
@@ -5046,7 +5046,7 @@
         {
           "cor": "MARROM",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0004MRG"
         },
         {
@@ -5099,7 +5099,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T16:59:19.117Z",
-      "atualizado_em": "2026-07-17T22:04:24.580Z"
+      "atualizado_em": "2026-08-12T17:38:42.436Z"
     },
     {
       "id": "1aad6701-18eb-4f5b-add7-82d6df4cc010",
@@ -6677,7 +6677,7 @@
       "subcategoria": "",
       "sku": "VEL0004",
       "preco_compra": 60,
-      "preco": 100,
+      "preco": 150,
       "preco_promocional": 99.9,
       "tags": [
         ""
@@ -6714,7 +6714,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:29:04.872Z",
-      "atualizado_em": "2026-08-12T17:35:49.332Z"
+      "atualizado_em": "2026-08-12T17:37:14.047Z"
     },
     {
       "id": "413620d1-cbd2-4f72-b288-5a647038fee4",
