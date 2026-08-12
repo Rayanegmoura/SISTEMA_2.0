@@ -8229,7 +8229,7 @@
         {
           "cor": "NUDE",
           "tamanho": "GG",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SUT0002NDGG"
         }
       ],
@@ -8255,7 +8255,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T18:46:19.186Z",
-      "atualizado_em": "2026-08-10T17:55:31.500Z"
+      "atualizado_em": "2026-08-12T17:29:44.497Z"
     },
     {
       "id": "4ff9b8be-d02a-4154-8167-35b3be1ec0ee",
@@ -10236,7 +10236,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEM0013PRU"
         }
       ],
@@ -10264,7 +10264,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:59:02.729Z",
-      "atualizado_em": "2026-08-05T20:58:17.875Z"
+      "atualizado_em": "2026-08-12T16:39:43.108Z"
     },
     {
       "id": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
