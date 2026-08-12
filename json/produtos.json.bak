@@ -2947,7 +2947,7 @@
       "subcategoria": "Tricot Modal",
       "sku": "CRO0009",
       "preco_compra": 15,
-      "preco": 39.9,
+      "preco": 40,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -3014,7 +3014,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:08:45.747Z",
-      "atualizado_em": "2026-08-08T21:20:46.883Z"
+      "atualizado_em": "2026-08-12T19:05:08.310Z"
     },
     {
       "id": "4542fcce-0bc2-4e4b-89ec-72772275790e",
