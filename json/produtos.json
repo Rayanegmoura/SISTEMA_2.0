@@ -9373,7 +9373,7 @@
         {
           "cor": "VERDE CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0004VDCU"
         },
         {
@@ -9419,7 +9419,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T23:00:15.419Z",
-      "atualizado_em": "2026-08-10T17:13:49.654Z"
+      "atualizado_em": "2026-08-12T19:11:24.822Z"
     },
     {
       "id": "172a5cb6-3c58-4922-8fce-d0c589f2c38e",
