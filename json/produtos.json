@@ -2539,8 +2539,8 @@
       "subcategoria": "",
       "sku": "CRO0004",
       "preco_compra": 25,
-      "preco": 59.9,
-      "preco_promocional": 0,
+      "preco": 40,
+      "preco_promocional": 40,
       "tags": [
         ""
       ],
@@ -2595,7 +2595,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:35:38.054Z",
-      "atualizado_em": "2026-02-07T18:43:36.835Z"
+      "atualizado_em": "2026-08-12T19:15:41.384Z"
     },
     {
       "id": "3a084525-c204-4006-b919-2cf32df3e0ac",
