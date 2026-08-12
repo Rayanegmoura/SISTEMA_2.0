@@ -2045,7 +2045,7 @@
       "subcategoria": "",
       "sku": "VEM0003",
       "preco_compra": 35,
-      "preco": 70,
+      "preco": 90,
       "preco_promocional": 70,
       "tags": [
         ""
@@ -2108,7 +2108,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:28:48.119Z",
-      "atualizado_em": "2026-08-12T19:20:46.363Z"
+      "atualizado_em": "2026-08-12T19:21:31.012Z"
     },
     {
       "id": "9de56f06-a83a-4e46-ba37-76ceae2d39aa",
