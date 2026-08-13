@@ -13371,8 +13371,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1786641683945-IMG_0981.jpg",
+      "imagens": [
+        "uploads/produtos/1786641683945-IMG_0981.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -13382,7 +13384,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-05T20:45:50.082Z",
-      "atualizado_em": "2026-08-07T20:03:30.229Z"
+      "atualizado_em": "2026-08-13T17:21:23.922Z"
     },
     {
       "id": "3491b427-91f6-4469-91ca-1f2461449334",
