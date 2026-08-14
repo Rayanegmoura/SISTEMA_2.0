@@ -8569,7 +8569,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0027PRU"
         },
         {
@@ -8608,7 +8608,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T17:31:56.512Z",
-      "atualizado_em": "2026-08-06T16:02:21.439Z"
+      "atualizado_em": "2026-08-14T20:58:07.811Z"
     },
     {
       "id": "3a6b2c7e-1ef7-4658-b624-49b0fc603bb7",
@@ -10696,7 +10696,7 @@
         {
           "cor": "MARROM",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012MRM"
         },
         {
@@ -10758,7 +10758,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-08-14T13:48:12.125Z"
+      "atualizado_em": "2026-08-14T20:58:07.812Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
