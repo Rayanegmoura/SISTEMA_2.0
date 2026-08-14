@@ -7072,6 +7072,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "d3f4720f-df82-41c5-89ea-b0d411d04713",
+      "data": "2026-08-14T20:58:07.811Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "4c451391-3ee8-4457-9b7a-cbbbfc7c399c",
+          "nome": "Cropped Scuba",
+          "sku_variacao": "CRO0027PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 45,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012MRM",
+          "variacaoInfo": "MARROM / M",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 95,
+      "desconto": 0,
+      "total": 95,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
