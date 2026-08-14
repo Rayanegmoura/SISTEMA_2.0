@@ -10720,7 +10720,7 @@
         {
           "cor": "PRETO",
           "tamanho": "M",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHO0012PRM"
         },
         {
@@ -10758,7 +10758,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-08-12T21:25:21.286Z"
+      "atualizado_em": "2026-08-14T13:48:12.125Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
@@ -10886,7 +10886,7 @@
         {
           "cor": "AZUL SERENITY",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0008AZSU"
         },
         {
@@ -10942,7 +10942,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:33:44.445Z",
-      "atualizado_em": "2026-08-05T18:05:06.314Z"
+      "atualizado_em": "2026-08-14T13:48:12.125Z"
     },
     {
       "id": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
