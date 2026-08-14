@@ -7030,6 +7030,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "fcc970b4-5c20-4e14-8eb2-b368b33f7853",
+      "data": "2026-08-14T15:45:53.013Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "48364d24-ca80-4c40-a358-02297f0c17b5",
+          "nome": "Body Tule",
+          "sku_variacao": "BOD0006VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 30,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 30,
+      "desconto": 0,
+      "total": 30,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
