@@ -7051,6 +7051,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "a65a723d-2a75-4eb6-93a1-697f9276b7db",
+      "data": "2026-08-14T16:34:06.252Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5d52e78d-e86d-48ce-8773-df5984633875",
+          "nome": "Vestido Canelado Premium",
+          "sku_variacao": "VEM0007PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 100,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 100,
+      "desconto": 0,
+      "total": 100,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
