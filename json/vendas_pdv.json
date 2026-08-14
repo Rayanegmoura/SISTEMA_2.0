@@ -7122,6 +7122,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "e7bf568b-c5b4-4e4f-aa98-99ce67ea0cf1",
+      "data": "2026-08-14T22:07:01.006Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "154e68de-54cf-4804-a3a9-1cc81998bd20",
+          "nome": "Blusa Tule",
+          "sku_variacao": "BLU0011PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 45,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 45,
+      "desconto": 0,
+      "total": 45,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
