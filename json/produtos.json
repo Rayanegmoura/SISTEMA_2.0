@@ -2960,7 +2960,7 @@
         {
           "cor": "VERDE BANDEIRA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0009VDBU"
         },
         {
@@ -3016,7 +3016,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:08:45.747Z",
-      "atualizado_em": "2026-08-12T19:05:08.310Z"
+      "atualizado_em": "2026-08-15T20:02:43.356Z"
     },
     {
       "id": "4542fcce-0bc2-4e4b-89ec-72772275790e",
@@ -13204,7 +13204,7 @@
         {
           "cor": "AZUL SERENITY",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0038AZSU"
         },
         {
@@ -13236,7 +13236,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-05T18:59:30.367Z",
-      "atualizado_em": "2026-08-13T17:18:41.670Z"
+      "atualizado_em": "2026-08-15T20:02:43.356Z"
     },
     {
       "id": "5bc39d9c-750f-4796-8c96-93c9f1e6be12",
