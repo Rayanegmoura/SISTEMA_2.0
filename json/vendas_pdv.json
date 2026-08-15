@@ -7277,6 +7277,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "ba8360bc-e167-41e6-a915-2806be44866e",
+      "data": "2026-08-15T20:26:20.781Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "062ce97c-0900-4687-ae13-910495bd33e9",
+          "nome": "Sutiã Adesivo Up",
+          "sku_variacao": "SUT0002NDM",
+          "variacaoInfo": "NUDE / M",
+          "preco": 25,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 25,
+      "desconto": 0,
+      "total": 25,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
