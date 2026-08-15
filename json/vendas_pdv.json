@@ -7361,6 +7361,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "3ecfd0fd-1cd9-4f17-bf4c-d33a85b8b2f6",
+      "data": "2026-08-15T22:28:16.388Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "3491b427-91f6-4469-91ca-1f2461449334",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0009VDCU",
+          "variacaoInfo": "VERDE CLARO / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

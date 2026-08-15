@@ -11959,7 +11959,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "SAM0003PRU"
         },
         {
@@ -12004,7 +12004,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:35:04.624Z",
-      "atualizado_em": "2026-08-05T16:43:13.934Z"
+      "atualizado_em": "2026-08-15T21:47:56.647Z"
     },
     {
       "id": "09e4e73c-ba98-4db8-8e50-437ff5218539",
