@@ -8226,7 +8226,7 @@
         {
           "cor": "NUDE",
           "tamanho": "M",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SUT0002NDM"
         },
         {
@@ -8258,7 +8258,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T18:46:19.186Z",
-      "atualizado_em": "2026-08-12T17:29:44.497Z"
+      "atualizado_em": "2026-08-15T20:26:20.781Z"
     },
     {
       "id": "4ff9b8be-d02a-4154-8167-35b3be1ec0ee",
@@ -10714,13 +10714,13 @@
         {
           "cor": "PRETO",
           "tamanho": "P",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHO0012PRP"
         },
         {
           "cor": "PRETO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "SHO0012PRM"
         },
         {
@@ -10758,7 +10758,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-08-14T20:58:07.812Z"
+      "atualizado_em": "2026-08-15T20:30:13.162Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
