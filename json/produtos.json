@@ -9743,7 +9743,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0006AZU"
         },
         {
@@ -9799,7 +9799,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:27:53.535Z",
-      "atualizado_em": "2026-08-10T17:10:53.325Z"
+      "atualizado_em": "2026-08-15T20:58:54.561Z"
     },
     {
       "id": "b0c96b47-f2d5-42d5-8d1f-c0fc6f512a6e",
