@@ -7340,6 +7340,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "9040a761-f76c-4c67-be70-b2a134112693",
+      "data": "2026-08-15T21:47:56.647Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "0d571b91-de38-4f8b-ab15-8f10161e7b24",
+          "nome": "Saia Midi Poliamida",
+          "sku_variacao": "SAM0003PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 95,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 95,
+      "desconto": 0,
+      "total": 95,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
