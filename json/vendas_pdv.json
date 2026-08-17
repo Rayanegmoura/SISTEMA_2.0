@@ -7382,6 +7382,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "6739bbd5-6743-410d-a388-ddcecbfed6fc",
+      "data": "2026-08-17T15:49:08.688Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "0d571b91-de38-4f8b-ab15-8f10161e7b24",
+          "nome": "Saia Midi Poliamida",
+          "sku_variacao": "SAM0003MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 95,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 95,
+      "desconto": 0,
+      "total": 95,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
