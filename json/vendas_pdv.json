@@ -7466,6 +7466,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "c845b19d-de31-43e4-a0b2-74ce62e1609c",
+      "data": "2026-08-18T18:49:53.353Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
+          "nome": "Short Social",
+          "sku_variacao": "SHO0011MRG",
+          "variacaoInfo": "MARROM / G",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "bd29ba9a-4ad7-42cb-8b03-ec365a947562",
+          "nome": "Vestido Midi Tricot Modal ",
+          "sku_variacao": "VEM0023AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 120,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 180,
+      "desconto": 0,
+      "total": 180,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
