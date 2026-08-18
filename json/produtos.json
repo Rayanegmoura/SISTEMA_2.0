@@ -13329,7 +13329,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BOD0011OFWU"
         },
         {
@@ -13385,7 +13385,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-05T20:45:50.082Z",
-      "atualizado_em": "2026-08-15T19:39:41.148Z"
+      "atualizado_em": "2026-08-18T16:08:46.216Z"
     },
     {
       "id": "3491b427-91f6-4469-91ca-1f2461449334",
