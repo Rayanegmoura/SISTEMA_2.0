@@ -13892,6 +13892,75 @@
       "observacoes": "",
       "criado_em": "2026-08-19T20:00:35.491Z",
       "atualizado_em": "2026-08-19T20:00:35.491Z"
+    },
+    {
+      "id": "277a1b92-8650-4caf-84c0-f99a32e2ee0b",
+      "nome": "Cropped Poliamida",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0040",
+      "preco_compra": 25,
+      "preco": 60,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0040PRU"
+        },
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CRO0040OFWU"
+        },
+        {
+          "cor": "CARAMELO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0040CRLU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0040VNU"
+        },
+        {
+          "cor": "VERDE OLIVA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0040VDOU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-08-19T20:07:22.455Z",
+      "atualizado_em": "2026-08-19T20:07:22.455Z"
     }
   ]
 }

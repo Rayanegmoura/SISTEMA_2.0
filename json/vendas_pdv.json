@@ -7516,6 +7516,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "29f82475-6bf3-42e4-a0b8-1daa5bdb7ea1",
+      "data": "2026-08-19T21:27:14.492Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "d8462af9-1454-49bb-b9e7-2b30a9559ca8",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0006PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 125,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 125,
+      "desconto": 0,
+      "total": 125,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
