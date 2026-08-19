@@ -13505,7 +13505,7 @@
       "subcategoria": "",
       "sku": "VEM0026",
       "preco_compra": 63,
-      "preco": 140,
+      "preco": 150,
       "preco_promocional": 0,
       "tags": [
         ""
@@ -13558,7 +13558,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T17:39:27.729Z",
-      "atualizado_em": "2026-08-19T17:39:27.734Z"
+      "atualizado_em": "2026-08-19T17:49:41.930Z"
     }
   ]
 }
