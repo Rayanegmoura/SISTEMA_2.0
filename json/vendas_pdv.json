@@ -7558,6 +7558,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "326f4d64-9d46-450a-9078-6a3f4544a7aa",
+      "data": "2026-08-20T18:25:53.423Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "705cda7a-89c9-4194-b0e4-5a37f970e399",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0028VDTU",
+          "variacaoInfo": "VERDE MILITAR / ÚNICO",
+          "preco": 150,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 150,
+      "desconto": 0,
+      "total": 150,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
