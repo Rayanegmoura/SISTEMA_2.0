@@ -7537,6 +7537,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "be190733-b4e9-449f-bf8f-49d3e6bee9f2",
+      "data": "2026-08-20T18:08:11.918Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "09e4e73c-ba98-4db8-8e50-437ff5218539",
+          "nome": "Vestido Midi Tricot Modal ",
+          "sku_variacao": "VEM0019PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 120,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 120,
+      "desconto": 0,
+      "total": 120,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
