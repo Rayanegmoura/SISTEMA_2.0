@@ -14141,6 +14141,85 @@
       "observacoes": "",
       "criado_em": "2026-08-21T16:25:13.941Z",
       "atualizado_em": "2026-08-21T17:44:58.201Z"
+    },
+    {
+      "id": "dc607506-678c-4955-b909-4aaf2db98f93",
+      "nome": "Cropped Poliamida",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0042",
+      "preco_compra": 25,
+      "preco": 60,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "d2f586d3-9f2d-4c76-9c28-38129c1df962",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0042OFWU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0042MRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0042PRU"
+        },
+        {
+          "cor": "AZUL MARINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0042AZMU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0042VNU"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0042VDTU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1787334579010-IMG_1057.jpg",
+      "imagens": [
+        "uploads/produtos/1787334579010-IMG_1057.jpg",
+        "uploads/produtos/1787334579012-IMG_1055.jpg",
+        "uploads/produtos/1787334579021-IMG_1056.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-08-21T17:49:38.947Z",
+      "atualizado_em": "2026-08-21T17:49:38.947Z"
     }
   ]
 }
