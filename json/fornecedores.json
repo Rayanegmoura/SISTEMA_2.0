@@ -645,6 +645,19 @@
       "ultima-compra": "21/08/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "ca8697dd-2052-4242-8f3f-c3132ac5c75a",
+      "nome": "Florê",
+      "telefone": "",
+      "celular": "",
+      "localizacao": "Expansão AZUL- Duque de Caxias, RJ",
+      "instagram": "",
+      "produto_principal": "Poliamida",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "21/08/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
