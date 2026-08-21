@@ -632,6 +632,19 @@
       "ultima-compra": "21/08/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "d9dcc42d-058d-4f72-aaa5-83985bbd79b6",
+      "nome": "Val Modas",
+      "telefone": "",
+      "celular": "",
+      "localizacao": "Moda Rio - Duque de Caxias, RJ",
+      "instagram": "",
+      "produto_principal": "Poliamida",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "21/08/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
