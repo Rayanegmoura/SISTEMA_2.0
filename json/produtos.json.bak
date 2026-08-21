@@ -13961,6 +13961,69 @@
       "observacoes": "",
       "criado_em": "2026-08-19T20:07:22.455Z",
       "atualizado_em": "2026-08-19T20:07:22.455Z"
+    },
+    {
+      "id": "4947daee-f789-47dd-a106-c88f4a7ff110",
+      "nome": "Short Saia Poliamida",
+      "colecao": "",
+      "categoria_id": "SHS",
+      "subcategoria": "",
+      "sku": "SHS0009",
+      "preco_compra": 38,
+      "preco": 80,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "SHS0009OFWU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "SHS0009PRU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "SHS0009ARMU"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "SHS0009VDTU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-08-21T16:03:50.194Z",
+      "atualizado_em": "2026-08-21T16:03:50.199Z"
     }
   ]
 }
