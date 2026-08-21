@@ -13461,7 +13461,7 @@
       "sku": "VEM0025",
       "preco_compra": 35,
       "preco": 90,
-      "preco_promocional": 0,
+      "preco_promocional": 60,
       "tags": [
         ""
       ],
@@ -13484,8 +13484,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1787331388921-IMG_2647.jpg",
+      "imagens": [
+        "uploads/produtos/1787331388921-IMG_2647.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -13495,7 +13497,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-13T15:49:51.126Z",
-      "atualizado_em": "2026-08-13T15:49:51.137Z"
+      "atualizado_em": "2026-08-21T16:56:28.865Z"
     },
     {
       "id": "293df082-19ae-46b3-b31a-0083ba046be3",
