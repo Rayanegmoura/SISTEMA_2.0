@@ -619,6 +619,19 @@
       "ultima-compra": "05/08/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "d2f586d3-9f2d-4c76-9c28-38129c1df962",
+      "nome": "GSHOP ",
+      "telefone": "",
+      "celular": "",
+      "localizacao": "A Vantajosa - Duque de Caxias, RJ",
+      "instagram": "GSHOP",
+      "produto_principal": "Poliamida",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "21/08/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
