@@ -7600,6 +7600,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "1bf1e07f-63b8-4c0e-bc76-2141178f440c",
+      "data": "2026-08-21T19:15:04.674Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "8fa63d7a-3302-449e-9663-db56710c0790",
+          "nome": "Vestido Midi",
+          "sku_variacao": "VEM0025CRU",
+          "variacaoInfo": "CORAL / ÚNICO",
+          "preco": 90,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 90,
+      "desconto": 0,
+      "total": 90,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

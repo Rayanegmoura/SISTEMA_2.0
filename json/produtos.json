@@ -13474,7 +13474,7 @@
         {
           "cor": "CORAL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0025CRU"
         }
       ],
@@ -13500,7 +13500,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-13T15:49:51.126Z",
-      "atualizado_em": "2026-08-21T16:56:28.865Z"
+      "atualizado_em": "2026-08-21T19:15:04.675Z"
     },
     {
       "id": "293df082-19ae-46b3-b31a-0083ba046be3",
