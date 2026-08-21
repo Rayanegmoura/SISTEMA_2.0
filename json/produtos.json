@@ -1857,7 +1857,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0001NDU"
         },
         {
@@ -1915,7 +1915,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:16:33.043Z",
-      "atualizado_em": "2026-08-12T19:23:13.244Z"
+      "atualizado_em": "2026-08-21T21:09:31.356Z"
     },
     {
       "id": "35e41451-9ed7-4029-870d-9b974db10cd3",
