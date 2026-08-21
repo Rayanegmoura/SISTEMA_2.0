@@ -14220,6 +14220,99 @@
       "observacoes": "",
       "criado_em": "2026-08-21T17:49:38.947Z",
       "atualizado_em": "2026-08-21T17:49:38.947Z"
+    },
+    {
+      "id": "0a4d6dcd-d2f3-4f7a-85cd-797f358a846d",
+      "nome": "Body Poliamida",
+      "colecao": "",
+      "categoria_id": "BOD",
+      "subcategoria": "",
+      "sku": "BOD0012",
+      "preco_compra": 40,
+      "preco": 85,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "d9dcc42d-058d-4f72-aaa5-83985bbd79b6",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0012PRU"
+        },
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BOD0012OFWU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0012MRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0012VMU"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0012PKU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0012ARMU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0012AZCU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BOD0012AZU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1787335005667-IMG_0998.jpg",
+      "imagens": [
+        "uploads/produtos/1787335005667-IMG_0998.jpg",
+        "uploads/produtos/1787335005671-IMG_0995.jpg",
+        "uploads/produtos/1787335005677-IMG_0997.jpg",
+        "uploads/produtos/1787335005683-IMG_0999.jpg",
+        "uploads/produtos/1787335005687-IMG_0996.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-08-21T17:56:45.603Z",
+      "atualizado_em": "2026-08-21T17:56:45.603Z"
     }
   ]
 }
