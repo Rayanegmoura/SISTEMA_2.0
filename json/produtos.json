@@ -14395,6 +14395,86 @@
       "observacoes": "",
       "criado_em": "2026-08-21T18:24:34.107Z",
       "atualizado_em": "2026-08-21T18:24:34.107Z"
+    },
+    {
+      "id": "27f0e13f-d9c2-4dbf-8435-c60c452579ed",
+      "nome": "Cropped Poliamida",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0044",
+      "preco_compra": 35,
+      "preco": 75,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "d9dcc42d-058d-4f72-aaa5-83985bbd79b6",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0044OFWU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0044PRU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0044AZU"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0044VDTU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0044ARMU"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0044PKU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1787337291716-36535ef1-cd38-4678-9251-cb46013ccdd4.jpg",
+      "imagens": [
+        "uploads/produtos/1787337291716-36535ef1-cd38-4678-9251-cb46013ccdd4.jpg",
+        "uploads/produtos/1787337291720-49ba1d33-0403-4e16-a13f-90f9174fd2b6.jpg",
+        "uploads/produtos/1787337291722-IMG_2796.jpg",
+        "uploads/produtos/1787337291725-IMG_2797.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-08-21T18:34:51.648Z",
+      "atualizado_em": "2026-08-21T18:34:51.648Z"
     }
   ]
 }

@@ -14313,6 +14313,88 @@
       "observacoes": "",
       "criado_em": "2026-08-21T17:56:45.603Z",
       "atualizado_em": "2026-08-21T17:56:45.603Z"
+    },
+    {
+      "id": "12179c87-756e-4675-a4be-f2c910adef46",
+      "nome": "Cropped Poliamida",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0043",
+      "preco_compra": 35,
+      "preco": 75,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "d9dcc42d-058d-4f72-aaa5-83985bbd79b6",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0043OFWU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0043PRU"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0043RSU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0043AZU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0043ARMU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0043CRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1787336674162-6a689bd4-d8dd-4e92-8ffd-7772dfd43e55.jpg",
+      "imagens": [
+        "uploads/produtos/1787336674162-6a689bd4-d8dd-4e92-8ffd-7772dfd43e55.jpg",
+        "uploads/produtos/1787336674167-db688ac6-b583-427c-af5e-1b3b88150032.jpg",
+        "uploads/produtos/1787336674177-f01c3011-b5ab-4ad3-9d53-46481403f441.jpg",
+        "uploads/produtos/1787336674181-2fe2544a-0f2c-4381-ba58-84a5a14f4316.jpg",
+        "uploads/produtos/1787336674183-80e74c58-87fd-475a-8315-decd040dd191.jpg",
+        "uploads/produtos/1787336674193-e7c063a0-919b-423e-8a8b-feeb2bd97c88.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-08-21T18:24:34.107Z",
+      "atualizado_em": "2026-08-21T18:24:34.107Z"
     }
   ]
 }
