@@ -13659,7 +13659,7 @@
       "tags": [
         "Coleção Nova"
       ],
-      "fornecedor": "",
+      "fornecedor": "d2f586d3-9f2d-4c76-9c28-38129c1df962",
       "descricao": "",
       "variacoes": [
         {
@@ -13696,8 +13696,15 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1787331821245-6ee89fce-617c-46b4-9e04-2edf8966108f.jpg",
+      "imagens": [
+        "uploads/produtos/1787331821245-6ee89fce-617c-46b4-9e04-2edf8966108f.jpg",
+        "uploads/produtos/1787331821251-358d884f-c2db-4570-8223-e78134305716.jpg",
+        "uploads/produtos/1787331821255-a500b8ac-d96d-4c3b-b083-145bd59c817b.jpg",
+        "uploads/produtos/1787331821256-c73cb39e-635f-4cd1-93ce-e45392422be2.jpg",
+        "uploads/produtos/1787331821262-5e2094b6-6ae0-495b-bfc3-41f1b748a095.jpg",
+        "uploads/produtos/1787331821265-c3759690-3fcf-40f3-b46e-2a675f563266.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -13707,7 +13714,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T19:07:51.302Z",
-      "atualizado_em": "2026-08-19T19:07:51.302Z"
+      "atualizado_em": "2026-08-21T17:03:41.190Z"
     },
     {
       "id": "705cda7a-89c9-4194-b0e4-5a37f970e399",

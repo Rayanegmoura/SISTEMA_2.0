@@ -13513,9 +13513,9 @@
       "preco": 150,
       "preco_promocional": 0,
       "tags": [
-        ""
+        "Coleção Nova"
       ],
-      "fornecedor": "",
+      "fornecedor": "ca8697dd-2052-4242-8f3f-c3132ac5c75a",
       "descricao": "",
       "variacoes": [
         {
@@ -13552,8 +13552,11 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1787331713017-IMG_1043.jpg",
+      "imagens": [
+        "uploads/produtos/1787331713017-IMG_1043.jpg",
+        "uploads/produtos/1787331713022-IMG_1044.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -13563,7 +13566,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T17:39:27.729Z",
-      "atualizado_em": "2026-08-19T17:49:41.930Z"
+      "atualizado_em": "2026-08-21T17:01:52.968Z"
     },
     {
       "id": "cda08e68-d2e1-40f3-979a-20937f2c2865",
