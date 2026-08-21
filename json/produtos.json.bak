@@ -14022,7 +14022,7 @@
       "tags": [
         "Coleção Nova"
       ],
-      "fornecedor": "",
+      "fornecedor": "d9dcc42d-058d-4f72-aaa5-83985bbd79b6",
       "descricao": "",
       "variacoes": [
         {
@@ -14059,8 +14059,11 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1787334223047-ed8a0f6b-a510-4d3b-9842-f65ccac74d13.jpg",
+      "imagens": [
+        "uploads/produtos/1787334223047-ed8a0f6b-a510-4d3b-9842-f65ccac74d13.jpg",
+        "uploads/produtos/1787334223056-757474b0-21bd-42f8-a5c5-94d98ae762b1.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -14070,7 +14073,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T16:03:50.194Z",
-      "atualizado_em": "2026-08-21T16:03:50.199Z"
+      "atualizado_em": "2026-08-21T17:43:42.977Z"
     },
     {
       "id": "c4dbf4e7-bac2-43b7-8a73-d45fef3a19f2",
