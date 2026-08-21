@@ -14475,6 +14475,91 @@
       "observacoes": "",
       "criado_em": "2026-08-21T18:34:51.648Z",
       "atualizado_em": "2026-08-21T18:34:51.648Z"
+    },
+    {
+      "id": "272809a7-8bea-45c7-a7aa-b2d9fd234439",
+      "nome": "Cropped Poliamida",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0045",
+      "preco_compra": 35,
+      "preco": 70,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "d9dcc42d-058d-4f72-aaa5-83985bbd79b6",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0045OFWU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0045PRU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0045MRU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0045AZU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0045ARMU"
+        },
+        {
+          "cor": "PINK",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0045PKU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1787337674437-1f3508aa-9857-472d-8f09-767a50adcca8.jpg",
+      "imagens": [
+        "uploads/produtos/1787337674437-1f3508aa-9857-472d-8f09-767a50adcca8.jpg",
+        "uploads/produtos/1787337674438-c160252d-2c2a-4bea-a31d-c27bc795620b.jpg",
+        "uploads/produtos/1787337674438-d29541d7-b76b-41df-a59b-024ef18f7e85.jpg",
+        "uploads/produtos/1787337674439-3c11e6c3-bc75-42de-9742-ce8cc1cf514c.jpg",
+        "uploads/produtos/1787337674448-61f1434b-58f0-44c4-8166-d8cb4698e2ed.jpg",
+        "uploads/produtos/1787337674448-6470ce5a-e2c1-477b-9244-cbfaeb008eab.jpg",
+        "uploads/produtos/1787337674451-a9cd2719-8936-4e2e-817e-19a21fe23b2a.jpg",
+        "uploads/produtos/1787337674455-a408cb93-8b5c-43b2-b299-eec500011625.jpg",
+        "uploads/produtos/1787337674455-29a5cc86-80ce-4faf-9af1-9d83e0ad1d10.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-08-21T18:41:14.373Z",
+      "atualizado_em": "2026-08-21T18:41:14.373Z"
     }
   ]
 }

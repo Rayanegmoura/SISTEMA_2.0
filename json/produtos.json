@@ -14527,6 +14527,12 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "CRO0045PKU"
+        },
+        {
+          "cor": "VERDE MILITAR",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0045VDTU"
         }
       ],
       "medidas": {
@@ -14559,7 +14565,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T18:41:14.373Z",
-      "atualizado_em": "2026-08-21T18:41:14.373Z"
+      "atualizado_em": "2026-08-21T18:41:50.703Z"
     }
   ]
 }
