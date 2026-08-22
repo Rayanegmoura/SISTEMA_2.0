@@ -7713,6 +7713,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "4ffd1a8e-b53e-46d5-8c27-bd4fccaec2c2",
+      "data": "2026-08-22T16:37:26.687Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social Lateral",
+          "sku_variacao": "BLU0002ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 50,
+      "desconto": 0,
+      "total": 50,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
