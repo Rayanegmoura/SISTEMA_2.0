@@ -7663,6 +7663,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "56cf3bd8-bd2f-464d-8e72-c07202b217b0",
+      "data": "2026-08-22T16:07:34.255Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "4653e139-c690-42a7-8f85-0811c59df92e",
+          "nome": "Blusa Social Renda",
+          "sku_variacao": "BLU0010PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 50,
+      "desconto": 0,
+      "total": 50,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
