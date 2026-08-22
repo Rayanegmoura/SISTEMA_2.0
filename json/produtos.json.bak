@@ -11110,7 +11110,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0010PRU"
         },
         {
@@ -11149,7 +11149,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:42:38.313Z",
-      "atualizado_em": "2026-08-05T18:06:45.509Z"
+      "atualizado_em": "2026-08-22T16:07:34.256Z"
     },
     {
       "id": "c4c3ce6f-225e-4340-a165-cb8f0ab3425d",

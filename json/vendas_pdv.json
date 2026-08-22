@@ -7684,6 +7684,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "e84bd46f-bd4b-4d7b-88ce-501f73c93062",
+      "data": "2026-08-22T16:10:42.818Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "12179c87-756e-4675-a4be-f2c910adef46",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0043PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 75,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social Lateral",
+          "sku_variacao": "BLU0002MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 125,
+      "desconto": 0,
+      "total": 125,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
