@@ -7797,6 +7797,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "f0f981af-0d5a-4757-aa1b-037122f1c2d8",
+      "data": "2026-08-27T18:55:11.990Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002AZSU",
+          "variacaoInfo": "AZUL SERENITY / ÚNICO",
+          "preco": 75,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 75,
+      "desconto": 0,
+      "total": 75,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
