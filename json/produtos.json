@@ -8709,7 +8709,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0002BRU"
         },
         {
@@ -8773,7 +8773,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:31:45.480Z",
-      "atualizado_em": "2026-08-22T16:37:26.687Z"
+      "atualizado_em": "2026-08-28T20:02:00.614Z"
     },
     {
       "id": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
@@ -10708,7 +10708,7 @@
         {
           "cor": "MARROM",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012MRGG"
         },
         {
@@ -10758,7 +10758,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-08-17T19:38:00.912Z"
+      "atualizado_em": "2026-08-28T20:02:00.614Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
