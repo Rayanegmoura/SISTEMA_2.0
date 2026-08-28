@@ -497,19 +497,19 @@
         {
           "cor": "BRASIL",
           "tamanho": "M",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "MOP0001BRSM"
         },
         {
           "cor": "VERMELHO",
           "tamanho": "G",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "MOP0001VMG"
         },
         {
           "cor": "VERDE PETRÓLEO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0001VDPP"
         },
         {
@@ -521,7 +521,7 @@
         {
           "cor": "VERDE PETRÓLEO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0001VDPG"
         },
         {
@@ -605,7 +605,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:10:22.753Z",
-      "atualizado_em": "2026-07-20T20:36:16.052Z"
+      "atualizado_em": "2026-08-28T21:59:36.887Z"
     },
     {
       "id": "c3bd01aa-1a25-4d54-be20-c7bd9807dbbb",
