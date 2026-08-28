@@ -7889,6 +7889,51 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "5cfbfac6-2f8e-4dc5-9296-701d2d719227",
+      "data": "2026-08-28T21:59:36.887Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
+          "nome": "Biquini de Fita",
+          "sku_variacao": "MOP0001VDPG",
+          "variacaoInfo": "VERDE PETRÓLEO / G",
+          "preco": 24.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
+          "nome": "Biquini de Fita",
+          "sku_variacao": "MOP0001VDPP",
+          "variacaoInfo": "VERDE PETRÓLEO / P",
+          "preco": 24.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
+          "nome": "Biquini de Fita",
+          "sku_variacao": "MOP0001VMG",
+          "variacaoInfo": "VERMELHO / G",
+          "preco": 24.9,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
+          "nome": "Biquini de Fita",
+          "sku_variacao": "MOP0001BRSM",
+          "variacaoInfo": "BRASIL / M",
+          "preco": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 99.6,
+      "desconto": 39.6,
+      "total": 99.6,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

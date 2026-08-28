@@ -14185,7 +14185,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0042VNU"
         },
         {
@@ -14219,7 +14219,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T17:49:38.947Z",
-      "atualizado_em": "2026-08-21T17:49:38.947Z"
+      "atualizado_em": "2026-08-28T20:58:08.477Z"
     },
     {
       "id": "0a4d6dcd-d2f3-4f7a-85cd-797f358a846d",
