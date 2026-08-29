@@ -7997,6 +7997,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "bf570bb9-e0ef-46c1-b236-de8cf91f3094",
+      "data": "2026-08-29T19:15:01.141Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "c3bd01aa-1a25-4d54-be20-c7bd9807dbbb",
+          "nome": "Biquíni Asa Delta",
+          "sku_variacao": "MOP0002VMG",
+          "variacaoInfo": "VERMELHO / G",
+          "preco": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 24.9,
+      "desconto": 9.9,
+      "total": 24.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
