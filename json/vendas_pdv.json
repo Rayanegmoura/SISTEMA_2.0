@@ -7976,6 +7976,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "e62573e2-37b3-47b4-a26c-666ff9ad6cf1",
+      "data": "2026-08-29T16:45:55.050Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "51f5aab4-74a8-4bfd-818d-dfa88a52ceb7",
+          "nome": "Vestido Detalhe Dourado",
+          "sku_variacao": "VEM0003PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 70,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 70,
+      "desconto": 0,
+      "total": 70,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
