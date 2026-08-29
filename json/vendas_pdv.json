@@ -8039,6 +8039,35 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "222c5360-35b1-48c2-8c70-80e34679595b",
+      "data": "2026-08-29T20:22:53.912Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "53c17afb-1a3e-4fe3-a181-a0a779ac2c82",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0015PKU",
+          "variacaoInfo": "PINK / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
+          "nome": "Short Social",
+          "sku_variacao": "SHO0011NDM",
+          "variacaoInfo": "NUDE / M",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 100,
+      "desconto": 0,
+      "total": 100,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

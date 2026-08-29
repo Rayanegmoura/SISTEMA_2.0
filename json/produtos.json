@@ -4727,7 +4727,7 @@
         {
           "cor": "PINK",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0015PKU"
         },
         {
@@ -4773,7 +4773,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-09T20:47:36.348Z",
-      "atualizado_em": "2026-08-13T17:19:16.132Z"
+      "atualizado_em": "2026-08-29T20:22:53.912Z"
     },
     {
       "id": "29db9cc8-b09c-4ad0-93a6-0dd25ae0a8f3",
@@ -8872,7 +8872,7 @@
         {
           "cor": "NUDE",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011NDM"
         },
         {
@@ -8935,7 +8935,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:58:24.855Z",
-      "atualizado_em": "2026-08-18T18:49:53.353Z"
+      "atualizado_em": "2026-08-29T20:22:53.912Z"
     },
     {
       "id": "ff31249b-b34e-4289-ad01-e9fa8c42abc9",
