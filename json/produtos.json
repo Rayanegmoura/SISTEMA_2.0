@@ -12082,7 +12082,7 @@
       "sku": "VEM0020",
       "preco_compra": 65,
       "preco": 150,
-      "preco_promocional": 0,
+      "preco_promocional": 120,
       "tags": [
         "Coleção Nova"
       ],
@@ -12131,7 +12131,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:25:49.524Z",
-      "atualizado_em": "2026-08-08T18:33:39.018Z"
+      "atualizado_em": "2026-08-31T23:56:11.119Z"
     },
     {
       "id": "3fb30015-45ac-4b30-a517-08f6b6e24e12",
@@ -12201,8 +12201,8 @@
       "subcategoria": "",
       "sku": "VEM0022",
       "preco_compra": 45,
-      "preco": 120,
-      "preco_promocional": 0,
+      "preco": 130,
+      "preco_promocional": 105,
       "tags": [
         "Coleção Nova"
       ],
@@ -12252,7 +12252,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:29:50.919Z",
-      "atualizado_em": "2026-08-08T18:32:51.817Z"
+      "atualizado_em": "2026-08-31T23:56:22.650Z"
     },
     {
       "id": "bd29ba9a-4ad7-42cb-8b03-ec365a947562",
@@ -12263,7 +12263,7 @@
       "sku": "VEM0023",
       "preco_compra": 45,
       "preco": 120,
-      "preco_promocional": 0,
+      "preco_promocional": 105,
       "tags": [
         "Coleção Nova"
       ],
@@ -12313,7 +12313,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:31:24.325Z",
-      "atualizado_em": "2026-08-18T18:49:53.353Z"
+      "atualizado_em": "2026-08-31T23:55:40.866Z"
     },
     {
       "id": "748e49f3-fcc7-446c-8a6b-4d865b118cf7",
