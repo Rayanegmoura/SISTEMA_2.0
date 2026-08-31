@@ -12323,8 +12323,8 @@
       "subcategoria": "",
       "sku": "VEC0012",
       "preco_compra": 35,
-      "preco": 90,
-      "preco_promocional": 0,
+      "preco": 120,
+      "preco_promocional": 90,
       "tags": [
         "Coleção Nova"
       ],
@@ -12379,7 +12379,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:33:29.065Z",
-      "atualizado_em": "2026-08-15T20:20:58.923Z"
+      "atualizado_em": "2026-08-31T23:55:11.025Z"
     },
     {
       "id": "bd949e21-a20e-4563-a83a-f6dffbb0e91c",
@@ -12390,7 +12390,7 @@
       "sku": "CON0007",
       "preco_compra": 55,
       "preco": 140,
-      "preco_promocional": 0,
+      "preco_promocional": 125,
       "tags": [
         "Coleção Nova"
       ],
@@ -12440,7 +12440,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:35:26.779Z",
-      "atualizado_em": "2026-08-08T18:26:51.953Z"
+      "atualizado_em": "2026-08-31T23:54:45.775Z"
     },
     {
       "id": "acb831c6-32ee-4861-bcf6-2f55c40a7139",
@@ -12451,7 +12451,7 @@
       "sku": "CON0008",
       "preco_compra": 60,
       "preco": 150,
-      "preco_promocional": 0,
+      "preco_promocional": 135,
       "tags": [
         "Coleção Nova"
       ],
@@ -12506,7 +12506,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:36:37.302Z",
-      "atualizado_em": "2026-08-08T18:23:59.865Z"
+      "atualizado_em": "2026-08-31T23:54:29.102Z"
     },
     {
       "id": "a7fcf150-7d39-4a9d-8428-c3b65fd7b910",
@@ -12571,7 +12571,7 @@
       "sku": "CON0010",
       "preco_compra": 60,
       "preco": 150,
-      "preco_promocional": 0,
+      "preco_promocional": 135,
       "tags": [
         "Coleção Nova"
       ],
@@ -12621,7 +12621,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:41:56.946Z",
-      "atualizado_em": "2026-08-31T23:53:53.873Z"
+      "atualizado_em": "2026-08-31T23:54:15.300Z"
     },
     {
       "id": "1baf8bfe-3d1b-464b-83b9-3e3a5b0b1b05",
