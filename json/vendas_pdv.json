@@ -8068,6 +8068,35 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "d024970d-d13e-4a9e-bf59-8045e03f7553",
+      "data": "2026-09-01T17:20:48.980Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012PRG",
+          "variacaoInfo": "PRETO / G",
+          "preco": 50,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "7a78b891-16d8-4e9e-aca5-285dfe9fc54a",
+          "nome": "Short de Napa",
+          "sku_variacao": "SHO0015MRGG",
+          "variacaoInfo": "MARROM / GG",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 100,
+      "desconto": 0,
+      "total": 100,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
