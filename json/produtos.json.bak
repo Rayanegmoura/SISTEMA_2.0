@@ -12912,8 +12912,8 @@
       "subcategoria": "",
       "sku": "SHO0015",
       "preco_compra": 25,
-      "preco": 60,
-      "preco_promocional": 0,
+      "preco": 65,
+      "preco_promocional": 50,
       "tags": [
         "Coleção Nova"
       ],
@@ -12993,7 +12993,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-17T15:24:18.597Z",
-      "atualizado_em": "2026-08-06T14:29:18.111Z"
+      "atualizado_em": "2026-09-01T00:00:19.882Z"
     },
     {
       "id": "023e43b0-963f-4efa-bb59-80e4865b4880",
