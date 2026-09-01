@@ -8087,7 +8087,7 @@
           "nome": "Short de Napa",
           "sku_variacao": "SHO0015MRGG",
           "variacaoInfo": "MARROM / GG",
-          "preco": 50,
+          "preco": 60,
           "quantidade": 1
         }
       ],
@@ -8095,6 +8095,27 @@
       "desconto": 0,
       "total": 100,
       "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
+    },
+    {
+      "id": "19e5f147-a8dd-40af-87a5-ee41910dbe3c",
+      "data": "2026-09-01T20:10:31.383Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "e2e1de8a-aabb-4969-984e-e1d74681e1e4",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0027OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
     }

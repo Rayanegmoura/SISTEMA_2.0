@@ -10726,7 +10726,7 @@
         {
           "cor": "PRETO",
           "tamanho": "G",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "SHO0012PRG"
         },
         {
@@ -10758,7 +10758,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-08-28T20:02:00.614Z"
+      "atualizado_em": "2026-09-01T17:20:48.982Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
@@ -12965,7 +12965,7 @@
         {
           "cor": "MARROM",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0015MRGG"
         }
       ],
@@ -12993,7 +12993,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-17T15:24:18.597Z",
-      "atualizado_em": "2026-09-01T00:00:19.882Z"
+      "atualizado_em": "2026-09-01T17:20:48.982Z"
     },
     {
       "id": "023e43b0-963f-4efa-bb59-80e4865b4880",
