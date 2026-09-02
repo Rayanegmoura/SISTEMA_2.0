@@ -8179,7 +8179,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SUT0001NDU"
         }
       ],
@@ -8205,7 +8205,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T18:17:05.221Z",
-      "atualizado_em": "2026-08-10T17:56:34.116Z"
+      "atualizado_em": "2026-09-02T19:53:40.603Z"
     },
     {
       "id": "062ce97c-0900-4687-ae13-910495bd33e9",
