@@ -147,6 +147,21 @@
       "vip": 0,
       "ultimaCompra": "2026-07-11",
       "statusId": 1
+    },
+    {
+      "id": "8c78c7d0-85a9-4f1a-a5ee-1f5702b1dd34",
+      "nome": "Ana Beatriz",
+      "cpf": "",
+      "email": "",
+      "telefone": "(21) 97323-4183",
+      "endereco": "",
+      "dataNascimento": "",
+      "totalComprado": 0,
+      "quantidade_compras": 0,
+      "pontos": 0,
+      "vip": 0,
+      "ultimaCompra": "2026-09-02",
+      "statusId": 1
     }
   ]
 }
