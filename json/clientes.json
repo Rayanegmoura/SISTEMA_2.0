@@ -162,6 +162,21 @@
       "vip": 0,
       "ultimaCompra": "2026-09-02",
       "statusId": 1
+    },
+    {
+      "id": "2e635662-30f1-4a2d-9449-60f187a46857",
+      "nome": "Sophia Ribas",
+      "cpf": "",
+      "email": "",
+      "telefone": "(21) 98239-2252",
+      "endereco": "",
+      "dataNascimento": "",
+      "totalComprado": 0,
+      "quantidade_compras": 0,
+      "pontos": 0,
+      "vip": 0,
+      "ultimaCompra": "2026-09-03",
+      "statusId": 1
     }
   ]
 }
