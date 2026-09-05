@@ -8192,13 +8192,13 @@
           "nome": "Vestido Midi Poliamida",
           "sku_variacao": "VEM0028PRU",
           "variacaoInfo": "PRETO / ÚNICO",
-          "preco": 140,
+          "preco": 150,
           "quantidade": 1
         }
       ],
-      "subtotal": 140,
+      "subtotal": 150,
       "desconto": 0,
-      "total": 140,
+      "total": 150,
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
@@ -8263,6 +8263,27 @@
           "nome": "Vestido Midi Poliamida",
           "sku_variacao": "VEM0026VDTU",
           "variacaoInfo": "VERDE MILITAR / ÚNICO",
+          "preco": 150,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 150,
+      "desconto": 0,
+      "total": 150,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
+    },
+    {
+      "id": "5d11b8fa-112e-46df-8fe6-02181fc19218",
+      "data": "2026-09-05T19:56:57.498Z",
+      "clienteId": "b2efe3a7-19f9-4d7c-88fa-aed3d2873ac0",
+      "itens": [
+        {
+          "produtoId": "e2e1de8a-aabb-4969-984e-e1d74681e1e4",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0027PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
           "preco": 140,
           "quantidade": 1
         }
@@ -8270,7 +8291,7 @@
       "subtotal": 140,
       "desconto": 0,
       "total": 140,
-      "formaPagamento": "cartao_credito",
+      "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
     }

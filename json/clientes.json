@@ -192,6 +192,21 @@
       "vip": 0,
       "ultimaCompra": "2026-09-05",
       "statusId": 1
+    },
+    {
+      "id": "b2efe3a7-19f9-4d7c-88fa-aed3d2873ac0",
+      "nome": "Cintia",
+      "cpf": "",
+      "email": "",
+      "telefone": "(21) 99027-9405",
+      "endereco": "",
+      "dataNascimento": "",
+      "totalComprado": 140,
+      "quantidade_compras": 1,
+      "pontos": 140,
+      "vip": 0,
+      "ultimaCompra": "2026-09-05",
+      "statusId": 1
     }
   ]
 }

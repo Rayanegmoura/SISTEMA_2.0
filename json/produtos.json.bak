@@ -13539,7 +13539,7 @@
         {
           "cor": "VERDE MILITAR",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0026VDTU"
         }
       ],
@@ -13566,7 +13566,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T17:39:27.729Z",
-      "atualizado_em": "2026-08-31T23:52:41.941Z"
+      "atualizado_em": "2026-09-05T15:09:11.701Z"
     },
     {
       "id": "cda08e68-d2e1-40f3-979a-20937f2c2865",
