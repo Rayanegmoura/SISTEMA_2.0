@@ -8223,6 +8223,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "ece48bd1-4aa6-4a2f-bb8d-e366fb293733",
+      "data": "2026-09-05T15:02:40.308Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "1a06e375-3da6-4efc-bdb3-eed5bcf9e085",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0009NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "8d892bad-f9e0-4b1c-8663-a0338d6ab6a5",
+          "nome": "Vestido Midi Tule",
+          "sku_variacao": "VEM0006PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 100,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
