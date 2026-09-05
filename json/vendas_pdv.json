@@ -8202,6 +8202,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "afa400ce-87b0-440f-aeb2-3f3448729b6c",
+      "data": "2026-09-05T14:51:35.144Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "dc607506-678c-4955-b909-4aaf2db98f93",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0042AZMU",
+          "variacaoInfo": "AZUL MARINHO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
