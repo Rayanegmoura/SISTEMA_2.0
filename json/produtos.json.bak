@@ -2984,7 +2984,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0009NDU"
         },
         {
@@ -3016,7 +3016,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:08:45.747Z",
-      "atualizado_em": "2026-08-15T20:02:43.356Z"
+      "atualizado_em": "2026-09-05T15:02:40.308Z"
     },
     {
       "id": "4542fcce-0bc2-4e4b-89ec-72772275790e",
@@ -3420,7 +3420,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0006PRU"
         },
         {
@@ -3473,7 +3473,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T20:09:08.276Z",
-      "atualizado_em": "2026-08-12T19:03:26.887Z"
+      "atualizado_em": "2026-09-05T15:02:40.308Z"
     },
     {
       "id": "f1f26c34-a8a5-4f3f-80a4-52f5b20dd3b4",
