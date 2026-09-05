@@ -177,6 +177,21 @@
       "vip": 0,
       "ultimaCompra": "2026-09-03",
       "statusId": 1
+    },
+    {
+      "id": "9485a420-01e0-471c-848c-daa5736cb191",
+      "nome": "Giovana",
+      "cpf": "",
+      "email": "",
+      "telefone": "(21) 99642-1632",
+      "endereco": "",
+      "dataNascimento": "",
+      "totalComprado": 0,
+      "quantidade_compras": 0,
+      "pontos": 0,
+      "vip": 0,
+      "ultimaCompra": "2026-09-05",
+      "statusId": 1
     }
   ]
 }
