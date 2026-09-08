@@ -207,6 +207,21 @@
       "vip": 0,
       "ultimaCompra": "2026-09-05",
       "statusId": 1
+    },
+    {
+      "id": "ff04f9a7-8f05-4760-8dc9-9352eddb6063",
+      "nome": "Yasmin",
+      "cpf": "",
+      "email": "",
+      "telefone": "(21) 98066-8855",
+      "endereco": "",
+      "dataNascimento": "",
+      "totalComprado": 0,
+      "quantidade_compras": 0,
+      "pontos": 0,
+      "vip": 0,
+      "ultimaCompra": "2026-09-08",
+      "statusId": 1
     }
   ]
 }
