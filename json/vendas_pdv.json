@@ -8294,6 +8294,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "b4bee777-dd07-44f9-9de8-e3b3ba5e8926",
+      "data": "2026-09-08T14:02:19.945Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "3491b427-91f6-4469-91ca-1f2461449334",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0009AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
