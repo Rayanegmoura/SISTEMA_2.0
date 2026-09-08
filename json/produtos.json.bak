@@ -13409,7 +13409,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0009AZCU"
         },
         {
@@ -13453,7 +13453,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-05T21:36:19.356Z",
-      "atualizado_em": "2026-08-15T22:28:16.388Z"
+      "atualizado_em": "2026-09-08T14:02:19.949Z"
     },
     {
       "id": "8fa63d7a-3302-449e-9663-db56710c0790",
