@@ -8457,6 +8457,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "30be9355-c0e9-4783-b58b-d6edce921427",
+      "data": "2026-09-12T18:52:53.509Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
+          "nome": "Vestido Midi Tule",
+          "sku_variacao": "VEM0015AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 100,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 100,
+      "desconto": 0,
+      "total": 100,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

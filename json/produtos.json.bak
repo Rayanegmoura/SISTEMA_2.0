@@ -13605,7 +13605,7 @@
         {
           "cor": "AZUL MARINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0013AZMU"
         },
         {
@@ -13644,7 +13644,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T18:22:55.021Z",
-      "atualizado_em": "2026-08-21T16:55:25.719Z"
+      "atualizado_em": "2026-09-12T18:50:40.061Z"
     },
     {
       "id": "e2e1de8a-aabb-4969-984e-e1d74681e1e4",
