@@ -14598,7 +14598,7 @@
         {
           "cor": "VERDE MILITAR",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0014VDTU"
         },
         {
@@ -14636,7 +14636,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T18:47:33.278Z",
-      "atualizado_em": "2026-08-21T18:47:33.278Z"
+      "atualizado_em": "2026-09-12T18:48:38.771Z"
     }
   ]
 }
