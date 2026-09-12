@@ -8499,6 +8499,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "543c0838-31ba-484c-8224-0ea07d3d1c50",
+      "data": "2026-09-12T21:20:42.913Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "30500d02-38dc-4400-8117-5cc687893561",
+          "nome": "Cropped Scuba",
+          "sku_variacao": "CRO0032ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 40,
+      "desconto": 0,
+      "total": 40,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
