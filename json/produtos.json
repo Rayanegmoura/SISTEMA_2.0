@@ -10176,7 +10176,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0007AZCU"
         }
       ],
@@ -10207,7 +10207,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:42:55.302Z",
-      "atualizado_em": "2026-08-10T17:07:06.543Z"
+      "atualizado_em": "2026-09-12T19:44:49.869Z"
     },
     {
       "id": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
