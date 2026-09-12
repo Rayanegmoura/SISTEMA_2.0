@@ -10654,7 +10654,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012BRG"
         },
         {
@@ -10758,7 +10758,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-09-01T17:20:48.982Z"
+      "atualizado_em": "2026-09-12T17:05:46.601Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
@@ -13278,7 +13278,7 @@
         {
           "cor": "VERDE MILITAR",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BOD0010VDTU"
         },
         {
@@ -13311,7 +13311,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-05T20:07:38.357Z",
-      "atualizado_em": "2026-08-13T17:20:59.728Z"
+      "atualizado_em": "2026-09-12T17:05:46.601Z"
     },
     {
       "id": "91e80d37-28ed-4137-8499-677562a31f4b",
@@ -14345,7 +14345,7 @@
         {
           "cor": "ROSA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0043RSU"
         },
         {
@@ -14394,7 +14394,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T18:24:34.107Z",
-      "atualizado_em": "2026-08-31T23:51:06.571Z"
+      "atualizado_em": "2026-09-12T17:05:46.601Z"
     },
     {
       "id": "27f0e13f-d9c2-4dbf-8435-c60c452579ed",
