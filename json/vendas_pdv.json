@@ -8520,6 +8520,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "d30e332a-882c-42f9-8ee3-83768e12b7cc",
+      "data": "2026-09-14T14:20:27.176Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "adcc864d-456a-4ced-97ff-9eefa66c5272",
+          "nome": "Vestido Midi Tricot Modal ",
+          "sku_variacao": "VEM0022VDTU",
+          "variacaoInfo": "VERDE MILITAR / ÚNICO",
+          "preco": 105,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 105,
+      "desconto": 0,
+      "total": 105,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
