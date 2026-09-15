@@ -250,8 +250,8 @@ function atualizarCards(produtos) {
     document.getElementById('card-valor-venda').innerText = formatarMoeda(somaVenda);
 }
 
-// Busca
-// Busca atualizada
+// Buscar produtos
+
 document.getElementById('inputBusca').addEventListener('input', (e) => {
     const termo = e.target.value.toLowerCase();
 
@@ -278,6 +278,46 @@ function filtrarCategoria(catId, btn) {
     btn.classList.add('active');
     const filtrados = (catId === 'todas') ? todosOsProdutos : todosOsProdutos.filter(p => p.categoria_id === catId);
     renderizarTabela(filtrados);
+}
+
+function aplicarFiltros() {
+    const termoBusca = document.getElementById('inputBusca')?.value.toLowerCase().trim() || '';
+    const categoriaSelecionada = document.getElementById('selectCategorias')?.value || 'todas';
+    const mesSelecionado = document.getElementById('selectMesCadastro')?.value || 'todos';
+
+    const produtosFiltrados = todosOsProdutos.filter(produto => {
+        // 1. Filtro por busca textual
+        const atendeBusca = !termoBusca || 
+            produto.nome.toLowerCase().includes(termoBusca) ||
+            (produto.sku && produto.sku.toLowerCase().includes(termoBusca));
+
+        // 2. Filtro por Categoria
+        const atendeCategoria = categoriaSelecionada === 'todas' || produto.categoria_id == categoriaSelecionada;
+
+        // 3. Filtro por Mês de Cadastro
+        let atendeMes = true;
+        if (mesSelecionado !== 'todos') {
+            // Ajuste o nome do campo de data conforme o seu backend (ex: data_criacao, criado_em, createdAt)
+            const dataCriacao = produto.data_criacao || produto.criado_em || produto.createdAt;
+            
+            if (dataCriacao) {
+                // Extrai o mês da string no formato YYYY-MM-DD
+                const mesProduto = dataCriacao.split('-')[1]; 
+                atendeMes = (mesProduto === mesSelecionado);
+            } else {
+                atendeMes = false;
+            }
+        }
+
+        return atendeBusca && atendeCategoria && atendeMes;
+    });
+
+    renderizarTabelaProdutos(produtosFiltrados);
+}
+
+// Garanta que o select chame a função principal de filtro ao mudar
+function filtrarPorSelect() {
+    aplicarFiltros();
 }
 
 async function deletarProduto(id) {

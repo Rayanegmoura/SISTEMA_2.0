@@ -17,13 +17,13 @@
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
 
     <!-- Bootstrap CSS -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<!-- Bootstrap Icons -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 </head>
 
@@ -82,6 +82,25 @@
                 <i class="bi bi-search"></i>
                 <input type="text" id="inputBusca" placeholder="Buscar por nome, SKU ou código...">
             </div>
+
+            <!-- Filtro de Mês de Cadastro -->
+            <select class="category-select" id="selectMesCadastro" onchange="filtrarPorSelect()"
+                style="margin-right: 10px;">
+                <option value="todos">Todos os Meses</option>
+                <option value="01">Janeiro</option>
+                <option value="02">Fevereiro</option>
+                <option value="03">Março</option>
+                <option value="04">Abril</option>
+                <option value="05">Maio</option>
+                <option value="06">Junho</option>
+                <option value="07">Julho</option>
+                <option value="08">Agosto</option>
+                <option value="09">Setembro</option>
+                <option value="10">Outubro</option>
+                <option value="11">Novembro</option>
+                <option value="12">Dezembro</option>
+            </select>
+
             <select class="category-select" id="selectCategorias" onchange="filtrarPorSelect()">
                 <option value="todas">Todas as Categorias</option>
             </select>
@@ -271,121 +290,125 @@
     </div>
 
     <!-- Modal de Impressão de Etiquetas -->
-<div class="modal fade" id="modalImpressao" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Imprimir Etiquetas</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-            </div>
-            <div class="modal-body">
-                <!-- Dados da Loja -->
-                <div class="row g-3 mb-3">
-                    <div class="col-md-6">
-                        <label class="form-label">Nome da Loja</label>
-                        <input type="text" class="form-control" id="nomeLojaEtiqueta" value="ER Fashion">
+    <div class="modal fade" id="modalImpressao" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Imprimir Etiquetas</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Dados da Loja -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Nome da Loja</label>
+                            <input type="text" class="form-control" id="nomeLojaEtiqueta" value="ER Fashion">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">CNPJ</label>
+                            <input type="text" class="form-control" id="cnpjLojaEtiqueta"
+                                placeholder="00.000.000/0000-00">
+                        </div>
                     </div>
-                    <div class="col-md-6">
-                        <label class="form-label">CNPJ</label>
-                        <input type="text" class="form-control" id="cnpjLojaEtiqueta" placeholder="00.000.000/0000-00">
+
+                    <!-- Lista de Variações -->
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0">Variações do Produto</h6>
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-sm table-hover mb-0" id="tabela-variacoes-etiqueta">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Variação</th>
+                                        <th class="text-center">Estoque</th>
+                                        <th class="text-center">Qtd. a Imprimir</th>
+                                        <th class="text-center">Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="corpo-tabela-variacoes">
+                                    <!-- Preenchido via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Ação -->
+                    <div class="d-flex gap-2 mb-3">
+                        <button type="button" class="btn btn-outline-primary btn-sm" onclick="imprimirTodasEstoque()">
+                            <i class="bi bi-printer"></i> Imprimir Tudo (Estoque)
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="limparSelecao()">
+                            <i class="bi bi-x-circle"></i> Limpar Seleção
+                        </button>
+                    </div>
+
+                    <!-- Visualização das Etiquetas -->
+                    <div class="border rounded bg-white p-3" id="area-visualizacao-etiquetas"
+                        style="min-height: 150px; max-height: 300px; overflow-y: auto;">
+                        <h6 class="text-muted mb-2">Prévia das Etiquetas</h6>
+                        <div class="etiquetas-grid" id="grid-etiquetas">
+                            <p class="text-muted text-center w-100 py-3">Selecione as variações acima para visualizar as
+                                etiquetas</p>
+                        </div>
                     </div>
                 </div>
-
-                <!-- Lista de Variações -->
-                <div class="card mb-3">
-                    <div class="card-header bg-light">
-                        <h6 class="mb-0">Variações do Produto</h6>
-                    </div>
-                    <div class="card-body p-0">
-                        <table class="table table-sm table-hover mb-0" id="tabela-variacoes-etiqueta">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>Variação</th>
-                                    <th class="text-center">Estoque</th>
-                                    <th class="text-center">Qtd. a Imprimir</th>
-                                    <th class="text-center">Ação</th>
-                                </tr>
-                            </thead>
-                            <tbody id="corpo-tabela-variacoes">
-                                <!-- Preenchido via JS -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Botões de Ação -->
-                <div class="d-flex gap-2 mb-3">
-                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="imprimirTodasEstoque()">
-                        <i class="bi bi-printer"></i> Imprimir Tudo (Estoque)
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-primary" onclick="imprimirSelecionadas()">
+                        <i class="bi bi-printer"></i> Imprimir Selecionadas
                     </button>
-                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="limparSelecao()">
-                        <i class="bi bi-x-circle"></i> Limpar Seleção
-                    </button>
                 </div>
-
-                <!-- Visualização das Etiquetas -->
-                <div class="border rounded bg-white p-3" id="area-visualizacao-etiquetas" style="min-height: 150px; max-height: 300px; overflow-y: auto;">
-                    <h6 class="text-muted mb-2">Prévia das Etiquetas</h6>
-                    <div class="etiquetas-grid" id="grid-etiquetas">
-                        <p class="text-muted text-center w-100 py-3">Selecione as variações acima para visualizar as etiquetas</p>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
-                <button type="button" class="btn btn-primary" onclick="imprimirSelecionadas()">
-                    <i class="bi bi-printer"></i> Imprimir Selecionadas
-                </button>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Área Oculta para Impressão -->
-<div id="area-impressao" style="display: none;"></div>
+    <!-- Área Oculta para Impressão -->
+    <div id="area-impressao" style="display: none;"></div>
 
-<!-- Modal para Editar Tags do Produto -->
-<div class="modal fade" id="modalTags" tabindex="-1" aria-labelledby="modalTagsLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="modalTagsLabel">Editar Tags do Produto</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <p id="produtoNomeTags" class="mb-3 fw-bold">Carregando...</p>
-                
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Tags Disponíveis:</label>
-                    <div id="listaTagsDisponiveis" class="d-flex flex-wrap gap-2 p-2 border rounded bg-light" style="max-height: 200px; overflow-y: auto;">
-                        <!-- Tags serão carregadas aqui -->
+    <!-- Modal para Editar Tags do Produto -->
+    <div class="modal fade" id="modalTags" tabindex="-1" aria-labelledby="modalTagsLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTagsLabel">Editar Tags do Produto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="produtoNomeTags" class="mb-3 fw-bold">Carregando...</p>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tags Disponíveis:</label>
+                        <div id="listaTagsDisponiveis" class="d-flex flex-wrap gap-2 p-2 border rounded bg-light"
+                            style="max-height: 200px; overflow-y: auto;">
+                            <!-- Tags serão carregadas aqui -->
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tags Atuais do Produto:</label>
+                        <div id="tagsAtuaisContainer" class="d-flex flex-wrap gap-2 p-2 border rounded bg-light">
+                            <!-- Tags atuais serão mostradas aqui -->
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="novaTagInput" placeholder="Digite uma nova tag...">
+                        <button class="btn btn-outline-primary" type="button" onclick="adicionarNovaTag()">
+                            <i class="bi bi-plus"></i>
+                        </button>
                     </div>
                 </div>
-
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Tags Atuais do Produto:</label>
-                    <div id="tagsAtuaisContainer" class="d-flex flex-wrap gap-2 p-2 border rounded bg-light">
-                        <!-- Tags atuais serão mostradas aqui -->
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <input type="text" class="form-control" id="novaTagInput" placeholder="Digite uma nova tag...">
-                    <button class="btn btn-outline-primary" type="button" onclick="adicionarNovaTag()">
-                        <i class="bi bi-plus"></i>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="salvarTags()">
+                        <i class="bi bi-check-lg"></i> Salvar Tags
                     </button>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary" onclick="salvarTags()">
-                    <i class="bi bi-check-lg"></i> Salvar Tags
-                </button>
-            </div>
         </div>
     </div>
-</div>
 
 </body>
 
-</html> 
+</html>
