@@ -13014,7 +13014,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0006BRP"
         },
         {
@@ -13108,7 +13108,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-17T16:18:37.086Z",
-      "atualizado_em": "2026-09-01T00:00:45.368Z"
+      "atualizado_em": "2026-09-17T18:28:43.061Z"
     },
     {
       "id": "01eb71e7-3cd8-434e-a075-b5a92698e124",
@@ -13980,7 +13980,7 @@
         {
           "cor": "VERDE OLIVA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0040VDOU"
         }
       ],
@@ -14007,7 +14007,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T20:07:22.455Z",
-      "atualizado_em": "2026-08-21T17:14:15.311Z"
+      "atualizado_em": "2026-09-17T18:28:43.061Z"
     },
     {
       "id": "4947daee-f789-47dd-a106-c88f4a7ff110",
