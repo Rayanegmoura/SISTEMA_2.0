@@ -8612,6 +8612,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "6a4d4df4-f80d-4a53-ac36-2d9d701e6f07",
+      "data": "2026-09-18T19:11:44.903Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "277a1b92-8650-4caf-84c0-f99a32e2ee0b",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0040VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
