@@ -10981,7 +10981,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0015AZU"
         },
         {
@@ -11024,7 +11024,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:50:55.354Z",
-      "atualizado_em": "2026-09-12T18:52:53.509Z"
+      "atualizado_em": "2026-09-19T14:59:21.354Z"
     },
     {
       "id": "bfe3d87b-8957-41e8-947f-a0bec293f954",
