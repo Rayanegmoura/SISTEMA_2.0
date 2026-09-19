@@ -10473,7 +10473,7 @@
         {
           "cor": "ROSA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0034RSU"
         }
       ],
@@ -10500,7 +10500,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-10T17:37:47.937Z",
-      "atualizado_em": "2026-08-10T17:04:45.810Z"
+      "atualizado_em": "2026-09-19T16:43:53.664Z"
     },
     {
       "id": "6b1568a6-daf2-4389-bc30-b7eb33b1b5fb",
