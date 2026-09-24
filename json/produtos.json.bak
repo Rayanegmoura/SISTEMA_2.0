@@ -13812,7 +13812,7 @@
         {
           "cor": "AZUL MARINHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEM0029AZMU"
         },
         {
@@ -13854,7 +13854,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T19:23:01.410Z",
-      "atualizado_em": "2026-08-31T23:51:50.371Z"
+      "atualizado_em": "2026-09-24T17:18:33.265Z"
     },
     {
       "id": "cdc658d9-d8f8-4d7e-a4b0-2c8b691fc193",
@@ -13899,7 +13899,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0039VNU"
         },
         {
@@ -13935,7 +13935,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T20:00:35.491Z",
-      "atualizado_em": "2026-09-23T21:11:07.696Z"
+      "atualizado_em": "2026-09-24T17:18:33.265Z"
     },
     {
       "id": "277a1b92-8650-4caf-84c0-f99a32e2ee0b",
