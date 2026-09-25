@@ -8422,7 +8422,7 @@
         {
           "cor": "VERDE CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0011VDCU"
         },
         {
@@ -8457,7 +8457,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-05T20:05:23.487Z",
-      "atualizado_em": "2026-08-10T17:50:43.295Z"
+      "atualizado_em": "2026-09-25T13:57:52.682Z"
     },
     {
       "id": "4fbdfbde-6323-48a4-9dc9-b23f333dde85",

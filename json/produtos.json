@@ -14363,7 +14363,7 @@
         {
           "cor": "CORAL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0043CRU"
         }
       ],
@@ -14394,7 +14394,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T18:24:34.107Z",
-      "atualizado_em": "2026-09-19T22:06:04.602Z"
+      "atualizado_em": "2026-09-25T14:38:35.069Z"
     },
     {
       "id": "27f0e13f-d9c2-4dbf-8435-c60c452579ed",
