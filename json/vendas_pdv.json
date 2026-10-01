@@ -8999,14 +8999,35 @@
           "nome": "Macaquinho Alfaiataria",
           "sku_variacao": "MAC0005VDCU",
           "variacaoInfo": "VERDE CLARO / ÚNICO",
-          "preco": 90,
+          "preco": 125,
           "quantidade": 1
         }
       ],
-      "subtotal": 90,
+      "subtotal": 125,
       "desconto": 0,
-      "total": 90,
+      "total": 125,
       "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
+    },
+    {
+      "id": "bb2e96aa-2eff-4729-ab5c-ce05f73c7a36",
+      "data": "2026-10-01T20:52:45.174Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "0a4d6dcd-d2f3-4f7a-85cd-797f358a846d",
+          "nome": "Body Poliamida",
+          "sku_variacao": "BOD0012OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 85,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 85,
+      "desconto": 0,
+      "total": 85,
+      "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
     }
