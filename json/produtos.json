@@ -11618,7 +11618,7 @@
         {
           "cor": "VERDE CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MAC0005VDCU"
         },
         {
@@ -11656,7 +11656,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T20:19:34.715Z",
-      "atualizado_em": "2026-08-31T23:58:07.892Z"
+      "atualizado_em": "2026-10-01T13:15:54.776Z"
     },
     {
       "id": "400b92a9-3400-4c58-b419-80200ec6782b",

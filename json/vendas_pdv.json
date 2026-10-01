@@ -8988,6 +8988,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "98cb88bd-a6c1-4a1f-888a-95e62e548e2d",
+      "data": "2026-10-01T13:15:54.776Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "fa57746f-1f15-4145-8b93-7c8d014f607e",
+          "nome": "Macaquinho Alfaiataria",
+          "sku_variacao": "MAC0005VDCU",
+          "variacaoInfo": "VERDE CLARO / ÚNICO",
+          "preco": 90,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 90,
+      "desconto": 0,
+      "total": 90,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
