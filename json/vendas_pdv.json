@@ -9051,6 +9051,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "a9da851b-f84e-4b7e-80f9-56e440d31921",
+      "data": "2026-10-02T20:17:56.061Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "0a4d6dcd-d2f3-4f7a-85cd-797f358a846d",
+          "nome": "Body Poliamida",
+          "sku_variacao": "BOD0012MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 85,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 85,
+      "desconto": 0,
+      "total": 85,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
