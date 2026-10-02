@@ -14252,7 +14252,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BOD0012MRU"
         },
         {
@@ -14312,7 +14312,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T17:56:45.603Z",
-      "atualizado_em": "2026-10-01T20:52:45.175Z"
+      "atualizado_em": "2026-10-02T20:17:56.061Z"
     },
     {
       "id": "12179c87-756e-4675-a4be-f2c910adef46",

@@ -9053,23 +9053,23 @@
       "troco": 0
     },
     {
-      "id": "a9da851b-f84e-4b7e-80f9-56e440d31921",
-      "data": "2026-10-02T20:17:56.061Z",
+      "id": "c5bb8193-47e1-4fcc-9de4-f1805215a77f",
+      "data": "2026-10-02T21:19:14.784Z",
       "clienteId": null,
       "itens": [
         {
-          "produtoId": "0a4d6dcd-d2f3-4f7a-85cd-797f358a846d",
-          "nome": "Body Poliamida",
-          "sku_variacao": "BOD0012MRU",
-          "variacaoInfo": "MARROM / ÚNICO",
-          "preco": 85,
+          "produtoId": "bd29ba9a-4ad7-42cb-8b03-ec365a947562",
+          "nome": "Vestido Midi Tricot Modal ",
+          "sku_variacao": "VEM0023VDOU",
+          "variacaoInfo": "VERDE OLIVA / ÚNICO",
+          "preco": 120,
           "quantidade": 1
         }
       ],
-      "subtotal": 85,
+      "subtotal": 120,
       "desconto": 0,
-      "total": 85,
-      "formaPagamento": "dinheiro",
+      "total": 120,
+      "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
     }
