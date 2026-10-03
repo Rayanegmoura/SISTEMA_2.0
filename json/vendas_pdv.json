@@ -9072,6 +9072,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "067bee07-50bb-44e0-b1a1-80806205ab5f",
+      "data": "2026-10-03T15:46:00.205Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "12179c87-756e-4675-a4be-f2c910adef46",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0043PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
