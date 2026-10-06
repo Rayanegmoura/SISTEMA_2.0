@@ -15408,6 +15408,75 @@
       "observacoes": "",
       "criado_em": "2026-10-06T18:39:39.056Z",
       "atualizado_em": "2026-10-06T18:39:39.056Z"
+    },
+    {
+      "id": "6b475fe4-7297-4c16-82d6-8ea770ae8177",
+      "nome": "Cropped Tricot",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0046",
+      "preco_compra": 15,
+      "preco": 40,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0046PRU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0046BRU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0046AZCU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0046RSCU"
+        },
+        {
+          "cor": "AMARELO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0046ARU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-10-06T18:43:47.659Z",
+      "atualizado_em": "2026-10-06T18:43:47.659Z"
     }
   ]
 }
