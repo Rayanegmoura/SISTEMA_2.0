@@ -12686,6 +12686,12 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEM0024VNU"
+        },
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0024OFWU"
         }
       ],
       "medidas": {
@@ -12711,7 +12717,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-16T14:25:48.029Z",
-      "atualizado_em": "2026-09-11T18:38:30.279Z"
+      "atualizado_em": "2026-10-06T16:47:22.396Z"
     },
     {
       "id": "7c172598-9be3-4335-8ca7-b19b8fdc6df1",

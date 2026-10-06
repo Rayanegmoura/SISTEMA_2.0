@@ -10228,13 +10228,13 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "VEM0013AZU"
         },
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "VEM0013OFWU"
         },
         {
@@ -10242,6 +10242,18 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEM0013PRU"
+        },
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0013VDCU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0013RSCU"
         }
       ],
       "medidas": {
@@ -10268,7 +10280,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:59:02.729Z",
-      "atualizado_em": "2026-08-18T17:09:19.886Z"
+      "atualizado_em": "2026-10-06T16:39:46.346Z"
     },
     {
       "id": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
