@@ -658,6 +658,32 @@
       "ultima-compra": "21/08/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "b28b20d2-6485-446a-84e6-d09d2556bf60",
+      "nome": "Bella Coutere",
+      "telefone": "11941889705",
+      "celular": "",
+      "localizacao": "Vautier Na rua em frente ao portão 8 - CORREDOR DO MEIO",
+      "instagram": "bellavoutere",
+      "produto_principal": "Conjunto Alfaiataria",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "06/10/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
+    },
+    {
+      "id": "d12659fb-2404-4eb6-8814-a6201eaaa28e",
+      "nome": "Bella Coutere",
+      "telefone": "11941889705",
+      "celular": "",
+      "localizacao": "Vautier Na rua em frente ao portão 8 - CORREDOR DO MEIO",
+      "instagram": "bellavoutere",
+      "produto_principal": "Conjunto Alfaiataria",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "06/10/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
