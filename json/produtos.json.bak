@@ -2383,13 +2383,13 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "CRO0002PRU"
         },
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "CRO0002AZCU"
         },
         {
@@ -2405,10 +2405,10 @@
           "sku_variacao": "CRO0002RSEU"
         },
         {
-          "cor": "CORAL",
+          "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "CRO0002CRU"
+          "estoque": 1,
+          "sku_variacao": "CRO0002RSCU"
         },
         {
           "cor": "AMARELO MANTEIGA",
@@ -2419,7 +2419,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "CRO0002BRU"
         },
         {
@@ -2427,6 +2427,12 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "CRO0002LIU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0002NDU"
         }
       ],
       "medidas": {
@@ -2452,7 +2458,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:23:29.685Z",
-      "atualizado_em": "2026-08-12T19:19:11.041Z"
+      "atualizado_em": "2026-10-06T18:50:23.213Z"
     },
     {
       "id": "a7457f8e-b793-43ad-8395-cf847a9a3583",
