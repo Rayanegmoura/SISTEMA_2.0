@@ -723,6 +723,19 @@
       "ultima-compra": "06/10/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "20eafd82-cbdb-43b3-9a39-8e401009a2cf",
+      "nome": "Modas Gadicel",
+      "telefone": "11961708066",
+      "celular": "11966389666",
+      "localizacao": "Rua Rodrigues dos Santos, 218 - Brás - SP",
+      "instagram": "modasgadicel",
+      "produto_principal": "Vestido Longo",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "06/10/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
