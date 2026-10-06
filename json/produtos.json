@@ -15001,6 +15001,78 @@
       "observacoes": "",
       "criado_em": "2026-10-06T16:56:05.296Z",
       "atualizado_em": "2026-10-06T17:05:51.553Z"
+    },
+    {
+      "id": "b667fb14-759f-4473-8257-82abc350107c",
+      "nome": "Vestido Midi Poliamida",
+      "colecao": "",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0030",
+      "preco_compra": 50,
+      "preco": 140,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "86c8a5e1-1c7a-449f-bac8-d2bb18a24ab4",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "VEM0030OFWU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0030PRU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0030MRU"
+        },
+        {
+          "cor": "LILÁS",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0030LIU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0030AZCU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1791306524340-IMG_1113.jpg",
+      "imagens": [
+        "uploads/produtos/1791306524340-IMG_1113.jpg",
+        "uploads/produtos/1791306524358-IMG_1114.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-10-06T17:08:44.278Z",
+      "atualizado_em": "2026-10-06T17:08:44.278Z"
     }
   ]
 }
