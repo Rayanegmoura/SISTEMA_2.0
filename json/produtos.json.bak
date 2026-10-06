@@ -14728,6 +14728,81 @@
       "observacoes": "",
       "criado_em": "2026-10-06T14:54:05.621Z",
       "atualizado_em": "2026-10-06T15:16:02.220Z"
+    },
+    {
+      "id": "9d697d33-a440-4138-87f4-259cedd7d567",
+      "nome": "Conjunto Social",
+      "colecao": "",
+      "categoria_id": "CON",
+      "subcategoria": "",
+      "sku": "CON0012",
+      "preco_compra": 50,
+      "preco": 125,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "61411528-6f1e-4917-8584-d221b7319335",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0012RSCU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0012AZCU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0012ARMU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0012PRU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0012MRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1791299987219-IMG_1103.jpg",
+      "imagens": [
+        "uploads/produtos/1791299987219-IMG_1103.jpg",
+        "uploads/produtos/1791299987227-IMG_1104.jpg",
+        "uploads/produtos/1791299987233-IMG_1100.jpg",
+        "uploads/produtos/1791299987239-IMG_1101.jpg",
+        "uploads/produtos/1791299987250-IMG_1102.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-10-06T15:19:47.169Z",
+      "atualizado_em": "2026-10-06T15:20:05.753Z"
     }
   ]
 }
