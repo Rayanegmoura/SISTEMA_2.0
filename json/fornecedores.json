@@ -710,6 +710,19 @@
       "ultima-compra": "06/10/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "61e19118-f8cc-44a0-b1d0-065da4e17f38",
+      "nome": "Sole_modas1993",
+      "telefone": "11912977778",
+      "celular": "",
+      "localizacao": "João Teodoro, 1200  - Brás Sp",
+      "instagram": "sole_moda1993",
+      "produto_principal": "Vestido Longo Solto",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "06/10/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
