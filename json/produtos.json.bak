@@ -15148,12 +15148,6 @@
       "descricao": "",
       "variacoes": [
         {
-          "cor": "VERDE CLARO",
-          "tamanho": "ÚNICO",
-          "estoque": 1,
-          "sku_variacao": "VEL0011VDCU"
-        },
-        {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
           "estoque": 1,
@@ -15172,16 +15166,16 @@
           "sku_variacao": "VEL0011VDCU"
         },
         {
-          "cor": "VERMELHO",
-          "tamanho": "ÚNICO",
-          "estoque": 1,
-          "sku_variacao": "VEL0011VMU"
-        },
-        {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEL0011PRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0011VMU"
         }
       ],
       "medidas": {
@@ -15204,7 +15198,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T17:42:38.963Z",
-      "atualizado_em": "2026-10-06T17:42:38.963Z"
+      "atualizado_em": "2026-10-06T17:49:06.510Z"
     }
   ]
 }
