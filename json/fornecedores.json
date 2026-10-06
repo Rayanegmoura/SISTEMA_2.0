@@ -697,6 +697,19 @@
       "ultima-compra": "06/10/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "86c8a5e1-1c7a-449f-bac8-d2bb18a24ab4",
+      "nome": "konklase",
+      "telefone": "11914180628",
+      "celular": "",
+      "localizacao": "Rua Rodrigues dos Santos, 759",
+      "instagram": "konklase.store",
+      "produto_principal": "Vestido Poliamida",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "06/10/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
