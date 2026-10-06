@@ -15264,6 +15264,63 @@
       "observacoes": "",
       "criado_em": "2026-10-06T18:29:52.324Z",
       "atualizado_em": "2026-10-06T18:29:52.324Z"
+    },
+    {
+      "id": "cc1f4763-0daa-48fc-a329-15bc0f13a6bf",
+      "nome": "Macaquinho Social",
+      "colecao": "",
+      "categoria_id": "MAC",
+      "subcategoria": "",
+      "sku": "MAC0007",
+      "preco_compra": 55,
+      "preco": 140,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "a0c651bf-9af4-4575-a873-e2c84ce2c672",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0007AZU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0007ARMU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0007NDU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-10-06T18:36:18.507Z",
+      "atualizado_em": "2026-10-06T18:36:18.507Z"
     }
   ]
 }
