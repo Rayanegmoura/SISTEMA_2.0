@@ -736,6 +736,19 @@
       "ultima-compra": "06/10/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "a0c651bf-9af4-4575-a873-e2c84ce2c672",
+      "nome": "isai modas",
+      "telefone": "11962084996",
+      "celular": "11911986099",
+      "localizacao": "Rua Rodrigues do Santos, 697",
+      "instagram": "isai_modas",
+      "produto_principal": "Macaquinho",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "06/10/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
