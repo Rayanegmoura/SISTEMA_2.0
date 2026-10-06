@@ -15201,6 +15201,69 @@
       "observacoes": "",
       "criado_em": "2026-10-06T17:42:38.963Z",
       "atualizado_em": "2026-10-06T18:22:53.297Z"
+    },
+    {
+      "id": "d5067041-b216-474e-863e-850ae6c4f96d",
+      "nome": "Vestido Longo",
+      "colecao": "",
+      "categoria_id": "VEL",
+      "subcategoria": "",
+      "sku": "VEL0012",
+      "preco_compra": 50,
+      "preco": 140,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "20eafd82-cbdb-43b3-9a39-8e401009a2cf",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0012BRU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0012NDU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0012VMU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0012PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-10-06T18:29:52.324Z",
+      "atualizado_em": "2026-10-06T18:29:52.324Z"
     }
   ]
 }
