@@ -14637,6 +14637,81 @@
       "observacoes": "",
       "criado_em": "2026-08-21T18:47:33.278Z",
       "atualizado_em": "2026-09-24T17:55:36.087Z"
+    },
+    {
+      "id": "026e8923-bf84-49de-af04-ae84f8848bdd",
+      "nome": "Conjunto Alfaiataria",
+      "colecao": "",
+      "categoria_id": "CON",
+      "subcategoria": "",
+      "sku": "CON0011",
+      "preco_compra": 55,
+      "preco": 140,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "b28b20d2-6485-446a-84e6-d09d2556bf60",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "CON0011PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "CON0011PRG"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "CON0011ARMM"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "CON0011ARMG"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "CON0011RSCM"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "CON0011RSCG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-10-06T14:54:05.621Z",
+      "atualizado_em": "2026-10-06T14:54:05.627Z"
     }
   ]
 }
