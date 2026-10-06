@@ -11836,8 +11836,26 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "VEM0018MRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0018VMU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0018ARMU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0018RSCU"
         }
       ],
       "medidas": {
@@ -11865,7 +11883,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:08:45.320Z",
-      "atualizado_em": "2026-09-02T20:02:36.380Z"
+      "atualizado_em": "2026-10-06T16:32:50.128Z"
     },
     {
       "id": "61b83a91-f240-489a-a1bb-73d517a1b147",

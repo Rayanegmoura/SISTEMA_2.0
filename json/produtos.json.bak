@@ -14803,6 +14803,79 @@
       "observacoes": "",
       "criado_em": "2026-10-06T15:19:47.169Z",
       "atualizado_em": "2026-10-06T15:20:05.753Z"
+    },
+    {
+      "id": "8976519b-fd10-4f86-b7fe-5c67a26e802a",
+      "nome": "Macaquinho Alfaiataria",
+      "colecao": "",
+      "categoria_id": "MAC",
+      "subcategoria": "",
+      "sku": "MAC0006",
+      "preco_compra": 50,
+      "preco": 125,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "61411528-6f1e-4917-8584-d221b7319335",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0006RSCU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0006AZCU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0006ARMU"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0006MRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0006PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1791300578323-IMG_1105.jpg",
+      "imagens": [
+        "uploads/produtos/1791300578323-IMG_1105.jpg",
+        "uploads/produtos/1791300578335-IMG_3042.jpg",
+        "uploads/produtos/1791300578337-IMG_3043.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-10-06T15:29:38.270Z",
+      "atualizado_em": "2026-10-06T15:29:38.270Z"
     }
   ]
 }
