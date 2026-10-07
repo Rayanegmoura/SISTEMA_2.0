@@ -9206,6 +9206,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "4ee0e1c9-dbc6-4427-bd94-47cd97f06455",
+      "data": "2026-10-07T18:27:52.358Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "026e8923-bf84-49de-af04-ae84f8848bdd",
+          "nome": "Conjunto Alfaiataria",
+          "sku_variacao": "CON0011RSCG",
+          "variacaoInfo": "ROSA CLARO / G",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
