@@ -10307,13 +10307,13 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SAM0002OFWU"
         },
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0002PRU"
         },
         {
@@ -10399,7 +10399,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-10-06T20:32:22.258Z"
+      "atualizado_em": "2026-10-07T19:01:52.781Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -14260,7 +14260,7 @@
         {
           "cor": "VERDE MILITAR",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0042VDTU"
         }
       ],
@@ -14288,7 +14288,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T17:49:38.947Z",
-      "atualizado_em": "2026-09-05T14:51:35.146Z"
+      "atualizado_em": "2026-10-07T19:01:52.781Z"
     },
     {
       "id": "0a4d6dcd-d2f3-4f7a-85cd-797f358a846d",
@@ -14570,7 +14570,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0045PRU"
         },
         {
@@ -14634,7 +14634,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T18:41:14.373Z",
-      "atualizado_em": "2026-09-30T18:49:53.563Z"
+      "atualizado_em": "2026-10-07T19:01:52.781Z"
     },
     {
       "id": "4f8bfd74-936e-470d-8ea2-679992867263",
