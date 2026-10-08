@@ -9356,6 +9356,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "379c5586-ec4d-429b-8368-8df7c86f133c",
+      "data": "2026-10-08T18:07:12.630Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "9de56f06-a83a-4e46-ba37-76ceae2d39aa",
+          "nome": "Vestido Drapeado Dourado",
+          "sku_variacao": "VEM0004PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 70,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 70,
+      "desconto": 0,
+      "total": 70,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
