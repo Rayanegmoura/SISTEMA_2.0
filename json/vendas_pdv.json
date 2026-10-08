@@ -9335,6 +9335,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "044d47a1-79a8-4425-9f2d-f31f6b6ca0ed",
+      "data": "2026-10-08T17:09:14.050Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
+          "nome": "Vestido Midi Ribana",
+          "sku_variacao": "VEM0013AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 90,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 90,
+      "desconto": 0,
+      "total": 90,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
