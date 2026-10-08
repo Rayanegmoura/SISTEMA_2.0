@@ -9293,6 +9293,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "59a69883-0b43-40bc-920f-17ccb196c40a",
+      "data": "2026-10-08T13:40:41.546Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "b667fb14-759f-4473-8257-82abc350107c",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0030AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
