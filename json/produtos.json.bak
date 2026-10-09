@@ -2135,7 +2135,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0004PRU"
         },
         {
@@ -2167,7 +2167,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:32:01.785Z",
-      "atualizado_em": "2026-08-12T19:30:44.256Z"
+      "atualizado_em": "2026-10-08T18:07:12.630Z"
     },
     {
       "id": "75ed30f6-591d-4d62-8d09-6fe4095f7bd1",
@@ -13881,7 +13881,7 @@
         {
           "cor": "AZUL MARINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0029AZMU"
         },
         {
@@ -13923,7 +13923,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T19:23:01.410Z",
-      "atualizado_em": "2026-10-03T21:34:03.251Z"
+      "atualizado_em": "2026-10-09T16:52:47.678Z"
     },
     {
       "id": "cdc658d9-d8f8-4d7e-a4b0-2c8b691fc193",
