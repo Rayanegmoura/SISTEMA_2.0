@@ -9400,23 +9400,31 @@
       "troco": 0
     },
     {
-      "id": "bf61a231-26cf-4576-8cf3-dfd35b561b51",
-      "data": "2026-10-09T16:52:48.134Z",
+      "id": "340a56ce-a4d3-4b17-956a-4a83d8242d33",
+      "data": "2026-10-09T19:46:16.531Z",
       "clienteId": null,
       "itens": [
         {
-          "produtoId": "1183f162-c464-42c8-8441-e08228d9b1ae",
-          "nome": "Vestido Midi Poliamida",
-          "sku_variacao": "VEM0029AZMU",
-          "variacaoInfo": "AZUL MARINHO / ÚNICO",
-          "preco": 140,
+          "produtoId": "272809a7-8bea-45c7-a7aa-b2d9fd234439",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0045PKU",
+          "variacaoInfo": "PINK / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 75,
           "quantidade": 1
         }
       ],
-      "subtotal": 140,
+      "subtotal": 135,
       "desconto": 0,
-      "total": 140,
-      "formaPagamento": "dinheiro",
+      "total": 135,
+      "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
     }
