@@ -9532,6 +9532,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "3ce94f49-bf8a-4451-ae3d-6d5da6e26d84",
+      "data": "2026-10-10T18:25:49.837Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "3491b427-91f6-4469-91ca-1f2461449334",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0009ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
