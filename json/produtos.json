@@ -9767,7 +9767,7 @@
         {
           "cor": "VERDE MENTA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": -1,
           "sku_variacao": "BLU0006VDMU"
         },
         {
@@ -9805,7 +9805,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T00:27:53.535Z",
-      "atualizado_em": "2026-08-15T20:58:54.561Z"
+      "atualizado_em": "2026-10-10T17:41:42.480Z"
     },
     {
       "id": "b0c96b47-f2d5-42d5-8d1f-c0fc6f512a6e",
