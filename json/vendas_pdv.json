@@ -9574,6 +9574,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "b648f9e7-a38c-403a-a45e-b2ba5c52911f",
+      "data": "2026-10-10T21:25:24.232Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "4ff9b8be-d02a-4154-8167-35b3be1ec0ee",
+          "nome": "Vestido Tricot Modal ",
+          "sku_variacao": "VEC0009VDCU",
+          "variacaoInfo": "VERDE CLARO / ÚNICO",
+          "preco": 90,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 90,
+      "desconto": 0,
+      "total": 90,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
