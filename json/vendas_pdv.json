@@ -9616,6 +9616,51 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "d074d57a-d21b-44f4-ae92-04300d47b62a",
+      "data": "2026-10-13T20:24:50.851Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "0d571b91-de38-4f8b-ab15-8f10161e7b24",
+          "nome": "Saia Midi Poliamida",
+          "sku_variacao": "SAM0003OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 95,
+          "quantidade": 2
+        },
+        {
+          "produtoId": "27f0e13f-d9c2-4dbf-8435-c60c452579ed",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0044ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "3f8894cb-5f66-4452-a90f-7cca1f9ac249",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0036PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "c2e35a78-aa29-4538-992a-5006ba12f3d9",
+          "nome": "Cropped Scuba",
+          "sku_variacao": "CRO0033NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 340,
+      "desconto": 0,
+      "total": 340,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
