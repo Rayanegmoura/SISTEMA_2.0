@@ -14817,7 +14817,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CON0012ARMU"
         },
         {
@@ -14859,7 +14859,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T15:19:47.169Z",
-      "atualizado_em": "2026-10-06T15:20:05.753Z"
+      "atualizado_em": "2026-10-15T21:29:52.399Z"
     },
     {
       "id": "8976519b-fd10-4f86-b7fe-5c67a26e802a",

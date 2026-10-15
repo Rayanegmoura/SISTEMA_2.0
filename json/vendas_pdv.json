@@ -9682,6 +9682,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "ad7ee09a-2ced-4d8a-96e7-ce2bf985a448",
+      "data": "2026-10-15T21:29:52.398Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "9d697d33-a440-4138-87f4-259cedd7d567",
+          "nome": "Conjunto Social",
+          "sku_variacao": "CON0012ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 125,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 125,
+      "desconto": 0,
+      "total": 125,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
