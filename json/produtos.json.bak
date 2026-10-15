@@ -9980,7 +9980,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0033NDU"
         },
         {
@@ -10018,7 +10018,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:03:30.686Z",
-      "atualizado_em": "2026-08-06T16:13:20.583Z"
+      "atualizado_em": "2026-10-13T20:24:50.855Z"
     },
     {
       "id": "19e81e79-ef75-4f97-a20c-8dbf877b722f",
@@ -11995,7 +11995,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 1,
           "sku_variacao": "SAM0003OFWU"
         },
         {
@@ -12052,7 +12052,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:35:04.624Z",
-      "atualizado_em": "2026-08-21T14:11:24.022Z"
+      "atualizado_em": "2026-10-13T20:24:50.855Z"
     },
     {
       "id": "09e4e73c-ba98-4db8-8e50-437ff5218539",
@@ -12835,7 +12835,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0036PRU"
         },
         {
@@ -12867,7 +12867,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-17T15:06:24.694Z",
-      "atualizado_em": "2026-08-08T18:16:18.919Z"
+      "atualizado_em": "2026-10-13T20:24:50.855Z"
     },
     {
       "id": "efb64450-316b-43d0-8205-bafed6c361b6",
@@ -14508,7 +14508,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0044ARMU"
         },
         {
@@ -14543,7 +14543,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T18:34:51.648Z",
-      "atualizado_em": "2026-09-19T19:23:48.583Z"
+      "atualizado_em": "2026-10-13T20:24:50.855Z"
     },
     {
       "id": "272809a7-8bea-45c7-a7aa-b2d9fd234439",
