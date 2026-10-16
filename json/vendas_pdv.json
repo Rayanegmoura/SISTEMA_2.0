@@ -9766,6 +9766,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "6257c07e-dbd6-44d2-95ba-37edda6d3eb5",
+      "data": "2026-10-16T22:14:22.302Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "9d697d33-a440-4138-87f4-259cedd7d567",
+          "nome": "Conjunto Social",
+          "sku_variacao": "CON0012AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 125,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social Lateral",
+          "sku_variacao": "BLU0002AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 175,
+      "desconto": 15,
+      "total": 160,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
