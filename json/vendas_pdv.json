@@ -9816,6 +9816,35 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "893a5ea7-4423-42eb-9cc0-cd4c4915d226",
+      "data": "2026-10-17T13:19:59.377Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "12179c87-756e-4675-a4be-f2c910adef46",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0043OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "023e43b0-963f-4efa-bb59-80e4865b4880",
+          "nome": "Calça Cargo Alfaiataria",
+          "sku_variacao": "CAL0006MRM",
+          "variacaoInfo": "MARROM / M",
+          "preco": 100,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 160,
+      "desconto": 0,
+      "total": 160,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

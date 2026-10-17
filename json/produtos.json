@@ -13098,7 +13098,7 @@
         {
           "cor": "MARROM",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0006MRM"
         },
         {
@@ -13162,7 +13162,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-17T16:18:37.086Z",
-      "atualizado_em": "2026-09-17T18:28:43.061Z"
+      "atualizado_em": "2026-10-17T13:19:59.378Z"
     },
     {
       "id": "01eb71e7-3cd8-434e-a075-b5a92698e124",
@@ -14402,7 +14402,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0043OFWU"
         },
         {
@@ -14463,7 +14463,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T18:24:34.107Z",
-      "atualizado_em": "2026-10-03T15:46:00.206Z"
+      "atualizado_em": "2026-10-17T13:19:59.378Z"
     },
     {
       "id": "27f0e13f-d9c2-4dbf-8435-c60c452579ed",
