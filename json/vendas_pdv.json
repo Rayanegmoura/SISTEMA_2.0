@@ -9950,6 +9950,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "941e4d54-19c7-4a05-a14f-93d269cf46b1",
+      "data": "2026-10-17T21:29:40.042Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
+          "nome": "Short Social",
+          "sku_variacao": "SHO0011AZCG",
+          "variacaoInfo": "AZUL CLARO / G",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
