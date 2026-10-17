@@ -13183,7 +13183,7 @@
         {
           "cor": "AREIA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0037ARU"
         },
         {
@@ -13228,7 +13228,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-05T18:57:08.949Z",
-      "atualizado_em": "2026-08-31T23:53:09.735Z"
+      "atualizado_em": "2026-10-17T16:30:30.227Z"
     },
     {
       "id": "df4f391f-fdc9-4824-84f9-7e9e2ed825ec",
