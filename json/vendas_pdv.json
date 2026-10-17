@@ -9845,6 +9845,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "e54238ab-4346-4256-84df-2fb657c5f719",
+      "data": "2026-10-17T16:30:30.227Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "01eb71e7-3cd8-434e-a075-b5a92698e124",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0037ARU",
+          "variacaoInfo": "AREIA / ÚNICO",
+          "preco": 45,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 45,
+      "desconto": 0,
+      "total": 45,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
