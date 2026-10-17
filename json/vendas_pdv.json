@@ -9795,6 +9795,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "43b35e23-c691-41ad-ac18-1237b19e6dce",
+      "data": "2026-10-17T12:53:45.739Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "9d697d33-a440-4138-87f4-259cedd7d567",
+          "nome": "Conjunto Social",
+          "sku_variacao": "CON0012RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 125,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 125,
+      "desconto": 0,
+      "total": 125,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
