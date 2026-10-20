@@ -8812,7 +8812,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011AZCG"
         },
         {
@@ -8941,7 +8941,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:58:24.855Z",
-      "atualizado_em": "2026-08-29T20:22:53.912Z"
+      "atualizado_em": "2026-10-17T21:29:40.042Z"
     },
     {
       "id": "ff31249b-b34e-4289-ad01-e9fa8c42abc9",
@@ -13086,7 +13086,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0006BRGG"
         },
         {
@@ -13134,7 +13134,7 @@
         {
           "cor": "PRETO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CAL0006PRGG"
         }
       ],
