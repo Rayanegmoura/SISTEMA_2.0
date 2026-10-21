@@ -1863,7 +1863,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEM0001OFWU"
         },
         {
@@ -1915,7 +1915,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:16:33.043Z",
-      "atualizado_em": "2026-08-24T14:53:01.300Z"
+      "atualizado_em": "2026-10-20T18:10:38.405Z"
     },
     {
       "id": "35e41451-9ed7-4029-870d-9b974db10cd3",
