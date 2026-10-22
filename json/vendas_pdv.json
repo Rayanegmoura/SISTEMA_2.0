@@ -10013,6 +10013,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "930b07a4-2a56-4928-b6ee-182d4f812382",
+      "data": "2026-10-22T13:39:59.054Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "sku_variacao": "CRO0012MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 25,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 25,
+      "desconto": 0,
+      "total": 25,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
