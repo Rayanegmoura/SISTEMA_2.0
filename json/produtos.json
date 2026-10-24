@@ -13746,7 +13746,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0027MRU"
         },
         {
@@ -13783,7 +13783,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T19:07:51.302Z",
-      "atualizado_em": "2026-10-22T20:54:34.695Z"
+      "atualizado_em": "2026-10-24T14:04:40.059Z"
     },
     {
       "id": "705cda7a-89c9-4194-b0e4-5a37f970e399",
