@@ -10139,6 +10139,35 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "57daf4ab-ca0e-47f9-859e-7957720af2dd",
+      "data": "2026-10-24T18:46:25.188Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "f704b43a-31f5-43f0-a111-a8304ae31189",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0006NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "3f8894cb-5f66-4452-a90f-7cca1f9ac249",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0036VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 90,
+      "desconto": 0,
+      "total": 90,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

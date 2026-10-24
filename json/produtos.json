@@ -2716,7 +2716,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0006NDU"
         },
         {
@@ -2772,7 +2772,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T18:59:05.406Z",
-      "atualizado_em": "2026-08-19T18:43:33.718Z"
+      "atualizado_em": "2026-10-24T18:46:25.189Z"
     },
     {
       "id": "9c9cb3d5-8e84-46ae-9b19-68ecc6abaf87",
@@ -12829,7 +12829,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0036VNU"
         },
         {
@@ -12867,7 +12867,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-17T15:06:24.694Z",
-      "atualizado_em": "2026-10-13T20:24:50.855Z"
+      "atualizado_em": "2026-10-24T18:46:25.190Z"
     },
     {
       "id": "efb64450-316b-43d0-8205-bafed6c361b6",
