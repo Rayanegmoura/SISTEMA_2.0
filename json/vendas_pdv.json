@@ -10189,6 +10189,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "fc2680a3-ba51-40d4-b9eb-8f76855f5c82",
+      "data": "2026-10-26T16:23:10.930Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "71fa923c-6cd4-460f-8629-67e584a780b7",
+          "nome": "Macaquinho Alfaiataria",
+          "sku_variacao": "MAC0004PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 100,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 100,
+      "desconto": 0,
+      "total": 100,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
