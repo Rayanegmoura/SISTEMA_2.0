@@ -2978,7 +2978,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0009PRU"
         },
         {
@@ -3022,7 +3022,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:08:45.747Z",
-      "atualizado_em": "2026-09-05T15:02:40.308Z"
+      "atualizado_em": "2026-10-30T21:11:25.870Z"
     },
     {
       "id": "4542fcce-0bc2-4e4b-89ec-72772275790e",
@@ -13869,7 +13869,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0029PRU"
         },
         {
@@ -13923,7 +13923,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T19:23:01.410Z",
-      "atualizado_em": "2026-10-22T20:46:30.676Z"
+      "atualizado_em": "2026-10-30T20:58:15.725Z"
     },
     {
       "id": "cdc658d9-d8f8-4d7e-a4b0-2c8b691fc193",
