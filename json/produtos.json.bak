@@ -2978,7 +2978,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": -1,
           "sku_variacao": "CRO0009PRU"
         },
         {
@@ -3022,7 +3022,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:08:45.747Z",
-      "atualizado_em": "2026-10-30T21:11:25.870Z"
+      "atualizado_em": "2026-10-30T21:11:26.055Z"
     },
     {
       "id": "4542fcce-0bc2-4e4b-89ec-72772275790e",
@@ -10337,7 +10337,7 @@
         {
           "cor": "ROSA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0002RSU"
         },
         {
@@ -10399,7 +10399,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-10-10T16:52:14.895Z"
+      "atualizado_em": "2026-10-31T15:26:01.284Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",

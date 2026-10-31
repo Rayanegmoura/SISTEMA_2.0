@@ -10294,6 +10294,48 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "25dd69e8-5f98-4925-ad12-32c6c23810ee",
+      "data": "2026-10-31T15:26:01.284Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002RSU",
+          "variacaoInfo": "ROSA / ÚNICO",
+          "preco": 75,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 75,
+      "desconto": 0,
+      "total": 75,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
+    },
+    {
+      "id": "11ead53d-7cf6-4034-a6fd-5f9b60fb6566",
+      "data": "2026-10-31T15:26:01.776Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Canelada",
+          "sku_variacao": "SAM0002RSU",
+          "variacaoInfo": "ROSA / ÚNICO",
+          "preco": 75,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 75,
+      "desconto": 0,
+      "total": 75,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
