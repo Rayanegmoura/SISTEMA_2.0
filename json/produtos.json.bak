@@ -13758,7 +13758,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "VEM0027VMU"
         },
         {
@@ -13807,7 +13807,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T19:07:51.302Z",
-      "atualizado_em": "2026-11-04T16:40:30.538Z"
+      "atualizado_em": "2026-11-04T16:42:17.626Z"
     },
     {
       "id": "705cda7a-89c9-4194-b0e4-5a37f970e399",
