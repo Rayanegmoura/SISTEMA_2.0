@@ -12027,6 +12027,12 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "SAM0003VNU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "SAM0003VMU"
         }
       ],
       "medidas": {
@@ -12052,7 +12058,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:35:04.624Z",
-      "atualizado_em": "2026-11-04T16:09:04.316Z"
+      "atualizado_em": "2026-11-04T16:09:47.483Z"
     },
     {
       "id": "09e4e73c-ba98-4db8-8e50-437ff5218539",
