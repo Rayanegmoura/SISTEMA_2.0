@@ -15618,6 +15618,63 @@
       "observacoes": "",
       "criado_em": "2026-10-06T18:47:22.434Z",
       "atualizado_em": "2026-10-06T18:54:01.848Z"
+    },
+    {
+      "id": "ecbd3a5f-d1b7-46c8-b41e-2d445feb3394",
+      "nome": "Vestido Midi Poliamida",
+      "colecao": "",
+      "categoria_id": "VEM",
+      "subcategoria": "",
+      "sku": "VEM0032",
+      "preco_compra": 60,
+      "preco": 140,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0032RSCU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0032VMU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0032AZCU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-04T15:52:02.888Z",
+      "atualizado_em": "2026-11-04T15:52:02.888Z"
     }
   ]
 }

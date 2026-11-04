@@ -13881,32 +13881,32 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "VEM0029PRU"
         },
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "VEM0029OFWU"
         },
         {
-          "cor": "AZUL MARINHO",
+          "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0029AZMU"
+          "estoque": 1,
+          "sku_variacao": "VEM0029AZCU"
         },
         {
-          "cor": "VERDE MILITAR",
+          "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0029VDTU"
+          "estoque": 1,
+          "sku_variacao": "VEM0029RSCU"
         },
         {
-          "cor": "VINHO",
+          "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0029VNU"
+          "estoque": 1,
+          "sku_variacao": "VEM0029VMU"
         }
       ],
       "medidas": {
@@ -13935,7 +13935,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T19:23:01.410Z",
-      "atualizado_em": "2026-10-30T20:58:15.725Z"
+      "atualizado_em": "2026-11-04T15:47:25.450Z"
     },
     {
       "id": "cdc658d9-d8f8-4d7e-a4b0-2c8b691fc193",
