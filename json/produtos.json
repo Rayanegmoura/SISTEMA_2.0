@@ -15825,6 +15825,81 @@
       "observacoes": "",
       "criado_em": "2026-11-04T16:23:32.218Z",
       "atualizado_em": "2026-11-04T16:23:32.218Z"
+    },
+    {
+      "id": "2ee8a6c7-774b-47ae-8431-766580eba1bf",
+      "nome": "Cropped Poliamida",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0050",
+      "preco_compra": 20,
+      "preco": 55,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0050OFWU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0050PRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0050VMU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0050AZCU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0050RSCU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0050ARMU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-04T16:27:08.750Z",
+      "atualizado_em": "2026-11-04T16:27:08.750Z"
     }
   ]
 }
