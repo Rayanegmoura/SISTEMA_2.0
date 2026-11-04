@@ -13602,14 +13602,26 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "VEM0026OFWU"
         },
         {
-          "cor": "VERDE MILITAR",
+          "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0026VDTU"
+          "estoque": 1,
+          "sku_variacao": "VEM0026RSCU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0026AZCU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0026CRU"
         }
       ],
       "medidas": {
@@ -13635,7 +13647,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T17:39:27.729Z",
-      "atualizado_em": "2026-09-26T19:35:52.752Z"
+      "atualizado_em": "2026-11-04T15:35:38.213Z"
     },
     {
       "id": "cda08e68-d2e1-40f3-979a-20937f2c2865",
