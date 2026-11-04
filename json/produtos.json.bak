@@ -13750,28 +13750,34 @@
       "descricao": "",
       "variacoes": [
         {
-          "cor": "PRETO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0027PRU"
-        },
-        {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "VEM0027OFWU"
         },
         {
-          "cor": "MARROM",
+          "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0027MRU"
+          "estoque": 1,
+          "sku_variacao": "VEM0027VMU"
         },
         {
-          "cor": "VINHO",
+          "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0027VNU"
+          "estoque": 1,
+          "sku_variacao": "VEM0027AZCU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0027RSCU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0027ARMU"
         }
       ],
       "medidas": {
@@ -13801,7 +13807,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T19:07:51.302Z",
-      "atualizado_em": "2026-10-24T14:04:40.059Z"
+      "atualizado_em": "2026-11-04T16:38:14.141Z"
     },
     {
       "id": "705cda7a-89c9-4194-b0e4-5a37f970e399",
