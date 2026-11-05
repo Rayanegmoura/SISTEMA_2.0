@@ -10336,6 +10336,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "e2353531-333a-42f3-8d54-dc5b2258c9d7",
+      "data": "2026-11-05T21:18:14.689Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5ee4e33c-9369-4482-b86c-17eeaded8018",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0033ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
