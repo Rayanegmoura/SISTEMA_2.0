@@ -16128,8 +16128,13 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1793994495250-IMG_1144.jpg",
+      "imagens": [
+        "uploads/produtos/1793994495250-IMG_1144.jpg",
+        "uploads/produtos/1793994495258-IMG_1145.jpg",
+        "uploads/produtos/1793994495259-IMG_1147.jpg",
+        "uploads/produtos/1793994495260-IMG_1146.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -16139,7 +16144,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T17:10:54.627Z",
-      "atualizado_em": "2026-11-04T17:10:54.627Z"
+      "atualizado_em": "2026-11-06T19:48:15.222Z"
     }
   ]
 }
