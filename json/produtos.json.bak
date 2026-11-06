@@ -8902,7 +8902,7 @@
         {
           "cor": "MARROM",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0011MRM"
         },
         {
@@ -8941,7 +8941,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:58:24.855Z",
-      "atualizado_em": "2026-10-17T21:29:40.042Z"
+      "atualizado_em": "2026-11-06T18:09:24.179Z"
     },
     {
       "id": "ff31249b-b34e-4289-ad01-e9fa8c42abc9",
@@ -15269,7 +15269,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0012PRU"
         }
       ],
@@ -15295,7 +15295,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:29:52.324Z",
-      "atualizado_em": "2026-10-06T19:07:12.678Z"
+      "atualizado_em": "2026-11-06T18:09:24.175Z"
     },
     {
       "id": "cc1f4763-0daa-48fc-a329-15bc0f13a6bf",
