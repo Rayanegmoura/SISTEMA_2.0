@@ -10378,6 +10378,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "466c4626-46f3-4dd8-a8d6-7b267db5d1e5",
+      "data": "2026-11-06T17:34:42.468Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
+          "nome": "Vestido Midi Drapeado",
+          "sku_variacao": "VEM0001OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 125,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 125,
+      "desconto": 0,
+      "total": 125,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
