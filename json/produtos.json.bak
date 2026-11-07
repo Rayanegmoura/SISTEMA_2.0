@@ -11995,7 +11995,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "SAM0003OFWU"
         },
         {
@@ -12058,7 +12058,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:35:04.624Z",
-      "atualizado_em": "2026-11-04T16:09:47.483Z"
+      "atualizado_em": "2026-11-07T15:16:10.635Z"
     },
     {
       "id": "09e4e73c-ba98-4db8-8e50-437ff5218539",
