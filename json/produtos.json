@@ -3205,7 +3205,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0012PRU"
         },
         {
@@ -3286,7 +3286,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-11-06T13:23:09.423Z"
+      "atualizado_em": "2026-11-07T19:06:16.891Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
@@ -15393,7 +15393,7 @@
         {
           "cor": "VERDE CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0012VDCU"
         },
         {
@@ -15443,7 +15443,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:39:39.056Z",
-      "atualizado_em": "2026-10-06T20:10:26.293Z"
+      "atualizado_em": "2026-11-07T19:06:16.891Z"
     },
     {
       "id": "6b475fe4-7297-4c16-82d6-8ea770ae8177",

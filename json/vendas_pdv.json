@@ -10515,6 +10515,35 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "40dbf689-48a0-411a-a1a4-0ee145c23ec0",
+      "data": "2026-11-07T19:06:16.889Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "sku_variacao": "CRO0012PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 25,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "766675fb-ecfa-494b-9e89-caecd9c746fe",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0012VDCU",
+          "variacaoInfo": "VERDE CLARO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 65,
+      "desconto": 0,
+      "total": 65,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
