@@ -16085,7 +16085,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0016PRU"
         },
         {
@@ -16144,7 +16144,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T17:10:54.627Z",
-      "atualizado_em": "2026-11-08T15:42:07.573Z"
+      "atualizado_em": "2026-11-08T15:45:47.225Z"
     }
   ]
 }

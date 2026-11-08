@@ -2099,11 +2099,6 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
         'sucesso'
     );
 
-    // 2. SOLUÇÃO RÁPIDA: Aguarda 2 segundos (tempo da animação da notificação) e recarrega a página
-    setTimeout(() => {
-        window.location.reload();
-    }, 2000);
-
     // O código abaixo se torna opcional já que a página vai atualizar, 
     // mas mantemos aqui por segurança caso o recarregamento falhe por algum motivo.
     carrinho = [];
