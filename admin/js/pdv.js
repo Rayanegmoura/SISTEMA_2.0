@@ -80,52 +80,59 @@ function renderizarGradeProdutos(lista) {
     });
 
     grid.innerHTML = listaOrdenada.map(p => {
-        const esgotado = !temEstoque(p);
-        const pausado = p.status_produto === 'status_pausado';
-        const estiloEsgotado = esgotado ? 'filter: grayscale(1); opacity: 0.4; cursor: not-allowed;' : 'cursor: pointer;';
+    const esgotado = !temEstoque(p);
+    const pausado = p.status_produto === 'status_pausado';
+    
+    // Estilos do Card Moderno
+    const estiloCard = esgotado 
+        ? 'position: relative; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; filter: grayscale(1); opacity: 0.4; cursor: not-allowed; display: flex; flex-direction: column;' 
+        : 'position: relative; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 2px 5px rgba(0,0,0,0.03); transition: all 0.25s ease; cursor: pointer; display: flex; flex-direction: column;';
 
-        // Lógica de Preço Promocional
-        const temPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
-        const precoHTML = temPromo ? `
-            <div style="display: flex; flex-direction: column; gap: 0px;">
-                <span style="font-size: 11px; color: #94a3b8; text-decoration: line-through;">
-                    R$ ${parseFloat(p.preco || 0).toFixed(2).replace('.', ',')}
-                </span>
-                <span style="font-size: 16px; color: #ef4444; font-weight: 800;">
-                    R$ ${parseFloat(p.preco_promocional).toFixed(2).replace('.', ',')}
-                </span>
-            </div>
-        ` : `
+    // Lógica de Preço Limpa (sem espaços vazios desnecessários)
+    const temPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
+    const precoHTML = temPromo ? `
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 6px;">
+            <span style="font-size: 15px; color: #ef4444; font-weight: 800;">
+                R$ ${parseFloat(p.preco_promocional).toFixed(2).replace('.', ',')}
+            </span>
+            <span style="font-size: 11px; color: #94a3b8; text-decoration: line-through;">
+                R$ ${parseFloat(p.preco || 0).toFixed(2).replace('.', ',')}
+            </span>
+        </div>
+    ` : `
+        <div style="display: flex; align-items: baseline; margin-top: 6px;">
             <span style="font-size: 15px; color: #10b981; font-weight: 700;">
                 R$ ${parseFloat(p.preco || 0).toFixed(2).replace('.', ',')}
             </span>
-        `;
+        </div>
+    `;
 
-        let badge = '';
-        if (esgotado) {
-            badge = '<span style="position:absolute; top:8px; right:8px; background:#475569; color:white; font-size:9px; padding:3px 6px; border-radius:4px; font-weight:bold; z-index: 20;">ESGOTADO</span>';
-        } else if (pausado) {
-            badge = '<span style="position:absolute; top:8px; right:8px; background:#f59e0b; color:white; font-size:9px; padding:3px 6px; border-radius:4px; font-weight:bold; z-index: 20;">PAUSADO</span>';
-        }
+    // Badges de Status (Esgotado / Pausado)
+    let badge = '';
+    if (esgotado) {
+        badge = '<span style="position: absolute; top: 10px; right: 10px; background: #475569; color: white; font-size: 10px; padding: 4px 8px; border-radius: 6px; font-weight: bold; z-index: 20; letter-spacing: 0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">ESGOTADO</span>';
+    } else if (pausado) {
+        badge = '<span style="position: absolute; top: 10px; right: 10px; background: #f59e0b; color: white; font-size: 10px; padding: 4px 8px; border-radius: 6px; font-weight: bold; z-index: 20; letter-spacing: 0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">PAUSADO</span>';
+    }
 
-        return `
-            <div class="product-card" onclick="${esgotado ? '' : `abrirVariacoes('${p.id}')`}" style="position: relative; transition: all 0.2s; ${estiloEsgotado}">
-                ${badge}
-                <div class="product-img" style="position: relative; overflow: hidden;">
-                    <span style="position: absolute; bottom: 8px; left: 8px; background: rgba(255,255,255,0.8); color: #64748b; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: bold; letter-spacing: 0.5px; z-index: 10;">
-                        ${p.sku || 'N/A'}
-                    </span>
-                    <img src="http://localhost:3000/${p.imagem_principal || 'admin/img/sem-foto.jpg'}" alt="${p.nome}" style="display: block; width: 100%;">
-                </div>
-                <div class="product-info" style="display: flex; flex-direction: column; gap: 2px; padding: 10px; text-align: center;">
-                    <strong class="product-name" style="font-size: 14px; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                        ${p.nome}
-                    </strong>
-                    ${precoHTML}
-                </div>
+    return `
+        <div class="product-card" onclick="${esgotado ? '' : `abrirVariacoes('${p.id}')`}" style="${estiloCard}" onmouseover="if(!${esgotado}) { this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 24px rgba(0,0,0,0.08)'; }" onmouseout="if(!${esgotado}) { this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 5px rgba(0,0,0,0.03)'; }">
+            ${badge}
+            <div class="product-img" style="position: relative; width: 100%; height: 180px; background: #f8fafc; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                <span style="position: absolute; top: 10px; left: 10px; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(4px); color: #ffffff; font-size: 10px; padding: 3px 8px; border-radius: 6px; font-weight: 600; letter-spacing: 0.5px; z-index: 10; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    ${p.sku || 'N/A'}
+                </span>
+                <img src="http://localhost:3000/${p.imagem_principal || 'admin/img/sem-foto.jpg'}" alt="${p.nome}" style="width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
             </div>
-        `;
-    }).join('');
+            <div class="product-info" style="display: flex; flex-direction: column; padding: 12px 14px; text-align: left; background: #ffffff;">
+                <strong class="product-name" style="font-size: 13px; line-height: 1.4; color: #1e293b; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; font-weight: 600;">
+                    ${p.nome}
+                </strong>
+                ${precoHTML}
+            </div>
+        </div>
+    `;
+}).join('');
 }
 
 // Modal variações
