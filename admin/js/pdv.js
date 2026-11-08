@@ -88,24 +88,22 @@ function renderizarGradeProdutos(lista) {
         ? 'position: relative; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; filter: grayscale(1); opacity: 0.4; cursor: not-allowed; display: flex; flex-direction: column;' 
         : 'position: relative; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 2px 5px rgba(0,0,0,0.03); transition: all 0.25s ease; cursor: pointer; display: flex; flex-direction: column;';
 
-    // Lógica de Preço Limpa (sem espaços vazios desnecessários)
-    const temPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
-    const precoHTML = temPromo ? `
-        <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 6px;">
-            <span style="font-size: 15px; color: #ef4444; font-weight: 800;">
-                R$ ${parseFloat(p.preco_promocional).toFixed(2).replace('.', ',')}
-            </span>
-            <span style="font-size: 11px; color: #94a3b8; text-decoration: line-through;">
-                R$ ${parseFloat(p.preco || 0).toFixed(2).replace('.', ',')}
-            </span>
-        </div>
-    ` : `
-        <div style="display: flex; align-items: baseline; margin-top: 6px;">
+   // Lógica de Preço Promocional
+        const temPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
+        const precoHTML = temPromo ? `
+            <div style="display: flex; flex-direction: column; gap: 0px;">
+                <span style="font-size: 11px; color: #94a3b8; text-decoration: line-through;">
+                    R$ ${parseFloat(p.preco || 0).toFixed(2).replace('.', ',')}
+                </span>
+                <span style="font-size: 16px; color: #ef4444; font-weight: 800;">
+                    R$ ${parseFloat(p.preco_promocional).toFixed(2).replace('.', ',')}
+                </span>
+            </div>
+        ` : `
             <span style="font-size: 15px; color: #10b981; font-weight: 700;">
                 R$ ${parseFloat(p.preco || 0).toFixed(2).replace('.', ',')}
             </span>
-        </div>
-    `;
+        `;
 
     // Badges de Status (Esgotado / Pausado)
     let badge = '';
