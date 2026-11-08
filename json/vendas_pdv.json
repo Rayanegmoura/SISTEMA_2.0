@@ -10565,48 +10565,6 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
-    },
-    {
-      "id": "64f4d548-616a-4740-8943-f5795e8cc4cf",
-      "data": "2026-11-08T15:42:07.573Z",
-      "clienteId": null,
-      "itens": [
-        {
-          "produtoId": "318a6a9b-c940-4b57-9ebd-b695c92c25d0",
-          "nome": "Vestido Curto Poliamida",
-          "sku_variacao": "VEC0016OFWU",
-          "variacaoInfo": "OFF WHITE / ÚNICO",
-          "preco": 110,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 110,
-      "desconto": 0,
-      "total": 110,
-      "formaPagamento": "pix",
-      "valor_recebido": 0,
-      "troco": 0
-    },
-    {
-      "id": "35a98888-06f2-4a4a-ac04-df6bb79f1250",
-      "data": "2026-11-08T15:45:47.225Z",
-      "clienteId": null,
-      "itens": [
-        {
-          "produtoId": "318a6a9b-c940-4b57-9ebd-b695c92c25d0",
-          "nome": "Vestido Curto Poliamida",
-          "sku_variacao": "VEC0016PRU",
-          "variacaoInfo": "PRETO / ÚNICO",
-          "preco": 110,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 110,
-      "desconto": 0,
-      "total": 110,
-      "formaPagamento": "pix",
-      "valor_recebido": 0,
-      "troco": 0
     }
   ]
 }
