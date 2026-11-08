@@ -10544,6 +10544,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "ada169de-27ec-4591-8bca-34b98231d12d",
+      "data": "2026-11-08T13:35:31.694Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "538ec92c-eac2-4275-ad79-449baebbbe9a",
+          "nome": "Cropped Tricot Moda",
+          "sku_variacao": "CRO0048RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 50,
+      "desconto": 0,
+      "total": 50,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
