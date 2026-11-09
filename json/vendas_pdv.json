@@ -10586,6 +10586,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "bd55855e-9d4e-4e1a-aa80-a74375169c95",
+      "data": "2026-11-09T20:55:51.058Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "cc1f4763-0daa-48fc-a329-15bc0f13a6bf",
+          "nome": "Macaquinho Social",
+          "sku_variacao": "MAC0007NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 130,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 130,
+      "desconto": 0,
+      "total": 130,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
