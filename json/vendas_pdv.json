@@ -10565,6 +10565,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "f261e720-4ef2-4d67-8824-3f0128b6e95c",
+      "data": "2026-11-09T19:21:18.686Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "293df082-19ae-46b3-b31a-0083ba046be3",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0026PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
