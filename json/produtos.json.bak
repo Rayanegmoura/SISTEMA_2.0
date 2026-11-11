@@ -10290,7 +10290,7 @@
     },
     {
       "id": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
-      "nome": "Saia Midi Canelada",
+      "nome": "Saia Midi Ribana",
       "colecao": "",
       "categoria_id": "SAM",
       "subcategoria": "",
@@ -10307,19 +10307,19 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 5,
           "sku_variacao": "SAM0002OFWU"
         },
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 3,
           "sku_variacao": "SAM0002PRU"
         },
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SAM0002MRU"
         },
         {
@@ -10329,28 +10329,16 @@
           "sku_variacao": "SAM0002NDU"
         },
         {
-          "cor": "VERDE MILITAR",
+          "cor": "MARROM ESCURO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "SAM0002VDTU"
+          "estoque": 2,
+          "sku_variacao": "SAM0002MREU"
         },
         {
-          "cor": "ROSA",
+          "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "SAM0002RSU"
-        },
-        {
-          "cor": "AZUL",
-          "tamanho": "ÚNICO",
-          "estoque": 1,
-          "sku_variacao": "SAM0002AZU"
-        },
-        {
-          "cor": "VINHO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "SAM0002VNU"
+          "estoque": 5,
+          "sku_variacao": "SAM0002VMU"
         },
         {
           "cor": "LILÁS",
@@ -10365,16 +10353,40 @@
           "sku_variacao": "SAM0002CRU"
         },
         {
-          "cor": "VERDE OLIVA",
+          "cor": "ROSA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "SAM0002VDOU"
+          "estoque": 1,
+          "sku_variacao": "SAM0002RSU"
         },
         {
-          "cor": "AZUL SERENITY",
+          "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "SAM0002AZSU"
+          "estoque": 1,
+          "sku_variacao": "SAM0002RSCU"
+        },
+        {
+          "cor": "AMARELO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "SAM0002ARU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "SAM0002AZU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "SAM0002AZCU"
+        },
+        {
+          "cor": "VERDE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "SAM0002VDU"
         }
       ],
       "medidas": {
@@ -10399,7 +10411,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-10-31T15:26:01.776Z"
+      "atualizado_em": "2026-11-10T13:14:18.705Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",

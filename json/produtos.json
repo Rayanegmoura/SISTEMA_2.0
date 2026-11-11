@@ -16157,6 +16157,314 @@
       "observacoes": "",
       "criado_em": "2026-11-04T17:10:54.627Z",
       "atualizado_em": "2026-11-08T15:45:47.225Z"
+    },
+    {
+      "id": "a634ee37-9919-4320-8220-f44f277cb707",
+      "nome": "Short Alfaiataria ",
+      "colecao": "",
+      "categoria_id": "SHO",
+      "subcategoria": "",
+      "sku": "SHO0016",
+      "preco_compra": 20,
+      "preco": 60,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "361dc4ea-6ae3-4495-afc2-4c00c4737487",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0016BRP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0016BRM"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0016BRG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0016BRGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0016PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0016PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0016PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0016PRGG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0016NDP"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0016NDM"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0016NDG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0016NDGG"
+        },
+        {
+          "cor": "CARAMELO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0016CRLP"
+        },
+        {
+          "cor": "CARAMELO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0016CRLM"
+        },
+        {
+          "cor": "CARAMELO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0016CRLG"
+        },
+        {
+          "cor": "CARAMELO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0016CRLGG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0016MRP"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0016MRM"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0016MRG"
+        },
+        {
+          "cor": "MARROM",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0016MRGG"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0016VMP"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0016VMM"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0016VMG"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0016VMGG"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0016AZCP"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0016AZCM"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0016AZCG"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0016AZCGG"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0016RSCP"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0016RSCM"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0016RSCG"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0016RSCGG"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0016ARMP"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0016ARMM"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0016ARMG"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0016ARMGG"
+        },
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHO0016VDCP"
+        },
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0016VDCM"
+        },
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0016VDCG"
+        },
+        {
+          "cor": "VERDE CLARO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0016VDCGG"
+        },
+        {
+          "cor": "SALMÃO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHO0016SLP"
+        },
+        {
+          "cor": "SALMÃO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHO0016SLM"
+        },
+        {
+          "cor": "SALMÃO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHO0016SLG"
+        },
+        {
+          "cor": "SALMÃO",
+          "tamanho": "GG",
+          "estoque": 1,
+          "sku_variacao": "SHO0016SLGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1794402179648-IMG_3224.jpg",
+      "imagens": [
+        "uploads/produtos/1794402179648-IMG_3224.jpg",
+        "uploads/produtos/1794402179677-IMG_3222.jpg",
+        "uploads/produtos/1794402179703-IMG_3221.jpg",
+        "uploads/produtos/1794402179715-IMG_3223.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-11T13:02:59.250Z",
+      "atualizado_em": "2026-11-11T13:02:59.253Z"
     }
   ]
 }
