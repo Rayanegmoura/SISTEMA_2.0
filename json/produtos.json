@@ -16367,28 +16367,28 @@
           "sku_variacao": "SHO0016RSCGG"
         },
         {
-          "cor": "AMARELO MANTEIGA",
+          "cor": "VERDE LIMÃO",
           "tamanho": "P",
           "estoque": 1,
-          "sku_variacao": "SHO0016ARMP"
+          "sku_variacao": "SHO0016VDLP"
         },
         {
-          "cor": "AMARELO MANTEIGA",
+          "cor": "VERDE LIMÃO",
           "tamanho": "M",
           "estoque": 1,
-          "sku_variacao": "SHO0016ARMM"
+          "sku_variacao": "SHO0016VDLM"
         },
         {
-          "cor": "AMARELO MANTEIGA",
+          "cor": "VERDE LIMÃO",
           "tamanho": "G",
           "estoque": 1,
-          "sku_variacao": "SHO0016ARMG"
+          "sku_variacao": "SHO0016VDLG"
         },
         {
-          "cor": "AMARELO MANTEIGA",
+          "cor": "VERDE LIMÃO",
           "tamanho": "GG",
           "estoque": 1,
-          "sku_variacao": "SHO0016ARMGG"
+          "sku_variacao": "SHO0016VDLGG"
         },
         {
           "cor": "VERDE CLARO",
@@ -16464,7 +16464,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-11-11T13:02:59.253Z"
+      "atualizado_em": "2026-11-11T14:19:42.601Z"
     }
   ]
 }
