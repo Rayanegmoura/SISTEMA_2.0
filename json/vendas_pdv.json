@@ -10649,6 +10649,35 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "8fd13e2a-f84a-4b0d-b24f-bfb5557d9877",
+      "data": "2026-11-12T16:12:11.466Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "3f8894cb-5f66-4452-a90f-7cca1f9ac249",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0036BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "c4dbf4e7-bac2-43b7-8a73-d45fef3a19f2",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0041AZMU",
+          "variacaoInfo": "AZUL MARINHO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 110,
+      "desconto": 0,
+      "total": 110,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
