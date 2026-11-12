@@ -12841,7 +12841,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0036BRU"
         },
         {
@@ -12885,7 +12885,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-06-17T15:06:24.694Z",
-      "atualizado_em": "2026-10-24T18:46:25.190Z"
+      "atualizado_em": "2026-11-12T16:12:11.467Z"
     },
     {
       "id": "efb64450-316b-43d0-8205-bafed6c361b6",
@@ -14211,7 +14211,7 @@
         {
           "cor": "AZUL MARINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0041AZMU"
         },
         {
@@ -14245,7 +14245,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T16:25:13.941Z",
-      "atualizado_em": "2026-11-07T15:35:21.645Z"
+      "atualizado_em": "2026-11-12T16:12:11.467Z"
     },
     {
       "id": "dc607506-678c-4955-b909-4aaf2db98f93",

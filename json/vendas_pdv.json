@@ -10678,6 +10678,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "f5fe2668-0fed-4e4c-918c-4ac4dc0be539",
+      "data": "2026-11-12T16:36:53.268Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "0a4d6dcd-d2f3-4f7a-85cd-797f358a846d",
+          "nome": "Body Poliamida",
+          "sku_variacao": "BOD0012ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 85,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 85,
+      "desconto": 0,
+      "total": 85,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
