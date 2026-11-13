@@ -10720,6 +10720,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "c9055123-a0ef-43bf-8f8d-7412452edab0",
+      "data": "2026-11-13T21:56:24.189Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "293df082-19ae-46b3-b31a-0083ba046be3",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0026RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
