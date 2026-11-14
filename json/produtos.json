@@ -10325,7 +10325,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 4,
+          "estoque": 3,
           "sku_variacao": "SAM0002NDU"
         },
         {
@@ -10411,7 +10411,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-11-10T13:14:18.705Z"
+      "atualizado_em": "2026-11-14T17:32:57.946Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
