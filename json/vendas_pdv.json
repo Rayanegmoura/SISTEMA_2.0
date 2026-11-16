@@ -10825,6 +10825,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "a4d50d08-d7bb-466c-8020-aecd6a6541dd",
+      "data": "2026-11-16T20:36:45.068Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "cc1f4763-0daa-48fc-a329-15bc0f13a6bf",
+          "nome": "Macaquinho Social",
+          "sku_variacao": "MAC0007ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 130,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 130,
+      "desconto": 0,
+      "total": 130,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 140,
+      "troco": 10
     }
   ]
 }
