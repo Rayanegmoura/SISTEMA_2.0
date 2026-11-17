@@ -6571,7 +6571,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0007VMP"
         },
         {
@@ -6629,7 +6629,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:27:52.405Z",
-      "atualizado_em": "2026-07-25T12:54:49.878Z"
+      "atualizado_em": "2026-11-17T13:58:41.145Z"
     },
     {
       "id": "1ec66c94-9313-42d6-87bc-a730e2fca53b",
@@ -15334,7 +15334,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MAC0007ARMU"
         },
         {
@@ -15366,7 +15366,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:36:18.507Z",
-      "atualizado_em": "2026-11-09T20:55:51.065Z"
+      "atualizado_em": "2026-11-16T20:36:45.070Z"
     },
     {
       "id": "766675fb-ecfa-494b-9e89-caecd9c746fe",
