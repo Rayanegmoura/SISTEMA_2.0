@@ -14139,7 +14139,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHS0009PRU"
         },
         {
@@ -14178,7 +14178,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T16:03:50.194Z",
-      "atualizado_em": "2026-08-21T17:43:42.977Z"
+      "atualizado_em": "2026-11-18T18:24:49.558Z"
     },
     {
       "id": "c4dbf4e7-bac2-43b7-8a73-d45fef3a19f2",

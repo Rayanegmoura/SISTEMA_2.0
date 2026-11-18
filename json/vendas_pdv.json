@@ -10888,6 +10888,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "a940fc21-11c0-4df2-b758-90caeb01e7fc",
+      "data": "2026-11-18T18:24:49.555Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "4947daee-f789-47dd-a106-c88f4a7ff110",
+          "nome": "Short Saia Poliamida",
+          "sku_variacao": "SHS0009PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 80,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 80,
+      "desconto": 0,
+      "total": 80,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 100,
+      "troco": 20
     }
   ]
 }
