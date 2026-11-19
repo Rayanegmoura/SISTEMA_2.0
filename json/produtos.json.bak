@@ -10355,7 +10355,7 @@
         {
           "cor": "ROSA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0002RSU"
         },
         {
@@ -10373,7 +10373,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0002AZU"
         },
         {
@@ -10411,7 +10411,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-11-14T20:23:52.980Z"
+      "atualizado_em": "2026-11-19T16:10:58.796Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
