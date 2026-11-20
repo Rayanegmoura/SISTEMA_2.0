@@ -8569,7 +8569,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0027OFWU"
         },
         {
@@ -8614,7 +8614,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T17:31:56.512Z",
-      "atualizado_em": "2026-08-29T16:22:17.688Z"
+      "atualizado_em": "2026-11-19T19:56:12.087Z"
     },
     {
       "id": "3a6b2c7e-1ef7-4658-b624-49b0fc603bb7",
@@ -16327,7 +16327,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0016AZCM"
         },
         {
@@ -16464,7 +16464,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-11-17T19:42:47.687Z"
+      "atualizado_em": "2026-11-19T19:56:12.094Z"
     }
   ]
 }
