@@ -14133,7 +14133,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHS0009OFWU"
         },
         {
@@ -14178,7 +14178,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T16:03:50.194Z",
-      "atualizado_em": "2026-11-18T18:24:49.558Z"
+      "atualizado_em": "2026-11-21T15:10:49.937Z"
     },
     {
       "id": "c4dbf4e7-bac2-43b7-8a73-d45fef3a19f2",
@@ -14600,7 +14600,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0045OFWU"
         },
         {
@@ -14670,7 +14670,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T18:41:14.373Z",
-      "atualizado_em": "2026-10-17T20:42:42.007Z"
+      "atualizado_em": "2026-11-21T15:10:49.937Z"
     },
     {
       "id": "4f8bfd74-936e-470d-8ea2-679992867263",
