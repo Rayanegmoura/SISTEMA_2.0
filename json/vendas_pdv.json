@@ -11101,6 +11101,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "3942c626-68a0-4eb7-954e-98e06100ceaa",
+      "data": "2026-11-21T22:22:02.263Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "318a6a9b-c940-4b57-9ebd-b695c92c25d0",
+          "nome": "Vestido Curto Poliamida",
+          "sku_variacao": "VEC0016OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 110,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 110,
+      "desconto": 0,
+      "total": 110,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
