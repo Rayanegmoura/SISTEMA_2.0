@@ -11051,6 +11051,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "668a1a1b-401d-4b3f-a6be-a75dcc375189",
+      "data": "2026-11-21T15:10:49.934Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "4947daee-f789-47dd-a106-c88f4a7ff110",
+          "nome": "Short Saia Poliamida",
+          "sku_variacao": "SHS0009OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 80,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "272809a7-8bea-45c7-a7aa-b2d9fd234439",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0045OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
