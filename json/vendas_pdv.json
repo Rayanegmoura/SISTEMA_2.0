@@ -11122,6 +11122,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "3bf39921-325e-47ee-85ed-42378ca2df83",
+      "data": "2026-11-23T20:29:40.708Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "8976519b-fd10-4f86-b7fe-5c67a26e802a",
+          "nome": "Macaquinho Alfaiataria",
+          "sku_variacao": "MAC0006MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 125,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 125,
+      "desconto": 0,
+      "total": 125,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
