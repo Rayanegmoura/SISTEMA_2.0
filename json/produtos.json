@@ -16453,6 +16453,79 @@
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
       "atualizado_em": "2026-11-19T19:56:12.094Z"
+    },
+    {
+      "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
+      "nome": "Macaquinho Alfaiataria",
+      "colecao": "",
+      "categoria_id": "MAC",
+      "subcategoria": "",
+      "sku": "MAC0008",
+      "preco_compra": 35,
+      "preco": 100,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "0654cc24-bf10-4a08-ab00-0d17c403b5c2",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0008PRU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0008AZU"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0008RSU"
+        },
+        {
+          "cor": "AMARELO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0008ARU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1795541445352-IMG_3480.jpg",
+      "imagens": [
+        "uploads/produtos/1795541445352-IMG_3480.jpg",
+        "uploads/produtos/1795541445376-IMG_3483.jpg",
+        "uploads/produtos/1795541445387-IMG_3481.jpg",
+        "uploads/produtos/1795541445403-IMG_3484.jpg",
+        "uploads/produtos/1795541445407-IMG_3482.jpg",
+        "uploads/produtos/1795541445410-IMG_3486.jpg",
+        "uploads/produtos/1795541445420-IMG_3485.jpg",
+        "uploads/produtos/1795541445424-IMG_3479.jpg",
+        "uploads/produtos/1795541445427-IMG_3487.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-24T17:30:45.264Z",
+      "atualizado_em": "2026-11-24T17:30:45.264Z"
     }
   ]
 }
