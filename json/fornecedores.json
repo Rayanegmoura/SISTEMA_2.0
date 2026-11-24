@@ -762,6 +762,19 @@
       "ultima-compra": "24/11/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "fb1d83ad-1020-47ae-be8a-6e70b7aeabfe",
+      "nome": "Tejamil Confecções",
+      "telefone": "11964454187",
+      "celular": "11952954519",
+      "localizacao": "Rua Henrique Dias - Brás SP",
+      "instagram": "tejamil_confeccoes",
+      "produto_principal": "Blusa Bata",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "24/11/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
