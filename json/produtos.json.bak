@@ -12025,7 +12025,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0003ARMU"
         },
         {
@@ -12070,7 +12070,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:35:04.624Z",
-      "atualizado_em": "2026-11-21T19:15:38.091Z"
+      "atualizado_em": "2026-11-24T15:03:44.015Z"
     },
     {
       "id": "09e4e73c-ba98-4db8-8e50-437ff5218539",
@@ -15905,7 +15905,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0050ARMU"
         }
       ],
@@ -15931,7 +15931,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T16:27:08.750Z",
-      "atualizado_em": "2026-11-24T15:01:50.326Z"
+      "atualizado_em": "2026-11-24T15:03:44.015Z"
     },
     {
       "id": "5ee4e33c-9369-4482-b86c-17eeaded8018",
