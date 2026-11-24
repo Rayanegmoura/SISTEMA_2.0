@@ -16678,6 +16678,74 @@
       "observacoes": "",
       "criado_em": "2026-11-24T19:46:23.396Z",
       "atualizado_em": "2026-11-24T19:46:23.398Z"
+    },
+    {
+      "id": "43c1bbd3-a81f-4afb-9da8-c3f4bf05fe75",
+      "nome": "Conjunto Alfaiataria",
+      "colecao": "",
+      "categoria_id": "CON",
+      "subcategoria": "",
+      "sku": "CON0013",
+      "preco_compra": 30,
+      "preco": 90,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "a4f71853-b046-4dbd-906b-ff4cdcf2fda6",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CON0013PRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 3,
+          "sku_variacao": "CON0013VMU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0013AZCU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0013ARMU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1795550321735-IMG_1197.jpg",
+      "imagens": [
+        "uploads/produtos/1795550321735-IMG_1197.jpg",
+        "uploads/produtos/1795550321749-IMG_1199.jpg",
+        "uploads/produtos/1795550321757-IMG_1198.jpg",
+        "uploads/produtos/1795550321774-IMG_1200.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-24T19:58:41.703Z",
+      "atualizado_em": "2026-11-24T19:58:41.703Z"
     }
   ]
 }
