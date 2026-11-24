@@ -11143,6 +11143,35 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "43b4cc09-b019-45af-ba46-b11c998af577",
+      "data": "2026-11-24T15:03:44.014Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "0d571b91-de38-4f8b-ab15-8f10161e7b24",
+          "nome": "Saia Midi Poliamida",
+          "sku_variacao": "SAM0003ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 95,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "2ee8a6c7-774b-47ae-8431-766580eba1bf",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0050ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 145,
+      "desconto": 0,
+      "total": 145,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
