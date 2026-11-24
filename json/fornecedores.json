@@ -814,6 +814,19 @@
       "ultima-compra": "24/11/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "674aa444-2c22-4635-8d2b-22559d63aa42",
+      "nome": "Arlete Modas",
+      "telefone": "11999645926",
+      "celular": "11987349439",
+      "localizacao": "Av Vautier, 272- Brás SP",
+      "instagram": "arletemodas",
+      "produto_principal": "Corset Scuba",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "24/11/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
