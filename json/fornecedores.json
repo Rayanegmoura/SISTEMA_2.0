@@ -801,6 +801,19 @@
       "ultima-compra": "24/11/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "0a2e3b3e-2fe4-4f12-a6ea-d187a63eb489",
+      "nome": "Luma ",
+      "telefone": "11967340119",
+      "celular": "11954880883",
+      "localizacao": "Av Vautier, 130 - Brás SP",
+      "instagram": "luma.moda.br",
+      "produto_principal": "Cropped Drapeado",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "24/11/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
