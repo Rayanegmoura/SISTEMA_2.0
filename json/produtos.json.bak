@@ -14934,7 +14934,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MAC0006MRU"
         },
         {
@@ -14968,7 +14968,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T15:29:38.270Z",
-      "atualizado_em": "2026-10-06T15:29:38.270Z"
+      "atualizado_em": "2026-11-23T20:29:40.710Z"
     },
     {
       "id": "dc71f04a-4188-4e02-915b-9b5f1c049e2d",
