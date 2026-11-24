@@ -749,6 +749,19 @@
       "ultima-compra": "06/10/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "0654cc24-bf10-4a08-ab00-0d17c403b5c2",
+      "nome": "Sisa Modas Femininas",
+      "telefone": "11934551794",
+      "celular": "",
+      "localizacao": "Rua Oriente, 93 - Brás, SP",
+      "instagram": "sisa_modas_femininas",
+      "produto_principal": "Macaquinho",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "24/11/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
