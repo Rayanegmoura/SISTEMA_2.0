@@ -775,6 +775,19 @@
       "ultima-compra": "24/11/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "ca9565f1-d887-44f6-b853-8f423d61c955",
+      "nome": "Jossi Fashion",
+      "telefone": "12988179674",
+      "celular": "11949220497",
+      "localizacao": "Av Vautier, 264 - Brás SP",
+      "instagram": "jossi_fashion21",
+      "produto_principal": "Macaquinho",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "24/11/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
