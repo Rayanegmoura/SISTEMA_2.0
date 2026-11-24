@@ -11172,6 +11172,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "155280d0-d206-4e24-a88e-18a46aae4b8e",
+      "data": "2026-11-24T17:53:37.887Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "026e8923-bf84-49de-af04-ae84f8848bdd",
+          "nome": "Conjunto Alfaiataria",
+          "sku_variacao": "CON0011VMM",
+          "variacaoInfo": "VERMELHO / M",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
