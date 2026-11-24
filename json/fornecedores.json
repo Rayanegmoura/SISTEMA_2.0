@@ -827,6 +827,19 @@
       "ultima-compra": "24/11/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "902017b1-1b18-4dea-9f37-161ae98b5739",
+      "nome": "Magiani",
+      "telefone": "11940160493",
+      "celular": "11945617077",
+      "localizacao": "Rua Tiers,178 - Bras SP",
+      "instagram": "magianimodasatacado",
+      "produto_principal": "Vestido Longo Estampado",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "24/11/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
