@@ -16888,6 +16888,80 @@
       "observacoes": "",
       "criado_em": "2026-11-24T20:40:35.066Z",
       "atualizado_em": "2026-11-24T20:40:35.066Z"
+    },
+    {
+      "id": "c90aeb8c-f490-4c57-ab39-92cfaa66cdec",
+      "nome": "Vestido Longo",
+      "colecao": "",
+      "categoria_id": "VEL",
+      "subcategoria": "",
+      "sku": "VEL0013",
+      "preco_compra": 50,
+      "preco": 130,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "902017b1-1b18-4dea-9f37-161ae98b5739",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0013ARMU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0013CRU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0013AZU"
+        },
+        {
+          "cor": "AZUL MARINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0013AZMU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0013RSCU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1795553665674-IMG_1203.jpg",
+      "imagens": [
+        "uploads/produtos/1795553665674-IMG_1203.jpg",
+        "uploads/produtos/1795553665678-IMG_1204.jpg",
+        "uploads/produtos/1795553665691-IMG_1205.jpg",
+        "uploads/produtos/1795553665694-IMG_1206.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-24T20:54:25.630Z",
+      "atualizado_em": "2026-11-24T20:54:25.630Z"
     }
   ]
 }
