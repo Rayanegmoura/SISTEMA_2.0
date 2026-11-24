@@ -788,6 +788,19 @@
       "ultima-compra": "24/11/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "a4f71853-b046-4dbd-906b-ff4cdcf2fda6",
+      "nome": "Cuzaki Modas",
+      "telefone": "11977099007",
+      "celular": "",
+      "localizacao": "Rua Henrique Dias, 167 - Brás SP",
+      "instagram": "cuzaki_modas",
+      "produto_principal": "Conjunto Alfaiataria",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "24/11/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
