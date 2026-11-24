@@ -15864,7 +15864,7 @@
       "subcategoria": "",
       "sku": "CRO0050",
       "preco_compra": 10,
-      "preco": 50,
+      "preco": 40,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -15931,7 +15931,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T16:27:08.750Z",
-      "atualizado_em": "2026-11-24T15:03:44.015Z"
+      "atualizado_em": "2026-11-24T15:04:25.842Z"
     },
     {
       "id": "5ee4e33c-9369-4482-b86c-17eeaded8018",

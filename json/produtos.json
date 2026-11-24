@@ -1833,7 +1833,7 @@
       "categoria_id": "VEM",
       "subcategoria": "",
       "sku": "VEM0001",
-      "preco_compra": 45,
+      "preco_compra": 50,
       "preco": 125,
       "preco_promocional": 0,
       "tags": [
@@ -1843,52 +1843,40 @@
       "descricao": "",
       "variacoes": [
         {
-          "cor": "PRETO",
+          "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0001PRU"
+          "estoque": 2,
+          "sku_variacao": "VEM0001OFWU"
         },
         {
-          "cor": "TELHA",
+          "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0001TLU"
+          "estoque": 1,
+          "sku_variacao": "VEM0001PRU"
         },
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "VEM0001NDU"
         },
         {
-          "cor": "OFF WHITE",
+          "cor": "PINK",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0001OFWU"
+          "estoque": 1,
+          "sku_variacao": "VEM0001PKU"
         },
         {
-          "cor": "NUDE CLARO",
+          "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0001NDCU"
+          "estoque": 1,
+          "sku_variacao": "VEM0001ARMU"
         },
         {
-          "cor": "AZUL MARINHO",
+          "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0001AZMU"
-        },
-        {
-          "cor": "MARROM",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0001MRU"
-        },
-        {
-          "cor": "VINHO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0001VNU"
+          "estoque": 2,
+          "sku_variacao": "VEM0001VMU"
         }
       ],
       "medidas": {
@@ -1915,7 +1903,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:16:33.043Z",
-      "atualizado_em": "2026-11-06T17:34:42.470Z"
+      "atualizado_em": "2026-11-24T17:07:39.760Z"
     },
     {
       "id": "35e41451-9ed7-4029-870d-9b974db10cd3",
