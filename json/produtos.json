@@ -16538,6 +16538,81 @@
       "observacoes": "",
       "criado_em": "2026-11-24T17:30:45.264Z",
       "atualizado_em": "2026-11-24T17:30:45.264Z"
+    },
+    {
+      "id": "4228ec80-8965-4237-a228-f892de07a64c",
+      "nome": "Blusa Alfaiataria",
+      "colecao": "",
+      "categoria_id": "BLU",
+      "subcategoria": "",
+      "sku": "BLU0013",
+      "preco_compra": 17,
+      "preco": 45,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "fb1d83ad-1020-47ae-be8a-6e70b7aeabfe",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BLU0013BRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 3,
+          "sku_variacao": "BLU0013VMU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0013RSCU"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0013AZCU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BLU0013ARMU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1795546468078-IMG_1188.jpg",
+      "imagens": [
+        "uploads/produtos/1795546468078-IMG_1188.jpg",
+        "uploads/produtos/1795546468096-IMG_1189.jpg",
+        "uploads/produtos/1795546468106-IMG_1192.jpg",
+        "uploads/produtos/1795546468113-IMG_1193.jpg",
+        "uploads/produtos/1795546468123-IMG_1194.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-24T18:54:27.997Z",
+      "atualizado_em": "2026-11-24T18:54:27.998Z"
     }
   ]
 }
