@@ -16818,11 +16818,11 @@
     },
     {
       "id": "37e05914-0035-4d2e-a752-3331d6632eef",
-      "nome": "Corset Scuba",
+      "nome": "Corselet Scuba",
       "colecao": "",
-      "categoria_id": "",
+      "categoria_id": "COR",
       "subcategoria": "",
-      "sku": "GEN0001",
+      "sku": "COR0001",
       "preco_compra": 20,
       "preco": 50,
       "preco_promocional": 0,
@@ -16836,37 +16836,37 @@
           "cor": "PRETO",
           "tamanho": "ÚNICO",
           "estoque": 2,
-          "sku_variacao": "GEN0001PRU"
+          "sku_variacao": "COR0001PRU"
         },
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
           "estoque": 3,
-          "sku_variacao": "GEN0001BRU"
+          "sku_variacao": "COR0001BRU"
         },
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
           "estoque": 5,
-          "sku_variacao": "GEN0001VMU"
+          "sku_variacao": "COR0001VMU"
         },
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
           "estoque": 2,
-          "sku_variacao": "GEN0001ARMU"
+          "sku_variacao": "COR0001ARMU"
         },
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
           "estoque": 2,
-          "sku_variacao": "GEN0001AZCU"
+          "sku_variacao": "COR0001AZCU"
         },
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
           "estoque": 2,
-          "sku_variacao": "GEN0001RSCU"
+          "sku_variacao": "COR0001RSCU"
         }
       ],
       "medidas": {
@@ -16891,7 +16891,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T20:40:35.066Z",
-      "atualizado_em": "2026-11-24T20:40:35.066Z"
+      "atualizado_em": "2026-11-25T15:45:54.056Z"
     },
     {
       "id": "c90aeb8c-f490-4c57-ab39-92cfaa66cdec",
