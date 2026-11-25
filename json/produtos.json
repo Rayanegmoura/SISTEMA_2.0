@@ -14997,15 +14997,15 @@
           "sku_variacao": "VEL0010RSCU"
         },
         {
-          "cor": "AZUL CLARO",
+          "cor": "VERDE BANDEIRA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEL0010AZCU"
+          "estoque": 1,
+          "sku_variacao": "VEL0010VDBU"
         },
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "VEL0010ARMU"
         },
         {
@@ -15025,6 +15025,12 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "VEL0010PRU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEL0010AZU"
         }
       ],
       "medidas": {
@@ -15049,7 +15055,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T16:56:05.296Z",
-      "atualizado_em": "2026-10-15T16:24:30.117Z"
+      "atualizado_em": "2026-11-25T17:44:07.477Z"
     },
     {
       "id": "b667fb14-759f-4473-8257-82abc350107c",
@@ -17103,7 +17109,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 5,
           "sku_variacao": "BLU0014BRU"
         },
         {
@@ -17154,7 +17160,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T16:52:22.724Z",
-      "atualizado_em": "2026-11-25T16:52:22.724Z"
+      "atualizado_em": "2026-11-25T17:35:07.762Z"
     },
     {
       "id": "f58f37a7-e124-4251-a737-90b33405c328",
@@ -17276,7 +17282,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 0,
           "sku_variacao": "BLU0015BRU"
         },
         {
@@ -17323,7 +17329,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T17:29:38.444Z",
-      "atualizado_em": "2026-11-25T17:30:40.114Z"
+      "atualizado_em": "2026-11-25T17:35:18.775Z"
     }
   ]
 }

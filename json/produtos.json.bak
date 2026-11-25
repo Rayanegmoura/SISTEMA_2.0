@@ -17103,7 +17103,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 5,
           "sku_variacao": "BLU0014BRU"
         },
         {
@@ -17154,7 +17154,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T16:52:22.724Z",
-      "atualizado_em": "2026-11-25T16:52:22.724Z"
+      "atualizado_em": "2026-11-25T17:35:07.762Z"
     },
     {
       "id": "f58f37a7-e124-4251-a737-90b33405c328",
@@ -17276,7 +17276,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 0,
           "sku_variacao": "BLU0015BRU"
         },
         {
@@ -17307,8 +17307,13 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1795627840141-IMG_1210.jpg",
+      "imagens": [
+        "uploads/produtos/1795627840141-IMG_1210.jpg",
+        "uploads/produtos/1795627840146-IMG_1214.jpg",
+        "uploads/produtos/1795627840156-IMG_1215.jpg",
+        "uploads/produtos/1795627840160-IMG_1216.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -17318,7 +17323,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T17:29:38.444Z",
-      "atualizado_em": "2026-11-25T17:29:38.444Z"
+      "atualizado_em": "2026-11-25T17:35:18.775Z"
     }
   ]
 }
