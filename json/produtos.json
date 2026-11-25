@@ -17795,6 +17795,63 @@
       "observacoes": "",
       "criado_em": "2026-11-25T22:20:56.752Z",
       "atualizado_em": "2026-11-25T22:20:56.752Z"
+    },
+    {
+      "id": "8a6f2122-4478-46aa-8bcc-1710f6db4dab",
+      "nome": "Conjunto Alfaiataria",
+      "colecao": "",
+      "categoria_id": "CON",
+      "subcategoria": "",
+      "sku": "CON0015",
+      "preco_compra": 60,
+      "preco": 150,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CON0015VMU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CON0015BRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "CON0015PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-25T22:21:48.813Z",
+      "atualizado_em": "2026-11-25T22:21:48.813Z"
     }
   ]
 }
