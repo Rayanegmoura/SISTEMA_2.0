@@ -866,6 +866,19 @@
       "ultima-compra": "25/11/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "68939ae7-69d7-4fcf-ad89-4bacc4295bc0",
+      "nome": "Modas Emily",
+      "telefone": "11969162570",
+      "celular": "",
+      "localizacao": "",
+      "instagram": "",
+      "produto_principal": "Blusa de  gola renda",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "25/11/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
