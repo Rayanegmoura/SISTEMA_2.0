@@ -17605,6 +17605,82 @@
       "observacoes": "",
       "criado_em": "2026-11-25T19:10:30.197Z",
       "atualizado_em": "2026-11-25T19:11:46.769Z"
+    },
+    {
+      "id": "01e6ac26-67b5-4e48-a2a4-10267d22a98b",
+      "nome": "Cropped Tricot Modal",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0052",
+      "preco_compra": 15,
+      "preco": 40,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 3,
+          "sku_variacao": "CRO0052VMU"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0052VDBU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0052ARMU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0052BRU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0052PRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1795635380487-IMG_8009.jpg",
+      "imagens": [
+        "uploads/produtos/1795635380487-IMG_8009.jpg",
+        "uploads/produtos/1795635380502-IMG_8008.jpg",
+        "uploads/produtos/1795635380505-IMG_8010.jpg",
+        "uploads/produtos/1795635380508-IMG_1224.jpg",
+        "uploads/produtos/1795635380539-IMG_1225.jpg",
+        "uploads/produtos/1795635380550-IMG_1223.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-25T19:36:20.409Z",
+      "atualizado_em": "2026-11-25T19:36:20.409Z"
     }
   ]
 }

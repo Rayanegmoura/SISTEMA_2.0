@@ -2303,7 +2303,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "CRO0001PRU"
         },
         {
@@ -2321,14 +2321,20 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 3,
           "sku_variacao": "CRO0001ARMU"
         },
         {
           "cor": "VERDE BANDEIRA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "CRO0001VDBU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CRO0001VMU"
         }
       ],
       "medidas": {
@@ -2354,7 +2360,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:17:37.700Z",
-      "atualizado_em": "2026-10-17T18:18:40.311Z"
+      "atualizado_em": "2026-11-25T19:25:16.087Z"
     },
     {
       "id": "d77639b6-3ccd-4880-abba-8d184ea31f66",
