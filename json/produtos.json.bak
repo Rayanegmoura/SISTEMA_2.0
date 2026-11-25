@@ -17032,6 +17032,57 @@
       "observacoes": "",
       "criado_em": "2026-11-25T13:40:10.812Z",
       "atualizado_em": "2026-11-25T16:33:40.862Z"
+    },
+    {
+      "id": "2ce6a7c1-960d-48e0-b233-26e754346f2b",
+      "nome": "Vestido Longo",
+      "colecao": "",
+      "categoria_id": "VEL",
+      "subcategoria": "",
+      "sku": "VEL0014",
+      "preco_compra": 50,
+      "preco": 125,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "VEL0014AZU"
+        },
+        {
+          "cor": "CORAL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEL0014CRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-25T16:35:53.943Z",
+      "atualizado_em": "2026-11-25T16:35:53.943Z"
     }
   ]
 }
