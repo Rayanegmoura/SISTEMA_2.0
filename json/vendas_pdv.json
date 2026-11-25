@@ -11193,6 +11193,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "6e4ca2ba-d559-4aad-bee9-fb936bfd2f82",
+      "data": "2026-11-25T20:38:21.617Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "bdce6640-7064-4106-86d6-d1a6a2e269cc",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0017PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
