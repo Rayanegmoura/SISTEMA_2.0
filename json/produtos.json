@@ -5,6 +5,10 @@
       "nome": "CROPPED"
     },
     {
+      "id": "COR",
+      "nome": "CORSELET"
+    },
+    {
       "id": "BLU",
       "nome": "BLUSA"
     },
@@ -16816,7 +16820,7 @@
       "id": "37e05914-0035-4d2e-a752-3331d6632eef",
       "nome": "Corset Scuba",
       "colecao": "",
-      "categoria_id": "",
+      "categoria_id": "COR",
       "subcategoria": "",
       "sku": "GEN0001",
       "preco_compra": 20,
@@ -16887,7 +16891,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T20:40:35.066Z",
-      "atualizado_em": "2026-11-24T20:40:35.066Z"
+      "atualizado_em": "2026-11-25T15:45:54.056Z"
     },
     {
       "id": "c90aeb8c-f490-4c57-ab39-92cfaa66cdec",
