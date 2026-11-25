@@ -17517,11 +17517,11 @@
       "categoria_id": "COR",
       "subcategoria": "",
       "sku": "COR0002",
-      "preco_compra": 0,
-      "preco": 0,
+      "preco_compra": 20,
+      "preco": 60,
       "preco_promocional": 0,
       "tags": [
-        ""
+        "Coleção Nova"
       ],
       "fornecedor": "146b0904-e042-432e-ac63-0d6fb9e6a4ca",
       "descricao": "",
@@ -17586,7 +17586,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T19:10:30.197Z",
-      "atualizado_em": "2026-11-25T19:10:30.197Z"
+      "atualizado_em": "2026-11-25T19:11:46.769Z"
     }
   ]
 }

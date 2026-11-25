@@ -17509,6 +17509,84 @@
       "observacoes": "",
       "criado_em": "2026-11-25T18:53:50.717Z",
       "atualizado_em": "2026-11-25T18:53:50.717Z"
+    },
+    {
+      "id": "5720839a-daff-412a-baba-d3ebd17739d8",
+      "nome": "Corselet Alfaiataria",
+      "colecao": "",
+      "categoria_id": "COR",
+      "subcategoria": "",
+      "sku": "COR0002",
+      "preco_compra": 0,
+      "preco": 0,
+      "preco_promocional": 0,
+      "tags": [
+        ""
+      ],
+      "fornecedor": "146b0904-e042-432e-ac63-0d6fb9e6a4ca",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 3,
+          "sku_variacao": "COR0002BRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 3,
+          "sku_variacao": "COR0002VMU"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "COR0002PRU"
+        },
+        {
+          "cor": "AREIA",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "COR0002ARU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "COR0002AZU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "COR0002ARMU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1795633830251-IMG_1221.jpg",
+      "imagens": [
+        "uploads/produtos/1795633830251-IMG_1221.jpg",
+        "uploads/produtos/1795633830258-IMG_1222.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-25T19:10:30.197Z",
+      "atualizado_em": "2026-11-25T19:10:30.197Z"
     }
   ]
 }
