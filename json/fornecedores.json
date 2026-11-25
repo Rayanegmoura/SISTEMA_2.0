@@ -879,6 +879,19 @@
       "ultima-compra": "25/11/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "146b0904-e042-432e-ac63-0d6fb9e6a4ca",
+      "nome": "Confecções Rossy",
+      "telefone": "11977238300",
+      "celular": "11967859128",
+      "localizacao": "Vautier Premium - Brás SP",
+      "instagram": "modasrossy4735",
+      "produto_principal": "Corselet Alfaiataria",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "25/11/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
