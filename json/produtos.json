@@ -17250,6 +17250,75 @@
       "observacoes": "",
       "criado_em": "2026-11-25T17:16:55.425Z",
       "atualizado_em": "2026-11-25T17:16:55.425Z"
+    },
+    {
+      "id": "a608df98-b692-49e1-823f-ae4e5d0e18a2",
+      "nome": "Blusa Social Renda",
+      "colecao": "",
+      "categoria_id": "BLU",
+      "subcategoria": "",
+      "sku": "BLU0015",
+      "preco_compra": 20,
+      "preco": 60,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "68939ae7-69d7-4fcf-ad89-4bacc4295bc0",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BLU0015VMU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BLU0015BRU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0015RSCU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0015AZU"
+        },
+        {
+          "cor": "AMARELO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0015ARU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-25T17:29:38.444Z",
+      "atualizado_em": "2026-11-25T17:29:38.444Z"
     }
   ]
 }

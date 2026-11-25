@@ -17155,6 +17155,101 @@
       "observacoes": "",
       "criado_em": "2026-11-25T16:52:22.724Z",
       "atualizado_em": "2026-11-25T16:52:22.724Z"
+    },
+    {
+      "id": "f58f37a7-e124-4251-a737-90b33405c328",
+      "nome": "Short Saia Renda",
+      "colecao": "",
+      "categoria_id": "SHS",
+      "subcategoria": "",
+      "sku": "SHS0010",
+      "preco_compra": 35,
+      "preco": 85,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "ffef9640-ea4c-443a-9cd1-cd17791302f8",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHS0010VMP"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHS0010VMM"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHS0010VMG"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHS0010ARMP"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHS0010ARMM"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "G",
+          "estoque": 1,
+          "sku_variacao": "SHS0010ARMG"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "P",
+          "estoque": 0,
+          "sku_variacao": "SHS0010NDP"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "M",
+          "estoque": 2,
+          "sku_variacao": "SHS0010NDM"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0010NDG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1795627015473-IMG_1213.jpg",
+      "imagens": [
+        "uploads/produtos/1795627015473-IMG_1213.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-25T17:16:55.425Z",
+      "atualizado_em": "2026-11-25T17:16:55.425Z"
     }
   ]
 }
