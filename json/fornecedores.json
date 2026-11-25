@@ -853,6 +853,19 @@
       "ultima-compra": "25/11/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "ffef9640-ea4c-443a-9cd1-cd17791302f8",
+      "nome": "Mabbett Modas",
+      "telefone": "11968990851",
+      "celular": "11976585819",
+      "localizacao": "Rua Rodrigues dos Santos, 90 - Brás SP",
+      "instagram": "mabbettmodas",
+      "produto_principal": "Short Saia Renda",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "25/11/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
