@@ -840,6 +840,19 @@
       "ultima-compra": "24/11/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "158188ad-5b5e-4641-b52d-e63fcf0f08b0",
+      "nome": "Mayte Confecçoes",
+      "telefone": "11967533137",
+      "celular": "11967249340",
+      "localizacao": "Rua Vautier, 113 - Brás SP",
+      "instagram": "mdsmayte",
+      "produto_principal": "Blusa alça de renda",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "25/11/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
