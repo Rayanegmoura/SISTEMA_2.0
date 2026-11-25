@@ -8690,7 +8690,7 @@
       "subcategoria": "",
       "sku": "BLU0002",
       "preco_compra": 20,
-      "preco": 50,
+      "preco": 60,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -8699,51 +8699,27 @@
       "descricao": "",
       "variacoes": [
         {
-          "cor": "AZUL SERENITY",
+          "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "BLU0002AZSU"
+          "estoque": 5,
+          "sku_variacao": "BLU0002VMU"
         },
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 3,
           "sku_variacao": "BLU0002BRU"
-        },
-        {
-          "cor": "MARROM",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "BLU0002MRU"
-        },
-        {
-          "cor": "PRETO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "BLU0002PRU"
-        },
-        {
-          "cor": "AMARELO MANTEIGA",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "BLU0002ARMU"
         },
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "BLU0002AZU"
-        },
-        {
-          "cor": "VERDE CLARO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "BLU0002VDCU"
         },
         {
           "cor": "ROSA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "BLU0002RSU"
         }
       ],
@@ -8771,7 +8747,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:31:45.480Z",
-      "atualizado_em": "2026-10-16T22:14:22.307Z"
+      "atualizado_em": "2026-11-25T18:19:31.567Z"
     },
     {
       "id": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
