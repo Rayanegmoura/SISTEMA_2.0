@@ -17083,6 +17083,78 @@
       "observacoes": "",
       "criado_em": "2026-11-25T16:35:53.943Z",
       "atualizado_em": "2026-11-25T16:35:53.943Z"
+    },
+    {
+      "id": "d4509a24-7ed4-4037-80f4-e34750223e8f",
+      "nome": "Blusa Regata Renda",
+      "colecao": "",
+      "categoria_id": "BLU",
+      "subcategoria": "",
+      "sku": "BLU0014",
+      "preco_compra": 20,
+      "preco": 50,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "158188ad-5b5e-4641-b52d-e63fcf0f08b0",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 3,
+          "sku_variacao": "BLU0014BRU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 3,
+          "sku_variacao": "BLU0014VMU"
+        },
+        {
+          "cor": "AMARELO MANTEIGA",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BLU0014ARMU"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BLU0014RSU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BLU0014AZU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "uploads/produtos/1795625542771-IMG_1209.jpg",
+      "imagens": [
+        "uploads/produtos/1795625542771-IMG_1209.jpg",
+        "uploads/produtos/1795625542776-IMG_1211.jpg"
+      ],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-25T16:52:22.724Z",
+      "atualizado_em": "2026-11-25T16:52:22.724Z"
     }
   ]
 }
