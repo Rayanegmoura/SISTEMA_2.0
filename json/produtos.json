@@ -15462,13 +15462,13 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 3,
           "sku_variacao": "CRO0046PRU"
         },
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 3,
           "sku_variacao": "CRO0046BRU"
         },
         {
@@ -15486,8 +15486,20 @@
         {
           "cor": "AMARELO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 3,
           "sku_variacao": "CRO0046ARU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 3,
+          "sku_variacao": "CRO0046VMU"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0046VDBU"
         }
       ],
       "medidas": {
@@ -15512,7 +15524,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:43:47.659Z",
-      "atualizado_em": "2026-11-06T18:53:35.378Z"
+      "atualizado_em": "2026-11-25T19:23:22.738Z"
     },
     {
       "id": "6b0c75ad-fc56-460f-95de-9d8a786e2d2f",
