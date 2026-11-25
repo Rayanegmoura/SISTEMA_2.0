@@ -17397,6 +17397,63 @@
       "observacoes": "",
       "criado_em": "2026-11-25T18:00:40.784Z",
       "atualizado_em": "2026-11-25T18:00:40.784Z"
+    },
+    {
+      "id": "047b2fcc-7e05-48e7-a770-d2e71cdb7b34",
+      "nome": "Blusa Social",
+      "colecao": "",
+      "categoria_id": "BLU",
+      "subcategoria": "",
+      "sku": "BLU0016",
+      "preco_compra": 25,
+      "preco": 60,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "BLU0016VMU"
+        },
+        {
+          "cor": "AZUL",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0016AZU"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0016RSU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-11-25T18:12:11.670Z",
+      "atualizado_em": "2026-11-25T18:12:11.670Z"
     }
   ]
 }
