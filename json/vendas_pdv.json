@@ -11306,6 +11306,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 150,
       "troco": 20
+    },
+    {
+      "id": "94be38ea-2dd7-40ef-867f-450d445d89ac",
+      "data": "2026-11-26T19:02:01.963Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "766675fb-ecfa-494b-9e89-caecd9c746fe",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0012PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 40,
+      "desconto": 0,
+      "total": 40,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
