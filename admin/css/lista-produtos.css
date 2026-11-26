@@ -601,12 +601,33 @@
 }
 
 /* =========================================
-   ESTILOS PARA ETIQUETAS (40x40mm)
+   ESTILOS PARA ETIQUETAS (50x75mm)
+
+   Largura total: 50mm
+   Altura total: 75mm
+   Espaço para furação: 10mm
+   Área útil superior: 40mm
+   Parte destacável: 25mm
+   ========================================= */
+
+:root {
+    --etiqueta-largura: 50mm;
+    --etiqueta-altura: 75mm;
+    --etiqueta-picote: 50mm;
+    --etiqueta-furacao: 10mm;
+
+    /* Ajustes finos de posicionamento */
+    --ajuste-horizontal: 0mm;
+    --ajuste-vertical: 0mm;
+}
+
+/* =========================================
+   ÁREA DE VISUALIZAÇÃO
    ========================================= */
 
 #area-visualizacao-etiquetas {
     min-height: 150px;
-    max-height: 300px;
+    max-height: 400px;
     overflow-y: auto;
 }
 
@@ -617,39 +638,123 @@
     justify-content: center;
 }
 
+/* =========================================
+   ESTRUTURA DA ETIQUETA
+   ========================================= */
+
 .etiqueta {
-    width: 40mm;
-    height: 40mm;
-    padding: 2mm;
+    width: var(--etiqueta-largura);
+    height: var(--etiqueta-altura);
+
+    padding: 0;
     background: white;
+    color: #000;
+
     font-family: 'Arial', sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
+
+    display: block;
+    position: relative;
+
     text-align: center;
     box-sizing: border-box;
-    border: 1px solid #eee; 
+
+    border: 1px solid #eee;
     margin: 0 auto;
-    /* TRAVA DE SEGURANÇA: Impede que o conteúdo empurre a próxima etiqueta */
-    overflow: hidden; 
+
+    /* Impede que o conteúdo ultrapasse a etiqueta */
+    overflow: hidden;
 }
 
-/* Cabeçalho */
+/* =========================================
+   CENTRALIZAÇÃO DOS ELEMENTOS
+   ========================================= */
+
+.etiqueta-header,
+.produto-nome,
+.produto-detalhes,
+.produto-tamanho,
+.etiqueta-barcode-container,
+.etiqueta-preco,
+.etiqueta-pagamento {
+    position: absolute;
+    left: calc(50% + var(--ajuste-horizontal));
+    transform: translateX(-50%);
+
+    width: 46mm;
+    box-sizing: border-box;
+
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================
+   CABEÇALHO - NOME DA LOJA
+
+   Os primeiros 10mm ficam livres
+   para a furação da etiqueta.
+   ========================================= */
+
 .etiqueta-header {
-    width: 100%;
-    margin-bottom: 1mm;
+    top: calc(
+        var(--etiqueta-furacao) + var(--ajuste-vertical)
+    );
 }
+
+/* Oculta visualmente o texto original
+   para apresentar a marca em duas linhas */
+
 .loja-nome {
-    font-size: 5px;
-    font-weight: bold;
-    text-transform: uppercase;
-    margin-top: -5px
+    font-size: 0;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
 }
+
+/* Nome principal da loja */
+
+.loja-nome::before {
+    content: "ER FASHION";
+
+    display: block;
+
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 20px;
+    font-weight: bold;
+
+    line-height: 1.15;
+    letter-spacing: 0.3px;
+
+    color: #000;
+    white-space: nowrap;
+}
+
+/* Subtítulo da loja */
+
+.loja-nome::after {
+    content: "MODA FEMININA";
+
+    display: block;
+
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    font-weight: normal;
+
+    letter-spacing: 2px;
+    line-height: 1.2;
+
+    margin-top: 1mm;
+
+    color: #000;
+}
+
+/* Configurações existentes preservadas */
+
 .loja-cnpj {
     font-size: 6px;
     color: #333;
 }
+
 .produto-colecao {
     font-size: 6px;
     font-weight: bold;
@@ -658,75 +763,115 @@
     margin-top: 1px;
 }
 
-/* Preço */
-.etiqueta-preco {
-    width: 100%;
-    font-size: 25px !important;
-    font-weight: 900;
+/* =========================================
+   CONTAINER DE INFORMAÇÕES
+   ========================================= */
+
+.etiqueta-detalhes {
+    position: static;
+    margin: 0;
+    padding: 0;
 }
 
-.etiqueta-pagamento{
-    width: 100%;
-    font-size: 7px !important;
-    font-weight: 700;
-    color: #444;
-    text-transform: uppercase;
-    margin-top: 1px;
-    margin-bottom: -5px;
-}
+/* =========================================
+   NOME DO PRODUTO
+   ========================================= */
 
-/* Nome do Produto */
 .produto-nome {
-    font-size: 9px !important;
+    top: calc(22mm + var(--ajuste-vertical));
+
+    font-size: 12px !important;
     font-weight: bold;
+
     text-transform: uppercase;
-    line-height: 1.1;
-    max-height: 2.2em; /* Corta o nome se for longo demais para não embolar */
+    line-height: 1.15;
+
+    max-height: 6mm;
     overflow: hidden;
+
+    overflow-wrap: anywhere;
 }
 
-/* --- Seção de Detalhes e Tamanho Atualizada --- */
+/* =========================================
+   CONTAINER DE VARIAÇÕES
+   ========================================= */
 
-/* Container que envolve os dois (criado no JS anterior) */
 .info-variacao-linha {
+    position: static;
+
     display: flex;
     justify-content: center;
-    align-items: baseline; /* Alinha o texto pela base, mesmo com tamanhos diferentes */
-    gap: 8px;              /* Espaço entre a Cor e o Tamanho */
+    align-items: baseline;
+
+    gap: 8px;
     width: 100%;
-    margin-top: 1px;
+
+    margin: 0;
+    padding: 0;
 }
 
-/* COR (Mantendo 6px conforme solicitado) */
+/* =========================================
+   COR DO PRODUTO
+   ========================================= */
+
 .produto-detalhes {
-    font-size: 7px !important;
-    font-weight: bold;
-    color: #444;
-    text-transform: uppercase;
-    display: inline-block; /* Mudado de block para inline-block */
-}
+    top: calc(29mm + var(--ajuste-vertical));
 
-/* TAMANHO (Mantendo 10px conforme solicitado) */
-.produto-tamanho {
     font-size: 10px !important;
-    font-weight: 700;
+    font-weight: bold;
+
     color: #000;
-    display: inline-block; /* Mudado de block para inline-block */
-    margin-top: 0;         /* Removido o margin-top para não desalinharem */
+    text-transform: uppercase;
+
+    display: block;
+    line-height: 1.1;
 }
 
-/* Código de Barras */
+/* =========================================
+   TAMANHO DO PRODUTO
+   ========================================= */
+
+.produto-tamanho {
+    top: calc(33mm + var(--ajuste-vertical));
+
+    font-size: 12px !important;
+    font-weight: 700;
+
+    color: #000;
+    text-transform: uppercase;
+
+    display: block;
+    line-height: 1.1;
+}
+
+/* =========================================
+   CÓDIGO DE BARRAS
+   ========================================= */
+
 .etiqueta-barcode-container {
-    width: 100%;
+    top: calc(38mm + var(--ajuste-vertical));
+
+    width: 44mm;
     height: 10mm;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: auto;
+
+    margin: 0;
+    padding: 0;
 }
+
 .barcode {
-    max-width: 95%;
+    display: block;
+
+    max-width: 100%;
+    max-height: 10mm;
+
+    width: auto;
     height: auto;
+
+    margin: 0 auto;
 }
 
 .barcode text {
@@ -735,68 +880,174 @@
 }
 
 /* =========================================
+   LINHA DO PICOTE
+
+   Visível somente na pré-visualização.
+   Não será impressa.
+   ========================================= */
+
+.etiqueta::after {
+    content: "";
+
+    position: absolute;
+
+    top: var(--etiqueta-picote);
+    left: 0;
+
+    width: 100%;
+
+    border-top: 1px dashed #aaa;
+
+    pointer-events: none;
+}
+
+/* =========================================
+   PARTE DESTACÁVEL - 25mm
+   ========================================= */
+
+/* PREÇO */
+
+.etiqueta-preco {
+    top: calc(57mm + var(--ajuste-vertical));
+
+    font-size: 32px !important;
+    font-weight: 900;
+
+    line-height: 1.2;
+
+    color: #000;
+
+    white-space: nowrap;
+}
+
+/* TEXTO VALOR ACIMA DO PREÇO */
+
+.etiqueta-preco::before {
+    content: "VALOR";
+
+    position: absolute;
+
+    top: -5mm;
+    left: 0;
+
+    width: 100%;
+
+    font-size: 10px;
+    font-weight: normal;
+
+    letter-spacing: 2px;
+    line-height: 1;
+
+    text-align: center;
+}
+
+/* FORMA DE PAGAMENTO */
+
+.etiqueta-pagamento {
+    top: calc(68mm + var(--ajuste-vertical));
+
+    font-size: 10px !important;
+    font-weight: 700;
+
+    color: #000;
+    text-transform: uppercase;
+
+    line-height: 1.2;
+}
+
+/* =========================================
    CONFIGURAÇÃO PARA IMPRESSÃO (@media print)
    ========================================= */
 
 @media print {
+
     @page {
-        size: 40mm 40mm;
+        size: 50mm 75mm;
         margin: 0 !important;
     }
 
-    /* Limpeza radical para evitar a etiqueta em branco */
+    /* Limpeza radical para evitar
+       a impressão de etiquetas em branco */
+
     html, body {
         margin: 0 !important;
         padding: 0 !important;
+
         background: #fff;
+
         -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
-    /* Esconde tudo que não for a área de impressão */
+    /* Esconde tudo que não for
+       a área de impressão */
+
     body > *:not(#area-impressao) {
         display: none !important;
     }
 
     #area-impressao {
         display: block !important;
-        width: 40mm !important;
+
+        width: 50mm !important;
+
         margin: 0 !important;
         padding: 0 !important;
     }
 
     .etiquetas-grid {
-        display: block !important; /* Muda de flex para block na impressão */
+        display: block !important;
+
         margin: 0 !important;
         padding: 0 !important;
     }
 
     .etiqueta {
-        /* O PULO DO GATO: 39.5mm para garantir que não sobre nada */
-        width: 40mm !important;
-        height: 39.5mm !important; 
-        
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        
-        padding: 2mm !important;
+
+        /* Margem de segurança de 0,5mm
+           para evitar uma página extra */
+
+        width: 50mm !important;
+        height: 74.5mm !important;
+
+        display: block !important;
+        position: relative !important;
+
+        padding: 0 !important;
         box-sizing: border-box !important;
-        
+
         /* Força a quebra de página */
+
         page-break-after: always !important;
         break-after: page !important;
-        
-        /* Remove bordas e sombras que ocupam pixels extras */
+
+        /* Impede a divisão da etiqueta */
+
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+
+        /* Remove bordas e sombras */
+
         border: none !important;
         box-shadow: none !important;
+
         margin: 0 !important;
         overflow: hidden !important;
     }
 
-    /* Remove a quebra da última etiqueta para não criar folha extra */
+    /* Remove a quebra da última etiqueta
+       para não criar uma folha extra */
+
     .etiqueta:last-child {
         page-break-after: avoid !important;
         break-after: avoid !important;
     }
+
+    /* Não imprime a linha do picote,
+       pois ela já existe no papel */
+
+    .etiqueta::after {
+        display: none !important;
+    }
 }
+
