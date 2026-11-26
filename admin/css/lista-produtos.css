@@ -780,7 +780,7 @@
 .produto-nome {
     top: calc(22mm + var(--ajuste-vertical));
 
-    font-size: 12px !important;
+    font-size: 10px !important;
     font-weight: bold;
 
     text-transform: uppercase;
@@ -849,10 +849,10 @@
    ========================================= */
 
 .etiqueta-barcode-container {
-    top: calc(38mm + var(--ajuste-vertical));
+    top: calc(37mm + var(--ajuste-vertical));
 
-    width: 44mm;
-    height: 10mm;
+    width: 46mm;
+    height: 12mm;
 
     display: flex;
     justify-content: center;
@@ -866,7 +866,7 @@
     display: block;
 
     max-width: 100%;
-    max-height: 10mm;
+    max-height: 12mm;
 
     width: auto;
     height: auto;
@@ -910,7 +910,7 @@
 .etiqueta-preco {
     top: calc(57mm + var(--ajuste-vertical));
 
-    font-size: 32px !important;
+    font-size: 27px !important;
     font-weight: 900;
 
     line-height: 1.2;
@@ -1050,4 +1050,3 @@
         display: none !important;
     }
 }
-
