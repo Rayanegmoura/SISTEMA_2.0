@@ -288,58 +288,6 @@ function fecharModal() {
     produtoModalAtual = null;
 }
 
-function adicionarAoCarrinho(produtoId, skuVariacao) {
-    const produto = produtosData.find(p => p.id === produtoId);
-    const variacao = produto?.variacoes?.find(v => v.sku_variacao === skuVariacao);
-
-    if (!produto || !variacao) {
-        alert("Produto não encontrado!");
-        return;
-    }
-
-    // Define qual preço usar: Promocional ou Normal
-    const precoParaCarrinho = (produto.preco_promocional && parseFloat(produto.preco_promocional) > 0)
-        ? parseFloat(produto.preco_promocional)
-        : parseFloat(produto.preco || 0);
-
-    const itemExistente = carrinho.find(item => item.sku_variacao === skuVariacao);
-    const estoqueDisponivel = parseInt(variacao.estoque || 0);
-
-    if (itemExistente) {
-        if (itemExistente.quantidade < estoqueDisponivel) {
-            itemExistente.quantidade++;
-        } else {
-            alert("Limite de estoque atingido!");
-            return;
-        }
-    } else {
-        const novoItem = {
-            produtoId: produto.id,
-            nome: produto.nome,
-            sku_variacao: skuVariacao,
-            variacaoInfo: `${variacao.cor || ''} / ${variacao.tamanho || ''}`,
-            preco: precoParaCarrinho,
-            quantidade: 1
-        };
-        carrinho.unshift(novoItem);
-    }
-
-    fecharModal();
-    atualizarCarrinho();
-    reproduzirSomSucesso();
-
-    // ============================================================
-    // LÓGICA DO MODO FOCO - Ativa quando adiciona o PRIMEIRO produto
-    // ============================================================
-    if (carrinho.length === 1 && !cartFocusMode) {
-        // Primeiro produto adicionado - ativa modo foco
-        ativarModoFocoCarrinho();
-    } else if (carrinho.length > 1 && cartFocusMode) {
-        // Já está em modo foco - Produtos adicionales vão direto
-        // Não precisa de ação adicional, já entra no carrinho
-    }
-}
-
 function atualizarCarrinho() {
     const container = document.getElementById('cart-items');
     const badge = document.querySelector('.badge-cart');
