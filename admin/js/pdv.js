@@ -80,15 +80,15 @@ function renderizarGradeProdutos(lista) {
     });
 
     grid.innerHTML = listaOrdenada.map(p => {
-    const esgotado = !temEstoque(p);
-    const pausado = p.status_produto === 'status_pausado';
-    
-    // Estilos do Card Moderno
-    const estiloCard = esgotado 
-        ? 'position: relative; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; filter: grayscale(1); opacity: 0.4; cursor: not-allowed; display: flex; flex-direction: column;' 
-        : 'position: relative; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 2px 5px rgba(0,0,0,0.03); transition: all 0.25s ease; cursor: pointer; display: flex; flex-direction: column;';
+        const esgotado = !temEstoque(p);
+        const pausado = p.status_produto === 'status_pausado';
 
-   // Lógica de Preço Promocional
+        // Estilos do Card Moderno
+        const estiloCard = esgotado
+            ? 'position: relative; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; filter: grayscale(1); opacity: 0.4; cursor: not-allowed; display: flex; flex-direction: column;'
+            : 'position: relative; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 2px 5px rgba(0,0,0,0.03); transition: all 0.25s ease; cursor: pointer; display: flex; flex-direction: column;';
+
+        // Lógica de Preço Promocional
         const temPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
         const precoHTML = temPromo ? `
             <div style="display: flex; flex-direction: column; gap: 0px;">
@@ -105,15 +105,15 @@ function renderizarGradeProdutos(lista) {
             </span>
         `;
 
-    // Badges de Status (Esgotado / Pausado)
-    let badge = '';
-    if (esgotado) {
-        badge = '<span style="position: absolute; top: 10px; right: 10px; background: #475569; color: white; font-size: 10px; padding: 4px 8px; border-radius: 6px; font-weight: bold; z-index: 20; letter-spacing: 0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">ESGOTADO</span>';
-    } else if (pausado) {
-        badge = '<span style="position: absolute; top: 10px; right: 10px; background: #f59e0b; color: white; font-size: 10px; padding: 4px 8px; border-radius: 6px; font-weight: bold; z-index: 20; letter-spacing: 0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">PAUSADO</span>';
-    }
+        // Badges de Status (Esgotado / Pausado)
+        let badge = '';
+        if (esgotado) {
+            badge = '<span style="position: absolute; top: 10px; right: 10px; background: #475569; color: white; font-size: 10px; padding: 4px 8px; border-radius: 6px; font-weight: bold; z-index: 20; letter-spacing: 0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">ESGOTADO</span>';
+        } else if (pausado) {
+            badge = '<span style="position: absolute; top: 10px; right: 10px; background: #f59e0b; color: white; font-size: 10px; padding: 4px 8px; border-radius: 6px; font-weight: bold; z-index: 20; letter-spacing: 0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">PAUSADO</span>';
+        }
 
-    return `
+        return `
         <div class="product-card" onclick="${esgotado ? '' : `abrirVariacoes('${p.id}')`}" style="${estiloCard}" onmouseover="if(!${esgotado}) { this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 24px rgba(0,0,0,0.08)'; }" onmouseout="if(!${esgotado}) { this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 5px rgba(0,0,0,0.03)'; }">
             ${badge}
             <div class="product-img" style="position: relative; width: 100%; height: 180px; background: #f8fafc; overflow: hidden; display: flex; align-items: center; justify-content: center;">
@@ -130,7 +130,7 @@ function renderizarGradeProdutos(lista) {
             </div>
         </div>
     `;
-}).join('');
+    }).join('');
 }
 
 // Modal variações
@@ -810,16 +810,19 @@ function configurarBusca() {
             }
 
             if (produtoEncontrado && variacaoEncontrada) {
-                // Passamos o SKU original da variação encontrada para evitar erros no strict equal (===)
                 adicionarAoCarrinho(produtoEncontrado.id, variacaoEncontrada.sku_variacao);
 
-                // Limpa o campo de busca imediatamente para o próximo bipe
                 e.target.value = '';
                 renderizarGradeProdutos(produtosData);
-            } else {
-                alert(`Produto com o código "${termo}" não foi encontrado!`);
-                e.target.value = '';
-                inputBusca.focus();
+                setTimeout(() => {
+                    const inputAtual = cartFocusMode
+                        ? document.getElementById('input-busca-focus')
+                        : document.getElementById('input-busca');
+                    if (inputAtual) {
+                        inputAtual.value = '';
+                        inputAtual.focus();
+                    }
+                }, 50);
             }
         }
     });
@@ -965,12 +968,12 @@ function renderizarVendas() {
     // 4. Calcula o total do dia perfeitamente
     let totalDia = 0;
 
-vendasFiltradas.forEach(v => {
-    const subtotal = parseFloat(v.subtotal || v.total || 0);
-    const desconto = parseFloat(v.desconto || 0);
+    vendasFiltradas.forEach(v => {
+        const subtotal = parseFloat(v.subtotal || v.total || 0);
+        const desconto = parseFloat(v.desconto || 0);
 
-    totalDia += subtotal - desconto;
-});
+        totalDia += subtotal - desconto;
+    });
 
     // Formata a data para o cabeçalho (pt-BR)
     const partes = dataSelecionada.split('-');
@@ -1758,6 +1761,7 @@ function configurarBuscaFocus() {
                 if (v) {
                     adicionarAoCarrinho(p.id, v.sku_variacao);
                     inputBusca.value = '';
+                    inputBusca.focus();
                     return;
                 }
             }
@@ -1772,6 +1776,7 @@ function configurarBuscaFocus() {
                 // Se encontrou apenas 1, abre as variações
                 abrirVariacoes(filtrados[0].id);
                 inputBusca.value = '';
+                inputBusca.focus();
             } else if (filtrados.length > 1) {
                 // Se encontrou muitos, mostra o primeiro em ordem
                 const p = filtrados[0];
@@ -1779,12 +1784,14 @@ function configurarBuscaFocus() {
                 if (v) {
                     adicionarAoCarrinho(p.id, v.sku_variacao);
                     inputBusca.value = '';
+                    inputBusca.focus();
                 } else {
                     alert("Produto sem estoque!");
                 }
             } else {
                 alert("Produto não encontrado!");
                 inputBusca.value = '';
+                inputBusca.focus();
             }
         }
     });
