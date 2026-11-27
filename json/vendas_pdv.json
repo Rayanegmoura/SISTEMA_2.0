@@ -11385,6 +11385,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "c4a97e42-aa4c-41d6-be8e-e118bbb59475",
+      "data": "2026-11-27T20:43:18.082Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "ed7774f7-ee12-454a-8518-d504a787ab8d",
+          "nome": "Cropped",
+          "sku_variacao": "CRO0051VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 50,
+      "desconto": 0,
+      "total": 50,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
