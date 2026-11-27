@@ -35,14 +35,21 @@
             </div>
         </div>
         <div class="header-direita" style="display: flex; gap: 10px; align-items: center;">
-    <button type="button" class="btn" onclick="sincronizarSistema()" title="Sincronizar Sistema (Git Pull)" style="background: #f1f5f9; color: #0ea5e9; border: none; padding: 8px 12px; border-radius: 8px; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s;">
-        <i class="bi bi-arrow-clockwise" id="icone-sincronizar"></i>
-    </button>
-    
-    <button class="btn-historico-mobile" onclick="abrirModalHistorico()">
-        <i class="bi bi-clock-history"></i>
-    </button>
-</div>
+            <button type="button" class="btn" onclick="window.location.href='/admin/resumo-vendas.html'"
+                title="Resumo de Vendas do Dia"
+                style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 8px 12px; border-radius: 8px; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s;">
+                <i class="bi bi-bar-chart-line"></i>
+            </button>
+
+            <button type="button" class="btn" onclick="sincronizarSistema()" title="Sincronizar Sistema (Git Pull)"
+                style="background: #f1f5f9; color: #0ea5e9; border: none; padding: 8px 12px; border-radius: 8px; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s;">
+                <i class="bi bi-arrow-clockwise" id="icone-sincronizar"></i>
+            </button>
+
+            <button class="btn-historico-mobile" onclick="abrirModalHistorico()" title="Histórico Rápido">
+                <i class="bi bi-clock-history"></i>
+            </button>
+        </div>
     </header>
 
     <main class="main-content">
@@ -141,10 +148,12 @@
                 <div class="card-side payment-section">
                     <div class="payment-selected" onclick="togglePaymentMenu()">
                         <div class="payment-icon" id="icon-forma-pagamento">
-                            <i class="bi bi-wallet2"></i> </div>
+                            <i class="bi bi-wallet2"></i>
+                        </div>
                         <div class="payment-text">
                             <span class="payment-label">Forma de Pagamento</span>
-                            <strong id="nome-forma-pagamento" style="color: #64748b; font-weight: 500;">Selecione...</strong>
+                            <strong id="nome-forma-pagamento"
+                                style="color: #64748b; font-weight: 500;">Selecione...</strong>
                         </div>
                         <i class="bi bi-chevron-down" id="seta-pagamento"></i>
                     </div>
@@ -290,54 +299,64 @@
         </div>
     </div>
 
-    <div id="modal-pagamento-troca" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
-    <div style="background:white; padding:20px; border-radius:12px; max-width:400px; width:90%;">
-        <h3 style="margin-bottom:15px;">💰 Pagamento da Diferença</h3>
-        <p style="margin-bottom:10px; color:#666;">Selecione a forma de pagamento:</p>
-        <div id="opcoes-pagamento-troca" style="display:flex; flex-direction:column; gap:10px; margin-bottom:15px;">
+    <div id="modal-pagamento-troca"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:white; padding:20px; border-radius:12px; max-width:400px; width:90%;">
+            <h3 style="margin-bottom:15px;">💰 Pagamento da Diferença</h3>
+            <p style="margin-bottom:10px; color:#666;">Selecione a forma de pagamento:</p>
+            <div id="opcoes-pagamento-troca" style="display:flex; flex-direction:column; gap:10px; margin-bottom:15px;">
+            </div>
+            <button onclick="fecharModalPagamentoTroca()"
+                style="padding:10px 20px; background:#e4e4e7; border:none; border-radius:6px; cursor:pointer; margin-right:10px;">Cancelar</button>
+            <button onclick="confirmarPagamentoTroca()" id="btn-confirmar-pagamento-troca"
+                style="padding:10px 20px; background:#10b981; color:white; border:none; border-radius:6px; cursor:pointer;"
+                disabled>Confirmar</button>
         </div>
-        <button onclick="fecharModalPagamentoTroca()" style="padding:10px 20px; background:#e4e4e7; border:none; border-radius:6px; cursor:pointer; margin-right:10px;">Cancelar</button>
-        <button onclick="confirmarPagamentoTroca()" id="btn-confirmar-pagamento-troca" style="padding:10px 20px; background:#10b981; color:white; border:none; border-radius:6px; cursor:pointer;" disabled>Confirmar</button>
     </div>
-</div>
 
     <!-- Modal Variações - NOVO DESIGN -->
-<div id="modal-variacoes" class="modal-pdv" style="display:none;">
-    <div class="modal-content" style="max-width: 700px; display:flex; flex-direction:column; max-height:90vh;">
-        <!-- Cabeçalho -->
-        <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid #e4e4e7; background:linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); flex-shrink:0;">
-            <div>
-                <h2 id="modal-titulo" style="font-size:18px; font-weight:700; color:#1e1e1e;">Selecione a Variação</h2>
-            </div>
-            <button onclick="fecharModal()" style="background:none; border:none; font-size:28px; color:#71717a; cursor:pointer; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%;">&times;</button>
-        </div>
-        
-        <!-- Container principal -->
-        <div style="flex:1; display:flex; flex-direction:column; padding:16px; overflow:hidden; gap:16px;">
-            
-            <!-- Abas de cores -->
-            <div id="cores-tabs-area" style="display:flex; flex-wrap:wrap; gap:8px; padding:10px 14px; background:#f8fafc; border-radius:10px; justify-content:center;">
-                <!-- JS injeta as abas aqui -->
-            </div>
-            
-            <!-- Grid de tamanhos -->
-            <div id="tamanhos-grid-area" style="flex:1; display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; overflow-y:auto; align-content:start; padding-right:4px; min-height:150px;">
-                <!-- JS injeta os cards aqui -->
-            </div>
-            
-            <!-- Footer com preço -->
-            <div id="variacoes-footer-area" style="padding:14px 20px; border-top:1px solid #e4e4e7; background:linear-gradient(135deg, #10b981 0%, #059669 100%); display:flex; justify-content:space-between; align-items:center; flex-shrink:0;">
+    <div id="modal-variacoes" class="modal-pdv" style="display:none;">
+        <div class="modal-content" style="max-width: 700px; display:flex; flex-direction:column; max-height:90vh;">
+            <!-- Cabeçalho -->
+            <div class="modal-header"
+                style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid #e4e4e7; background:linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); flex-shrink:0;">
                 <div>
-                    <div style="color:rgba(255,255,255,0.85); font-size:11px; text-transform:uppercase;">PREÇO</div>
-                    <div id="preco-display" style="color:white; font-size:24px; font-weight:800;">R$ 0,00</div>
+                    <h2 id="modal-titulo" style="font-size:18px; font-weight:700; color:#1e1e1e;">Selecione a Variação
+                    </h2>
                 </div>
-                <div id="estoque-display" style="color:rgba(255,255,255,0.85); font-size:11px; text-align:right;">
-                    <strong style="color:white; font-size:14px; display:block;">0</strong>itens disponíveis
+                <button onclick="fecharModal()"
+                    style="background:none; border:none; font-size:28px; color:#71717a; cursor:pointer; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%;">&times;</button>
+            </div>
+
+            <!-- Container principal -->
+            <div style="flex:1; display:flex; flex-direction:column; padding:16px; overflow:hidden; gap:16px;">
+
+                <!-- Abas de cores -->
+                <div id="cores-tabs-area"
+                    style="display:flex; flex-wrap:wrap; gap:8px; padding:10px 14px; background:#f8fafc; border-radius:10px; justify-content:center;">
+                    <!-- JS injeta as abas aqui -->
+                </div>
+
+                <!-- Grid de tamanhos -->
+                <div id="tamanhos-grid-area"
+                    style="flex:1; display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; overflow-y:auto; align-content:start; padding-right:4px; min-height:150px;">
+                    <!-- JS injeta os cards aqui -->
+                </div>
+
+                <!-- Footer com preço -->
+                <div id="variacoes-footer-area"
+                    style="padding:14px 20px; border-top:1px solid #e4e4e7; background:linear-gradient(135deg, #10b981 0%, #059669 100%); display:flex; justify-content:space-between; align-items:center; flex-shrink:0;">
+                    <div>
+                        <div style="color:rgba(255,255,255,0.85); font-size:11px; text-transform:uppercase;">PREÇO</div>
+                        <div id="preco-display" style="color:white; font-size:24px; font-weight:800;">R$ 0,00</div>
+                    </div>
+                    <div id="estoque-display" style="color:rgba(255,255,255,0.85); font-size:11px; text-align:right;">
+                        <strong style="color:white; font-size:14px; display:block;">0</strong>itens disponíveis
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
 </body>
 
@@ -438,5 +457,3 @@ document.addEventListener('keydown', function(e) {
 });-->
 
 </html>
-
-

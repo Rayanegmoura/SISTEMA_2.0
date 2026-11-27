@@ -1,0 +1,3141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ER Fashion - Resumo de Vendas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/admin/css/menu.css">
+    <script src="/admin/js/menu.js" defer></script>
+
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: #e2e8f0;
+            --primary: #10b981;
+            --emerald-dark: #047857;
+            --blue: #3b82f6;
+            --purple: #8b5cf6;
+            --amber: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background: var(--bg-page);
+            color: var(--text-main);
+        }
+
+        .resumo-container {
+            max-width: 1340px;
+            margin: 0 auto;
+            padding: 24px 20px 70px;
+        }
+
+        /* Cabeçalho e Filtro */
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: var(--card-bg);
+            padding: 18px 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            margin-bottom: 22px;
+        }
+
+        .top-title h1 {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-title p {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-top: 3px;
+        }
+
+        .filtro-box {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filtro-box input[type="date"] {
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: #f8fafc;
+        }
+
+        .btn-acao {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+
+        .btn-acao:hover {
+            opacity: 0.92;
+        }
+
+        .btn-filtrar {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-hoje {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .btn-voltar {
+            background: #1e293b;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Títulos de Seção */
+        .secao-rotulo {
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-sub);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Destaque Especial de Meta Batida (fora do grid normal) */
+        .meta-destaque-banner {
+            background: linear-gradient(120deg, #eef2ff 0%, #f5f3ff 55%, #ecfdf5 100%);
+            border: 1.5px solid #c7d2fe;
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.08);
+        }
+
+        .meta-destaque-esq {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .meta-icone-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: #4f46e5;
+            color: #ffffff;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+        }
+
+        .meta-destaque-texto small {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #4338ca;
+            display: block;
+        }
+
+        .meta-destaque-texto strong {
+            font-size: 22px;
+            font-weight: 900;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .meta-destaque-texto p {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-top: 3px;
+        }
+
+        .meta-destaque-dir {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+        }
+
+        .meta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 11px;
+            border-radius: 999px;
+            width: fit-content;
+        }
+
+        .meta-zero {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .meta-abaixo {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .meta-1 {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .meta-2 {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .meta-3 {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .meta-4 {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .meta-5 {
+            background: #d1fae5;
+            color: #047857;
+        }
+
+        .meta-master {
+            background: #fef08a;
+            color: #854d0e;
+            border: 1px solid #eab308;
+        }
+
+        /* Cards de Resumo do Dia */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .kpi-card.destaque-vendas {
+            border-left: 4px solid var(--primary);
+        }
+
+        .kpi-card.destaque-mercadoria {
+            border-left: 4px solid var(--blue);
+        }
+
+        .kpi-card.destaque-lucro {
+            border-left: 4px solid var(--emerald-dark);
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+        }
+
+        .kpi-card.destaque-ticket {
+            border-left: 4px solid var(--purple);
+        }
+
+        .kpi-card.destaque-qtd-vendas {
+            border-left: 4px solid var(--amber);
+        }
+
+        .kpi-card.destaque-pecas {
+            border-left: 4px solid #0ea5e9;
+        }
+
+        .kpi-card.destaque-desconto {
+            border-left: 4px solid var(--danger);
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .kpi-valor {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .kpi-sub {
+            font-size: 12px;
+            color: var(--text-sub);
+            line-height: 1.35;
+        }
+
+        /* Quebra por Forma de Pagamento */
+        .pagamentos-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .pgto-chip {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pgto-chip span {
+            font-size: 13px;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        .pgto-chip strong {
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        /* Lista de Vendas do Dia */
+        .vendas-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .vendas-section-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .venda-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .venda-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .venda-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 12px;
+        }
+
+        .badge-pgto {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-cliente {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .badge-lucro {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+        }
+
+        .venda-valores {
+            text-align: right;
+        }
+
+        .venda-valores .valor-custo-linha {
+            font-size: 12px;
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .venda-valores .valor-desconto-linha {
+            font-size: 12px;
+            color: var(--danger);
+        }
+
+        .venda-valores .valor-final-linha {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .venda-itens {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .item-linha {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            padding: 5px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .item-linha:last-child {
+            border-bottom: none;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 34px 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            color: var(--text-sub);
+            font-size: 13px;
+        }
+
+        /* =====================================================================
+           RESUMO DO MÊS REORGANIZADO (Design Limpo, Agrupado e Hierárquico)
+        ===================================================================== */
+        .banner-mensal {
+            background: linear-gradient(145deg, #0f172a 0%, #172554 55%, #064e3b 100%);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 24px;
+            margin-top: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .banner-mensal-topo {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .banner-mensal-titulo {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+        }
+
+        .banner-mensal-titulo span.tag-mes {
+            background: rgba(16, 185, 129, 0.24);
+            color: #6ee7b7;
+            border: 1px solid rgba(110, 231, 183, 0.4);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 11px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .banner-mensal-sub {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .mes-subgrupo-titulo {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #93c5fd;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mes-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .mes-grid-5 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 12px;
+        }
+
+        .mes-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .mes-box:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .mes-box.principal {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(110, 231, 183, 0.45);
+        }
+
+        .mes-box.capital-giro {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: rgba(125, 211, 252, 0.45);
+        }
+
+        .mes-box.prolabore {
+            background: rgba(139, 92, 246, 0.22);
+            border-color: rgba(196, 181, 253, 0.48);
+        }
+
+        .mes-box.gastos-total {
+            background: rgba(239, 68, 68, 0.17);
+            border-color: rgba(252, 165, 165, 0.38);
+        }
+
+        .mes-box.destaque-melhor {
+            background: rgba(245, 158, 11, 0.15);
+            border-color: rgba(251, 191, 36, 0.38);
+        }
+
+        .mes-box.destaque-pior {
+            background: rgba(239, 68, 68, 0.14);
+            border-color: rgba(248, 113, 113, 0.35);
+        }
+
+        .mes-box small {
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #cbd5e1;
+            font-weight: 700;
+        }
+
+        .mes-box strong {
+            font-size: 19px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .mes-box span {
+            font-size: 11px;
+            color: #94a3b8;
+            line-height: 1.35;
+        }
+
+        .capital-giro-edit-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .capital-giro-edit-wrap span.prefixo-rs {
+            font-size: 15px;
+            font-weight: 800;
+            color: #7dd3fc;
+        }
+
+        .capital-giro-input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(125, 211, 252, 0.55);
+            border-radius: 8px;
+            padding: 5px 9px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            outline: none;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .capital-giro-input:focus {
+            border-color: #38bdf8;
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        /* Card Dedicado: Meta Mensal (Escala até 5 modelos + 6 mil alvo + Melhor Meta acima) */
+        .meta-mensal-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(110, 231, 183, 0.35);
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .meta-mensal-topo {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .meta-mensal-topo h3 {
+            font-size: 14px;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-mensal-status-badge {
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.22);
+            color: #6ee7b7;
+            border: 1px solid rgba(110, 231, 183, 0.4);
+        }
+
+        .meta-mensal-barra-wrap {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+
+        .meta-mensal-barra-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+
+        .barra-progresso-trilha {
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+
+        .barra-progresso-preenchimento {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #38bdf8 0%, #10b981 65%, #fbbf24 100%);
+            transition: width 0.25s ease;
+        }
+
+        .modelos-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+        }
+
+        .modelo-meta-box {
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 11px 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .modelo-meta-box.alvo {
+            border-color: rgba(110, 231, 183, 0.65);
+            background: rgba(16, 185, 129, 0.14);
+        }
+
+        .modelo-meta-box.suprema {
+            border-color: rgba(251, 191, 36, 0.7);
+            background: rgba(245, 158, 11, 0.14);
+        }
+
+        .modelo-meta-box.atingida {
+            box-shadow: inset 0 0 0 1px rgba(110, 231, 183, 0.5);
+        }
+
+        .modelo-meta-box small {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+            color: #93c5fd;
+            font-weight: 800;
+        }
+
+        .modelo-meta-box strong {
+            font-size: 14px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .modelo-meta-box span {
+            font-size: 11px;
+            color: #cbd5e1;
+        }
+
+        .status-meta-txt {
+            font-size: 10.5px;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        /* Card Dedicado: Informações Gerais das Metas Batidas no Mês */
+        .mes-metas-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(199, 210, 254, 0.32);
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .mes-metas-topo {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .mes-metas-topo h3 {
+            font-size: 14px;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .metas-grupos-split {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .metas-grupo-painel {
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+
+        .metas-grupo-painel.batidas {
+            border-color: rgba(110, 231, 183, 0.35);
+        }
+
+        .metas-grupo-painel.nao-batidas {
+            border-color: rgba(252, 165, 165, 0.35);
+        }
+
+        .metas-grupo-titulo {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .metas-grupo-titulo.batidas {
+            color: #6ee7b7;
+        }
+
+        .metas-grupo-titulo.nao-batidas {
+            color: #fca5a5;
+        }
+
+        .mes-metas-resumo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .mes-meta-stat {
+            background: rgba(15, 23, 42, 0.48);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .mes-meta-stat small {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+            color: #a5b4fc;
+            font-weight: 700;
+        }
+
+        .mes-meta-stat strong {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .mes-meta-stat span {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .mes-metas-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .meta-contagem-chip {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 11.5px;
+            color: #f8fafc;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-contagem-chip.batida strong {
+            color: #6ee7b7;
+            font-weight: 800;
+        }
+
+        .meta-contagem-chip.nao-batida strong {
+            color: #fca5a5;
+            font-weight: 800;
+        }
+
+        /* Painel de Despesas da Loja no Mês */
+        .despesas-painel {
+            background: rgba(15, 23, 42, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .despesas-painel-topo {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .despesas-painel-topo h3 {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .despesa-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 680px) {
+            .despesa-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .despesa-form input {
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .despesa-form input::placeholder {
+            color: #94a3b8;
+        }
+
+        .btn-add-despesa {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .despesas-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        .despesa-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12.5px;
+        }
+
+        .despesa-item-esq {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .despesa-item-dir {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-del-despesa {
+            background: rgba(239, 68, 68, 0.22);
+            color: #fca5a5;
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        /* Resumo Semanal (Dom a Sáb) */
+        .secao-semanal {
+            background: #eef2f6;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 24px;
+            margin-bottom: 24px;
+        }
+
+        .semanal-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .semanal-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .semanal-periodo {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-sub);
+            background: #ffffff;
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .semanal-totais-topo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .semanal-resumo-box {
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .semanal-resumo-box.mercadoria {
+            background: #1e3a8a;
+        }
+
+        .semanal-resumo-box.lucro {
+            background: #065f46;
+        }
+
+        .semanal-resumo-box.neutro {
+            background: #334155;
+        }
+
+        .semanal-resumo-box small {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+            opacity: 0.85;
+            font-weight: 600;
+        }
+
+        .semanal-resumo-box strong {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .dias-semana-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(178px, 1fr));
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .dia-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .dia-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+        }
+
+        .dia-card.selecionado {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+
+        .dia-card-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 6px;
+            margin-bottom: 2px;
+        }
+
+        .dia-nome {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #0f172a;
+        }
+
+        .dia-data {
+            font-size: 11px;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        .dia-linha {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            gap: 6px;
+        }
+
+        .dia-linha span {
+            color: var(--text-sub);
+        }
+
+        .dia-linha strong {
+            font-size: 11.5px;
+            color: var(--text-main);
+        }
+
+        .dia-linha.vendas strong {
+            color: var(--primary);
+            font-size: 12.5px;
+        }
+
+        .dia-linha.mercadoria strong {
+            color: var(--blue);
+        }
+
+        .dia-linha.lucro strong {
+            color: var(--emerald-dark);
+        }
+
+        .dia-linha.desconto strong {
+            color: var(--danger);
+        }
+
+        .dia-divisor {
+            border-top: 1px dashed #e2e8f0;
+            margin: 2px 0;
+        }
+
+        .dia-meta-rodape {
+            margin-top: 3px;
+            padding-top: 6px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        /* Bloco Unificado: Mais Vendidos por SKU Principal com Expansão de Variações */
+        .mais-vendidos-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            margin-top: 24px;
+        }
+
+        .mv-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .mv-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mv-tabs {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 10px;
+            gap: 4px;
+        }
+
+        .mv-tab {
+            border: none;
+            background: transparent;
+            color: var(--text-sub);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .mv-tab.ativa {
+            background: #0f172a;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+        }
+
+        .mv-periodo-info {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .mv-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mv-grupo {
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .mv-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            background: #f8fafc;
+        }
+
+        .mv-row.expansivel {
+            cursor: pointer;
+        }
+
+        .mv-row.expansivel:hover {
+            background: #f1f5f9;
+        }
+
+        .mv-esq {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .mv-rank {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mv-rank.top1 {
+            background: #d97706;
+        }
+
+        .mv-rank.top2 {
+            background: #475569;
+        }
+
+        .mv-rank.top3 {
+            background: #9a3412;
+        }
+
+        .mv-nome-wrap {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .mv-nome {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mv-meta {
+            font-size: 11px;
+            color: var(--text-sub);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 3px;
+        }
+
+        .tag-variacoes-btn {
+            background: #eef2ff;
+            color: #4338ca;
+            border: 1px solid #c7d2fe;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .mv-dir {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            text-align: right;
+        }
+
+        .mv-qtd-pill {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .mv-total-val {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-main);
+            min-width: 85px;
+        }
+
+        .mv-variacoes-painel {
+            display: none;
+            background: #ffffff;
+            border-top: 1px dashed #cbd5e1;
+            padding: 10px 14px 12px 52px;
+        }
+
+        .mv-variacoes-painel.aberta {
+            display: block;
+        }
+
+        .mv-var-titulo {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-sub);
+            margin-bottom: 6px;
+        }
+
+        .mv-var-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: #f8fafc;
+            border: 1px solid #f1f5f9;
+            margin-bottom: 5px;
+        }
+
+        .mv-var-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .mv-var-esq {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .mv-var-rep-slot {
+            width: 34px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .mv-var-pos {
+            display: inline-block;
+            min-width: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .mv-var-dir {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            text-align: right;
+        }
+
+        .mv-var-qtd {
+            display: inline-block;
+            min-width: 56px;
+            text-align: right;
+            color: var(--text-sub);
+            margin-right: 12px;
+        }
+
+        .mv-var-custo {
+            display: inline-block;
+            min-width: 102px;
+            text-align: right;
+            color: var(--blue);
+            font-weight: 600;
+            margin-right: 12px;
+        }
+
+        .mv-var-val {
+            display: inline-block;
+            min-width: 78px;
+            text-align: right;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .tag-repetida {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 999px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="main-content">
+        <div class="resumo-container">
+
+            <!-- Cabeçalho + Filtro -->
+            <div class="top-bar">
+                <div class="top-title">
+                    <h1><i class="bi bi-bar-chart-line-fill" style="color: var(--primary);"></i> Resumo de Vendas</h1>
+                    <p id="subtitulo-data">Carregando dados...</p>
+                </div>
+
+                <div class="filtro-box">
+                    <input type="date" id="filtro-data">
+                    <button class="btn-acao btn-filtrar" onclick="renderizarTudo()">
+                        <i class="bi bi-funnel-fill"></i> Filtrar
+                    </button>
+                    <button class="btn-acao btn-hoje" onclick="irParaHoje()">
+                        Hoje
+                    </button>
+                    <a href="/admin/pdv.html" class="btn-acao btn-voltar">
+                        <i class="bi bi-arrow-left"></i> Voltar ao PDV
+                    </a>
+                </div>
+            </div>
+
+            <!-- Resumo do Dia Selecionado -->
+            <div class="secao-rotulo"><i class="bi bi-sun-fill" style="color: var(--amber);"></i> Resumo do Dia Selecionado</div>
+
+            <!-- Destaque Especial de Meta Batida (fora do grid normal) -->
+            <section class="meta-destaque-banner">
+                <div class="meta-destaque-esq">
+                    <div class="meta-icone-box">
+                        <i class="bi bi-award-fill"></i>
+                    </div>
+                    <div class="meta-destaque-texto">
+                        <small>Meta Batida no Dia</small>
+                        <div>
+                            <strong id="meta-destaque-nome">Zero</strong>
+                            <span class="meta-pill meta-zero" id="meta-destaque-faixa">0 vendas</span>
+                        </div>
+                        <p id="meta-destaque-detalhe">Aguardando movimentação do dia</p>
+                    </div>
+                </div>
+                <div class="meta-destaque-dir">
+                    <span style="font-size: 11px; font-weight: 700; color: #4338ca; text-transform: uppercase;">Regra Aplicada</span>
+                    <span style="font-size: 12px; font-weight: 700; color: #0f172a;" id="meta-destaque-regra">Jan–Nov</span>
+                </div>
+            </section>
+
+            <!-- Cards Principais do Dia -->
+            <div class="kpi-grid">
+                <div class="kpi-card destaque-vendas">
+                    <span class="kpi-label"><i class="bi bi-cash-coin" style="color: var(--primary);"></i> Valor Total de Vendas</span>
+                    <strong class="kpi-valor" id="kpi-total-vendas" style="color: var(--primary);">R$ 0,00</strong>
+                    <span class="kpi-sub">Total faturado no dia (com descontos)</span>
+                </div>
+
+                <div class="kpi-card destaque-mercadoria">
+                    <span class="kpi-label"><i class="bi bi-bag-check-fill" style="color: var(--blue);"></i> Valor da Mercadoria</span>
+                    <strong class="kpi-valor" id="kpi-total-mercadoria" style="color: var(--blue);">R$ 0,00</strong>
+                    <span class="kpi-sub">Custo de compra das peças vendidas</span>
+                </div>
+
+                <div class="kpi-card destaque-lucro">
+                    <span class="kpi-label"><i class="bi bi-graph-up-arrow" style="color: var(--emerald-dark);"></i> Lucro do Dia</span>
+                    <strong class="kpi-valor" id="kpi-lucro-dia" style="color: var(--emerald-dark);">R$ 0,00</strong>
+                    <span class="kpi-sub" id="kpi-margem-lucro">Vendas - Mercadoria (0,0%)</span>
+                </div>
+
+                <div class="kpi-card destaque-ticket">
+                    <span class="kpi-label"><i class="bi bi-receipt-cutoff" style="color: var(--purple);"></i> Ticket Médio</span>
+                    <strong class="kpi-valor" id="kpi-ticket-medio" style="color: var(--purple);">R$ 0,00</strong>
+                    <span class="kpi-sub">Valor médio por venda fechada</span>
+                </div>
+
+                <div class="kpi-card destaque-qtd-vendas">
+                    <span class="kpi-label"><i class="bi bi-cart-check-fill" style="color: var(--amber);"></i> Vendas Realizadas</span>
+                    <strong class="kpi-valor" id="kpi-qtd-vendas" style="color: var(--amber);">0 vendas</strong>
+                    <span class="kpi-sub">Pedidos concluídos na data</span>
+                </div>
+
+                <div class="kpi-card destaque-pecas">
+                    <span class="kpi-label"><i class="bi bi-box-seam-fill" style="color: #0ea5e9;"></i> Peças Vendidas</span>
+                    <strong class="kpi-valor" id="kpi-qtd-pecas" style="color: #0ea5e9;">0 peças</strong>
+                    <span class="kpi-sub" id="kpi-pecas-por-venda">Média de 0,0 peças/venda</span>
+                </div>
+
+                <div class="kpi-card destaque-desconto">
+                    <span class="kpi-label"><i class="bi bi-tag-fill" style="color: var(--danger);"></i> Descontos Concedidos</span>
+                    <strong class="kpi-valor" id="kpi-total-desconto" style="color: var(--danger);">R$ 0,00</strong>
+                    <span class="kpi-sub">Total abatido no caixa</span>
+                </div>
+            </div>
+
+            <!-- Totais por Forma de Pagamento -->
+            <div class="pagamentos-bar" id="resumo-pagamentos"></div>
+
+            <!-- Lista de Vendas do Dia -->
+            <div class="vendas-section-header">
+                <h2>Vendas Detalhadas do Dia</h2>
+                <span id="contador-lista" style="font-size: 13px; color: var(--text-sub);"></span>
+            </div>
+
+            <div id="lista-vendas-container">
+                <div class="empty-state">Carregando vendas...</div>
+            </div>
+
+            <!-- Resumo do Mês (abaixo das vendas do dia) -->
+            <section class="banner-mensal">
+                <div class="banner-mensal-topo">
+                    <div class="banner-mensal-titulo">
+                        <i class="bi bi-calendar-month-fill" style="color: #6ee7b7;"></i>
+                        <span>Faturamento & Resumo Mensal</span>
+                        <span class="tag-mes" id="mes-nome-badge">Mês Atual</span>
+                    </div>
+                    <span class="banner-mensal-sub" id="mes-periodo-subtitulo">Consolidado mensal</span>
+                </div>
+
+                <!-- Grupo 1: Faturamento, Lucro Bruto, Capital de Giro, Despesas da Loja e Pró-Labore -->
+                <div>
+                    <div class="mes-subgrupo-titulo"><i class="bi bi-wallet-fill"></i> Resultado Financeiro do Mês</div>
+                    <div class="mes-grid-5">
+                        <div class="mes-box principal">
+                            <small>Faturamento do Mês</small>
+                            <strong id="mes-total-vendas">R$ 0,00</strong>
+                            <span>Total de vendas no mês</span>
+                        </div>
+                        <div class="mes-box">
+                            <small>Lucro Bruto do Mês</small>
+                            <strong id="mes-lucro">R$ 0,00</strong>
+                            <span id="mes-margem-texto">Margem: 0,0%</span>
+                        </div>
+                        <div class="mes-box capital-giro">
+                            <small id="mes-capital-giro-titulo">Retirada Capital de Giro (10%)</small>
+                            <strong id="mes-capital-giro">R$ 0,00</strong>
+                            <div class="capital-giro-edit-wrap" id="mes-capital-giro-edit-wrap" style="display: none;">
+                                <span class="prefixo-rs">R$</span>
+                                <input type="number" step="0.01" min="0" id="mes-capital-giro-input" class="capital-giro-input" placeholder="0,00" oninput="atualizarCapitalGiroManual(this.value)">
+                            </div>
+                            <span id="mes-capital-giro-regra">Sai do lucro bruto (desde Nov/2026)</span>
+                        </div>
+                        <div class="mes-box gastos-total">
+                            <small>Total de Gastos da Loja</small>
+                            <strong id="mes-total-gastos">R$ 0,00</strong>
+                            <span id="mes-total-gastos-detalhe">Apenas despesas operacionais lançadas</span>
+                        </div>
+                        <div class="mes-box prolabore">
+                            <small>Pró-Labore</small>
+                            <strong id="mes-prolabore">R$ 0,00</strong>
+                            <span id="mes-prolabore-detalhe">Lucro bruto - Despesas - Capital de giro</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grupo 2: Custo da Mercadoria, Desempenho Diário, Vendas e Peças Vendidas (separados) -->
+                <div>
+                    <div class="mes-subgrupo-titulo"><i class="bi bi-speedometer2"></i> Custo de Mercadoria, Volume e Desempenho Diário</div>
+                    <div class="mes-grid-4">
+                        <div class="mes-box">
+                            <small>Valor da Mercadoria</small>
+                            <strong id="mes-total-mercadoria">R$ 0,00</strong>
+                            <span>Custo de compra das peças vendidas</span>
+                        </div>
+                        <div class="mes-box">
+                            <small>Média de Vendas Diárias</small>
+                            <strong id="mes-media-diaria">R$ 0,00</strong>
+                            <span id="mes-media-detalhe">Base: dias com venda</span>
+                        </div>
+                        <div class="mes-box">
+                            <small>Ticket Médio</small>
+                            <strong id="mes-ticket-medio">R$ 0,00</strong>
+                            <span>Média por venda no mês</span>
+                        </div>
+                        <div class="mes-box destaque-melhor">
+                            <small>Melhor Dia do Mês</small>
+                            <strong id="mes-melhor-dia-valor">R$ 0,00</strong>
+                            <span id="mes-melhor-dia-data">--</span>
+                        </div>
+                        <div class="mes-box destaque-pior">
+                            <small>Pior Dia (&gt; R$ 0)</small>
+                            <strong id="mes-pior-dia-valor">R$ 0,00</strong>
+                            <span id="mes-pior-dia-data">--</span>
+                        </div>
+                        <div class="mes-box">
+                            <small>Vendas Realizadas</small>
+                            <strong id="mes-qtd-vendas">0 vendas</strong>
+                            <span>Pedidos concluídos no mês</span>
+                        </div>
+                        <div class="mes-box">
+                            <small>Peças Vendidas</small>
+                            <strong id="mes-qtd-pecas">0 peças</strong>
+                            <span id="mes-media-pecas-mes">Média de 0,0 peças/venda</span>
+                        </div>
+                        <div class="mes-box">
+                            <small>Descontos Concedidos</small>
+                            <strong id="mes-total-desconto">R$ 0,00</strong>
+                            <span>Total abatido no mês</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grupo 3: Card de Meta Mensal (5 Modelos até Meta Alvo de R$ 6.000 + Melhor Meta acima) -->
+                <div class="meta-mensal-card">
+                    <div class="meta-mensal-topo">
+                        <h3><i class="bi bi-bullseye" style="color: #6ee7b7;"></i> Meta Mensal (Alvo Principal: R$ 6.000,00)</h3>
+                        <span class="meta-mensal-status-badge" id="mes-meta-status-badge">Em andamento</span>
+                    </div>
+
+                    <div class="meta-mensal-barra-wrap">
+                        <div class="meta-mensal-barra-info">
+                            <span id="mes-meta-progresso-texto">Faturamento: R$ 0,00 de R$ 6.000,00 (0,0%)</span>
+                            <span id="mes-meta-falta-texto">Faltam R$ 6.000,00 para a Meta Alvo (R$ 6.000)</span>
+                        </div>
+                        <div class="barra-progresso-trilha">
+                            <div class="barra-progresso-preenchimento" id="mes-meta-barra" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="modelos-meta-grid" id="mes-modelos-meta-grid"></div>
+                </div>
+
+                <!-- Grupo 4: Card com Informações Gerais das Metas Diárias Batidas vs Não Batidas no Mês (somente até hoje) -->
+                <div class="mes-metas-card">
+                    <div class="mes-metas-topo">
+                        <h3><i class="bi bi-trophy-fill" style="color: #fbbf24;"></i> Informações Gerais das Metas Diárias no Mês</h3>
+                        <span style="font-size: 11.5px; color: #cbd5e1;" id="mes-metas-regra-ativa">Regra do mês</span>
+                    </div>
+
+                    <div class="mes-metas-resumo-grid">
+                        <div class="mes-meta-stat">
+                            <small>Soma das Metas Batidas (Meta 1 a Master)</small>
+                            <strong id="mes-soma-metas-batidas">R$ 0,00</strong>
+                            <span id="mes-soma-metas-detalhe">Total faturado nos dias com meta batida</span>
+                        </div>
+                        <div class="mes-meta-stat">
+                            <small>Dias com Meta Batida</small>
+                            <strong id="mes-dias-meta-batida">0 dias</strong>
+                            <span id="mes-percentual-dias-meta">Meta 1 até Meta Master</span>
+                        </div>
+                        <div class="mes-meta-stat">
+                            <small>Dias Não Batidos (0 a Abaixo)</small>
+                            <strong id="mes-dias-meta-nao-batida">0 dias</strong>
+                            <span id="mes-detalhe-nao-batidas">Contabilizado até hoje</span>
+                        </div>
+                        <div class="mes-meta-stat">
+                            <small>Maior Meta Alcançada</small>
+                            <strong id="mes-maior-meta-mes">Nenhuma</strong>
+                            <span id="mes-maior-meta-detalhe">--</span>
+                        </div>
+                    </div>
+
+                    <div class="metas-grupos-split">
+                        <div class="metas-grupo-painel batidas">
+                            <div class="metas-grupo-titulo batidas">
+                                <span><i class="bi bi-check-circle-fill"></i> Metas Batidas (Meta 1 → Meta Master)</span>
+                                <span id="mes-total-dias-batidos-tag">0 dias</span>
+                            </div>
+                            <div class="mes-metas-chips" id="mes-metas-batidas-chips"></div>
+                        </div>
+
+                        <div class="metas-grupo-painel nao-batidas">
+                            <div class="metas-grupo-titulo nao-batidas">
+                                <span><i class="bi bi-exclamation-circle-fill"></i> Metas Não Batidas (0 → Meta Abaixo)</span>
+                                <span id="mes-total-dias-nao-batidos-tag">0 dias</span>
+                            </div>
+                            <div class="mes-metas-chips" id="mes-metas-nao-batidas-chips"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grupo 5: Lançamento e Lista de Despesas da Loja no Mês -->
+                <div class="despesas-painel">
+                    <div class="despesas-painel-topo">
+                        <h3><i class="bi bi-wallet2" style="color: #fca5a5;"></i> Despesas da Loja (Mês Selecionado)</h3>
+                        <span style="font-size: 12px; color: #cbd5e1;" id="mes-despesas-resumo-topo">Total: R$ 0,00</span>
+                    </div>
+
+                    <form class="despesa-form" onsubmit="adicionarDespesaLoja(event)">
+                        <input type="text" id="despesa-descricao" placeholder="Ex: Aluguel, energia, embalagem, internet..." required>
+                        <input type="number" id="despesa-valor" step="0.01" min="0.01" placeholder="Valor (R$)" required>
+                        <button type="submit" class="btn-add-despesa">
+                            <i class="bi bi-plus-lg"></i> Adicionar Despesa
+                        </button>
+                    </form>
+
+                    <div class="despesas-lista" id="lista-despesas-loja">
+                        <div style="font-size: 12px; color: #94a3b8;">Nenhuma despesa lançada neste mês.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bloco Resumo Semanal (Domingo a Sábado) -->
+            <section class="secao-semanal">
+                <div class="semanal-header">
+                    <h2><i class="bi bi-calendar-week-fill" style="color: #1e3a8a;"></i> Resumo da Semana (Domingo a Sábado)</h2>
+                    <span class="semanal-periodo" id="semanal-periodo-label">Semana: --/-- a --/--</span>
+                </div>
+
+                <div class="semanal-totais-topo">
+                    <div class="semanal-resumo-box">
+                        <small>Vendas na Semana</small>
+                        <strong id="semana-total-vendas">R$ 0,00</strong>
+                    </div>
+                    <div class="semanal-resumo-box mercadoria">
+                        <small>Mercadoria na Semana</small>
+                        <strong id="semana-total-mercadoria">R$ 0,00</strong>
+                    </div>
+                    <div class="semanal-resumo-box lucro">
+                        <small>Lucro na Semana</small>
+                        <strong id="semana-total-lucro">R$ 0,00</strong>
+                    </div>
+                    <div class="semanal-resumo-box neutro">
+                        <small>Ticket Médio Semana</small>
+                        <strong id="semana-ticket-medio">R$ 0,00</strong>
+                    </div>
+                    <div class="semanal-resumo-box neutro">
+                        <small>Vendas Realizadas Semana</small>
+                        <strong id="semana-qtd-vendas">0</strong>
+                    </div>
+                    <div class="semanal-resumo-box neutro">
+                        <small>Peças Vendidas Semana</small>
+                        <strong id="semana-qtd-pecas">0</strong>
+                    </div>
+                </div>
+
+                <div class="dias-semana-grid" id="dias-semana-grid"></div>
+            </section>
+
+            <!-- Lista Única: Produtos Mais Vendidos Agrupados por SKU Principal + Variações Expansíveis -->
+            <section class="mais-vendidos-card">
+                <div class="mv-header">
+                    <h2><i class="bi bi-trophy-fill" style="color: #d97706;"></i> Produtos Mais Vendidos (por SKU Principal)</h2>
+                    <div class="mv-tabs" role="tablist">
+                        <button type="button" class="mv-tab ativa" data-periodo="dia" onclick="alterarPeriodoMaisVendidos('dia', this)">Dia</button>
+                        <button type="button" class="mv-tab" data-periodo="semana" onclick="alterarPeriodoMaisVendidos('semana', this)">Semana</button>
+                        <button type="button" class="mv-tab" data-periodo="mes" onclick="alterarPeriodoMaisVendidos('mes', this)">Mês</button>
+                    </div>
+                </div>
+                <div class="mv-periodo-info" id="mv-periodo-subtitulo">Período: --</div>
+                <div class="mv-lista" id="lista-mais-vendidos">
+                    <div class="empty-state">Carregando ranking...</div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        let todasVendas = [];
+        let mapaCustoPorProdutoId = {};
+        let mapaCustoPorSkuVariacao = {};
+        let mapaProdutoInfoPorId = {};
+        let mapaProdutoInfoPorSkuVariacao = {};
+        let periodoMaisVendidosAtual = 'dia'; // 'dia' | 'semana' | 'mes'
+        let skusExpandidos = new Set();
+
+        const STORAGE_DESPESAS_KEY = 'er_fashion_despesas_loja_mensal_v1';
+        const STORAGE_CAPITAL_GIRO_MANUAL_KEY = 'er_fashion_capital_giro_manual_v1';
+        let despesasPorMes = carregarDespesasStorage();
+        let capitalGiroManualPorMes = carregarCapitalGiroManualStorage();
+
+        const NOMES_DIAS_SEMANA = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+        const NOMES_MESES = [
+            'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+            'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+        ];
+
+        // Metas não batidas: 0 vendas até Meta Abaixo; Metas batidas: Meta 1 até Meta Master
+        const METAS_NAO_BATIDAS = ['0 vendas', 'Meta Abaixo'];
+        const METAS_BATIDAS = ['Meta 1', 'Meta 2', 'Meta 3', 'Meta 4', 'Meta 5', 'Meta Master'];
+
+        // 5 modelos de meta mensal (sendo o 5º modelo a meta alvo de R$ 6.000) + 1 nível superior ("Melhor Meta") acima de R$ 6.000
+        const MODELOS_META_MENSAL = [
+            { nome: 'Aquecimento', valor: 2000, tipo: 'modelo', desc: 'Início forte do mês' },
+            { nome: 'Ritmo Constante', valor: 3000, tipo: 'modelo', desc: 'Giros regulares' },
+            { nome: 'Aceleração ER', valor: 4000, tipo: 'modelo', desc: 'Tração de vendas' },
+            { nome: 'Reta Final', valor: 5000, tipo: 'modelo', desc: 'A um passo do alvo' },
+            { nome: 'Meta Alvo', valor: 6000, tipo: 'alvo', desc: 'Objetivo principal do mês' },
+            { nome: 'Melhor Meta', valor: 7500, tipo: 'suprema', desc: 'Acima da meta de R$ 6.000' }
+        ];
+
+        function carregarDespesasStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_DESPESAS_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function salvarDespesasStorage() {
+            try {
+                localStorage.setItem(STORAGE_DESPESAS_KEY, JSON.stringify(despesasPorMes));
+            } catch (e) {
+                console.error('Erro ao salvar despesas:', e);
+            }
+        }
+
+        function carregarCapitalGiroManualStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_CAPITAL_GIRO_MANUAL_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function salvarCapitalGiroManualStorage() {
+            try {
+                localStorage.setItem(STORAGE_CAPITAL_GIRO_MANUAL_KEY, JSON.stringify(capitalGiroManualPorMes));
+            } catch (e) {
+                console.error('Erro ao salvar capital de giro manual:', e);
+            }
+        }
+
+        function obterChaveMes(dataSelecionadaISO) {
+            return dataSelecionadaISO.slice(0, 7); // 'YYYY-MM'
+        }
+
+        function formatarMoeda(valor) {
+            return (parseFloat(valor) || 0).toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        }
+
+        function obterDataLocalISO(dataObj = new Date()) {
+            const ano = dataObj.getFullYear();
+            const mes = String(dataObj.getMonth() + 1).padStart(2, '0');
+            const dia = String(dataObj.getDate()).padStart(2, '0');
+            return `${ano}-${mes}-${dia}`;
+        }
+
+        function parseDataLocalISO(isoStr) {
+            const [ano, mes, dia] = isoStr.split('-').map(Number);
+            return new Date(ano, mes - 1, dia, 12, 0, 0);
+        }
+
+        function obterLimitesSemana(dataSelecionadaISO) {
+            const baseDate = parseDataLocalISO(dataSelecionadaISO);
+            const diaSemanaIndex = baseDate.getDay(); // 0 = Domingo
+
+            const inicioSemana = new Date(baseDate);
+            inicioSemana.setDate(baseDate.getDate() - diaSemanaIndex);
+
+            const fimSemana = new Date(inicioSemana);
+            fimSemana.setDate(inicioSemana.getDate() + 6);
+
+            return {
+                inicioSemana,
+                fimSemana,
+                isoInicio: obterDataLocalISO(inicioSemana),
+                isoFim: obterDataLocalISO(fimSemana)
+            };
+        }
+
+        /**
+         * Calcula a meta diária com base no valor de vendas do dia e no mês (Jan-Nov vs Dez).
+         * Não batidas: '0 vendas' e 'Meta Abaixo'.
+         * Batidas: 'Meta 1', 'Meta 2', 'Meta 3', 'Meta 4', 'Meta 5', 'Meta Master'.
+         */
+        function calcularMetaDiaria(valorVendas, mesIndex) {
+            const valor = parseFloat(valorVendas) || 0;
+            const ehDezembro = mesIndex === 11;
+
+            if (valor <= 0) {
+                return {
+                    nome: '0 vendas',
+                    nivel: 0,
+                    batida: false,
+                    badgeClass: 'meta-zero',
+                    faixaTexto: '0 vendas',
+                    regraResumo: ehDezembro ? 'Regra Dezembro (0)' : 'Regra Jan–Nov (0)',
+                    detalhe: 'Nenhuma venda registrada no dia (meta não batida).'
+                };
+            }
+
+            if (!ehDezembro) {
+                if (valor <= 137) {
+                    return {
+                        nome: 'Meta Abaixo',
+                        nivel: 0,
+                        batida: false,
+                        badgeClass: 'meta-abaixo',
+                        faixaTexto: 'R$ 1 a R$ 137',
+                        regraResumo: 'Jan–Nov: 1 a 137',
+                        detalhe: 'Abaixo da Meta 1 (meta não batida; alvo: R$ 138+)'
+                    };
+                }
+                if (valor <= 195) {
+                    return {
+                        nome: 'Meta 1',
+                        nivel: 1,
+                        batida: true,
+                        badgeClass: 'meta-1',
+                        faixaTexto: 'R$ 138 a R$ 195',
+                        regraResumo: 'Jan–Nov: 138 a 195',
+                        detalhe: 'Meta 1 batida! Próxima: Meta 2 (R$ 196+)'
+                    };
+                }
+                if (valor <= 229) {
+                    return {
+                        nome: 'Meta 2',
+                        nivel: 2,
+                        batida: true,
+                        badgeClass: 'meta-2',
+                        faixaTexto: 'R$ 196 a R$ 229',
+                        regraResumo: 'Jan–Nov: 196 a 229',
+                        detalhe: 'Meta 2 batida! Próxima: Meta 3 (R$ 230+)'
+                    };
+                }
+                if (valor <= 269) {
+                    return {
+                        nome: 'Meta 3',
+                        nivel: 3,
+                        batida: true,
+                        badgeClass: 'meta-3',
+                        faixaTexto: 'R$ 230 a R$ 269',
+                        regraResumo: 'Jan–Nov: 230 a 269',
+                        detalhe: 'Meta 3 batida! Próxima: Meta 4 (R$ 270+)'
+                    };
+                }
+                if (valor <= 299) {
+                    return {
+                        nome: 'Meta 4',
+                        nivel: 4,
+                        batida: true,
+                        badgeClass: 'meta-4',
+                        faixaTexto: 'R$ 270 a R$ 299',
+                        regraResumo: 'Jan–Nov: 270 a 299',
+                        detalhe: 'Meta 4 batida! Próxima: Meta 5 (R$ 300+)'
+                    };
+                }
+                if (valor <= 350) {
+                    return {
+                        nome: 'Meta 5',
+                        nivel: 5,
+                        batida: true,
+                        badgeClass: 'meta-5',
+                        faixaTexto: 'R$ 300 a R$ 350',
+                        regraResumo: 'Jan–Nov: 300 a 350',
+                        detalhe: 'Meta 5 batida! Próxima: Meta Master (acima de R$ 351)'
+                    };
+                }
+                return {
+                    nome: 'Meta Master',
+                    nivel: 6,
+                    batida: true,
+                    badgeClass: 'meta-master',
+                    faixaTexto: 'Acima de R$ 351',
+                    regraResumo: 'Jan–Nov: > 351',
+                    detalhe: 'Meta Master batida! Nível máximo do dia.'
+                };
+            }
+
+            // Regras específicas de Dezembro
+            if (valor <= 499) {
+                return {
+                    nome: 'Meta Abaixo',
+                    nivel: 0,
+                    batida: false,
+                    badgeClass: 'meta-abaixo',
+                    faixaTexto: 'R$ 1 a R$ 499',
+                    regraResumo: 'Dezembro: 1 a 499',
+                    detalhe: 'Abaixo da Meta 1 de Dezembro (meta não batida; alvo: R$ 500+)'
+                };
+            }
+            if (valor <= 749) {
+                return {
+                    nome: 'Meta 1',
+                    nivel: 1,
+                    batida: true,
+                    badgeClass: 'meta-1',
+                    faixaTexto: 'R$ 500 a R$ 749',
+                    regraResumo: 'Dezembro: 500 a 749',
+                    detalhe: 'Meta 1 de Dezembro batida! Próxima: Meta 2 (R$ 750+)'
+                };
+            }
+            if (valor <= 999) {
+                return {
+                    nome: 'Meta 2',
+                    nivel: 2,
+                    batida: true,
+                    badgeClass: 'meta-2',
+                    faixaTexto: 'R$ 750 a R$ 999',
+                    regraResumo: 'Dezembro: 750 a 999',
+                    detalhe: 'Meta 2 de Dezembro batida! Próxima: Meta 3 (R$ 1.000+)'
+                };
+            }
+            if (valor <= 1249) {
+                return {
+                    nome: 'Meta 3',
+                    nivel: 3,
+                    batida: true,
+                    badgeClass: 'meta-3',
+                    faixaTexto: 'R$ 1.000 a R$ 1.249',
+                    regraResumo: 'Dezembro: 1000 a 1249',
+                    detalhe: 'Meta 3 de Dezembro batida! Próxima: Meta 4 (R$ 1.250+)'
+                };
+            }
+            if (valor <= 1499) {
+                return {
+                    nome: 'Meta 4',
+                    nivel: 4,
+                    batida: true,
+                    badgeClass: 'meta-4',
+                    faixaTexto: 'R$ 1.250 a R$ 1.499',
+                    regraResumo: 'Dezembro: 1250 a 1499',
+                    detalhe: 'Meta 4 de Dezembro batida! Próxima: Meta 5 (R$ 1.500+)'
+                };
+            }
+            if (valor <= 1999) {
+                return {
+                    nome: 'Meta 5',
+                    nivel: 5,
+                    batida: true,
+                    badgeClass: 'meta-5',
+                    faixaTexto: 'R$ 1.500 a R$ 1.999',
+                    regraResumo: 'Dezembro: 1500 a 1999',
+                    detalhe: 'Meta 5 de Dezembro batida! Próxima: Meta Master (R$ 2.000+)'
+                };
+            }
+            return {
+                nome: 'Meta Master',
+                nivel: 6,
+                batida: true,
+                badgeClass: 'meta-master',
+                faixaTexto: 'R$ 2.000 pra cima',
+                regraResumo: 'Dezembro: 2000+',
+                detalhe: 'Meta Master de Dezembro batida!'
+            };
+        }
+
+        function irParaHoje() {
+            const inputData = document.getElementById('filtro-data');
+            inputData.value = obterDataLocalISO();
+            renderizarTudo();
+        }
+
+        function selecionarDiaDaSemana(isoData) {
+            const inputData = document.getElementById('filtro-data');
+            inputData.value = isoData;
+            renderizarTudo();
+        }
+
+        function alterarPeriodoMaisVendidos(periodo, botaoClicado) {
+            periodoMaisVendidosAtual = periodo;
+            skusExpandidos.clear();
+            document.querySelectorAll('.mv-tab').forEach(btn => btn.classList.remove('ativa'));
+            if (botaoClicado) {
+                botaoClicado.classList.add('ativa');
+            }
+            const inputData = document.getElementById('filtro-data');
+            const dataSelecionada = inputData.value || obterDataLocalISO();
+            renderizarMaisVendidos(dataSelecionada);
+        }
+
+        function alternarExpansaoSku(chaveCodificada) {
+            const chave = decodeURIComponent(chaveCodificada);
+            if (skusExpandidos.has(chave)) {
+                skusExpandidos.delete(chave);
+            } else {
+                skusExpandidos.add(chave);
+            }
+            const inputData = document.getElementById('filtro-data');
+            const dataSelecionada = inputData.value || obterDataLocalISO();
+            renderizarMaisVendidos(dataSelecionada);
+        }
+
+        function atualizarCapitalGiroManual(valorStr) {
+            const dataInput = document.getElementById('filtro-data');
+            const dataSelecionada = dataInput.value || obterDataLocalISO();
+            const chaveMes = obterChaveMes(dataSelecionada);
+
+            if (valorStr === '' || valorStr === null) {
+                delete capitalGiroManualPorMes[chaveMes];
+            } else {
+                const parsed = parseFloat(valorStr);
+                capitalGiroManualPorMes[chaveMes] = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+            }
+            salvarCapitalGiroManualStorage();
+            renderizarResumoMensal(dataSelecionada, true);
+        }
+
+        function adicionarDespesaLoja(event) {
+            event.preventDefault();
+            const descInput = document.getElementById('despesa-descricao');
+            const valorInput = document.getElementById('despesa-valor');
+            const dataInput = document.getElementById('filtro-data');
+
+            const descricao = (descInput.value || '').trim();
+            const valor = parseFloat(valorInput.value);
+            if (!descricao || isNaN(valor) || valor <= 0) return;
+
+            const dataSelecionada = dataInput.value || obterDataLocalISO();
+            const chaveMes = obterChaveMes(dataSelecionada);
+
+            if (!Array.isArray(despesasPorMes[chaveMes])) {
+                despesasPorMes[chaveMes] = [];
+            }
+
+            despesasPorMes[chaveMes].unshift({
+                id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                descricao,
+                valor,
+                data: dataSelecionada
+            });
+
+            salvarDespesasStorage();
+            descInput.value = '';
+            valorInput.value = '';
+            renderizarResumoMensal(dataSelecionada);
+        }
+
+        function removerDespesaLoja(idDespesa) {
+            const dataInput = document.getElementById('filtro-data');
+            const dataSelecionada = dataInput.value || obterDataLocalISO();
+            const chaveMes = obterChaveMes(dataSelecionada);
+
+            if (!Array.isArray(despesasPorMes[chaveMes])) return;
+            despesasPorMes[chaveMes] = despesasPorMes[chaveMes].filter(d => d.id !== idDespesa);
+            salvarDespesasStorage();
+            renderizarResumoMensal(dataSelecionada);
+        }
+
+        /**
+         * Extrai o SKU principal do produto (ex: 'BLU0012' a partir de 'BLU0012BRU' ou p.sku)
+         */
+        function extrairSkuBaseDeVariacao(skuStr) {
+            const limpo = (skuStr || '').toString().trim().toUpperCase();
+            if (!limpo) return '';
+            // Padrão comum ER Fashion: 3 letras + 4 dígitos (ex: BLU0012) seguidos do sufixo de variação (ex: BRU, PRU)
+            const matchPrefixo = limpo.match(/^([A-Z]{2,4}\d{3,6})/);
+            if (matchPrefixo) {
+                return matchPrefixo[1];
+            }
+            if (limpo.includes('-')) {
+                return limpo.split('-')[0];
+            }
+            return limpo;
+        }
+
+        function montarMapasDeCusto(produtos) {
+            mapaCustoPorProdutoId = {};
+            mapaCustoPorSkuVariacao = {};
+            mapaProdutoInfoPorId = {};
+            mapaProdutoInfoPorSkuVariacao = {};
+
+            (produtos || []).forEach(p => {
+                const precoCompra = parseFloat(p.preco_compra) || 0;
+                const skuPrincipalCatalogo = (p.sku || p.sku_principal || p.codigo || '').toString().trim().toUpperCase();
+                const infoProd = {
+                    skuPrincipal: skuPrincipalCatalogo,
+                    nome: p.nome || ''
+                };
+
+                if (p.id) {
+                    mapaCustoPorProdutoId[p.id] = precoCompra;
+                    mapaProdutoInfoPorId[p.id] = infoProd;
+                }
+
+                if (Array.isArray(p.variacoes)) {
+                    p.variacoes.forEach(v => {
+                        if (v.sku_variacao) {
+                            const skuVarKey = v.sku_variacao.trim().toLowerCase();
+                            mapaCustoPorSkuVariacao[skuVarKey] = precoCompra;
+                            mapaProdutoInfoPorSkuVariacao[skuVarKey] = {
+                                skuPrincipal: skuPrincipalCatalogo || extrairSkuBaseDeVariacao(v.sku_variacao),
+                                nome: p.nome || ''
+                            };
+                        }
+                    });
+                }
+            });
+        }
+
+        function obterCustoUnitarioItem(item) {
+            if (item.preco_compra !== undefined && item.preco_compra !== null) {
+                return parseFloat(item.preco_compra) || 0;
+            }
+            if (item.produtoId && mapaCustoPorProdutoId[item.produtoId] !== undefined) {
+                return mapaCustoPorProdutoId[item.produtoId];
+            }
+            if (item.sku_variacao) {
+                const skuKey = item.sku_variacao.trim().toLowerCase();
+                if (mapaCustoPorSkuVariacao[skuKey] !== undefined) {
+                    return mapaCustoPorSkuVariacao[skuKey];
+                }
+            }
+            return 0;
+        }
+
+        function obterSkuPrincipalDoItem(item) {
+            if (item.sku_principal) {
+                return item.sku_principal.toString().trim().toUpperCase();
+            }
+            if (item.produtoId && mapaProdutoInfoPorId[item.produtoId]?.skuPrincipal) {
+                return mapaProdutoInfoPorId[item.produtoId].skuPrincipal;
+            }
+            if (item.sku_variacao) {
+                const skuVarKey = item.sku_variacao.trim().toLowerCase();
+                if (mapaProdutoInfoPorSkuVariacao[skuVarKey]?.skuPrincipal) {
+                    return mapaProdutoInfoPorSkuVariacao[skuVarKey].skuPrincipal;
+                }
+                const extraido = extrairSkuBaseDeVariacao(item.sku_variacao);
+                if (extraido) return extraido;
+            }
+            if (item.sku) {
+                return extrairSkuBaseDeVariacao(item.sku);
+            }
+            return (item.produtoId || item.nome || 'SEM-SKU').toString().trim().toUpperCase();
+        }
+
+        function calcularMetricasDeLista(vendasLista) {
+            let totalVendas = 0;
+            let totalMercadoria = 0;
+            let totalDesconto = 0;
+            let totalPecas = 0;
+
+            vendasLista.forEach(v => {
+                let brutoVenda = 0;
+                let custoVenda = 0;
+
+                if (Array.isArray(v.itens)) {
+                    v.itens.forEach(item => {
+                        const qtd = parseInt(item.quantidade) || 1;
+                        const precoVendaUnit = parseFloat(item.preco) || 0;
+                        const precoCompraUnit = obterCustoUnitarioItem(item);
+
+                        brutoVenda += precoVendaUnit * qtd;
+                        custoVenda += precoCompraUnit * qtd;
+                        totalPecas += qtd;
+                    });
+                }
+
+                if (brutoVenda === 0) {
+                    brutoVenda = parseFloat(v.subtotal || v.total || 0);
+                }
+
+                const descontoVenda = parseFloat(v.desconto || 0);
+                const liquidoVenda = v.total !== undefined
+                    ? parseFloat(v.total)
+                    : Math.max(0, brutoVenda - descontoVenda);
+
+                totalMercadoria += custoVenda;
+                totalDesconto += descontoVenda;
+                totalVendas += liquidoVenda;
+            });
+
+            const qtdVendas = vendasLista.length;
+            const lucro = totalVendas - totalMercadoria;
+            const ticketMedio = qtdVendas > 0 ? (totalVendas / qtdVendas) : 0;
+
+            return {
+                totalVendas,
+                totalMercadoria,
+                lucro,
+                totalDesconto,
+                totalPecas,
+                qtdVendas,
+                ticketMedio
+            };
+        }
+
+        function renderizarResumoMensal(dataSelecionadaISO, preservandoInput = false) {
+            const baseDate = parseDataLocalISO(dataSelecionadaISO);
+            const anoAlvo = baseDate.getFullYear();
+            const mesAlvo = baseDate.getMonth();
+            const chaveMes = obterChaveMes(dataSelecionadaISO);
+
+            const vendasDoMes = todasVendas.filter(v => {
+                if (!v.data) return false;
+                const d = new Date(v.data);
+                return d.getFullYear() === anoAlvo && d.getMonth() === mesAlvo;
+            });
+
+            const m = calcularMetricasDeLista(vendasDoMes);
+            const margemMes = m.totalVendas > 0
+                ? ((m.lucro / m.totalVendas) * 100).toFixed(1).replace('.', ',')
+                : '0,0';
+            const mediaPecasPorVendaMes = m.qtdVendas > 0
+                ? (m.totalPecas / m.qtdVendas).toFixed(1).replace('.', ',')
+                : '0,0';
+
+            // Regra de Capital de Giro:
+            // - A partir de Nov/2026 ('2026-11'): 10% automático sobre as vendas do mês
+            // - De Outubro/2026 ('2026-10') para trás: editável manualmente pelo usuário
+            const regraCapitalGiroAutomatica = chaveMes >= '2026-11';
+            const capitalGiro = regraCapitalGiroAutomatica
+                ? (m.totalVendas * 0.10)
+                : (parseFloat(capitalGiroManualPorMes[chaveMes]) || 0);
+
+            // Total de Gastos da Loja: considera exclusivamente as despesas operacionais lançadas no mês (sem misturar custo da mercadoria)
+            const despesasMes = Array.isArray(despesasPorMes[chaveMes]) ? despesasPorMes[chaveMes] : [];
+            const totalDespesasLoja = despesasMes.reduce((acc, item) => acc + (parseFloat(item.valor) || 0), 0);
+
+            // Pró-Labore: Lucro Bruto - Despesas da Loja - Retirada do Capital de Giro
+            const proLabore = m.lucro - totalDespesasLoja - capitalGiro;
+
+            // Limite de datas: nunca somar ou contabilizar dias que ainda não passaram (corte estrito até hoje)
+            const hojeISO = obterDataLocalISO();
+            const [anoHoje, mesHoje, diaHoje] = hojeISO.split('-').map(Number);
+            const ehMesAtual = anoAlvo === anoHoje && (mesAlvo + 1) === mesHoje;
+            const ehMesFuturo = anoAlvo > anoHoje || (anoAlvo === anoHoje && (mesAlvo + 1) > mesHoje);
+            const ultimoDiaMesCalendario = new Date(anoAlvo, mesAlvo + 1, 0).getDate();
+
+            const limiteDiaAteHoje = ehMesFuturo
+                ? 0
+                : (ehMesAtual ? diaHoje : ultimoDiaMesCalendario);
+
+            const isoLimiteAteHoje = limiteDiaAteHoje > 0
+                ? `${anoAlvo}-${String(mesAlvo + 1).padStart(2, '0')}-${String(limiteDiaAteHoje).padStart(2, '0')}`
+                : '';
+
+            // Agrupa vendas por dia do mês respeitando apenas dias até hoje
+            const totaisPorDia = new Map();
+            vendasDoMes.forEach(v => {
+                const isoDia = obterDataLocalISO(new Date(v.data));
+                if (isoLimiteAteHoje && isoDia > isoLimiteAteHoje) return;
+                if (!isoLimiteAteHoje) return;
+
+                const metricasSingle = calcularMetricasDeLista([v]);
+                const atual = totaisPorDia.get(isoDia) || 0;
+                totaisPorDia.set(isoDia, atual + metricasSingle.totalVendas);
+            });
+
+            const diasComVenda = Array.from(totaisPorDia.entries())
+                .filter(([, valor]) => valor > 0)
+                .map(([iso, valor]) => ({ iso, valor }));
+
+            let melhorDia = null;
+            let piorDia = null;
+            let somaMetasBatidas = 0;
+            let qtdDiasMetaBatida = 0;
+            let qtdDiasMetaNaoBatida = 0;
+            let maiorMetaObj = null;
+
+            const contagemPorMeta = new Map();
+            [...METAS_NAO_BATIDAS, ...METAS_BATIDAS].forEach(nomeMeta => contagemPorMeta.set(nomeMeta, 0));
+
+            diasComVenda.forEach(entry => {
+                if (!melhorDia || entry.valor > melhorDia.valor) {
+                    melhorDia = entry;
+                }
+                if (!piorDia || entry.valor < piorDia.valor) {
+                    piorDia = entry;
+                }
+
+                const metaDoDia = calcularMetaDiaria(entry.valor, mesAlvo);
+                contagemPorMeta.set(metaDoDia.nome, (contagemPorMeta.get(metaDoDia.nome) || 0) + 1);
+
+                if (metaDoDia.batida) {
+                    somaMetasBatidas += entry.valor;
+                    qtdDiasMetaBatida += 1;
+                    if (!maiorMetaObj || metaDoDia.nivel > maiorMetaObj.nivel) {
+                        maiorMetaObj = { ...metaDoDia, valorDia: entry.valor, isoDia: entry.iso };
+                    }
+                } else {
+                    qtdDiasMetaNaoBatida += 1;
+                }
+            });
+
+            // Contabiliza '0 vendas' somente nos dias que já passaram (dia 1 até hoje, sem incluir dias futuros)
+            let diasZeroContabilizados = 0;
+            for (let diaNum = 1; diaNum <= limiteDiaAteHoje; diaNum++) {
+                const isoDia = `${anoAlvo}-${String(mesAlvo + 1).padStart(2, '0')}-${String(diaNum).padStart(2, '0')}`;
+                const totalDia = totaisPorDia.get(isoDia) || 0;
+                if (totalDia <= 0) {
+                    diasZeroContabilizados += 1;
+                }
+            }
+            contagemPorMeta.set('0 vendas', diasZeroContabilizados);
+            qtdDiasMetaNaoBatida += diasZeroContabilizados;
+
+            const formatarDataCurtaBR = (isoStr) => {
+                if (!isoStr) return '--';
+                const [, mes, dia] = isoStr.split('-');
+                return `${dia}/${mes}`;
+            };
+
+            const mediaDiariaSobreDiasComVenda = diasComVenda.length > 0
+                ? (m.totalVendas / diasComVenda.length)
+                : 0;
+
+            document.getElementById('mes-nome-badge').innerText = `${NOMES_MESES[mesAlvo]} / ${anoAlvo}`;
+            document.getElementById('mes-periodo-subtitulo').innerText = ehMesAtual
+                ? `Consolidado de ${NOMES_MESES[mesAlvo]} de ${anoAlvo} (contabilizado até hoje, ${formatarDataCurtaBR(hojeISO)})`
+                : `Consolidado do mês de ${NOMES_MESES[mesAlvo]} de ${anoAlvo}`;
+
+            document.getElementById('mes-total-vendas').innerText = formatarMoeda(m.totalVendas);
+
+            document.getElementById('mes-lucro').innerText = formatarMoeda(m.lucro);
+            document.getElementById('mes-margem-texto').innerText = `Margem: ${margemMes}%`;
+
+            // Exibição do card de Capital de Giro (automático >= Nov/2026 vs editável <= Out/2026)
+            const cgTituloEl = document.getElementById('mes-capital-giro-titulo');
+            const cgValorEl = document.getElementById('mes-capital-giro');
+            const cgEditWrapEl = document.getElementById('mes-capital-giro-edit-wrap');
+            const cgInputEl = document.getElementById('mes-capital-giro-input');
+            const cgRegraEl = document.getElementById('mes-capital-giro-regra');
+
+            if (regraCapitalGiroAutomatica) {
+                cgTituloEl.innerText = 'Retirada Capital de Giro (10%)';
+                cgValorEl.style.display = 'block';
+                cgValorEl.innerText = formatarMoeda(capitalGiro);
+                cgEditWrapEl.style.display = 'none';
+                cgRegraEl.innerText = '10% vendas retirado do lucro bruto';
+            } else {
+                cgTituloEl.innerText = 'Retirada Capital de Giro (Editável)';
+                cgValorEl.style.display = 'none';
+                cgEditWrapEl.style.display = 'flex';
+                if (!preservandoInput) {
+                    const valorSalvo = capitalGiroManualPorMes[chaveMes];
+                    cgInputEl.value = valorSalvo !== undefined && valorSalvo !== null ? valorSalvo : '';
+                }
+                cgRegraEl.innerText = 'Editável (meses até Out/2026) • Sai do lucro bruto';
+            }
+
+            document.getElementById('mes-total-gastos').innerText = formatarMoeda(totalDespesasLoja);
+            document.getElementById('mes-total-gastos-detalhe').innerText =
+                `${despesasMes.length} ${despesasMes.length === 1 ? 'despesa operacional lançada' : 'despesas operacionais lançadas'}`;
+
+            const prolaboreEl = document.getElementById('mes-prolabore');
+            prolaboreEl.innerText = formatarMoeda(proLabore);
+            prolaboreEl.style.color = proLabore >= 0 ? '#ffffff' : '#fca5a5';
+            document.getElementById('mes-prolabore-detalhe').innerText =
+                `Lucro (${formatarMoeda(m.lucro)}) - Desp. (${formatarMoeda(totalDespesasLoja)}) - Giro (${formatarMoeda(capitalGiro)})`;
+
+            document.getElementById('mes-total-mercadoria').innerText = formatarMoeda(m.totalMercadoria);
+            document.getElementById('mes-despesas-resumo-topo').innerText = `Total de despesas: ${formatarMoeda(totalDespesasLoja)}`;
+
+            document.getElementById('mes-media-diaria').innerText = formatarMoeda(mediaDiariaSobreDiasComVenda);
+            document.getElementById('mes-media-detalhe').innerText =
+                diasComVenda.length > 0
+                    ? `${diasComVenda.length} ${diasComVenda.length === 1 ? 'dia com venda' : 'dias com venda'}`
+                    : 'Sem vendas no mês';
+
+            if (melhorDia) {
+                document.getElementById('mes-melhor-dia-valor').innerText = formatarMoeda(melhorDia.valor);
+                document.getElementById('mes-melhor-dia-data').innerText = `Dia ${formatarDataCurtaBR(melhorDia.iso)}`;
+            } else {
+                document.getElementById('mes-melhor-dia-valor').innerText = 'R$ 0,00';
+                document.getElementById('mes-melhor-dia-data').innerText = 'Sem vendas';
+            }
+
+            if (piorDia) {
+                document.getElementById('mes-pior-dia-valor').innerText = formatarMoeda(piorDia.valor);
+                document.getElementById('mes-pior-dia-data').innerText = `Dia ${formatarDataCurtaBR(piorDia.iso)} (não zero)`;
+            } else {
+                document.getElementById('mes-pior-dia-valor').innerText = 'R$ 0,00';
+                document.getElementById('mes-pior-dia-data').innerText = 'Sem vendas > R$ 0';
+            }
+
+            // Cards separados: Vendas Realizadas e Peças Vendidas
+            document.getElementById('mes-ticket-medio').innerText = formatarMoeda(m.ticketMedio);
+            document.getElementById('mes-qtd-vendas').innerText = `${m.qtdVendas} ${m.qtdVendas === 1 ? 'venda' : 'vendas'}`;
+            document.getElementById('mes-qtd-pecas').innerText = `${m.totalPecas} ${m.totalPecas === 1 ? 'peça' : 'peças'}`;
+            document.getElementById('mes-media-pecas-mes').innerText = `Média de ${mediaPecasPorVendaMes} peças/venda`;
+            document.getElementById('mes-total-desconto').innerText = formatarMoeda(m.totalDesconto);
+
+            // Card Meta Mensal (Alvo Principal: R$ 6.000,00)
+            const metaAlvoMensal = 6000;
+            const percentualMetaAlvo = Math.min(100, (m.totalVendas / metaAlvoMensal) * 100);
+            const percentualBarra = Math.min(100, (m.totalVendas / 7500) * 100);
+            const faltaParaMeta = Math.max(0, metaAlvoMensal - m.totalVendas);
+
+            const statusBadgeEl = document.getElementById('mes-meta-status-badge');
+            if (m.totalVendas > metaAlvoMensal) {
+                statusBadgeEl.innerText = 'Acima da Meta Alvo (R$ 6.000+ atingido!)';
+                statusBadgeEl.style.background = 'rgba(251, 191, 36, 0.24)';
+                statusBadgeEl.style.color = '#fde047';
+                statusBadgeEl.style.borderColor = 'rgba(253, 224, 71, 0.5)';
+            } else if (m.totalVendas >= metaAlvoMensal) {
+                statusBadgeEl.innerText = 'Meta Alvo de R$ 6.000 Batida!';
+                statusBadgeEl.style.background = 'rgba(16, 185, 129, 0.28)';
+                statusBadgeEl.style.color = '#6ee7b7';
+                statusBadgeEl.style.borderColor = 'rgba(110, 231, 183, 0.55)';
+            } else {
+                statusBadgeEl.innerText = `${percentualMetaAlvo.toFixed(1).replace('.', ',')}% da Meta de R$ 6.000`;
+                statusBadgeEl.style.background = 'rgba(56, 189, 248, 0.2)';
+                statusBadgeEl.style.color = '#7dd3fc';
+                statusBadgeEl.style.borderColor = 'rgba(125, 211, 252, 0.45)';
+            }
+
+            document.getElementById('mes-meta-progresso-texto').innerText =
+                `Faturamento atual: ${formatarMoeda(m.totalVendas)} de ${formatarMoeda(metaAlvoMensal)} (${percentualMetaAlvo.toFixed(1).replace('.', ',')}%)`;
+
+            document.getElementById('mes-meta-falta-texto').innerText = faltaParaMeta > 0
+                ? `Faltam ${formatarMoeda(faltaParaMeta)} para bater a meta de R$ 6.000`
+                : `Superou a meta em +${formatarMoeda(m.totalVendas - metaAlvoMensal)}`;
+
+            document.getElementById('mes-meta-barra').style.width = `${percentualBarra.toFixed(1)}%`;
+
+            document.getElementById('mes-modelos-meta-grid').innerHTML = MODELOS_META_MENSAL.map((mod, idx) => {
+                const atingida = m.totalVendas >= mod.valor;
+                const classeExtra = mod.tipo === 'alvo' ? 'alvo' : (mod.tipo === 'suprema' ? 'suprema' : '');
+                const atingidaClass = atingida ? 'atingida' : '';
+                const rotuloTopo = mod.tipo === 'suprema'
+                    ? 'Melhor Meta (Acima de R$ 6k)'
+                    : (mod.tipo === 'alvo' ? 'Meta 5 • Alvo Principal' : `Modelo ${idx + 1}`);
+                const statusTxt = atingida
+                    ? `<span class="status-meta-txt" style="color: #6ee7b7;">✓ Meta atingida</span>`
+                    : `<span class="status-meta-txt" style="color: #94a3b8;">Faltam ${formatarMoeda(mod.valor - m.totalVendas)}</span>`;
+
+                return `
+                    <div class="modelo-meta-box ${classeExtra} ${atingidaClass}">
+                        <small>${rotuloTopo}</small>
+                        <strong>${formatarMoeda(mod.valor)}</strong>
+                        <span>${mod.nome} • ${mod.desc}</span>
+                        ${statusTxt}
+                    </div>
+                `;
+            }).join('');
+
+            // Informações Gerais das Metas Diárias Batidas vs Não Batidas no Mês (contabilizadas estritamente até hoje)
+            document.getElementById('mes-metas-regra-ativa').innerText = ehMesAtual
+                ? `${mesAlvo === 11 ? 'Escala Dezembro' : 'Escala Jan–Nov'} • Até dia ${String(limiteDiaAteHoje).padStart(2, '0')}/${String(mesAlvo + 1).padStart(2, '0')}`
+                : (mesAlvo === 11 ? 'Escala de Dezembro ativa' : 'Escala Jan–Nov ativa');
+
+            document.getElementById('mes-soma-metas-batidas').innerText = formatarMoeda(somaMetasBatidas);
+            document.getElementById('mes-soma-metas-detalhe').innerText =
+                `Soma das vendas nos ${qtdDiasMetaBatida} ${qtdDiasMetaBatida === 1 ? 'dia' : 'dias'} com meta batida`;
+
+            const totalDiasAvaliados = qtdDiasMetaBatida + qtdDiasMetaNaoBatida;
+            const pctDiasMeta = totalDiasAvaliados > 0
+                ? ((qtdDiasMetaBatida / totalDiasAvaliados) * 100).toFixed(0)
+                : '0';
+            document.getElementById('mes-dias-meta-batida').innerText = `${qtdDiasMetaBatida} ${qtdDiasMetaBatida === 1 ? 'dia' : 'dias'}`;
+            document.getElementById('mes-percentual-dias-meta').innerText = `${pctDiasMeta}% dos ${totalDiasAvaliados} dias decorridos`;
+
+            document.getElementById('mes-dias-meta-nao-batida').innerText = `${qtdDiasMetaNaoBatida} ${qtdDiasMetaNaoBatida === 1 ? 'dia' : 'dias'}`;
+            document.getElementById('mes-detalhe-nao-batidas').innerText =
+                `${diasZeroContabilizados} dia(s) com 0 vendas + ${contagemPorMeta.get('Meta Abaixo') || 0} Meta Abaixo`;
+
+            if (maiorMetaObj) {
+                document.getElementById('mes-maior-meta-mes').innerText = maiorMetaObj.nome;
+                document.getElementById('mes-maior-meta-detalhe').innerText =
+                    `Dia ${formatarDataCurtaBR(maiorMetaObj.isoDia)} (${formatarMoeda(maiorMetaObj.valorDia)})`;
+            } else {
+                document.getElementById('mes-maior-meta-mes').innerText = 'Nenhuma';
+                document.getElementById('mes-maior-meta-detalhe').innerText = 'Nenhuma meta batida até o momento';
+            }
+
+            document.getElementById('mes-total-dias-batidos-tag').innerText = `${qtdDiasMetaBatida} ${qtdDiasMetaBatida === 1 ? 'dia' : 'dias'}`;
+            document.getElementById('mes-total-dias-nao-batidos-tag').innerText = `${qtdDiasMetaNaoBatida} ${qtdDiasMetaNaoBatida === 1 ? 'dia' : 'dias'}`;
+
+            document.getElementById('mes-metas-batidas-chips').innerHTML = METAS_BATIDAS.map(nomeMeta => {
+                const qtdDias = contagemPorMeta.get(nomeMeta) || 0;
+                return `
+                    <div class="meta-contagem-chip batida">
+                        <span>${nomeMeta}:</span>
+                        <strong>${qtdDias} ${qtdDias === 1 ? 'dia' : 'dias'}</strong>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('mes-metas-nao-batidas-chips').innerHTML = METAS_NAO_BATIDAS.map(nomeMeta => {
+                const qtdDias = contagemPorMeta.get(nomeMeta) || 0;
+                return `
+                    <div class="meta-contagem-chip nao-batida">
+                        <span>${nomeMeta}:</span>
+                        <strong>${qtdDias} ${qtdDias === 1 ? 'dia' : 'dias'}</strong>
+                    </div>
+                `;
+            }).join('');
+
+            // Renderiza lista de despesas da loja do mês
+            const listaDespesasEl = document.getElementById('lista-despesas-loja');
+            if (despesasMes.length === 0) {
+                listaDespesasEl.innerHTML = `<div style="font-size: 12px; color: #94a3b8;">Nenhuma despesa lançada para ${NOMES_MESES[mesAlvo]}/${anoAlvo}.</div>`;
+            } else {
+                listaDespesasEl.innerHTML = despesasMes.map(d => {
+                    const dataDisp = d.data ? formatarDataCurtaBR(d.data) : '';
+                    return `
+                        <div class="despesa-item">
+                            <div class="despesa-item-esq">
+                                <strong>${d.descricao}</strong>
+                                ${dataDisp ? `<span style="font-size: 11px; color: #94a3b8;">• ${dataDisp}</span>` : ''}
+                            </div>
+                            <div class="despesa-item-dir">
+                                <strong style="color: #fca5a5;">${formatarMoeda(d.valor)}</strong>
+                                <button type="button" class="btn-del-despesa" onclick="removerDespesaLoja('${d.id}')" title="Excluir despesa">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function obterVendasPorPeriodo(dataSelecionadaISO, periodo) {
+            const baseDate = parseDataLocalISO(dataSelecionadaISO);
+
+            if (periodo === 'dia') {
+                return todasVendas.filter(v => v.data && obterDataLocalISO(new Date(v.data)) === dataSelecionadaISO);
+            }
+
+            if (periodo === 'semana') {
+                const { isoInicio, isoFim } = obterLimitesSemana(dataSelecionadaISO);
+                return todasVendas.filter(v => {
+                    if (!v.data) return false;
+                    const isoVenda = obterDataLocalISO(new Date(v.data));
+                    return isoVenda >= isoInicio && isoVenda <= isoFim;
+                });
+            }
+
+            // 'mes'
+            const anoAlvo = baseDate.getFullYear();
+            const mesAlvo = baseDate.getMonth();
+            return todasVendas.filter(v => {
+                if (!v.data) return false;
+                const d = new Date(v.data);
+                return d.getFullYear() === anoAlvo && d.getMonth() === mesAlvo;
+            });
+        }
+
+        function renderizarMaisVendidos(dataSelecionadaISO) {
+            const listaEl = document.getElementById('lista-mais-vendidos');
+            const subtituloEl = document.getElementById('mv-periodo-subtitulo');
+            const baseDate = parseDataLocalISO(dataSelecionadaISO);
+
+            if (periodoMaisVendidosAtual === 'dia') {
+                const [a, m, d] = dataSelecionadaISO.split('-');
+                subtituloEl.innerText = `Ranking do dia ${d}/${m}/${a} (agrupado pelo SKU principal; clique no SKU para expandir cores/variações)`;
+            } else if (periodoMaisVendidosAtual === 'semana') {
+                const { inicioSemana, fimSemana } = obterLimitesSemana(dataSelecionadaISO);
+                const fmt = (dt) => `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
+                subtituloEl.innerText = `Ranking da semana de ${fmt(inicioSemana)} a ${fmt(fimSemana)} (Dom a Sáb • agrupado por SKU principal)`;
+            } else {
+                subtituloEl.innerText = `Ranking mensal de ${NOMES_MESES[baseDate.getMonth()]} de ${baseDate.getFullYear()} (agrupado por SKU principal)`;
+            }
+
+            const vendasPeriodo = obterVendasPorPeriodo(dataSelecionadaISO, periodoMaisVendidosAtual);
+            const agregado = new Map();
+
+            vendasPeriodo.forEach(v => {
+                if (!Array.isArray(v.itens)) return;
+                v.itens.forEach(item => {
+                    const qtd = parseInt(item.quantidade) || 1;
+                    const precoUnit = parseFloat(item.preco) || 0;
+                    const skuPrincipal = obterSkuPrincipalDoItem(item);
+                    const chave = skuPrincipal.toLowerCase();
+                    if (!chave) return;
+
+                    const variacaoDesc = (item.variacaoInfo || item.cor || 'Padrão').toString().trim();
+                    const skuVariacaoReal = (item.sku_variacao || skuPrincipal).toString().trim().toUpperCase();
+
+                    const custoUnit = obterCustoUnitarioItem(item);
+                    const atual = agregado.get(chave) || {
+                        chave,
+                        nome: item.nome || mapaProdutoInfoPorId[item.produtoId]?.nome || 'Produto sem nome',
+                        sku: skuPrincipal,
+                        quantidade: 0,
+                        custoTotal: 0,
+                        valorTotal: 0,
+                        variacoesMap: new Map()
+                    };
+
+                    atual.quantidade += qtd;
+                    atual.custoTotal += custoUnit * qtd;
+                    atual.valorTotal += precoUnit * qtd;
+
+                    // Consolida variações iguais (mesma cor/tamanho/sku_variacao) somando peças, custo, valor e ocorrências
+                    const chaveVar = `${skuVariacaoReal}|${variacaoDesc.toLowerCase()}`;
+                    const varExistente = atual.variacoesMap.get(chaveVar) || {
+                        skuVariacao: skuVariacaoReal,
+                        descricao: variacaoDesc,
+                        quantidade: 0,
+                        custo: 0,
+                        valor: 0,
+                        ocorrencias: 0
+                    };
+                    varExistente.quantidade += qtd;
+                    varExistente.custo += custoUnit * qtd;
+                    varExistente.valor += precoUnit * qtd;
+                    varExistente.ocorrencias += 1;
+                    atual.variacoesMap.set(chaveVar, varExistente);
+
+                    agregado.set(chave, atual);
+                });
+            });
+
+            const ranking = Array.from(agregado.values())
+                .map(prod => ({
+                    ...prod,
+                    variacoes: Array.from(prod.variacoesMap.values()).sort((a, b) => b.quantidade - a.quantidade)
+                }))
+                .sort((a, b) => {
+                    if (b.quantidade !== a.quantidade) return b.quantidade - a.quantidade;
+                    return b.valorTotal - a.valorTotal;
+                });
+
+            if (ranking.length === 0) {
+                listaEl.innerHTML = `<div class="empty-state">Nenhum produto vendido neste período.</div>`;
+                return;
+            }
+
+            listaEl.innerHTML = ranking.map((prod, idx) => {
+                const pos = idx + 1;
+                const rankClass = pos === 1 ? 'top1' : pos === 2 ? 'top2' : pos === 3 ? 'top3' : '';
+                const pecaTexto = prod.quantidade === 1 ? '1 peça' : `${prod.quantidade} peças`;
+
+                const temVariacoes = prod.variacoes.length > 0;
+                const estaExpandido = skusExpandidos.has(prod.chave);
+                const chaveEnc = encodeURIComponent(prod.chave);
+
+                const variacoesHtml = prod.variacoes.map((vr, vIdx) => {
+                    const repetidaBadge = vr.ocorrencias > 1
+                        ? `<span class="tag-repetida">${vr.ocorrencias}x</span>`
+                        : '';
+                    const skuVarTag = vr.skuVariacao && vr.skuVariacao !== prod.sku
+                        ? `<span style="background: #f1f5f9; color: #475569; padding: 1px 6px; border-radius: 4px; font-size: 10.5px; font-family: monospace; margin-left: 6px;">${vr.skuVariacao}</span>`
+                        : '';
+                    return `
+                        <div class="mv-var-item">
+                            <div class="mv-var-esq">
+                                <span class="mv-var-rep-slot">${repetidaBadge}</span>
+                                <span class="mv-var-pos">#${vIdx + 1}</span>
+                                <span>• ${vr.descricao}</span>
+                                ${skuVarTag}
+                            </div>
+                            <div class="mv-var-dir">
+                                <span class="mv-var-qtd">${vr.quantidade} ${vr.quantidade === 1 ? 'peça' : 'peças'}</span>
+                                <span class="mv-var-custo">Mercadoria: ${formatarMoeda(vr.custo)}</span>
+                                <span class="mv-var-val">${formatarMoeda(vr.valor)}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="mv-grupo">
+                        <div class="mv-row ${temVariacoes ? 'expansivel' : ''}" ${temVariacoes ? `onclick="alternarExpansaoSku('${chaveEnc}')"` : ''}>
+                            <div class="mv-esq">
+                                <span class="mv-rank ${rankClass}">${pos}</span>
+                                <div class="mv-nome-wrap">
+                                    <span class="mv-nome">${prod.nome}</span>
+                                    <div class="mv-meta">
+                                        <span>SKU Principal: <strong>${prod.sku}</strong></span>
+                                        ${temVariacoes ? `
+                                            <span class="tag-variacoes-btn">
+                                                <i class="bi ${estaExpandido ? 'bi-chevron-up' : 'bi-chevron-down'}"></i>
+                                                ${prod.variacoes.length} ${prod.variacoes.length === 1 ? 'variação' : 'variações'}
+                                            </span>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mv-dir">
+                                <span class="mv-qtd-pill">${pecaTexto}</span>
+                                <span class="mv-var-custo">Mercadoria: ${formatarMoeda(prod.custoTotal)}</span>
+                                <span class="mv-total-val">${formatarMoeda(prod.valorTotal)}</span>
+                            </div>
+                        </div>
+                        ${temVariacoes ? `
+                            <div class="mv-variacoes-painel ${estaExpandido ? 'aberta' : ''}">
+                                <div class="mv-var-titulo">Variações registradas no SKU Principal ${prod.sku} (soma total consolidada)</div>
+                                ${variacoesHtml}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function carregarDados() {
+            const container = document.getElementById('lista-vendas-container');
+            try {
+                const [resVendas, resProdutos] = await Promise.all([
+                    fetch('http://localhost:3000/vendas-pdv'),
+                    fetch('http://localhost:3000/produtos')
+                ]);
+
+                const dadosVendas = await resVendas.json();
+                const dadosProdutos = await resProdutos.json();
+
+                todasVendas = dadosVendas.vendas || [];
+                montarMapasDeCusto(dadosProdutos.produtos || []);
+
+                renderizarTudo();
+            } catch (err) {
+                console.error('Erro ao buscar dados:', err);
+                container.innerHTML = '<div class="empty-state" style="color: var(--danger);">Erro ao conectar com o servidor (localhost:3000).</div>';
+            }
+        }
+
+        function renderizarResumoSemanal(dataSelecionadaISO) {
+            const { inicioSemana, fimSemana } = obterLimitesSemana(dataSelecionadaISO);
+
+            const formatarCurto = (d) => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+            document.getElementById('semanal-periodo-label').innerText =
+                `Semana: ${formatarCurto(inicioSemana)} a ${formatarCurto(fimSemana)}`;
+
+            let semanaVendas = 0;
+            let semanaMercadoria = 0;
+            let semanaLucro = 0;
+            let semanaQtdVendas = 0;
+            let semanaQtdPecas = 0;
+
+            let cardsHtml = '';
+
+            for (let i = 0; i < 7; i++) {
+                const diaAtual = new Date(inicioSemana);
+                diaAtual.setDate(inicioSemana.getDate() + i);
+                const isoDia = obterDataLocalISO(diaAtual);
+
+                const vendasDoDia = todasVendas.filter(v => v.data && obterDataLocalISO(new Date(v.data)) === isoDia);
+                const m = calcularMetricasDeLista(vendasDoDia);
+                const metaInfo = calcularMetaDiaria(m.totalVendas, diaAtual.getMonth());
+
+                semanaVendas += m.totalVendas;
+                semanaMercadoria += m.totalMercadoria;
+                semanaLucro += m.lucro;
+                semanaQtdVendas += m.qtdVendas;
+                semanaQtdPecas += m.totalPecas;
+
+                const selecionadoClass = isoDia === dataSelecionadaISO ? 'selecionado' : '';
+
+                cardsHtml += `
+                    <div class="dia-card ${selecionadoClass}" onclick="selecionarDiaDaSemana('${isoDia}')" title="Clique para ver o dia ${formatarCurto(diaAtual)}">
+                        <div class="dia-card-topo">
+                            <span class="dia-nome">${NOMES_DIAS_SEMANA[i]}</span>
+                            <span class="dia-data">${formatarCurto(diaAtual)}</span>
+                        </div>
+                        <div class="dia-linha vendas">
+                            <span>Vendas</span>
+                            <strong>${formatarMoeda(m.totalVendas)}</strong>
+                        </div>
+                        <div class="dia-linha mercadoria">
+                            <span>Mercadoria</span>
+                            <strong>${formatarMoeda(m.totalMercadoria)}</strong>
+                        </div>
+                        <div class="dia-linha lucro">
+                            <span>Lucro</span>
+                            <strong>${formatarMoeda(m.lucro)}</strong>
+                        </div>
+                        <div class="dia-divisor"></div>
+                        <div class="dia-linha">
+                            <span>Ticket Médio</span>
+                            <strong>${formatarMoeda(m.ticketMedio)}</strong>
+                        </div>
+                        <div class="dia-linha">
+                            <span>Vendas Realizadas</span>
+                            <strong>${m.qtdVendas}</strong>
+                        </div>
+                        <div class="dia-linha">
+                            <span>Peças Vendidas</span>
+                            <strong>${m.totalPecas}</strong>
+                        </div>
+                        <div class="dia-linha desconto">
+                            <span>Descontos</span>
+                            <strong>${formatarMoeda(m.totalDesconto)}</strong>
+                        </div>
+                        <div class="dia-meta-rodape">
+                            <span class="meta-pill ${metaInfo.badgeClass}">${metaInfo.nome}</span>
+                            <span style="font-size: 10px; color: var(--text-sub);">${metaInfo.faixaTexto}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const semanaTicketMedio = semanaQtdVendas > 0 ? (semanaVendas / semanaQtdVendas) : 0;
+
+            document.getElementById('dias-semana-grid').innerHTML = cardsHtml;
+            document.getElementById('semana-total-vendas').innerText = formatarMoeda(semanaVendas);
+            document.getElementById('semana-total-mercadoria').innerText = formatarMoeda(semanaMercadoria);
+            document.getElementById('semana-total-lucro').innerText = formatarMoeda(semanaLucro);
+            document.getElementById('semana-ticket-medio').innerText = formatarMoeda(semanaTicketMedio);
+            document.getElementById('semana-qtd-vendas').innerText = `${semanaQtdVendas}`;
+            document.getElementById('semana-qtd-pecas').innerText = `${semanaQtdPecas}`;
+        }
+
+        function renderizarTudo() {
+            const inputData = document.getElementById('filtro-data');
+            const dataSelecionada = inputData.value || obterDataLocalISO();
+            inputData.value = dataSelecionada;
+
+            const dataObj = parseDataLocalISO(dataSelecionada);
+            const partes = dataSelecionada.split('-');
+            const dataBR = `${partes[2]}/${partes[1]}/${partes[0]}`;
+            document.getElementById('subtitulo-data').innerText = `Exibindo movimentação do dia ${dataBR}`;
+
+            const vendasDoDia = todasVendas.filter(v => {
+                if (!v.data) return false;
+                return obterDataLocalISO(new Date(v.data)) === dataSelecionada;
+            });
+
+            vendasDoDia.sort((a, b) => new Date(b.data) - new Date(a.data));
+
+            const metricasDia = calcularMetricasDeLista(vendasDoDia);
+            const metaDia = calcularMetaDiaria(metricasDia.totalVendas, dataObj.getMonth());
+            const margemLucro = metricasDia.totalVendas > 0
+                ? ((metricasDia.lucro / metricasDia.totalVendas) * 100).toFixed(1).replace('.', ',')
+                : '0,0';
+            const mediaPecasPorVenda = metricasDia.qtdVendas > 0
+                ? (metricasDia.totalPecas / metricasDia.qtdVendas).toFixed(1).replace('.', ',')
+                : '0,0';
+
+            const porPagamento = {
+                dinheiro: 0,
+                pix: 0,
+                cartao_credito: 0,
+                cartao_debito: 0
+            };
+
+            vendasDoDia.forEach(v => {
+                let brutoVenda = 0;
+                if (Array.isArray(v.itens)) {
+                    v.itens.forEach(item => {
+                        const qtd = parseInt(item.quantidade) || 1;
+                        brutoVenda += (parseFloat(item.preco) || 0) * qtd;
+                    });
+                }
+                if (brutoVenda === 0) {
+                    brutoVenda = parseFloat(v.subtotal || v.total || 0);
+                }
+                const descontoVenda = parseFloat(v.desconto || 0);
+                const liquidoVenda = v.total !== undefined
+                    ? parseFloat(v.total)
+                    : Math.max(0, brutoVenda - descontoVenda);
+
+                const forma = (v.formaPagamento || '').toLowerCase();
+                if (porPagamento.hasOwnProperty(forma)) {
+                    porPagamento[forma] += liquidoVenda;
+                }
+            });
+
+            // Destaque Especial de Meta Batida (fora do grid de cards)
+            document.getElementById('meta-destaque-nome').innerText = metaDia.nome;
+            const faixaBannerEl = document.getElementById('meta-destaque-faixa');
+            faixaBannerEl.className = `meta-pill ${metaDia.badgeClass}`;
+            faixaBannerEl.innerText = `${metaDia.faixaTexto} • ${formatarMoeda(metricasDia.totalVendas)}`;
+            document.getElementById('meta-destaque-detalhe').innerText = metaDia.detalhe;
+            document.getElementById('meta-destaque-regra').innerText = metaDia.regraResumo;
+
+            // Atualiza Cards do Dia
+            document.getElementById('kpi-total-vendas').innerText = formatarMoeda(metricasDia.totalVendas);
+            document.getElementById('kpi-total-mercadoria').innerText = formatarMoeda(metricasDia.totalMercadoria);
+
+            const lucroEl = document.getElementById('kpi-lucro-dia');
+            lucroEl.innerText = formatarMoeda(metricasDia.lucro);
+            lucroEl.style.color = metricasDia.lucro >= 0 ? 'var(--emerald-dark)' : 'var(--danger)';
+            document.getElementById('kpi-margem-lucro').innerText = `Vendas - Mercadoria (${margemLucro}%)`;
+
+            document.getElementById('kpi-ticket-medio').innerText = formatarMoeda(metricasDia.ticketMedio);
+            document.getElementById('kpi-qtd-vendas').innerText = `${metricasDia.qtdVendas} ${metricasDia.qtdVendas === 1 ? 'venda' : 'vendas'}`;
+            document.getElementById('kpi-qtd-pecas').innerText = `${metricasDia.totalPecas} ${metricasDia.totalPecas === 1 ? 'peça' : 'peças'}`;
+            document.getElementById('kpi-pecas-por-venda').innerText = `Média de ${mediaPecasPorVenda} peças/venda`;
+            document.getElementById('kpi-total-desconto').innerText = formatarMoeda(metricasDia.totalDesconto);
+
+            // Barra de formas de pagamento
+            document.getElementById('resumo-pagamentos').innerHTML = `
+                <div class="pgto-chip"><span><i class="bi bi-qr-code"></i> PIX</span><strong>${formatarMoeda(porPagamento.pix)}</strong></div>
+                <div class="pgto-chip"><span><i class="bi bi-cash-stack"></i> Dinheiro</span><strong>${formatarMoeda(porPagamento.dinheiro)}</strong></div>
+                <div class="pgto-chip"><span><i class="bi bi-credit-card"></i> Crédito</span><strong>${formatarMoeda(porPagamento.cartao_credito)}</strong></div>
+                <div class="pgto-chip"><span><i class="bi bi-credit-card-2-front"></i> Débito</span><strong>${formatarMoeda(porPagamento.cartao_debito)}</strong></div>
+            `;
+
+            // Lista de Vendas do Dia
+            const container = document.getElementById('lista-vendas-container');
+            document.getElementById('contador-lista').innerText = `${metricasDia.qtdVendas} registro(s)`;
+
+            if (metricasDia.qtdVendas === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="bi bi-inbox" style="font-size: 40px; display: block; margin-bottom: 10px;"></i>
+                        Nenhuma venda registrada em ${dataBR}.
+                    </div>
+                `;
+            } else {
+                const nomesPgto = {
+                    dinheiro: 'Dinheiro',
+                    pix: 'PIX',
+                    cartao_credito: 'Cartão Crédito',
+                    cartao_debito: 'Cartão Débito'
+                };
+
+                container.innerHTML = vendasDoDia.map(v => {
+                    const hora = new Date(v.data).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                    const formaLabel = nomesPgto[v.formaPagamento] || v.formaPagamento || 'N/A';
+                    const clienteNome = v.clienteNome || 'Cliente avulso';
+
+                    let mercadoriaVenda = 0;
+                    let custoTotalDestaVenda = 0;
+
+                    const itensHtml = (v.itens || []).map(item => {
+                        const qtd = parseInt(item.quantidade) || 1;
+                        const totalItemVenda = (parseFloat(item.preco) || 0) * qtd;
+                        const custoUnit = obterCustoUnitarioItem(item);
+                        const totalItemCusto = custoUnit * qtd;
+
+                        mercadoriaVenda += totalItemVenda;
+                        custoTotalDestaVenda += totalItemCusto;
+
+                        return `
+                            <div class="item-linha">
+                                <div>
+                                    <strong>${qtd}x</strong> ${item.nome}
+                                    <span style="color: var(--text-sub); font-size: 12px;">(${item.variacaoInfo || '-'})</span>
+                                    <span style="background: #f1f5f9; color: #64748b; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-family: monospace; margin-left: 6px;">
+                                        ${item.sku_variacao || 'N/A'}
+                                    </span>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span style="font-size: 11px; color: var(--blue); margin-right: 10px;">Custo: ${formatarMoeda(totalItemCusto)}</span>
+                                    <strong>${formatarMoeda(totalItemVenda)}</strong>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    const desconto = parseFloat(v.desconto || 0);
+                    const finalVenda = v.total !== undefined
+                        ? parseFloat(v.total)
+                        : Math.max(0, mercadoriaVenda - desconto);
+                    const lucroVenda = finalVenda - custoTotalDestaVenda;
+
+                    return `
+                        <div class="venda-card">
+                            <div class="venda-topo">
+                                <div>
+                                    <strong style="color: var(--blue);">#${(v.id || '').slice(-6).toUpperCase()}</strong>
+                                    <span style="font-size: 12px; color: var(--text-sub); margin-left: 8px;">${hora}</span>
+                                    <div class="venda-badges">
+                                        <span class="badge badge-pgto">💳 ${formaLabel}</span>
+                                        <span class="badge badge-cliente">👤 ${clienteNome}</span>
+                                        <span class="badge badge-lucro">📈 Lucro: ${formatarMoeda(lucroVenda)}</span>
+                                    </div>
+                                </div>
+                                <div class="venda-valores">
+                                    <div class="valor-custo-linha">Mercadoria: ${formatarMoeda(custoTotalDestaVenda)}</div>
+                                    ${desconto > 0 ? `<div class="valor-desconto-linha">Desconto: - ${formatarMoeda(desconto)}</div>` : ''}
+                                    <div class="valor-final-linha">${formatarMoeda(finalVenda)}</div>
+                                </div>
+                            </div>
+                            <div class="venda-itens">
+                                ${itensHtml || '<div style="font-size: 12px; color: #94a3b8;">Sem itens detalhados</div>'}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Resumo mensal posicionado abaixo das vendas do dia
+            renderizarResumoMensal(dataSelecionada);
+
+            // Resumo da semana (Dom a Sáb)
+            renderizarResumoSemanal(dataSelecionada);
+
+            // Lista única de produtos mais vendidos agrupada por SKU principal com variações expansíveis
+            renderizarMaisVendidos(dataSelecionada);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('filtro-data').value = obterDataLocalISO();
+            document.getElementById('filtro-data').addEventListener('change', renderizarTudo);
+            carregarDados();
+        });
+    </script>
+</body>
+
+</html>
