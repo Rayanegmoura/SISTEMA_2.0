@@ -121,6 +121,35 @@
             text-decoration: none;
         }
 
+        .btn-status-loja {
+            border: 1.5px solid transparent;
+            font-weight: 700;
+        }
+
+        .btn-status-loja.aberta {
+            background: #ecfdf5;
+            color: #047857;
+            border-color: #6ee7b7;
+        }
+
+        .btn-status-loja.fechada {
+            background: #fef2f2;
+            color: #b91c1c;
+            border-color: #fca5a5;
+        }
+
+        .meta-fechada {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+
+        .dia-card.dia-fechado {
+            background: #f8fafc;
+            opacity: 0.78;
+            border-style: dashed;
+        }
+
         /* Títulos de Seção */
         .secao-rotulo {
             font-size: 13px;
@@ -1372,6 +1401,7 @@
             font-weight: 800;
             color: var(--text-main);
             min-width: 85px;
+            text-align: right;
         }
 
         .mv-variacoes-painel {
@@ -1416,17 +1446,9 @@
             min-width: 0;
         }
 
-        .mv-var-rep-slot {
-            width: 34px;
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: flex-start;
-        }
-
         .mv-var-pos {
             display: inline-block;
-            min-width: 24px;
+            min-width: 32px;
             font-weight: 800;
             color: var(--text-main);
         }
@@ -1446,33 +1468,374 @@
             margin-right: 12px;
         }
 
-        .mv-var-custo {
+        .mv-var-val {
             display: inline-block;
-            min-width: 102px;
+            min-width: 82px;
             text-align: right;
-            color: var(--blue);
-            font-weight: 600;
+            font-weight: 800;
+            color: var(--text-main);
             margin-right: 12px;
         }
 
-        .mv-var-val {
+        .mv-var-custo {
             display: inline-block;
-            min-width: 78px;
+            min-width: 82px;
             text-align: right;
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 12.5px;
+        }
+
+
+    
+        /* =====================================================================
+           ABAS DE NAVEGAÇÃO & DASHBOARD ANUAL
+        ===================================================================== */
+        .view-tabs {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            gap: 4px;
+        }
+
+        .view-tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-sub);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .view-tab-btn:hover {
+            color: var(--text-main);
+        }
+
+        .view-tab-btn.ativa {
+            background: #0f172a;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+        }
+
+        .dashboard-anual-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .dash-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #064e3b 100%);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 22px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
+        }
+
+        .dash-hero h2 {
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dash-hero p {
+            font-size: 12.5px;
+            color: #cbd5e1;
+            margin-top: 4px;
+        }
+
+        .dash-ano-badge {
+            background: rgba(16, 185, 129, 0.22);
+            color: #6ee7b7;
+            border: 1px solid rgba(110, 231, 183, 0.45);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .dash-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+
+        .dash-card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .dash-card-header h3 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dash-card-sub {
+            font-size: 12px;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        .tabela-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .dash-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            min-width: 920px;
+        }
+
+        .dash-table.compacta {
+            min-width: 580px;
+        }
+
+        .dash-table th {
+            background: #f8fafc;
+            color: var(--text-sub);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .dash-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            color: var(--text-main);
+            vertical-align: middle;
+        }
+
+        .dash-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .dash-table tfoot td {
+            background: #0f172a;
+            color: #ffffff;
+            font-weight: 800;
+            padding: 11px 12px;
+        }
+
+        .var-positiva {
+            color: #047857;
+            font-weight: 800;
+        }
+
+        .var-negativa {
+            color: #b91c1c;
+            font-weight: 800;
+        }
+
+        .var-neutra {
+            color: var(--text-sub);
+            font-weight: 700;
+        }
+
+        .pill-meta-sim {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .pill-meta-nao {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .dash-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 18px;
+        }
+
+        @media (max-width: 520px) {
+            .dash-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ranking-destaques {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .destaque-mes-box {
+            border-radius: 14px;
+            padding: 14px 16px;
+            border: 1.5px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .destaque-mes-box.melhor {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-color: #34d399;
+        }
+
+        .destaque-mes-box.pior {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border-color: #f87171;
+        }
+
+        .destaque-mes-box small {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .destaque-mes-box.melhor small {
+            color: #065f46;
+        }
+
+        .destaque-mes-box.pior small {
+            color: #991b1b;
+        }
+
+        .destaque-mes-box strong {
+            font-size: 18px;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .destaque-mes-box span {
+            font-size: 12px;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .ranking-lista-meses {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ranking-mes-linha {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .ranking-mes-linha.top-mes {
+            background: #f0fdf4;
+            border-color: #6ee7b7;
+        }
+
+        .ranking-mes-linha.bot-mes {
+            background: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        .ranking-mes-esq {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ranking-pos-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ranking-mes-dir {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            font-size: 12.5px;
+        }
+
+        .metas-separadas-resumo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .meta-mini-stat {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        .meta-mini-stat small {
+            display: block;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-sub);
+        }
+
+        .meta-mini-stat strong {
+            font-size: 15px;
             font-weight: 800;
             color: var(--text-main);
         }
 
-        .tag-repetida {
-            background: #fef3c7;
-            color: #92400e;
-            border: 1px solid #fcd34d;
-            font-size: 10.5px;
-            font-weight: 800;
-            padding: 1px 7px;
-            border-radius: 999px;
-            display: inline-block;
-        }
     </style>
 </head>
 
@@ -1488,6 +1851,17 @@
                 </div>
 
                 <div class="filtro-box">
+                    <div class="view-tabs" role="tablist" aria-label="Alternar visualização">
+                        <button type="button" id="tab-btn-resumo" class="view-tab-btn ativa" onclick="alternarAbaPrincipal('resumo', this)" title="Resumo Diário, Mensal e Semanal">
+                            <i class="bi bi-receipt"></i> Resumo
+                        </button>
+                        <button type="button" id="tab-btn-dashboard" class="view-tab-btn" onclick="alternarAbaPrincipal('dashboard', this)" title="Dashboard Anual Completo">
+                            <i class="bi bi-speedometer2"></i> Dashboard Anual
+                        </button>
+                    </div>
+                    <button type="button" id="btn-toggle-loja-status" class="btn-acao btn-status-loja aberta" onclick="alternarStatusLojaDia()" title="Alternar se a loja abriu ou ficou fechada/feriado neste dia">
+                        <i class="bi bi-shop"></i> Loja Aberta
+                    </button>
                     <input type="date" id="filtro-data">
                     <button class="btn-acao btn-filtrar" onclick="renderizarTudo()">
                         <i class="bi bi-funnel-fill"></i> Filtrar
@@ -1501,6 +1875,7 @@
                 </div>
             </div>
 
+            <div id="view-resumo">
             <!-- Resumo do Dia Selecionado -->
             <div class="secao-rotulo"><i class="bi bi-sun-fill" style="color: var(--amber);"></i> Resumo do Dia Selecionado</div>
 
@@ -1706,6 +2081,11 @@
 
                     <div class="mes-metas-resumo-grid">
                         <div class="mes-meta-stat">
+                            <small>Dias Trabalhados no Mês</small>
+                            <strong id="mes-dias-trabalhados">0 dias</strong>
+                            <span id="mes-dias-fechados-detalhe">0 dia(s) fechado(s)/feriado</span>
+                        </div>
+                        <div class="mes-meta-stat">
                             <small>Soma das Metas Batidas (Meta 1 a Master)</small>
                             <strong id="mes-soma-metas-batidas">R$ 0,00</strong>
                             <span id="mes-soma-metas-detalhe">Total faturado nos dias com meta batida</span>
@@ -1812,6 +2192,7 @@
                         <button type="button" class="mv-tab ativa" data-periodo="dia" onclick="alterarPeriodoMaisVendidos('dia', this)">Dia</button>
                         <button type="button" class="mv-tab" data-periodo="semana" onclick="alterarPeriodoMaisVendidos('semana', this)">Semana</button>
                         <button type="button" class="mv-tab" data-periodo="mes" onclick="alterarPeriodoMaisVendidos('mes', this)">Mês</button>
+                        <button type="button" class="mv-tab" data-periodo="ano" onclick="alterarPeriodoMaisVendidos('ano', this)">Ano</button>
                     </div>
                 </div>
                 <div class="mv-periodo-info" id="mv-periodo-subtitulo">Período: --</div>
@@ -1819,6 +2200,190 @@
                     <div class="empty-state">Carregando ranking...</div>
                 </div>
             </section>
+
+
+            </div>
+
+
+            <!-- ABA 2: DASHBOARD ANUAL -->
+            <div id="view-dashboard-anual" class="dashboard-anual-wrapper" style="display: none;">
+                <section class="dash-hero">
+                    <div>
+                        <h2><i class="bi bi-speedometer2" style="color: #6ee7b7;"></i> Dashboard Anual Completo</h2>
+                        <p id="dash-anual-subtitulo">Consolidado anual de todos os meses, metas, ranking e comparativo com o ano anterior</p>
+                    </div>
+                    <span class="dash-ano-badge" id="dash-ano-badge">Ano --</span>
+                </section>
+
+                <!-- 1. Tabela Geral de Todos os Meses do Ano -->
+                <section class="dash-card">
+                    <div class="dash-card-header">
+                        <h3><i class="bi bi-calendar3-range-fill" style="color: var(--primary);"></i> Resumo Completo de Todos os Meses</h3>
+                        <span class="dash-card-sub" id="dash-meses-sub">Jan a Dez • Inclui comparativo vs mês anterior, gastos/dívida, pró-labore e meta mensal</span>
+                    </div>
+                    <div class="tabela-scroll">
+                        <table class="dash-table" id="tabela-todos-meses">
+                            <thead>
+                                <tr>
+                                    <th>Mês</th>
+                                    <th>Faturamento</th>
+                                    <th>Mercadoria</th>
+                                    <th>Lucro (R$)</th>
+                                    <th>Lucro (%)</th>
+                                    <th>Vs. Mês Anterior</th>
+                                    <th>Gastos / Dívida</th>
+                                    <th>Pró-Labore</th>
+                                    <th>Vendas Feitas</th>
+                                    <th>Produtos Vendidos</th>
+                                    <th>Meta do Mês</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-todos-meses"></tbody>
+                            <tfoot id="tfoot-todos-meses"></tfoot>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 2. Tabela de Indicadores Anuais + Tabela de Metas Mensais Batidas -->
+                <div class="dash-grid-2">
+                    <section class="dash-card">
+                        <div class="dash-card-header">
+                            <h3><i class="bi bi-clipboard-data-fill" style="color: var(--blue);"></i> Indicadores Chave do Ano</h3>
+                            <span class="dash-card-sub">Desempenho consolidado</span>
+                        </div>
+                        <div class="tabela-scroll">
+                            <table class="dash-table compacta">
+                                <thead>
+                                    <tr>
+                                        <th>Indicador</th>
+                                        <th>Resultado</th>
+                                        <th>Detalhes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-indicadores-ano"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="dash-card">
+                        <div class="dash-card-header">
+                            <h3><i class="bi bi-bullseye" style="color: var(--purple);"></i> Metas Mensais Batidas no Ano</h3>
+                            <span class="dash-card-sub" id="dash-metas-mensais-resumo">0 de 12 meses</span>
+                        </div>
+                        <div class="tabela-scroll">
+                            <table class="dash-table compacta">
+                                <thead>
+                                    <tr>
+                                        <th>Faixa / Meta Mensal</th>
+                                        <th>Qtd. Meses</th>
+                                        <th>Quais Meses Bateram</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-metas-mensais-ano"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 3. Tabela Exclusiva de Dezembro e Suas Metas -->
+                <section class="dash-card">
+                    <div class="dash-card-header">
+                        <h3><i class="bi bi-stars" style="color: #d97706;"></i> Tabela Exclusiva de Dezembro e Suas Metas</h3>
+                        <span class="dash-card-sub" id="dash-dezembro-sub">Regras especiais de fim de ano (Meta Mensal + Metas Diárias de Dezembro)</span>
+                    </div>
+                    <div class="metas-separadas-resumo" id="dash-dezembro-kpis"></div>
+                    <div class="tabela-scroll">
+                        <table class="dash-table compacta">
+                            <thead>
+                                <tr>
+                                    <th>Meta de Dezembro</th>
+                                    <th>Tipo / Faixa</th>
+                                    <th>Status / Dias Batidos</th>
+                                    <th>Observação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-dezembro-metas"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 4. Metas Diárias Batidas Separadas: Janeiro a Novembro vs Dezembro -->
+                <div class="dash-grid-2">
+                    <section class="dash-card">
+                        <div class="dash-card-header">
+                            <h3><i class="bi bi-calendar-check-fill" style="color: var(--emerald-dark);"></i> Metas Diárias: Janeiro a Novembro</h3>
+                            <span class="dash-card-sub">Separado do mês de Dezembro</span>
+                        </div>
+                        <div class="metas-separadas-resumo" id="dash-metas-jan-nov-kpis"></div>
+                        <div class="tabela-scroll">
+                            <table class="dash-table compacta">
+                                <thead>
+                                    <tr>
+                                        <th>Meta Diária (Jan–Nov)</th>
+                                        <th>Faixa</th>
+                                        <th>Dias</th>
+                                        <th>Situação</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-metas-jan-nov"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="dash-card">
+                        <div class="dash-card-header">
+                            <h3><i class="bi bi-calendar2-event-fill" style="color: #d97706;"></i> Metas Diárias: Dezembro</h3>
+                            <span class="dash-card-sub">Mesmas informações separadas para Dezembro</span>
+                        </div>
+                        <div class="metas-separadas-resumo" id="dash-metas-dez-kpis"></div>
+                        <div class="tabela-scroll">
+                            <table class="dash-table compacta">
+                                <thead>
+                                    <tr>
+                                        <th>Meta Diária (Dezembro)</th>
+                                        <th>Faixa</th>
+                                        <th>Dias</th>
+                                        <th>Situação</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-metas-dez"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 5. Ranking dos Melhores aos Piores Meses (Melhor e Pior Mês Destacados) -->
+                <section class="dash-card">
+                    <div class="dash-card-header">
+                        <h3><i class="bi bi-trophy-fill" style="color: #d97706;"></i> Ranking dos Meses (Do Melhor ao Pior)</h3>
+                        <span class="dash-card-sub">Ordenado por faturamento com melhor e pior mês em destaque</span>
+                    </div>
+                    <div class="ranking-destaques" id="dash-ranking-destaques"></div>
+                    <div class="ranking-lista-meses" id="dash-ranking-lista"></div>
+                </section>
+
+                <!-- 6. Comparativo com o Ano Anterior -->
+                <section class="dash-card">
+                    <div class="dash-card-header">
+                        <h3><i class="bi bi-arrow-left-right" style="color: var(--purple);"></i> Comparativo com o Ano Anterior</h3>
+                        <span class="dash-card-sub" id="dash-comparativo-sub">Ano atual vs ano anterior</span>
+                    </div>
+                    <div class="tabela-scroll">
+                        <table class="dash-table compacta">
+                            <thead>
+                                <tr>
+                                    <th>Métrica</th>
+                                    <th id="th-ano-anterior">Ano Anterior</th>
+                                    <th id="th-ano-atual">Ano Selecionado</th>
+                                    <th>Diferença (R$ / Qtd)</th>
+                                    <th>Variação (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-comparativo-ano"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
 
         </div>
     </main>
@@ -1834,8 +2399,10 @@
 
         const STORAGE_DESPESAS_KEY = 'er_fashion_despesas_loja_mensal_v1';
         const STORAGE_CAPITAL_GIRO_MANUAL_KEY = 'er_fashion_capital_giro_manual_v1';
+        const STORAGE_DIAS_FECHADOS_KEY = 'er_fashion_dias_fechados_v1';
         let despesasPorMes = carregarDespesasStorage();
         let capitalGiroManualPorMes = carregarCapitalGiroManualStorage();
+        let diasFechadosMap = carregarDiasFechadosStorage();
 
         const NOMES_DIAS_SEMANA = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
         const NOMES_MESES = [
@@ -1891,6 +2458,52 @@
             }
         }
 
+        function carregarDiasFechadosStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_DIAS_FECHADOS_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function salvarDiasFechadosStorage() {
+            try {
+                localStorage.setItem(STORAGE_DIAS_FECHADOS_KEY, JSON.stringify(diasFechadosMap));
+            } catch (e) {
+                console.error('Erro ao salvar dias fechados:', e);
+            }
+        }
+
+        function isDiaFechado(isoData) {
+            return Boolean(diasFechadosMap[isoData]);
+        }
+
+        function alternarStatusLojaDia() {
+            const inputData = document.getElementById('filtro-data');
+            const dataSelecionada = inputData.value || obterDataLocalISO();
+            if (diasFechadosMap[dataSelecionada]) {
+                delete diasFechadosMap[dataSelecionada];
+            } else {
+                diasFechadosMap[dataSelecionada] = true;
+            }
+            salvarDiasFechadosStorage();
+            renderizarTudo();
+        }
+
+        function atualizarBotaoStatusLoja(dataSelecionada) {
+            const btn = document.getElementById('btn-toggle-loja-status');
+            if (!btn) return;
+            const fechado = isDiaFechado(dataSelecionada);
+            if (fechado) {
+                btn.className = 'btn-acao btn-status-loja fechada';
+                btn.innerHTML = '<i class="bi bi-door-closed-fill"></i> Loja Fechada / Feriado';
+            } else {
+                btn.className = 'btn-acao btn-status-loja aberta';
+                btn.innerHTML = '<i class="bi bi-shop"></i> Loja Aberta';
+            }
+        }
+
         function obterChaveMes(dataSelecionadaISO) {
             return dataSelecionadaISO.slice(0, 7); // 'YYYY-MM'
         }
@@ -1937,9 +2550,22 @@
          * Não batidas: '0 vendas' e 'Meta Abaixo'.
          * Batidas: 'Meta 1', 'Meta 2', 'Meta 3', 'Meta 4', 'Meta 5', 'Meta Master'.
          */
-        function calcularMetaDiaria(valorVendas, mesIndex) {
+        function calcularMetaDiaria(valorVendas, mesIndex, fechado = false) {
             const valor = parseFloat(valorVendas) || 0;
             const ehDezembro = mesIndex === 11;
+
+            if (fechado) {
+                return {
+                    nome: 'Loja Fechada',
+                    nivel: -1,
+                    batida: false,
+                    fechada: true,
+                    badgeClass: 'meta-fechada',
+                    faixaTexto: 'Não contabilizado',
+                    regraResumo: 'Dia fechado / feriado',
+                    detalhe: 'Dia marcado como loja fechada ou feriado (não entra nas metas nem dias trabalhados).'
+                };
+            }
 
             if (valor <= 0) {
                 return {
@@ -2416,39 +3042,46 @@
             const contagemPorMeta = new Map();
             [...METAS_NAO_BATIDAS, ...METAS_BATIDAS].forEach(nomeMeta => contagemPorMeta.set(nomeMeta, 0));
 
-            diasComVenda.forEach(entry => {
-                if (!melhorDia || entry.valor > melhorDia.valor) {
-                    melhorDia = entry;
-                }
-                if (!piorDia || entry.valor < piorDia.valor) {
-                    piorDia = entry;
+            let diasTrabalhados = 0;
+            let diasFechadosContabilizados = 0;
+            let diasZeroContabilizados = 0;
+
+            for (let diaNum = 1; diaNum <= limiteDiaAteHoje; diaNum++) {
+                const isoDia = `${anoAlvo}-${String(mesAlvo + 1).padStart(2, '0')}-${String(diaNum).padStart(2, '0')}`;
+                const totalDia = totaisPorDia.get(isoDia) || 0;
+                const fechado = isDiaFechado(isoDia);
+
+                if (fechado) {
+                    diasFechadosContabilizados += 1;
+                    continue;
                 }
 
-                const metaDoDia = calcularMetaDiaria(entry.valor, mesAlvo);
+                diasTrabalhados += 1;
+
+                if (totalDia > 0) {
+                    if (!melhorDia || totalDia > melhorDia.valor) {
+                        melhorDia = { iso: isoDia, valor: totalDia };
+                    }
+                    if (!piorDia || totalDia < piorDia.valor) {
+                        piorDia = { iso: isoDia, valor: totalDia };
+                    }
+                } else {
+                    diasZeroContabilizados += 1;
+                }
+
+                const metaDoDia = calcularMetaDiaria(totalDia, mesAlvo, false);
                 contagemPorMeta.set(metaDoDia.nome, (contagemPorMeta.get(metaDoDia.nome) || 0) + 1);
 
                 if (metaDoDia.batida) {
-                    somaMetasBatidas += entry.valor;
+                    somaMetasBatidas += totalDia;
                     qtdDiasMetaBatida += 1;
                     if (!maiorMetaObj || metaDoDia.nivel > maiorMetaObj.nivel) {
-                        maiorMetaObj = { ...metaDoDia, valorDia: entry.valor, isoDia: entry.iso };
+                        maiorMetaObj = { ...metaDoDia, valorDia: totalDia, isoDia };
                     }
                 } else {
                     qtdDiasMetaNaoBatida += 1;
                 }
-            });
-
-            // Contabiliza '0 vendas' somente nos dias que já passaram (dia 1 até hoje, sem incluir dias futuros)
-            let diasZeroContabilizados = 0;
-            for (let diaNum = 1; diaNum <= limiteDiaAteHoje; diaNum++) {
-                const isoDia = `${anoAlvo}-${String(mesAlvo + 1).padStart(2, '0')}-${String(diaNum).padStart(2, '0')}`;
-                const totalDia = totaisPorDia.get(isoDia) || 0;
-                if (totalDia <= 0) {
-                    diasZeroContabilizados += 1;
-                }
             }
-            contagemPorMeta.set('0 vendas', diasZeroContabilizados);
-            qtdDiasMetaNaoBatida += diasZeroContabilizados;
 
             const formatarDataCurtaBR = (isoStr) => {
                 if (!isoStr) return '--';
@@ -2456,8 +3089,9 @@
                 return `${dia}/${mes}`;
             };
 
-            const mediaDiariaSobreDiasComVenda = diasComVenda.length > 0
-                ? (m.totalVendas / diasComVenda.length)
+            const diasAbertosComVenda = diasComVenda.filter(d => !isDiaFechado(d.iso));
+            const mediaDiariaSobreDiasComVenda = diasAbertosComVenda.length > 0
+                ? (m.totalVendas / diasAbertosComVenda.length)
                 : 0;
 
             document.getElementById('mes-nome-badge').innerText = `${NOMES_MESES[mesAlvo]} / ${anoAlvo}`;
@@ -2509,9 +3143,9 @@
 
             document.getElementById('mes-media-diaria').innerText = formatarMoeda(mediaDiariaSobreDiasComVenda);
             document.getElementById('mes-media-detalhe').innerText =
-                diasComVenda.length > 0
-                    ? `${diasComVenda.length} ${diasComVenda.length === 1 ? 'dia com venda' : 'dias com venda'}`
-                    : 'Sem vendas no mês';
+                diasAbertosComVenda.length > 0
+                    ? `${diasAbertosComVenda.length} ${diasAbertosComVenda.length === 1 ? 'dia aberto com venda' : 'dias abertos com venda'}`
+                    : 'Sem vendas em dias abertos';
 
             if (melhorDia) {
                 document.getElementById('mes-melhor-dia-valor').innerText = formatarMoeda(melhorDia.valor);
@@ -2594,6 +3228,10 @@
             document.getElementById('mes-metas-regra-ativa').innerText = ehMesAtual
                 ? `${mesAlvo === 11 ? 'Escala Dezembro' : 'Escala Jan–Nov'} • Até dia ${String(limiteDiaAteHoje).padStart(2, '0')}/${String(mesAlvo + 1).padStart(2, '0')}`
                 : (mesAlvo === 11 ? 'Escala de Dezembro ativa' : 'Escala Jan–Nov ativa');
+
+            document.getElementById('mes-dias-trabalhados').innerText = `${diasTrabalhados} ${diasTrabalhados === 1 ? 'dia' : 'dias'}`;
+            document.getElementById('mes-dias-fechados-detalhe').innerText =
+                `${diasFechadosContabilizados} ${diasFechadosContabilizados === 1 ? 'dia fechado/feriado' : 'dias fechados/feriados'}`;
 
             document.getElementById('mes-soma-metas-batidas').innerText = formatarMoeda(somaMetasBatidas);
             document.getElementById('mes-soma-metas-detalhe').innerText =
@@ -2683,6 +3321,15 @@
                 });
             }
 
+            if (periodo === 'ano') {
+                const anoAlvo = baseDate.getFullYear();
+                return todasVendas.filter(v => {
+                    if (!v.data) return false;
+                    const d = new Date(v.data);
+                    return d.getFullYear() === anoAlvo;
+                });
+            }
+
             // 'mes'
             const anoAlvo = baseDate.getFullYear();
             const mesAlvo = baseDate.getMonth();
@@ -2705,6 +3352,8 @@
                 const { inicioSemana, fimSemana } = obterLimitesSemana(dataSelecionadaISO);
                 const fmt = (dt) => `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
                 subtituloEl.innerText = `Ranking da semana de ${fmt(inicioSemana)} a ${fmt(fimSemana)} (Dom a Sáb • agrupado por SKU principal)`;
+            } else if (periodoMaisVendidosAtual === 'ano') {
+                subtituloEl.innerText = `Ranking anual de ${baseDate.getFullYear()} (todos os meses do ano • agrupado por SKU principal)`;
             } else {
                 subtituloEl.innerText = `Ranking mensal de ${NOMES_MESES[baseDate.getMonth()]} de ${baseDate.getFullYear()} (agrupado por SKU principal)`;
             }
@@ -2777,6 +3426,7 @@
             listaEl.innerHTML = ranking.map((prod, idx) => {
                 const pos = idx + 1;
                 const rankClass = pos === 1 ? 'top1' : pos === 2 ? 'top2' : pos === 3 ? 'top3' : '';
+                const rankDisplay = pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : `${pos}`;
                 const pecaTexto = prod.quantidade === 1 ? '1 peça' : `${prod.quantidade} peças`;
 
                 const temVariacoes = prod.variacoes.length > 0;
@@ -2784,24 +3434,22 @@
                 const chaveEnc = encodeURIComponent(prod.chave);
 
                 const variacoesHtml = prod.variacoes.map((vr, vIdx) => {
-                    const repetidaBadge = vr.ocorrencias > 1
-                        ? `<span class="tag-repetida">${vr.ocorrencias}x</span>`
-                        : '';
+                    const vPos = vIdx + 1;
+                    const vMedalha = vPos === 1 ? '🥇' : vPos === 2 ? '🥈' : vPos === 3 ? '🥉' : `#${vPos}`;
                     const skuVarTag = vr.skuVariacao && vr.skuVariacao !== prod.sku
                         ? `<span style="background: #f1f5f9; color: #475569; padding: 1px 6px; border-radius: 4px; font-size: 10.5px; font-family: monospace; margin-left: 6px;">${vr.skuVariacao}</span>`
                         : '';
                     return `
                         <div class="mv-var-item">
                             <div class="mv-var-esq">
-                                <span class="mv-var-rep-slot">${repetidaBadge}</span>
-                                <span class="mv-var-pos">#${vIdx + 1}</span>
+                                <span class="mv-var-pos">${vMedalha}</span>
                                 <span>• ${vr.descricao}</span>
                                 ${skuVarTag}
                             </div>
                             <div class="mv-var-dir">
                                 <span class="mv-var-qtd">${vr.quantidade} ${vr.quantidade === 1 ? 'peça' : 'peças'}</span>
-                                <span class="mv-var-custo">Mercadoria: ${formatarMoeda(vr.custo)}</span>
                                 <span class="mv-var-val">${formatarMoeda(vr.valor)}</span>
+                                <span class="mv-var-custo" title="Valor pago na mercadoria">${formatarMoeda(vr.custo)}</span>
                             </div>
                         </div>
                     `;
@@ -2811,7 +3459,7 @@
                     <div class="mv-grupo">
                         <div class="mv-row ${temVariacoes ? 'expansivel' : ''}" ${temVariacoes ? `onclick="alternarExpansaoSku('${chaveEnc}')"` : ''}>
                             <div class="mv-esq">
-                                <span class="mv-rank ${rankClass}">${pos}</span>
+                                <span class="mv-rank ${rankClass}" style="${pos <= 3 ? 'font-size: 15px;' : ''}">${rankDisplay}</span>
                                 <div class="mv-nome-wrap">
                                     <span class="mv-nome">${prod.nome}</span>
                                     <div class="mv-meta">
@@ -2827,8 +3475,8 @@
                             </div>
                             <div class="mv-dir">
                                 <span class="mv-qtd-pill">${pecaTexto}</span>
-                                <span class="mv-var-custo">Mercadoria: ${formatarMoeda(prod.custoTotal)}</span>
                                 <span class="mv-total-val">${formatarMoeda(prod.valorTotal)}</span>
+                                <span class="mv-var-custo" title="Valor pago na mercadoria">${formatarMoeda(prod.custoTotal)}</span>
                             </div>
                         </div>
                         ${temVariacoes ? `
@@ -2885,7 +3533,8 @@
 
                 const vendasDoDia = todasVendas.filter(v => v.data && obterDataLocalISO(new Date(v.data)) === isoDia);
                 const m = calcularMetricasDeLista(vendasDoDia);
-                const metaInfo = calcularMetaDiaria(m.totalVendas, diaAtual.getMonth());
+                const diaFechado = isDiaFechado(isoDia);
+                const metaInfo = calcularMetaDiaria(m.totalVendas, diaAtual.getMonth(), diaFechado);
 
                 semanaVendas += m.totalVendas;
                 semanaMercadoria += m.totalMercadoria;
@@ -2894,9 +3543,10 @@
                 semanaQtdPecas += m.totalPecas;
 
                 const selecionadoClass = isoDia === dataSelecionadaISO ? 'selecionado' : '';
+                const fechadoClass = diaFechado ? 'dia-fechado' : '';
 
                 cardsHtml += `
-                    <div class="dia-card ${selecionadoClass}" onclick="selecionarDiaDaSemana('${isoDia}')" title="Clique para ver o dia ${formatarCurto(diaAtual)}">
+                    <div class="dia-card ${selecionadoClass} ${fechadoClass}" onclick="selecionarDiaDaSemana('${isoDia}')" title="Clique para ver o dia ${formatarCurto(diaAtual)}">
                         <div class="dia-card-topo">
                             <span class="dia-nome">${NOMES_DIAS_SEMANA[i]}</span>
                             <span class="dia-data">${formatarCurto(diaAtual)}</span>
@@ -2953,11 +3603,15 @@
             const inputData = document.getElementById('filtro-data');
             const dataSelecionada = inputData.value || obterDataLocalISO();
             inputData.value = dataSelecionada;
+            atualizarBotaoStatusLoja(dataSelecionada);
 
+            const diaSelecionadoFechado = isDiaFechado(dataSelecionada);
             const dataObj = parseDataLocalISO(dataSelecionada);
             const partes = dataSelecionada.split('-');
             const dataBR = `${partes[2]}/${partes[1]}/${partes[0]}`;
-            document.getElementById('subtitulo-data').innerText = `Exibindo movimentação do dia ${dataBR}`;
+            document.getElementById('subtitulo-data').innerText = diaSelecionadoFechado
+                ? `Exibindo movimentação do dia ${dataBR} • LOJA FECHADA / FERIADO`
+                : `Exibindo movimentação do dia ${dataBR}`;
 
             const vendasDoDia = todasVendas.filter(v => {
                 if (!v.data) return false;
@@ -2967,7 +3621,7 @@
             vendasDoDia.sort((a, b) => new Date(b.data) - new Date(a.data));
 
             const metricasDia = calcularMetricasDeLista(vendasDoDia);
-            const metaDia = calcularMetaDiaria(metricasDia.totalVendas, dataObj.getMonth());
+            const metaDia = calcularMetaDiaria(metricasDia.totalVendas, dataObj.getMonth(), diaSelecionadoFechado);
             const margemLucro = metricasDia.totalVendas > 0
                 ? ((metricasDia.lucro / metricasDia.totalVendas) * 100).toFixed(1).replace('.', ',')
                 : '0,0';
@@ -3128,6 +3782,11 @@
 
             // Lista única de produtos mais vendidos agrupada por SKU principal com variações expansíveis
             renderizarMaisVendidos(dataSelecionada);
+
+            // Atualiza Dashboard Anual caso esteja aberto
+            if (abaPrincipalAtual === 'dashboard') {
+                renderizarDashboardAnual(dataSelecionada);
+            }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -3135,7 +3794,518 @@
             document.getElementById('filtro-data').addEventListener('change', renderizarTudo);
             carregarDados();
         });
-    </script>
-</body>
 
-</html>
+        let abaPrincipalAtual = 'resumo'; // 'resumo' | 'dashboard'
+
+        function alternarAbaPrincipal(aba, btnEl) {
+            abaPrincipalAtual = aba;
+            document.querySelectorAll('.view-tab-btn').forEach(b => b.classList.remove('ativa'));
+            if (btnEl) btnEl.classList.add('ativa');
+
+            const viewResumo = document.getElementById('view-resumo');
+            const viewDash = document.getElementById('view-dashboard-anual');
+            const btnLoja = document.getElementById('btn-toggle-loja-status');
+
+            if (aba === 'dashboard') {
+                if (viewResumo) viewResumo.style.display = 'none';
+                if (viewDash) viewDash.style.display = 'flex';
+                if (btnLoja) btnLoja.style.display = 'none';
+                const dataSelecionada = document.getElementById('filtro-data').value || obterDataLocalISO();
+                renderizarDashboardAnual(dataSelecionada);
+            } else {
+                if (viewResumo) viewResumo.style.display = 'block';
+                if (viewDash) viewDash.style.display = 'none';
+                if (btnLoja) btnLoja.style.display = 'inline-flex';
+            }
+        }
+
+        function obterChaveMesAno(ano, mesIndexZeroBased) {
+            return `${ano}-${String(mesIndexZeroBased + 1).padStart(2, '0')}`;
+        }
+
+        function avaliarMetaMensal(totalVendasMes) {
+            const valor = parseFloat(totalVendasMes) || 0;
+            if (valor >= 7500) {
+                return { bateu: true, rotulo: 'Melhor Meta (R$ 7.500+)', nivel: 6 };
+            }
+            if (valor >= 6000) {
+                return { bateu: true, rotulo: 'Meta Alvo (R$ 6.000)', nivel: 5 };
+            }
+            if (valor >= 5000) {
+                return { bateu: false, rotulo: 'Reta Final (R$ 5.000)', nivel: 4 };
+            }
+            if (valor >= 4000) {
+                return { bateu: false, rotulo: 'Aceleração ER (R$ 4.000)', nivel: 3 };
+            }
+            if (valor >= 3000) {
+                return { bateu: false, rotulo: 'Ritmo Constante (R$ 3.000)', nivel: 2 };
+            }
+            if (valor >= 2000) {
+                return { bateu: false, rotulo: 'Aquecimento (R$ 2.000)', nivel: 1 };
+            }
+            return { bateu: false, rotulo: 'Abaixo das Metas', nivel: 0 };
+        }
+
+        function calcularResumoCompletoMes(ano, mesIndex) {
+            const chaveMes = obterChaveMesAno(ano, mesIndex);
+            const vendasMes = todasVendas.filter(v => {
+                if (!v.data) return false;
+                const d = new Date(v.data);
+                return d.getFullYear() === ano && d.getMonth() === mesIndex;
+            });
+
+            const m = calcularMetricasDeLista(vendasMes);
+            const margemPct = m.totalVendas > 0 ? ((m.lucro / m.totalVendas) * 100) : 0;
+
+            const regraCapitalGiroAutomatica = chaveMes >= '2026-11';
+            const capitalGiro = regraCapitalGiroAutomatica
+                ? (m.totalVendas * 0.10)
+                : (parseFloat(capitalGiroManualPorMes[chaveMes]) || 0);
+
+            const despesasMes = Array.isArray(despesasPorMes[chaveMes]) ? despesasPorMes[chaveMes] : [];
+            const despesasOperacionais = despesasMes.reduce((acc, item) => acc + (parseFloat(item.valor) || 0), 0);
+            const gastosEDividaTotal = despesasOperacionais + capitalGiro;
+            const proLabore = m.lucro - despesasOperacionais - capitalGiro;
+            const metaMensal = avaliarMetaMensal(m.totalVendas);
+
+            return {
+                ano,
+                mesIndex,
+                chaveMes,
+                nomeMes: NOMES_MESES[mesIndex],
+                ...m,
+                margemPct,
+                capitalGiro,
+                despesasOperacionais,
+                gastosEDividaTotal,
+                proLabore,
+                metaMensal
+            };
+        }
+
+        function coletarMetasDiariasIntervalo(ano, mesInicio, mesFim) {
+            const hojeISO = obterDataLocalISO();
+            const [anoHoje, mesHoje, diaHoje] = hojeISO.split('-').map(Number);
+
+            const contagemPorMeta = new Map();
+            [...METAS_NAO_BATIDAS, ...METAS_BATIDAS].forEach(n => contagemPorMeta.set(n, 0));
+
+            let diasTrabalhados = 0;
+            let diasFechados = 0;
+            let diasZero = 0;
+            let somaMetasBatidas = 0;
+            let qtdDiasMetaBatida = 0;
+            let qtdDiasMetaNaoBatida = 0;
+            let maiorMetaObj = null;
+
+            for (let mIdx = mesInicio; mIdx <= mesFim; mIdx++) {
+                const ehMesAtual = ano === anoHoje && (mIdx + 1) === mesHoje;
+                const ehMesFuturo = ano > anoHoje || (ano === anoHoje && (mIdx + 1) > mesHoje);
+                if (ehMesFuturo) continue;
+
+                const ultimoDia = new Date(ano, mIdx + 1, 0).getDate();
+                const limiteDia = ehMesAtual ? diaHoje : ultimoDia;
+
+                const vendasMes = todasVendas.filter(v => {
+                    if (!v.data) return false;
+                    const d = new Date(v.data);
+                    return d.getFullYear() === ano && d.getMonth() === mIdx;
+                });
+
+                const totaisDia = new Map();
+                vendasMes.forEach(v => {
+                    const isoDia = obterDataLocalISO(new Date(v.data));
+                    const vSingle = calcularMetricasDeLista([v]);
+                    totaisDia.set(isoDia, (totaisDia.get(isoDia) || 0) + vSingle.totalVendas);
+                });
+
+                for (let diaNum = 1; diaNum <= limiteDia; diaNum++) {
+                    const isoDia = `${ano}-${String(mIdx + 1).padStart(2, '0')}-${String(diaNum).padStart(2, '0')}`;
+                    if (isDiaFechado(isoDia)) {
+                        diasFechados += 1;
+                        continue;
+                    }
+
+                    diasTrabalhados += 1;
+                    const totalDia = totaisDia.get(isoDia) || 0;
+                    if (totalDia <= 0) diasZero += 1;
+
+                    const metaDia = calcularMetaDiaria(totalDia, mIdx, false);
+                    contagemPorMeta.set(metaDia.nome, (contagemPorMeta.get(metaDia.nome) || 0) + 1);
+
+                    if (metaDia.batida) {
+                        somaMetasBatidas += totalDia;
+                        qtdDiasMetaBatida += 1;
+                        if (!maiorMetaObj || metaDia.nivel > maiorMetaObj.nivel) {
+                            maiorMetaObj = { ...metaDia, valorDia: totalDia, isoDia };
+                        }
+                    } else {
+                        qtdDiasMetaNaoBatida += 1;
+                    }
+                }
+            }
+
+            return {
+                diasTrabalhados,
+                diasFechados,
+                diasZero,
+                somaMetasBatidas,
+                qtdDiasMetaBatida,
+                qtdDiasMetaNaoBatida,
+                maiorMetaObj,
+                contagemPorMeta
+            };
+        }
+
+        function renderizarDashboardAnual(dataSelecionadaISO) {
+            const baseDate = parseDataLocalISO(dataSelecionadaISO);
+            const anoAlvo = baseDate.getFullYear();
+            const anoAnterior = anoAlvo - 1;
+
+            document.getElementById('dash-ano-badge').innerText = `Ano ${anoAlvo}`;
+            document.getElementById('dash-anual-subtitulo').innerText =
+                `Resumo completo de ${anoAlvo}, metas mensais e diárias, ranking dos meses e comparativo com ${anoAnterior}`;
+
+            // 1. Todos os meses do ano
+            const mesesAno = [];
+            for (let mIdx = 0; mIdx < 12; mIdx++) {
+                mesesAno.push(calcularResumoCompletoMes(anoAlvo, mIdx));
+            }
+
+            let totFat = 0, totMerc = 0, totLucro = 0, totGastosDivida = 0, totProlabore = 0, totVendasQtd = 0, totPecasQtd = 0;
+            let mesesComFaturamento = 0;
+            let mesesBateramMeta = 0;
+
+            const tbodyMeses = document.getElementById('tbody-todos-meses');
+            tbodyMeses.innerHTML = mesesAno.map((mes, idx) => {
+                totFat += mes.totalVendas;
+                totMerc += mes.totalMercadoria;
+                totLucro += mes.lucro;
+                totGastosDivida += mes.gastosEDividaTotal;
+                totProlabore += mes.proLabore;
+                totVendasQtd += mes.qtdVendas;
+                totPecasQtd += mes.totalPecas;
+                if (mes.totalVendas > 0) mesesComFaturamento += 1;
+                if (mes.metaMensal.bateu) mesesBateramMeta += 1;
+
+                let compHtml = '<span class="var-neutra">— Início do ano</span>';
+                if (idx > 0) {
+                    const ant = mesesAno[idx - 1];
+                    const diff = mes.totalVendas - ant.totalVendas;
+                    if (ant.totalVendas <= 0 && mes.totalVendas <= 0) {
+                        compHtml = '<span class="var-neutra">0,0% (R$ 0,00)</span>';
+                    } else if (ant.totalVendas <= 0 && mes.totalVendas > 0) {
+                        compHtml = `<span class="var-positiva">▲ Cresceu (+${formatarMoeda(diff)})</span>`;
+                    } else {
+                        const pct = ((diff / ant.totalVendas) * 100).toFixed(1).replace('.', ',');
+                        if (diff > 0) {
+                            compHtml = `<span class="var-positiva">▲ Cresceu +${pct}% (${formatarMoeda(diff)})</span>`;
+                        } else if (diff < 0) {
+                            compHtml = `<span class="var-negativa">▼ Caiu ${pct}% (${formatarMoeda(diff)})</span>`;
+                        } else {
+                            compHtml = `<span class="var-neutra">● Estável (0,0%)</span>`;
+                        }
+                    }
+                }
+
+                const metaBadge = mes.metaMensal.bateu
+                    ? `<span class="pill-meta-sim">✓ Bateu • ${mes.metaMensal.rotulo}</span>`
+                    : `<span class="pill-meta-nao">✕ Não bateu • ${mes.metaMensal.rotulo}</span>`;
+
+                return `
+                    <tr>
+                        <td><strong>${mes.nomeMes}</strong></td>
+                        <td><strong style="color: var(--primary);">${formatarMoeda(mes.totalVendas)}</strong></td>
+                        <td style="color: var(--blue); font-weight: 600;">${formatarMoeda(mes.totalMercadoria)}</td>
+                        <td style="color: ${mes.lucro >= 0 ? 'var(--emerald-dark)' : 'var(--danger)'}; font-weight: 700;">${formatarMoeda(mes.lucro)}</td>
+                        <td><strong>${mes.margemPct.toFixed(1).replace('.', ',')}%</strong></td>
+                        <td>${compHtml}</td>
+                        <td style="color: var(--danger); font-weight: 600;" title="Despesas operacionais: ${formatarMoeda(mes.despesasOperacionais)} | Capital de giro: ${formatarMoeda(mes.capitalGiro)}">${formatarMoeda(mes.gastosEDividaTotal)}</td>
+                        <td style="color: var(--purple); font-weight: 700;">${formatarMoeda(mes.proLabore)}</td>
+                        <td>${mes.qtdVendas}</td>
+                        <td>${mes.totalPecas}</td>
+                        <td>${metaBadge}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const margemAnualPct = totFat > 0 ? ((totLucro / totFat) * 100).toFixed(1).replace('.', ',') : '0,0';
+            document.getElementById('tfoot-todos-meses').innerHTML = `
+                <tr>
+                    <td>TOTAL ANUAL (${anoAlvo})</td>
+                    <td>${formatarMoeda(totFat)}</td>
+                    <td>${formatarMoeda(totMerc)}</td>
+                    <td>${formatarMoeda(totLucro)}</td>
+                    <td>${margemAnualPct}%</td>
+                    <td>—</td>
+                    <td>${formatarMoeda(totGastosDivida)}</td>
+                    <td>${formatarMoeda(totProlabore)}</td>
+                    <td>${totVendasQtd}</td>
+                    <td>${totPecasQtd}</td>
+                    <td>${mesesBateramMeta} de 12 meses</td>
+                </tr>
+            `;
+
+            // 2. Indicadores Chave do Ano (📈 MELHOR MÊS, 📉 PIOR MÊS, 💰 MÉDIA, 🚀 CRESCIMENTO, 💵 LUCRO ACUMULADO, 📊 TICKET MÉDIO)
+            const ordenadosPorFat = [...mesesAno].sort((a, b) => b.totalVendas - a.totalVendas);
+            const melhorMes = ordenadosPorFat[0];
+            const mesesAtivos = ordenadosPorFat.filter(m => m.totalVendas > 0);
+            const piorMes = mesesAtivos.length > 0 ? mesesAtivos[mesesAtivos.length - 1] : ordenadosPorFat[ordenadosPorFat.length - 1];
+
+            const mediaMensal = mesesComFaturamento > 0 ? (totFat / mesesComFaturamento) : (totFat / 12);
+            const primeiroAtivo = mesesAno.find(m => m.totalVendas > 0);
+            const ultimoAtivo = [...mesesAno].reverse().find(m => m.totalVendas > 0);
+            let crescimentoTexto = '0,0%';
+            let crescimentoDetalhe = 'Sem base comparativa suficiente';
+            if (primeiroAtivo && ultimoAtivo && primeiroAtivo.mesIndex !== ultimoAtivo.mesIndex && primeiroAtivo.totalVendas > 0) {
+                const diffCresc = ultimoAtivo.totalVendas - primeiroAtivo.totalVendas;
+                const pctCresc = ((diffCresc / primeiroAtivo.totalVendas) * 100).toFixed(1).replace('.', ',');
+                crescimentoTexto = `${diffCresc >= 0 ? '+' : ''}${pctCresc}%`;
+                crescimentoDetalhe = `${primeiroAtivo.nomeMes} (${formatarMoeda(primeiroAtivo.totalVendas)}) → ${ultimoAtivo.nomeMes} (${formatarMoeda(ultimoAtivo.totalVendas)})`;
+            }
+
+            const ticketMedioAnual = totVendasQtd > 0 ? (totFat / totVendasQtd) : 0;
+
+            document.getElementById('tbody-indicadores-ano').innerHTML = `
+                <tr>
+                    <td><strong>📈 MELHOR MÊS</strong></td>
+                    <td><strong>${melhorMes.nomeMes}</strong></td>
+                    <td>Faturamento de ${formatarMoeda(melhorMes.totalVendas)} • Lucro ${formatarMoeda(melhorMes.lucro)}</td>
+                </tr>
+                <tr>
+                    <td><strong>📉 PIOR MÊS</strong></td>
+                    <td><strong>${piorMes.nomeMes}</strong></td>
+                    <td>Faturamento de ${formatarMoeda(piorMes.totalVendas)} • Lucro ${formatarMoeda(piorMes.lucro)}</td>
+                </tr>
+                <tr>
+                    <td><strong>💰 MÉDIA</strong></td>
+                    <td><strong>${formatarMoeda(mediaMensal)}</strong></td>
+                    <td>Média mensal (${mesesComFaturamento || 12} ${mesesComFaturamento === 1 ? 'mês com movimento' : 'meses com movimento'})</td>
+                </tr>
+                <tr>
+                    <td><strong>🚀 CRESCIMENTO</strong></td>
+                    <td><strong>${crescimentoTexto}</strong></td>
+                    <td>${crescimentoDetalhe}</td>
+                </tr>
+                <tr>
+                    <td><strong>💵 LUCRO ACUMULADO</strong></td>
+                    <td><strong>${formatarMoeda(totLucro)}</strong></td>
+                    <td>Margem acumulada de ${margemAnualPct}% (Pró-Labore: ${formatarMoeda(totProlabore)})</td>
+                </tr>
+                <tr>
+                    <td><strong>📊 TICKET MÉDIO</strong></td>
+                    <td><strong>${formatarMoeda(ticketMedioAnual)}</strong></td>
+                    <td>Em ${totVendasQtd} ${totVendasQtd === 1 ? 'venda realizada' : 'vendas realizadas'} (${totPecasQtd} peças)</td>
+                </tr>
+            `;
+
+            // 3. Tabela de Quantos Meses Bateram a Meta e Quais Metas Bateram
+            document.getElementById('dash-metas-mensais-resumo').innerText =
+                `${mesesBateramMeta} de 12 meses bateram a meta mensal (R$ 6.000+)`;
+
+            const faixasMensais = [
+                { rotulo: 'Melhor Meta (R$ 7.500+)', bateu: true },
+                { rotulo: 'Meta Alvo (R$ 6.000)', bateu: true },
+                { rotulo: 'Reta Final (R$ 5.000)', bateu: false },
+                { rotulo: 'Aceleração ER (R$ 4.000)', bateu: false },
+                { rotulo: 'Ritmo Constante (R$ 3.000)', bateu: false },
+                { rotulo: 'Aquecimento (R$ 2.000)', bateu: false },
+                { rotulo: 'Abaixo das Metas', bateu: false }
+            ];
+
+            document.getElementById('tbody-metas-mensais-ano').innerHTML = faixasMensais.map(fx => {
+                const bateramNeste = mesesAno.filter(m => m.metaMensal.rotulo === fx.rotulo);
+                const nomes = bateramNeste.length > 0 ? bateramNeste.map(m => m.nomeMes).join(', ') : 'Nenhum mês';
+                const tag = fx.bateu
+                    ? `<span class="pill-meta-sim">Meta Batida</span>`
+                    : `<span class="pill-meta-nao">Abaixo do Alvo</span>`;
+                return `
+                    <tr>
+                        <td><strong>${fx.rotulo}</strong> ${tag}</td>
+                        <td><strong>${bateramNeste.length}</strong></td>
+                        <td>${nomes}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // 4. Tabela Exclusiva de Dezembro e Suas Metas
+            const dezMes = mesesAno[11];
+            const statsDez = coletarMetasDiariasIntervalo(anoAlvo, 11, 11);
+            document.getElementById('dash-dezembro-kpis').innerHTML = `
+                <div class="meta-mini-stat"><small>Faturamento Dezembro</small><strong>${formatarMoeda(dezMes.totalVendas)}</strong></div>
+                <div class="meta-mini-stat"><small>Meta Mensal Dezembro</small><strong>${dezMes.metaMensal.bateu ? '✓ Batida' : '✕ Pendente'}</strong></div>
+                <div class="meta-mini-stat"><small>Dias c/ Meta Diária Batida</small><strong>${statsDez.qtdDiasMetaBatida} dias</strong></div>
+                <div class="meta-mini-stat"><small>Soma Metas Diárias Batidas</small><strong>${formatarMoeda(statsDez.somaMetasBatidas)}</strong></div>
+            `;
+
+            const regrasDezDiarias = [
+                { nome: 'Meta Abaixo', faixa: 'R$ 1 a R$ 499', batida: false, obs: 'Abaixo da Meta 1 de Dezembro' },
+                { nome: 'Meta 1', faixa: 'R$ 500 a R$ 749', batida: true, obs: 'Meta 1 especial de Dezembro' },
+                { nome: 'Meta 2', faixa: 'R$ 750 a R$ 999', batida: true, obs: 'Meta 2 especial de Dezembro' },
+                { nome: 'Meta 3', faixa: 'R$ 1.000 a R$ 1.249', batida: true, obs: 'Meta 3 especial de Dezembro' },
+                { nome: 'Meta 4', faixa: 'R$ 1.250 a R$ 1.499', batida: true, obs: 'Meta 4 especial de Dezembro' },
+                { nome: 'Meta 5', faixa: 'R$ 1.500 a R$ 1.999', batida: true, obs: 'Meta 5 especial de Dezembro' },
+                { nome: 'Meta Master', faixa: 'R$ 2.000 pra cima', batida: true, obs: 'Meta máxima diária de Dezembro' }
+            ];
+
+            document.getElementById('tbody-dezembro-metas').innerHTML = `
+                <tr>
+                    <td><strong>Meta Mensal Alvo (Dezembro)</strong></td>
+                    <td>Mensal • R$ 6.000,00</td>
+                    <td>${dezMes.metaMensal.bateu ? '<span class="pill-meta-sim">✓ Batida</span>' : `<span class="pill-meta-nao">Faltam ${formatarMoeda(Math.max(0, 6000 - dezMes.totalVendas))}</span>`}</td>
+                    <td>Faturado em Dezembro: ${formatarMoeda(dezMes.totalVendas)}</td>
+                </tr>
+                ${regrasDezDiarias.map(r => {
+                    const qtdDias = statsDez.contagemPorMeta.get(r.nome) || 0;
+                    return `
+                        <tr>
+                            <td><strong>${r.nome}</strong></td>
+                            <td>Diária • ${r.faixa}</td>
+                            <td><strong>${qtdDias} ${qtdDias === 1 ? 'dia' : 'dias'}</strong></td>
+                            <td>${r.obs}</td>
+                        </tr>
+                    `;
+                }).join('')}
+            `;
+
+            // 5. Metas Diárias Separadas: Janeiro a Novembro vs Dezembro
+            const statsJanNov = coletarMetasDiariasIntervalo(anoAlvo, 0, 10);
+
+            document.getElementById('dash-metas-jan-nov-kpis').innerHTML = `
+                <div class="meta-mini-stat"><small>Dias Trabalhados</small><strong>${statsJanNov.diasTrabalhados}</strong></div>
+                <div class="meta-mini-stat"><small>Metas Batidas</small><strong>${statsJanNov.qtdDiasMetaBatida} dias</strong></div>
+                <div class="meta-mini-stat"><small>Não Batidas</small><strong>${statsJanNov.qtdDiasMetaNaoBatida} dias</strong></div>
+                <div class="meta-mini-stat"><small>Soma Batidas</small><strong>${formatarMoeda(statsJanNov.somaMetasBatidas)}</strong></div>
+            `;
+
+            document.getElementById('dash-metas-dez-kpis').innerHTML = `
+                <div class="meta-mini-stat"><small>Dias Trabalhados</small><strong>${statsDez.diasTrabalhados}</strong></div>
+                <div class="meta-mini-stat"><small>Metas Batidas</small><strong>${statsDez.qtdDiasMetaBatida} dias</strong></div>
+                <div class="meta-mini-stat"><small>Não Batidas</small><strong>${statsDez.qtdDiasMetaNaoBatida} dias</strong></div>
+                <div class="meta-mini-stat"><small>Soma Batidas</small><strong>${formatarMoeda(statsDez.somaMetasBatidas)}</strong></div>
+            `;
+
+            const todasMetasDiariasLista = [
+                { nome: 'Meta Master', faixaJanNov: 'Acima de R$ 351', faixaDez: 'R$ 2.000+', batida: true },
+                { nome: 'Meta 5', faixaJanNov: 'R$ 300 a R$ 350', faixaDez: 'R$ 1.500 a R$ 1.999', batida: true },
+                { nome: 'Meta 4', faixaJanNov: 'R$ 270 a R$ 299', faixaDez: 'R$ 1.250 a R$ 1.499', batida: true },
+                { nome: 'Meta 3', faixaJanNov: 'R$ 230 a R$ 269', faixaDez: 'R$ 1.000 a R$ 1.249', batida: true },
+                { nome: 'Meta 2', faixaJanNov: 'R$ 196 a R$ 229', faixaDez: 'R$ 750 a R$ 999', batida: true },
+                { nome: 'Meta 1', faixaJanNov: 'R$ 138 a R$ 195', faixaDez: 'R$ 500 a R$ 749', batida: true },
+                { nome: 'Meta Abaixo', faixaJanNov: 'R$ 1 a R$ 137', faixaDez: 'R$ 1 a R$ 499', batida: false },
+                { nome: '0 vendas', faixaJanNov: 'R$ 0,00', faixaDez: 'R$ 0,00', batida: false }
+            ];
+
+            document.getElementById('tbody-metas-jan-nov').innerHTML = todasMetasDiariasLista.map(item => {
+                const qtd = statsJanNov.contagemPorMeta.get(item.nome) || 0;
+                return `
+                    <tr>
+                        <td><strong>${item.nome}</strong></td>
+                        <td>${item.faixaJanNov}</td>
+                        <td><strong>${qtd}</strong></td>
+                        <td>${item.batida ? '<span class="pill-meta-sim">Batida</span>' : '<span class="pill-meta-nao">Não Batida</span>'}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('tbody-metas-dez').innerHTML = todasMetasDiariasLista.map(item => {
+                const qtd = statsDez.contagemPorMeta.get(item.nome) || 0;
+                return `
+                    <tr>
+                        <td><strong>${item.nome}</strong></td>
+                        <td>${item.faixaDez}</td>
+                        <td><strong>${qtd}</strong></td>
+                        <td>${item.batida ? '<span class="pill-meta-sim">Batida</span>' : '<span class="pill-meta-nao">Não Batida</span>'}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // 6. Ranking dos Melhores aos Piores Meses (Melhor e Pior Mês Destacados)
+            document.getElementById('dash-ranking-destaques').innerHTML = `
+                <div class="destaque-mes-box melhor">
+                    <small>🏆 Melhor Mês do Ano (${anoAlvo})</small>
+                    <strong>${melhorMes.nomeMes} • ${formatarMoeda(melhorMes.totalVendas)}</strong>
+                    <span>Lucro: ${formatarMoeda(melhorMes.lucro)} (${melhorMes.margemPct.toFixed(1).replace('.', ',')}%) • ${melhorMes.qtdVendas} vendas • ${melhorMes.totalPecas} peças</span>
+                </div>
+                <div class="destaque-mes-box pior">
+                    <small>⚠️ Pior Mês do Ano (${anoAlvo})</small>
+                    <strong>${piorMes.nomeMes} • ${formatarMoeda(piorMes.totalVendas)}</strong>
+                    <span>Lucro: ${formatarMoeda(piorMes.lucro)} (${piorMes.margemPct.toFixed(1).replace('.', ',')}%) • ${piorMes.qtdVendas} vendas • ${piorMes.totalPecas} peças</span>
+                </div>
+            `;
+
+            document.getElementById('dash-ranking-lista').innerHTML = ordenadosPorFat.map((mes, idx) => {
+                const pos = idx + 1;
+                const ehMelhor = mes.mesIndex === melhorMes.mesIndex;
+                const ehPior = mes.mesIndex === piorMes.mesIndex;
+                const rowClass = ehMelhor ? 'top-mes' : (ehPior ? 'bot-mes' : '');
+                const medalha = pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : `${pos}º`;
+                const tagDestaque = ehMelhor
+                    ? '<span class="pill-meta-sim">Melhor Mês</span>'
+                    : (ehPior ? '<span class="pill-meta-nao">Pior Mês</span>' : '');
+
+                return `
+                    <div class="ranking-mes-linha ${rowClass}">
+                        <div class="ranking-mes-esq">
+                            <span class="ranking-pos-badge">${medalha}</span>
+                            <strong>${mes.nomeMes}</strong>
+                            ${tagDestaque}
+                        </div>
+                        <div class="ranking-mes-dir">
+                            <span>Faturamento: <strong style="color: var(--primary);">${formatarMoeda(mes.totalVendas)}</strong></span>
+                            <span>Lucro: <strong style="color: var(--emerald-dark);">${formatarMoeda(mes.lucro)}</strong></span>
+                            <span>Vendas: <strong>${mes.qtdVendas}</strong></span>
+                            <span>Peças: <strong>${mes.totalPecas}</strong></span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 7. Comparativo com o Ano Anterior
+            let antFat = 0, antMerc = 0, antLucro = 0, antVendas = 0, antPecas = 0;
+            for (let mIdx = 0; mIdx < 12; mIdx++) {
+                const mAnt = calcularResumoCompletoMes(anoAnterior, mIdx);
+                antFat += mAnt.totalVendas;
+                antMerc += mAnt.totalMercadoria;
+                antLucro += mAnt.lucro;
+                antVendas += mAnt.qtdVendas;
+                antPecas += mAnt.totalPecas;
+            }
+            const antTicket = antVendas > 0 ? (antFat / antVendas) : 0;
+
+            document.getElementById('dash-comparativo-sub').innerText = `Comparação direta entre ${anoAnterior} e ${anoAlvo}`;
+            document.getElementById('th-ano-anterior').innerText = `Ano ${anoAnterior}`;
+            document.getElementById('th-ano-atual').innerText = `Ano ${anoAlvo}`;
+
+            const formatarLinhaComparativo = (label, valAnt, valAtual, ehMoeda = true) => {
+                const diff = valAtual - valAnt;
+                const pct = valAnt !== 0 ? ((diff / Math.abs(valAnt)) * 100) : (valAtual > 0 ? 100 : 0);
+                const classeVar = diff > 0 ? 'var-positiva' : (diff < 0 ? 'var-negativa' : 'var-neutra');
+                const sinal = diff > 0 ? '+' : '';
+                const diffFmt = ehMoeda ? `${sinal}${formatarMoeda(diff)}` : `${sinal}${diff}`;
+                const pctFmt = `${sinal}${pct.toFixed(1).replace('.', ',')}%`;
+                const antFmt = ehMoeda ? formatarMoeda(valAnt) : `${valAnt}`;
+                const atualFmt = ehMoeda ? formatarMoeda(valAtual) : `${valAtual}`;
+
+                return `
+                    <tr>
+                        <td><strong>${label}</strong></td>
+                        <td>${antFmt}</td>
+                        <td><strong>${atualFmt}</strong></td>
+                        <td class="${classeVar}">${diffFmt}</td>
+                        <td class="${classeVar}">${pctFmt}</td>
+                    </tr>
+                `;
+            };
+
+            document.getElementById('tbody-comparativo-ano').innerHTML = [
+                formatarLinhaComparativo('Faturamento Anual', antFat, totFat, true),
+                formatarLinhaComparativo('Custo da Mercadoria', antMerc, totMerc, true),
+                formatarLinhaComparativo('Lucro Bruto Anual', antLucro, totLucro, true),
+                formatarLinhaComparativo('Vendas Realizadas', antVendas, totVendasQtd, false),
+                formatarLinhaComparativo('Peças Vendidas', antPecas, totPecasQtd, false),
+                formatarLinhaComparativo('Ticket Médio', antTicket, ticketMedioAnual, true)
+            ].join('');
+        }
+
+    </script>
