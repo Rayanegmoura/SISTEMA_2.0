@@ -11427,6 +11427,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 130,
       "troco": 0
+    },
+    {
+      "id": "7a72b1f4-d3bc-4142-8fc3-4ee5d593d231",
+      "data": "2026-11-28T15:57:59.235Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "0a4d6dcd-d2f3-4f7a-85cd-797f358a846d",
+          "nome": "Body Poliamida",
+          "sku_variacao": "BOD0012VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 85,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 85,
+      "desconto": 0,
+      "total": 85,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

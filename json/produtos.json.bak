@@ -1855,7 +1855,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0001PRU"
         },
         {
@@ -1907,7 +1907,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:16:33.043Z",
-      "atualizado_em": "2026-11-26T16:00:52.689Z"
+      "atualizado_em": "2026-11-27T22:11:41.732Z"
     },
     {
       "id": "35e41451-9ed7-4029-870d-9b974db10cd3",
