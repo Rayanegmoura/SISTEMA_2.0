@@ -11603,6 +11603,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "421118d2-8a10-4782-ae50-8ebd82a44c28",
+      "data": "2026-11-28T19:11:23.929Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "a634ee37-9919-4320-8220-f44f277cb707",
+          "nome": "Short Alfaiataria ",
+          "sku_variacao": "SHO0016NDG",
+          "variacaoInfo": "NUDE / G",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "ed7774f7-ee12-454a-8518-d504a787ab8d",
+          "nome": "Cropped",
+          "sku_variacao": "CRO0051NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 110,
+      "desconto": 0,
+      "total": 110,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
