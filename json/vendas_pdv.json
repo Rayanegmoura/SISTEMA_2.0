@@ -11490,6 +11490,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "0db2e49b-db43-4122-a1cf-a3dce4349823",
+      "data": "2026-11-28T16:27:51.370Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "318a6a9b-c940-4b57-9ebd-b695c92c25d0",
+          "nome": "Vestido Curto Poliamida",
+          "sku_variacao": "VEC0016AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 110,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 110,
+      "desconto": 0,
+      "total": 110,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
