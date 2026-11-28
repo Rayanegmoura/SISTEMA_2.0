@@ -11540,6 +11540,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "0986017a-d608-4f0a-8b8a-16e0f4d69779",
+      "data": "2026-11-28T18:22:58.349Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "d8462af9-1454-49bb-b9e7-2b30a9559ca8",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0006RSU",
+          "variacaoInfo": "ROSA / ÚNICO",
+          "preco": 125,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 125,
+      "desconto": 0,
+      "total": 125,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

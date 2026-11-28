@@ -13744,7 +13744,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEM0027VMU"
         },
         {
@@ -13793,7 +13793,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T19:07:51.302Z",
-      "atualizado_em": "2026-11-04T16:42:17.626Z"
+      "atualizado_em": "2026-11-28T17:48:25.280Z"
     },
     {
       "id": "705cda7a-89c9-4194-b0e4-5a37f970e399",
@@ -16028,7 +16028,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0034AZCU"
         },
         {
@@ -16074,7 +16074,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T17:04:16.603Z",
-      "atualizado_em": "2026-11-26T13:41:26.368Z"
+      "atualizado_em": "2026-11-28T17:48:25.277Z"
     },
     {
       "id": "318a6a9b-c940-4b57-9ebd-b695c92c25d0",
