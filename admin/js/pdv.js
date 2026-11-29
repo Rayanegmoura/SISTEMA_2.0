@@ -1635,433 +1635,1072 @@ function fecharModalHistorico() {
     if (modal) modal.style.display = 'none';
 }
 
-// ============== TROCA DE PRODUTOS ==============
+// ============================================================
+// TROCA DE PRODUTOS — DESIGN FOCUS + VALE-TROCA + SENHA 1234
+// ============================================================
+
 let vendaSelecionadaParaTroca = null;
 let produtoParaTrocar = null;
 let produtosNovosTroca = [];
-let formaPagamentoTroca = null; // Armazena a forma selecionada no fluxo de troca
+let formaPagamentoTroca = null;
 
-function iniciarTroca(vendaId) {
-    vendaSelecionadaParaTroca = vendasCache.find(v => v.id == vendaId || (v.id && v.id.toString() === vendaId.toString()));
+(function () {
+    const SENHA_GERENTE_PADRAO = '1234';
+    let vendaAtualTroca = null;
+    let itensRetornoSelecionados = [];
+    let itensNovosSelecionados = [];
+    let modalidadeTroca = 'produto'; // 'produto' | 'vale'
 
-    if (!vendaSelecionadaParaTroca) {
-        console.error("Venda não encontrada no cache para o ID:", vendaId);
-        alert("Erro: Não foi possível abrir esta venda.");
-        return;
+    function fmtBRL(v) {
+        return `R$ ${Number(v || 0).toFixed(2).replace('.', ',')}`;
     }
 
-    produtoParaTrocar = null;
-    produtosNovosTroca = [];
-    formaPagamentoTroca = null;
+    function gerarCodigoVale(vendaId) {
+        const sufixo = (vendaId || 'PDV').toString().replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase() || 'PDV';
+        const aleatorio = Math.floor(1000 + Math.random() * 9000);
+        return `VALE-${sufixo}-${aleatorio}`;
+    }
 
-    document.getElementById('modal-troca').style.display = 'flex';
+    function garantirEstilosTroca() {
+        if (document.getElementById('estilo-troca-focus-er')) return;
+        const style = document.createElement('style');
+        style.id = 'estilo-troca-focus-er';
+        style.textContent = `
+            #modal-troca-overlay,
+            #modal-troca-overlay * {
+                box-sizing: border-box;
+                font-variant-numeric: tabular-nums;
+            }
+            #modal-troca-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.52);
+                backdrop-filter: blur(3px);
+                -webkit-backdrop-filter: blur(3px);
+                z-index: 9992;
+                justify-content: center;
+                align-items: center;
+                padding: 16px;
+            }
+            #modal-troca-overlay.ativo {
+                display: flex;
+            }
+            #modal-troca-box {
+                width: min(1220px, 96vw);
+                max-height: 93vh;
+                overflow-y: auto;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 20px;
+                padding: 22px 26px 26px;
+                box-shadow: 0 30px 70px rgba(15, 23, 42, 0.32);
+            }
+            .troca-topbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 14px;
+                padding-bottom: 16px;
+                margin-bottom: 20px;
+                border-bottom: 1px solid #e2e8f0;
+                flex-wrap: wrap;
+            }
+            .troca-modo-switch {
+                display: inline-flex;
+                background: #e2e8f0;
+                padding: 4px;
+                border-radius: 11px;
+                gap: 4px;
+            }
+            .troca-modo-btn {
+                border: none;
+                background: transparent;
+                color: #475569;
+                padding: 8px 14px;
+                border-radius: 8px;
+                font-size: 12px;
+                font-weight: 800;
+                cursor: pointer;
+                transition: all 0.15s ease;
+            }
+            .troca-modo-btn.ativo {
+                background: #0f172a;
+                color: #ffffff;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+            }
+            .troca-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1.32fr) minmax(350px, 0.98fr);
+                gap: 24px;
+                align-items: start;
+            }
+            .troca-card-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                padding: 11px 13px;
+                border: 1.5px solid #e2e8f0;
+                border-radius: 12px;
+                background: #ffffff;
+                cursor: pointer;
+                margin-bottom: 8px;
+                transition: all 0.15s ease;
+            }
+            .troca-card-item:hover {
+                border-color: #94a3b8;
+            }
+            .troca-card-item.selecionado-retorno {
+                border-color: #ef4444;
+                background: #fef2f2;
+            }
+            .troca-resultados-dropdown {
+                display: none;
+                margin-top: 8px;
+                max-height: 220px;
+                overflow-y: auto;
+                border: 1px solid #cbd5e1;
+                border-radius: 10px;
+                background: #ffffff;
+            }
+            .troca-resultados-dropdown.ativo {
+                display: block;
+            }
+            .troca-resumo-box {
+                background: #0f172a;
+                color: #ffffff;
+                border-radius: 15px;
+                padding: 16px 18px;
+                margin-bottom: 14px;
+                box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+            }
+            .troca-resumo-linha {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 13px;
+                color: #cbd5e1;
+                margin-bottom: 8px;
+            }
+            .troca-diferenca-destaque {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-top: 10px;
+                border-top: 1px solid rgba(148, 163, 184, 0.25);
+                font-size: 15px;
+                font-weight: 800;
+            }
+            #troca-diferenca-valor {
+                font-size: 26px;
+                font-weight: 900;
+                color: #34d399;
+            }
+            #troca-seletor-variacao,
+            #modal-voucher-vale-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.68);
+                backdrop-filter: blur(3px);
+                -webkit-backdrop-filter: blur(3px);
+                z-index: 10010;
+                justify-content: center;
+                align-items: center;
+                padding: 16px;
+            }
+            #troca-seletor-variacao.ativo,
+            #modal-voucher-vale-overlay.ativo {
+                display: flex;
+            }
+            .voucher-card-design {
+                width: min(440px, 95vw);
+                background: linear-gradient(145deg, #fffdf9 0%, #f8f5ef 100%);
+                border: 2px solid #d6c7a8;
+                border-radius: 22px;
+                padding: 24px;
+                box-shadow: 0 28px 65px rgba(15, 23, 42, 0.42);
+                color: #0f172a;
+            }
+            .voucher-codigo-box {
+                background: #0f172a;
+                color: #fbbf24;
+                border-radius: 14px;
+                padding: 14px 16px;
+                text-align: center;
+                margin: 16px 0;
+                border: 1px dashed rgba(251, 191, 36, 0.45);
+            }
+            @media (max-width: 900px) {
+                .troca-grid {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
 
-    const listaRetorno = document.getElementById('lista-produtos-troca');
-    listaRetorno.innerHTML = '';
+    function garantirEstruturaModalTroca() {
+        garantirEstilosTroca();
 
-    const itensVenda = vendaSelecionadaParaTroca.itens || [];
+        if (!document.getElementById('modal-troca-overlay')) {
+            const overlay = document.createElement('div');
+            overlay.id = 'modal-troca-overlay';
+            overlay.innerHTML = `
+                <div id="modal-troca-box" onclick="event.stopPropagation()">
+                    <div class="troca-topbar">
+                        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                            <span style="width:38px; height:38px; border-radius:11px; background:#fef3c7; color:#b45309; display:inline-flex; align-items:center; justify-content:center; font-size:17px;">
+                                <i class="bi bi-arrow-left-right"></i>
+                            </span>
+                            <div>
+                                <h3 style="margin:0; font-size:19px; font-weight:800; color:#0f172a;">Trocar Produto</h3>
+                                <small id="troca-subtitulo-venda" style="color:#64748b; font-size:12px; font-weight:600;"></small>
+                            </div>
+                        </div>
 
-    if (itensVenda.length === 0) {
-        listaRetorno.innerHTML = '<p style="text-align:center; padding:10px; color:#64748b;">Nenhum produto nesta venda.</p>';
-    } else {
-        itensVenda.forEach(item => {
-            const preco = parseFloat(item.preco || 0);
-            listaRetorno.innerHTML += `
-                <div onclick="selecionarProdutoRetorno('${item.sku_variacao}')" 
-                    style="padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;"
-                    id="item-retorno-${item.sku_variacao}">
-                    <div>
-                        <strong>${item.nome}</strong>
-                        <div style="font-size: 11px; color: #666;">${item.variacaoInfo || '-'} (x${item.quantidade || 1})</div>
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <div class="troca-modo-switch">
+                                <button type="button" id="btn-modo-produto" class="troca-modo-btn ativo">
+                                    <i class="bi bi-bag-check"></i> Trocar por Produto
+                                </button>
+                                <button type="button" id="btn-modo-vale" class="troca-modo-btn">
+                                    <i class="bi bi-ticket-perforated"></i> Gerar Vale-Troca
+                                </button>
+                            </div>
+
+                            <button type="button" id="btn-fechar-troca-foco"
+                                style="background:#ffffff; color:#334155; border:1px solid #cbd5e1; border-radius:10px; padding:8px 14px; cursor:pointer; font-weight:700;">
+                                &times; Fechar
+                            </button>
+                        </div>
                     </div>
-                    <strong style="color: #ef4444;">R$ ${preco.toFixed(2).replace('.', ',')}</strong>
+
+                    <div class="troca-grid">
+                        <div>
+                            <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:16px; padding:15px 17px; margin-bottom:16px; box-shadow:0 3px 10px rgba(15,23,42,0.04);">
+                                <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:10px;">
+                                    1. Clique nos itens que a cliente está devolvendo
+                                </div>
+                                <div id="troca-lista-retorno"></div>
+                            </div>
+
+                            <div id="troca-bloco-busca-produto" style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:16px; padding:15px 17px; box-shadow:0 3px 10px rgba(15,23,42,0.04);">
+                                <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:10px;">
+                                    2. Buscar ou bipar produto novo
+                                </div>
+                                <input type="text" id="troca-input-busca-novo" placeholder="Bipar SKU ou digitar nome do produto (Enter)..."
+                                    autocomplete="off"
+                                    style="width:100%; padding:10px 13px; border-radius:10px; border:1.5px solid #cbd5e1; background:#ffffff; font-size:13px; color:#0f172a; outline:none;">
+                                <div id="troca-resultados-busca" class="troca-resultados-dropdown"></div>
+                            </div>
+
+                            <div id="troca-bloco-aviso-vale" style="display:none; background:#fffbeb; border:1.5px solid #fcd34d; border-radius:16px; padding:16px;">
+                                <div style="font-size:13px; font-weight:800; color:#92400e; margin-bottom:6px;">
+                                    <i class="bi bi-ticket-perforated-fill"></i> Vale-Troca para Próxima Compra
+                                </div>
+                                <p style="margin:0; font-size:12px; color:#78350f; line-height:1.5;">
+                                    Gera um código único de crédito no valor das peças devolvidas com um cartão visual pronto para você tirar foto ou baixar em PNG e salvar no contato da cliente.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:16px; padding:18px; box-shadow:0 3px 10px rgba(15,23,42,0.04);">
+                            <div id="troca-secao-novos-wrap">
+                                <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:8px;">
+                                    Produtos Novos Selecionados
+                                </div>
+                                <div id="troca-lista-novos-selecionados" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; min-height:90px; max-height:210px; overflow-y:auto; margin-bottom:14px;"></div>
+                            </div>
+
+                            <div class="troca-resumo-box">
+                                <div class="troca-resumo-linha">
+                                    <span>Valor Retorno (Devolvido):</span>
+                                    <strong id="troca-valor-retorno" style="color:#fca5a5;">R$ 0,00</strong>
+                                </div>
+                                <div id="troca-linha-valor-novo" class="troca-resumo-linha">
+                                    <span>Valor Novo (Levado):</span>
+                                    <strong id="troca-valor-novo" style="color:#ffffff;">R$ 0,00</strong>
+                                </div>
+                                <div class="troca-diferenca-destaque">
+                                    <span id="troca-label-diferenca" style="color:#e2e8f0;">Diferença:</span>
+                                    <span id="troca-diferenca-valor">R$ 0,00</span>
+                                </div>
+                            </div>
+
+                            <div style="display:flex; gap:10px;">
+                                <button type="button" id="btn-cancelar-troca-foco"
+                                    style="flex:0.7; padding:13px; border-radius:11px; border:1px solid #cbd5e1; background:#ffffff; color:#334155; font-weight:700; cursor:pointer;">
+                                    Cancelar
+                                </button>
+                                <button type="button" id="btn-confirmar-troca-foco" disabled
+                                    style="flex:1.3; padding:13px 16px; border-radius:11px; border:none; background:#059669; color:#ffffff; font-weight:800; cursor:pointer; opacity:0.45;">
+                                    Confirmar Troca
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             `;
+            document.body.appendChild(overlay);
+
+            overlay.addEventListener('click', fecharTrocaFoco);
+            document.getElementById('btn-fechar-troca-foco').addEventListener('click', fecharTrocaFoco);
+            document.getElementById('btn-cancelar-troca-foco').addEventListener('click', fecharTrocaFoco);
+            document.getElementById('btn-confirmar-troca-foco').addEventListener('click', executarConfirmacaoTroca);
+
+            document.getElementById('btn-modo-produto').addEventListener('click', () => alternarModalidadeTroca('produto'));
+            document.getElementById('btn-modo-vale').addEventListener('click', () => alternarModalidadeTroca('vale'));
+
+            const inputBusca = document.getElementById('troca-input-busca-novo');
+            inputBusca.addEventListener('input', function (e) {
+                filtrarBuscaTroca(e.target.value);
+            });
+
+            inputBusca.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const termo = e.target.value.trim();
+                    if (!termo) return;
+
+                    const lista = typeof produtosData !== 'undefined' ? produtosData : [];
+                    for (const p of lista) {
+                        const variacaoExata = (p.variacoes || []).find(
+                            v => (v.sku_variacao || '').trim().toLowerCase() === termo.toLowerCase()
+                        );
+                        if (variacaoExata) {
+                            if ((parseInt(variacaoExata.estoque, 10) || 0) <= 0) {
+                                alert('Variação sem estoque!');
+                                return;
+                            }
+                            adicionarItemNovoDireto(p, variacaoExata);
+                            e.target.value = '';
+                            filtrarBuscaTroca('');
+                            return;
+                        }
+                    }
+
+                    filtrarBuscaTroca(termo);
+                }
+            });
+        }
+
+        if (!document.getElementById('troca-seletor-variacao')) {
+            const modalVar = document.createElement('div');
+            modalVar.id = 'troca-seletor-variacao';
+            modalVar.innerHTML = `
+                <div onclick="event.stopPropagation()" style="background:#ffffff; border-radius:16px; width:min(460px, 94vw); max-height:82vh; overflow-y:auto; padding:20px; box-shadow:0 24px 60px rgba(0,0,0,0.3);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
+                        <h4 id="troca-var-titulo" style="margin:0; font-size:16px; font-weight:800; color:#0f172a;">Escolha a variação</h4>
+                        <button type="button" id="troca-var-fechar" style="background:#f1f5f9; border:none; border-radius:8px; padding:5px 10px; cursor:pointer; font-weight:700;">&times;</button>
+                    </div>
+                    <div id="troca-var-lista"></div>
+                </div>
+            `;
+            document.body.appendChild(modalVar);
+            modalVar.addEventListener('click', fecharSeletorVariacaoTroca);
+            document.getElementById('troca-var-fechar').addEventListener('click', fecharSeletorVariacaoTroca);
+        }
+
+        if (!document.getElementById('modal-voucher-vale-overlay')) {
+            const modalVale = document.createElement('div');
+            modalVale.id = 'modal-voucher-vale-overlay';
+            modalVale.innerHTML = `
+                <div class="voucher-card-design" onclick="event.stopPropagation()">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <span style="font-size:11px; font-weight:900; letter-spacing:0.12em; text-transform:uppercase; color:#92400e; background:#fef3c7; padding:5px 10px; border-radius:999px;">
+                            ER FASHION · VALE-TROCA
+                        </span>
+                        <span id="voucher-data-emissao" style="font-size:11px; color:#64748b; font-weight:700;"></span>
+                    </div>
+
+                    <div style="font-size:13px; font-weight:700; color:#334155;">
+                        Cliente: <strong id="voucher-cliente-nome" style="color:#0f172a;">Cliente avulso</strong>
+                    </div>
+
+                    <div class="voucher-codigo-box">
+                        <div style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#cbd5e1; margin-bottom:4px;">
+                            Código do Vale
+                        </div>
+                        <div id="voucher-codigo-texto" style="font-size:22px; font-weight:900; letter-spacing:0.06em; font-family:monospace;"></div>
+                        <div id="voucher-valor-texto" style="font-size:28px; font-weight:900; color:#34d399; margin-top:6px;"></div>
+                    </div>
+
+                    <div id="voucher-itens-devolvidos" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; font-size:12px; color:#475569; margin-bottom:16px;"></div>
+
+                    <div style="font-size:11px; color:#64748b; text-align:center; margin-bottom:14px;">
+                        📸 Fotografe esta tela ou baixe a imagem para salvar no contato da cliente.
+                    </div>
+
+                    <div style="display:flex; gap:10px;">
+                        <button type="button" id="btn-baixar-voucher-png"
+                            style="flex:1; padding:11px 14px; border-radius:10px; border:1px solid #0f172a; background:#ffffff; color:#0f172a; font-weight:800; font-size:12px; cursor:pointer;">
+                            <i class="bi bi-download"></i> Baixar Imagem
+                        </button>
+                        <button type="button" id="btn-fechar-voucher-vale"
+                            style="flex:1; padding:11px 14px; border-radius:10px; border:none; background:#059669; color:#ffffff; font-weight:800; font-size:12px; cursor:pointer;">
+                            Concluir
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modalVale);
+            document.getElementById('btn-baixar-voucher-png').addEventListener('click', baixarVoucherComoImagem);
+            document.getElementById('btn-fechar-voucher-vale').addEventListener('click', fecharModalVoucherVale);
+        }
+    }
+
+    function alternarModalidadeTroca(novoModo) {
+        modalidadeTroca = novoModo === 'vale' ? 'vale' : 'produto';
+
+        const btnProd = document.getElementById('btn-modo-produto');
+        const btnVale = document.getElementById('btn-modo-vale');
+        const blocoBusca = document.getElementById('troca-bloco-busca-produto');
+        const blocoAvisoVale = document.getElementById('troca-bloco-aviso-vale');
+        const secaoNovos = document.getElementById('troca-secao-novos-wrap');
+        const linhaValorNovo = document.getElementById('troca-linha-valor-novo');
+        const btnConfirmar = document.getElementById('btn-confirmar-troca-foco');
+
+        if (btnProd) btnProd.classList.toggle('ativo', modalidadeTroca === 'produto');
+        if (btnVale) btnVale.classList.toggle('ativo', modalidadeTroca === 'vale');
+
+        if (modalidadeTroca === 'vale') {
+            if (blocoBusca) blocoBusca.style.display = 'none';
+            if (blocoAvisoVale) blocoAvisoVale.style.display = 'block';
+            if (secaoNovos) secaoNovos.style.display = 'none';
+            if (linhaValorNovo) linhaValorNovo.style.display = 'none';
+            if (btnConfirmar) btnConfirmar.innerHTML = '<i class="bi bi-ticket-perforated-fill"></i> Gerar Vale-Troca';
+        } else {
+            if (blocoBusca) blocoBusca.style.display = 'block';
+            if (blocoAvisoVale) blocoAvisoVale.style.display = 'none';
+            if (secaoNovos) secaoNovos.style.display = 'block';
+            if (linhaValorNovo) linhaValorNovo.style.display = 'flex';
+            if (btnConfirmar) btnConfirmar.innerHTML = 'Confirmar Troca';
+        }
+
+        atualizarResumoTroca();
+    }
+
+    function exibirCartaoValeTroca(valeObj) {
+        const overlay = document.getElementById('modal-voucher-vale-overlay');
+        if (!overlay) return;
+
+        document.getElementById('voucher-data-emissao').innerText = valeObj.dataFormatada;
+        document.getElementById('voucher-cliente-nome').innerText =
+            valeObj.clienteNome + (valeObj.clienteTelefone ? ` (${valeObj.clienteTelefone})` : '');
+        document.getElementById('voucher-codigo-texto').innerText = valeObj.codigo;
+        document.getElementById('voucher-valor-texto').innerText = fmtBRL(valeObj.valor);
+
+        const itensTxt = valeObj.itensDevolvidos
+            .map(i => `• ${i.nome} (${i.variacaoInfo}) — ${fmtBRL(i.preco)}`)
+            .join('<br>');
+        document.getElementById('voucher-itens-devolvidos').innerHTML =
+            `<strong style="display:block; margin-bottom:4px; color:#0f172a;">Itens devolvidos (Ref. #${valeObj.vendaRef}):</strong>${itensTxt}`;
+
+        window._ultimoValeGerado = valeObj;
+        overlay.classList.add('ativo');
+    }
+
+    function baixarVoucherComoImagem() {
+        const vale = window._ultimoValeGerado;
+        if (!vale) return;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 800;
+        canvas.height = 520;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#faf7f2';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = '#cbb892';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+        ctx.fillStyle = '#92400e';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText('ER FASHION · VALE-TROCA', 56, 74);
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText(vale.dataFormatada, 540, 74);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText(`Cliente: ${vale.clienteNome}`, 56, 118);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(56, 146, canvas.width - 112, 165);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = 'bold 14px sans-serif';
+        ctx.fillText('CÓDIGO DO VALE', 84, 182);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 34px monospace';
+        ctx.fillText(vale.codigo, 84, 224);
+
+        ctx.fillStyle = '#34d399';
+        ctx.font = 'bold 38px sans-serif';
+        ctx.fillText(fmtBRL(vale.valor), 84, 282);
+
+        ctx.fillStyle = '#334155';
+        ctx.font = '16px sans-serif';
+        ctx.fillText(`Referente à venda #${vale.vendaRef} · Válido para próxima compra`, 56, 365);
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '14px sans-serif';
+        const resumoItens = vale.itensDevolvidos.map(i => `${i.nome} (${i.variacaoInfo})`).join(', ');
+        ctx.fillText(`Devolução: ${resumoItens.slice(0, 78)}`, 56, 405);
+
+        const link = document.createElement('a');
+        link.download = `${vale.codigo}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }
+
+    function fecharModalVoucherVale() {
+        const overlay = document.getElementById('modal-voucher-vale-overlay');
+        if (overlay) overlay.classList.remove('ativo');
+        fecharTrocaFoco();
+    }
+
+    function fecharSeletorVariacaoTroca() {
+        const el = document.getElementById('troca-seletor-variacao');
+        if (el) el.classList.remove('ativo');
+    }
+
+    function fecharTrocaFoco() {
+        const overlay = document.getElementById('modal-troca-overlay');
+        if (overlay) overlay.classList.remove('ativo');
+        fecharSeletorVariacaoTroca();
+        vendaAtualTroca = null;
+        vendaSelecionadaParaTroca = null;
+        itensRetornoSelecionados = [];
+        itensNovosSelecionados = [];
+        produtoParaTrocar = null;
+        produtosNovosTroca = [];
+        alternarModalidadeTroca('produto');
+    }
+
+    function toggleItemRetorno(index) {
+        const itensVenda = vendaAtualTroca?.itens || [];
+        const item = itensVenda[index];
+        if (!item) return;
+
+        const pos = itensRetornoSelecionados.findIndex(x => x.index === index);
+        if (pos >= 0) {
+            itensRetornoSelecionados.splice(pos, 1);
+        } else {
+            const precoUnit = parseFloat(item.preco || 0);
+            const qtd = parseInt(item.quantidade || 1, 10) || 1;
+            itensRetornoSelecionados.push({
+                index,
+                produtoId: item.produtoId || null,
+                sku_variacao: item.sku_variacao || '',
+                variacaoInfo: item.variacaoInfo || '-',
+                nome: item.nome || 'Produto',
+                preco: precoUnit * qtd,
+                precoUnitario: precoUnit,
+                quantidade: qtd
+            });
+        }
+
+        produtoParaTrocar = itensRetornoSelecionados[0] || null;
+        renderizarListaRetorno();
+        atualizarResumoTroca();
+    }
+
+    function renderizarListaRetorno() {
+        const container = document.getElementById('troca-lista-retorno');
+        if (!container) return;
+
+        const itens = vendaAtualTroca?.itens || [];
+        if (!itens.length) {
+            container.innerHTML = '<div style="color:#64748b; font-size:13px; padding:10px;">Nenhum item encontrado nesta venda.</div>';
+            return;
+        }
+
+        container.innerHTML = itens.map((item, idx) => {
+            const selecionado = itensRetornoSelecionados.some(x => x.index === idx);
+            const qtd = parseInt(item.quantidade || 1, 10) || 1;
+            const totalItem = (parseFloat(item.preco || 0)) * qtd;
+
+            return `
+                <div class="troca-card-item ${selecionado ? 'selecionado-retorno' : ''}" data-idx-ret="${idx}">
+                    <div>
+                        <strong style="font-size:13px; color:#0f172a;">${item.nome}</strong>
+                        <div style="font-size:11px; color:#64748b;">${item.variacaoInfo || '-'} (x${qtd}) ${item.sku_variacao ? `· ${item.sku_variacao}` : ''}</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <strong style="font-size:14px; color:#ef4444;">${fmtBRL(totalItem)}</strong>
+                        <div style="font-size:10px; font-weight:800; color:${selecionado ? '#dc2626' : '#64748b'};">
+                            ${selecionado ? '✓ DEVOLVENDO' : 'Clique p/ selecionar'}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        container.querySelectorAll('.troca-card-item').forEach(card => {
+            card.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const idx = parseInt(this.getAttribute('data-idx-ret'), 10);
+                toggleItemRetorno(idx);
+            });
         });
     }
 
-    renderizarProdutosNovos();
+    function filtrarBuscaTroca(termoBusca = '') {
+        const dropdown = document.getElementById('troca-resultados-busca');
+        if (!dropdown) return;
 
-    if (document.getElementById('produto-selecionado-retorno')) document.getElementById('produto-selecionado-retorno').style.display = 'none';
-    if (document.getElementById('produto-selecionado-novo')) document.getElementById('produto-selecionado-novo').style.display = 'none';
-    if (document.getElementById('valor-retorno-display')) document.getElementById('valor-retorno-display').innerText = 'R$ 0,00';
-    if (document.getElementById('valor-novo-display')) document.getElementById('valor-novo-display').innerText = 'R$ 0,00';
-    if (document.getElementById('diferenca-display')) document.getElementById('diferenca-display').innerText = 'R$ 0,00';
-    if (document.getElementById('btn-confirmar-troca')) document.getElementById('btn-confirmar-troca').disabled = true;
-}
+        const termo = (termoBusca || '').trim().toLowerCase();
+        if (!termo) {
+            dropdown.classList.remove('ativo');
+            dropdown.innerHTML = '';
+            return;
+        }
 
-function selecionarProdutoRetorno(sku) {
-    const item = vendaSelecionadaParaTroca.itens.find(i => i.sku_variacao === sku);
-    if (!item) return;
+        const lista = (typeof produtosData !== 'undefined' ? produtosData : []).filter(p => {
+            const estoqueTotal = (p.variacoes || []).reduce((acc, v) => acc + (parseInt(v.estoque, 10) || 0), 0);
+            if (estoqueTotal <= 0) return false;
+            const matchNome = (p.nome || '').toLowerCase().includes(termo);
+            const matchSku = (p.sku || '').toLowerCase().includes(termo);
+            const matchVar = (p.variacoes || []).some(v => (v.sku_variacao || '').toLowerCase().includes(termo));
+            return matchNome || matchSku || matchVar;
+        }).slice(0, 12);
 
-    produtoParaTrocar = item;
+        if (!lista.length) {
+            dropdown.innerHTML = '<div style="padding:10px 12px; color:#64748b; font-size:12px;">Nenhum produto encontrado.</div>';
+            dropdown.classList.add('ativo');
+            return;
+        }
 
-    document.querySelectorAll('[id^="item-retorno-"]').forEach(el => {
-        el.style.background = 'white';
-        el.style.borderColor = '#e2e8f0';
-    });
-    document.getElementById(`item-retorno-${sku}`).style.background = '#fef2f2';
-    document.getElementById(`item-retorno-${sku}`).style.borderColor = '#ef4444';
+        dropdown.innerHTML = lista.map(p => {
+            const temPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
+            const preco = temPromo ? parseFloat(p.preco_promocional) : parseFloat(p.preco || 0);
+            return `
+                <button type="button" class="troca-busca-item" data-prod-id="${p.id}"
+                    style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border:none; border-bottom:1px solid #f1f5f9; background:#ffffff; cursor:pointer; text-align:left;">
+                    <div style="min-width:0;">
+                        <strong style="font-size:13px; color:#0f172a; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.nome}</strong>
+                        <span style="font-size:11px; color:#64748b; font-family:monospace;">${p.sku || ''}</span>
+                    </div>
+                    <strong style="font-size:13px; color:#059669; flex-shrink:0;">${fmtBRL(preco)}</strong>
+                </button>
+            `;
+        }).join('');
 
-    document.getElementById('produto-selecionado-retorno').style.display = 'block';
-    document.getElementById('nome-produto-retorno').innerText = `${item.nome} (${item.variacaoInfo})`;
-    document.getElementById('valor-produto-retorno').innerText = parseFloat(item.preco).toFixed(2).replace('.', ',');
-    document.getElementById('valor-retorno-display').innerText = `R$ ${parseFloat(item.preco).toFixed(2).replace('.', ',')}`;
+        dropdown.classList.add('ativo');
 
-    calcularDiferenca();
-}
-
-function renderizarProdutosNovos(busca = '') {
-    const container = document.getElementById('lista-produtos-novos');
-    const termo = busca.toLowerCase();
-
-    const filtrados = produtosData.filter(p => {
-        const temEstoque = p.variacoes?.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) > 0;
-        if (!temEstoque) return false;
-
-        const nomeMatch = p.nome?.toLowerCase().includes(termo);
-        const skuBaseMatch = p.sku?.toLowerCase().includes(termo);
-        const skuVariacaoMatch = p.variacoes?.some(v => v.sku_variacao?.toLowerCase().includes(termo));
-
-        return nomeMatch || skuBaseMatch || skuVariacaoMatch;
-    }).slice(0, 20);
-
-    container.innerHTML = filtrados.map(p => {
-        const preco = p.preco_promocional && parseFloat(p.preco_promocional) > 0
-            ? parseFloat(p.preco_promocional)
-            : parseFloat(p.preco);
-
-        return `
-            <div onclick="selecionarProdutoNovo('${p.id}')" 
-                style="padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; text-align: center;">
-                <div style="font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.nome}</div>
-                <div style="font-size: 10px; color: #64748b;">${p.sku}</div>
-                <div style="font-size: 12px; color: #10b981; font-weight: 700;">R$ ${preco.toFixed(2).replace('.', ',')}</div>
-            </div>
-        `;
-    }).join('');
-}
-
-document.addEventListener('input', function (e) {
-    if (e.target && e.target.id === 'input-busca-produto-novo') {
-        renderizarProdutosNovos(e.target.value);
-    }
-});
-
-function selecionarProdutoNovo(produtoId) {
-    const produto = produtosData.find(p => p.id === produtoId);
-    if (!produto) return;
-
-    const modal = document.getElementById('modal-variacoes');
-    const container = document.getElementById('variacoes-container');
-    document.getElementById('modal-titulo').innerText = produto.nome;
-
-    container.innerHTML = (produto.variacoes || []).map(v => {
-        const estoque = parseInt(v.estoque || 0);
-        return `
-            <div onclick="${estoque > 0 ? `finalizarSelecaoProdutoNovo('${produto.id}', '${v.sku_variacao}', '${v.cor}/${v.tamanho}')` : ''}"
-                style="cursor: ${estoque > 0 ? 'pointer' : 'not-allowed'}; opacity: ${estoque > 0 ? '1' : '0.5'}; padding: 10px; border-bottom: 1px solid #e2e8f0;">
-                <span>${v.cor || ''} - ${v.tamanho || ''}</span>
-                <small>Estoque: ${estoque}</small>
-            </div>
-        `;
-    }).join('');
-
-    modal.style.display = 'flex';
-}
-
-function finalizarSelecaoProdutoNovo(produtoId, skuVariacao, variacaoInfo) {
-    const produto = produtosData.find(p => p.id === produtoId);
-    const variacao = produto?.variacoes?.find(v => v.sku_variacao === skuVariacao);
-
-    if (!produto || !variacao) return;
-
-    const preco = produto.preco_promocional && parseFloat(produto.preco_promocional) > 0
-        ? parseFloat(produto.preco_promocional)
-        : parseFloat(produto.preco);
-
-    produtosNovosTroca.push({
-        produtoId: produto.id,
-        sku_variacao: skuVariacao,
-        variacaoInfo: variacaoInfo,
-        nome: produto.nome,
-        preco: preco,
-        quantidade: 1
-    });
-
-    document.getElementById('modal-variacoes').style.display = 'none';
-    atualizarListaProdutosNovosTroca();
-}
-
-function atualizarListaProdutosNovosTroca() {
-    const container = document.getElementById('produto-selecionado-novo');
-    if (!container) return;
-
-    if (produtosNovosTroca.length === 0) {
-        container.style.display = 'none';
-        container.innerHTML = '';
-        return;
+        dropdown.querySelectorAll('.troca-busca-item').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                abrirVariacoesTroca(this.getAttribute('data-prod-id'));
+            });
+        });
     }
 
-    container.style.display = 'block';
-    let html = '<strong style="display:block; margin-bottom:5px; font-size:12px;">Produtos Novos Selecionados:</strong>';
+    function adicionarItemNovoDireto(produto, variacao) {
+        const temPromo = produto.preco_promocional && parseFloat(produto.preco_promocional) > 0;
+        const preco = temPromo ? parseFloat(produto.preco_promocional) : parseFloat(produto.preco || 0);
 
-    let totalNovo = 0;
-    produtosNovosTroca.forEach((item, idx) => {
-        totalNovo += item.preco;
-        html += `
-            <div style="display:flex; justify-content:space-between; align-items:center; background:#f0fdf4; padding:6px 10px; border-radius:6px; margin-bottom:4px; font-size:12px;">
-                <span>${item.nome} (${item.variacaoInfo})</span>
-                <div>
-                    <strong style="color:#10b981; margin-right:8px;">R$ ${item.preco.toFixed(2).replace('.', ',')}</strong>
-                    <button onclick="removerProdutoNovoTroca(${idx})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-weight:bold;">X</button>
+        itensNovosSelecionados.push({
+            produtoId: produto.id,
+            sku_variacao: variacao.sku_variacao || '',
+            variacaoInfo: `${variacao.cor || '-'} / ${variacao.tamanho || '-'}`,
+            nome: produto.nome,
+            preco: preco,
+            quantidade: 1
+        });
+        produtosNovosTroca = [...itensNovosSelecionados];
+
+        renderizarNovosSelecionados();
+        atualizarResumoTroca();
+    }
+
+    function abrirVariacoesTroca(produtoId) {
+        const produto = (typeof produtosData !== 'undefined' ? produtosData : []).find(p => String(p.id) === String(produtoId));
+        if (!produto) return;
+
+        const modal = document.getElementById('troca-seletor-variacao');
+        const titulo = document.getElementById('troca-var-titulo');
+        const lista = document.getElementById('troca-var-lista');
+        if (!modal || !titulo || !lista) return;
+
+        const temPromo = produto.preco_promocional && parseFloat(produto.preco_promocional) > 0;
+        const preco = temPromo ? parseFloat(produto.preco_promocional) : parseFloat(produto.preco || 0);
+
+        titulo.innerText = `${produto.nome} (${fmtBRL(preco)})`;
+
+        lista.innerHTML = (produto.variacoes || []).map(v => {
+            const estoque = parseInt(v.estoque, 10) || 0;
+            const disp = estoque > 0;
+            return `
+                <button type="button" class="troca-op-var" ${disp ? '' : 'disabled'}
+                    data-sku="${v.sku_variacao || ''}" data-cor="${v.cor || ''}" data-tam="${v.tamanho || ''}"
+                    style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:11px 13px; margin-bottom:8px; border-radius:10px; border:1px solid #cbd5e1; background:${disp ? '#ffffff' : '#f1f5f9'}; opacity:${disp ? '1' : '0.55'}; cursor:${disp ? 'pointer' : 'not-allowed'}; text-align:left;">
+                    <div>
+                        <strong style="color:#0f172a; font-size:13px;">${v.cor || 'Padrão'} · ${v.tamanho || 'Único'}</strong>
+                        <div style="font-size:11px; color:#64748b; font-family:monospace;">${v.sku_variacao || ''}</div>
+                    </div>
+                    <span style="font-size:12px; font-weight:800; color:${disp ? '#059669' : '#dc2626'};">
+                        ${disp ? `${estoque} un.` : 'Esgotado'}
+                    </span>
+                </button>
+            `;
+        }).join('');
+
+        lista.querySelectorAll('.troca-op-var:not([disabled])').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const variacaoEscolhida = {
+                    sku_variacao: this.getAttribute('data-sku'),
+                    cor: this.getAttribute('data-cor'),
+                    tamanho: this.getAttribute('data-tam')
+                };
+
+                adicionarItemNovoDireto(produto, variacaoEscolhida);
+                fecharSeletorVariacaoTroca();
+
+                const inputBusca = document.getElementById('troca-input-busca-novo');
+                if (inputBusca) {
+                    inputBusca.value = '';
+                    inputBusca.focus();
+                }
+                filtrarBuscaTroca('');
+            });
+        });
+
+        modal.classList.add('ativo');
+    }
+
+    function renderizarNovosSelecionados() {
+        const container = document.getElementById('troca-lista-novos-selecionados');
+        if (!container) return;
+
+        if (!itensNovosSelecionados.length) {
+            container.innerHTML = '<div style="color:#94a3b8; font-size:12px; padding:12px; text-align:center;">Nenhum produto novo adicionado ainda</div>';
+            return;
+        }
+
+        container.innerHTML = itensNovosSelecionados.map((item, idx) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:9px; margin-bottom:6px; font-size:12px;">
+                <div style="min-width:0;">
+                    <strong style="color:#065f46; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.nome}</strong>
+                    <span style="color:#047857; font-size:11px;">${item.variacaoInfo}</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                    <strong style="color:#059669;">${fmtBRL(item.preco)}</strong>
+                    <button type="button" data-rem-novo="${idx}" title="Remover"
+                        style="background:#fee2e2; color:#dc2626; border:none; border-radius:6px; width:24px; height:24px; cursor:pointer; font-weight:800;">
+                        &times;
+                    </button>
                 </div>
             </div>
-        `;
-    });
+        `).join('');
 
-    container.innerHTML = html;
-
-    const valorNovoDisplay = document.getElementById('valor-novo-display');
-    if (valorNovoDisplay) valorNovoDisplay.innerText = `R$ ${totalNovo.toFixed(2).replace('.', ',')}`;
-
-    calcularDiferenca();
-}
-
-function removerProdutoNovoTroca(index) {
-    produtosNovosTroca.splice(index, 1);
-    atualizarListaProdutosNovosTroca();
-}
-
-function calcularDiferenca() {
-    const valorRetorno = parseFloat(produtoParaTrocar?.preco || 0);
-    const valorNovo = produtosNovosTroca.reduce((acc, item) => acc + item.preco, 0);
-    const diferenca = valorNovo - valorRetorno;
-
-    const diferencaEl = document.getElementById('diferenca-display');
-    const textoEl = document.getElementById('texto-diferenca');
-    const btnConfirmar = document.getElementById('btn-confirmar-troca');
-
-    if (!diferencaEl || !textoEl || !btnConfirmar) return;
-
-    if (produtosNovosTroca.length === 0) {
-        diferencaEl.innerText = 'R$ 0,00';
-        textoEl.innerText = 'Aguardando produtos...';
-        btnConfirmar.disabled = true;
-        return;
+        container.querySelectorAll('[data-rem-novo]').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const i = parseInt(this.getAttribute('data-rem-novo'), 10);
+                itensNovosSelecionados.splice(i, 1);
+                produtosNovosTroca = [...itensNovosSelecionados];
+                renderizarNovosSelecionados();
+                atualizarResumoTroca();
+            });
+        });
     }
 
-    if (diferenca === 0) {
-        diferencaEl.innerText = 'R$ 0,00';
-        diferencaEl.style.color = '#10b981';
-        textoEl.innerText = 'Troca Igualada:';
-        btnConfirmar.disabled = false;
-    } else if (diferenca > 0) {
-        diferencaEl.innerText = `R$ ${diferenca.toFixed(2).replace('.', ',')}`;
-        diferencaEl.style.color = '#ef4444';
-        textoEl.innerText = 'Cliente Paga Diferença:';
-        btnConfirmar.disabled = false;
-    } else {
-        diferencaEl.innerText = `R$ ${Math.abs(diferenca).toFixed(2).replace('.', ',')}`;
-        diferencaEl.style.color = '#f59e0b';
-        textoEl.innerText = 'Adicione mais produtos (Falta):';
-        btnConfirmar.disabled = true;
-    }
-}
+    function atualizarResumoTroca() {
+        const valorRetorno = itensRetornoSelecionados.reduce((acc, x) => acc + (parseFloat(x.preco) || 0), 0);
+        const valorNovo = itensNovosSelecionados.reduce((acc, x) => acc + (parseFloat(x.preco) || 0), 0);
+        const diferenca = valorNovo - valorRetorno;
 
-// Botão principal de confirmação disparado pelo modal de troca
-function confirmarTroca() {
-    if (!vendaSelecionadaParaTroca || !vendaSelecionadaParaTroca.data) {
-        return alert("Erro: Dados da venda original não carregados.");
-    }
-    if (!produtoParaTrocar) {
-        return alert("Selecione o produto devolvido primeiro!");
-    }
-    if (produtosNovosTroca.length === 0) {
-        return alert("Selecione pelo menos um produto novo para a troca!");
-    }
+        const elRet = document.getElementById('troca-valor-retorno');
+        const elNov = document.getElementById('troca-valor-novo');
+        const elLbl = document.getElementById('troca-label-diferenca');
+        const elDif = document.getElementById('troca-diferenca-valor');
+        const btnConf = document.getElementById('btn-confirmar-troca-foco');
 
-    // Validação de Prazo (3 dias)
-    const dataVenda = new Date(vendaSelecionadaParaTroca.data);
-    const dataAtual = new Date();
-    const diferencaTempo = Math.abs(dataAtual - dataVenda);
-    const diferencaDias = Math.ceil(diferencaTempo / (1000 * 60 * 60 * 24));
+        if (elRet) elRet.innerText = fmtBRL(valorRetorno);
+        if (elNov) elNov.innerText = fmtBRL(valorNovo);
 
-    window.senhaGerenteTroca = null;
-    if (diferencaDias > 3) {
-        const senha = prompt(`⚠️ Compra realizada há ${diferencaDias} dias.\nDigite a senha de gerente para liberar:`);
-        if (senha === null) return;
-        if (senha.trim() === "") return alert("Senha de liberação obrigatória!");
-        window.senhaGerenteTroca = senha;
-    }
+        if (modalidadeTroca === 'vale') {
+            const podeGerar = itensRetornoSelecionados.length > 0;
+            if (btnConf) {
+                btnConf.disabled = !podeGerar;
+                btnConf.style.opacity = podeGerar ? '1' : '0.45';
+            }
+            if (elLbl) elLbl.innerText = 'Crédito do Vale:';
+            if (elDif) {
+                elDif.innerText = fmtBRL(valorRetorno);
+                elDif.style.color = podeGerar ? '#fbbf24' : '#94a3b8';
+            }
+            return;
+        }
 
-    const valorRetorno = parseFloat(produtoParaTrocar.preco || 0);
-    const valorNovo = produtosNovosTroca.reduce((acc, item) => acc + item.preco, 0);
-    const diferencaCalculada = valorNovo - valorRetorno;
+        const temItens = itensRetornoSelecionados.length > 0 && itensNovosSelecionados.length > 0;
+        const valorBatido = temItens && diferenca >= -0.009;
 
-    if (diferencaCalculada > 0) {
-        // Se tem diferença, abre direto o modal de formas de pagamento
-        abrirModalPagamentoTroca(diferencaCalculada);
-    } else {
-        // Se for troca com valor igual (0) processa direto
-        processarEnvioServidor('troca_gratuita', 0);
-    }
-}
+        if (btnConf) {
+            btnConf.disabled = !valorBatido;
+            btnConf.style.opacity = valorBatido ? '1' : '0.45';
+        }
 
-// Abre/Cria o modal de pagamentos de forma dinâmica
-function abrirModalPagamentoTroca(valorDiferenca) {
-    window.valorDiferencaTroca = valorDiferenca;
-    let modal = document.getElementById('modal-pagamento-troca');
+        if (!temItens) {
+            if (elLbl) elLbl.innerText = 'Diferença:';
+            if (elDif) {
+                elDif.innerText = fmtBRL(0);
+                elDif.style.color = '#94a3b8';
+            }
+            return;
+        }
 
-    if (!modal) {
-        modal = document.createElement('div');
-        modal.id = 'modal-pagamento-troca';
-        modal.style.cssText = 'display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;';
-        document.body.appendChild(modal);
+        if (diferenca > 0.009) {
+            if (elLbl) elLbl.innerText = 'Cliente Paga Diferença:';
+            if (elDif) {
+                elDif.innerText = fmtBRL(diferenca);
+                elDif.style.color = '#fbbf24';
+            }
+        } else if (diferenca < -0.009) {
+            if (elLbl) elLbl.innerText = 'Falta Atingir o Valor (Sem Troco):';
+            if (elDif) {
+                elDif.innerText = fmtBRL(Math.abs(diferenca));
+                elDif.style.color = '#f87171';
+            }
+        } else {
+            if (elLbl) elLbl.innerText = 'Valor Batido (Troca Igualada):';
+            if (elDif) {
+                elDif.innerText = fmtBRL(0);
+                elDif.style.color = '#34d399';
+            }
+        }
     }
 
-    modal.innerHTML = `
-        <div style="background:white; padding:25px; border-radius:12px; max-width:400px; width:90%; box-shadow:0 10px 40px rgba(0,0,0,0.2); font-family: sans-serif;">
-            <h3 style="margin-top:0; margin-bottom:15px; color:#1e293b;">💰 Receber Diferença</h3>
-            <p style="margin-bottom:15px; color:#666;">
-                Valor a pagar: <strong style="color:#ef4444; font-size:22px;">R$ ${valorDiferenca.toFixed(2).replace('.', ',')}</strong>
-            </p>
-            <p style="margin-bottom:10px; font-weight:600; color:#475569; font-size:13px;">Selecione como a cliente pagou:</p>
-            <div id="opcoes-pagamento-troca" style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
-                <div style="text-align:center; padding:10px; color:#999;">Carregando...</div>
-            </div>
-            <div style="text-align:right;">
-                <button onclick="fecharModalPagamentoTroca()" style="padding:10px 15px; background:#e4e4e7; border:none; border-radius:6px; cursor:pointer; margin-right:10px; font-weight:500;">Cancelar</button>
-                <button onclick="confirmarPagamentoTroca()" id="btn-confirmar-pagamento-troca" style="padding:10px 20px; background:#10b981; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold; opacity:0.5;" disabled>Confirmar Troca</button>
-            </div>
-        </div>
-    `;
+    async function executarConfirmacaoTroca() {
+        if (!vendaAtualTroca) {
+            alert('Venda não encontrada.');
+            return;
+        }
+        if (!itensRetornoSelecionados.length) {
+            alert('Selecione pelo menos um produto a retornar!');
+            return;
+        }
 
-    modal.style.display = 'flex';
-    formaPagamentoTroca = null;
+        window.senhaGerenteTroca = null;
+        if (vendaAtualTroca.data) {
+            const dias = Math.ceil(Math.abs(new Date() - new Date(vendaAtualTroca.data)) / (1000 * 60 * 60 * 24));
+            if (dias > 3) {
+                const senha = prompt(
+                    `Compra realizada há ${dias} dias. Senha padrão: ${SENHA_GERENTE_PADRAO}`,
+                    SENHA_GERENTE_PADRAO
+                );
+                if (senha === null) return;
+                window.senhaGerenteTroca = (senha.trim() || SENHA_GERENTE_PADRAO);
+            }
+        }
 
-    fetch('http://localhost:3000/config-pdv')
-        .then(res => res.json())
-        .then(dados => {
-            const container = document.getElementById('opcoes-pagamento-troca');
-            if (!container || !dados.formaPagamento) return;
+        const valorRetorno = itensRetornoSelecionados.reduce((acc, x) => acc + (parseFloat(x.preco) || 0), 0);
 
-            const icones = { "dinheiro": "💵", "pix": "📱", "cartao_credito": "💳", "cartao_debito": "💳" };
+        if (modalidadeTroca === 'vale') {
+            const codigoVale = gerarCodigoVale(vendaAtualTroca.id);
+            const agora = new Date();
+            const dataFormatada =
+                agora.toLocaleDateString('pt-BR') +
+                ' ' +
+                agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
-            container.innerHTML = dados.formaPagamento.map(forma => {
-                const icone = icones[forma.id] || "💰";
-                return `
-                    <div onclick="selecionarFormaPagamentoTroca('${forma.id}', this)" 
-                        style="padding:12px; border:2px solid #e2e8f0; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:10px; font-size:14px; transition:all 0.2s;"
-                        id="opcao-pagamento-troca-${forma.id}">
-                        <span style="font-size:18px;">${icone}</span>
-                        <strong>${forma.nome}</strong>
-                    </div>
-                `;
-            }).join('');
-        }).catch(err => console.error("Erro ao buscar formas de pagamento da troca:", err));
-}
+            const valeObj = {
+                codigo: codigoVale,
+                valor: Number(valorRetorno.toFixed(2)),
+                clienteId: vendaAtualTroca.clienteId || (typeof clienteSelecionado !== 'undefined' ? clienteSelecionado?.id : null) || null,
+                clienteNome: vendaAtualTroca.clienteNome || (typeof clienteSelecionado !== 'undefined' ? clienteSelecionado?.nome : null) || 'Cliente avulso',
+                clienteTelefone: vendaAtualTroca.clienteTelefone || (typeof clienteSelecionado !== 'undefined' ? clienteSelecionado?.telefone : null) || '',
+                vendaRef: (vendaAtualTroca.id || '').toString().slice(-6).toUpperCase(),
+                vendaOriginalId: vendaAtualTroca.id,
+                dataEmissao: agora.toISOString(),
+                dataFormatada,
+                itensDevolvidos: [...itensRetornoSelecionados]
+            };
 
-function selecionarFormaPagamentoTroca(formaId, elemento) {
-    formaPagamentoTroca = formaId;
+            // Salva local para consulta rápida caso o servidor esteja offline
+            try {
+                const rawVales = localStorage.getItem('vales_troca_erfashion');
+                const listaLocal = rawVales ? JSON.parse(rawVales) : [];
+                listaLocal.push(valeObj);
+                localStorage.setItem('vales_troca_erfashion', JSON.stringify(listaLocal));
+            } catch (_) {}
 
-    document.querySelectorAll('[id^="opcao-pagamento-troca-"]').forEach(el => {
-        el.style.borderColor = '#e2e8f0';
-        el.style.background = 'white';
-    });
+            // Abre o cartão na hora e envia para o servidor sem bloquear a tela
+            exibirCartaoValeTroca(valeObj);
+            enviarValeParaServidor(valeObj);
+            return;
+        }
 
-    elemento.style.borderColor = '#10b981';
-    elemento.style.background = '#f0fdf4';
+        if (!itensNovosSelecionados.length) {
+            alert('Selecione pelo menos um produto novo!');
+            return;
+        }
 
-    const btn = document.getElementById('btn-confirmar-pagamento-troca');
-    if (btn) {
-        btn.disabled = false;
-        btn.style.opacity = '1';
+        const valorNovo = itensNovosSelecionados.reduce((acc, x) => acc + (parseFloat(x.preco) || 0), 0);
+        const diferenca = Number((valorNovo - valorRetorno).toFixed(2));
+
+        if (diferenca < -0.009) {
+            alert(`Não há devolução em dinheiro. A cliente precisa levar mais ${fmtBRL(Math.abs(diferenca))} para bater o valor da troca.`);
+            return;
+        }
+
+        vendaSelecionadaParaTroca = vendaAtualTroca;
+        produtoParaTrocar = itensRetornoSelecionados[0];
+        produtosNovosTroca = [...itensNovosSelecionados];
+
+        if (diferenca > 0 && typeof abrirModalPagamentoTroca === 'function') {
+            abrirModalPagamentoTroca(diferenca);
+        } else {
+            await enviarTrocaParaServidor('troca_sem_diferenca', 0);
+            fecharTrocaFoco();
+        }
     }
-}
 
-function fecharModalPagamentoTroca() {
-    const modal = document.getElementById('modal-pagamento-troca');
-    if (modal) modal.style.display = 'none';
-}
+    async function enviarValeParaServidor(valeObj) {
+        const payload = {
+            vendaOriginalId: vendaAtualTroca?.id || valeObj.vendaOriginalId,
+            produtoRetorno: {
+                produtoId: itensRetornoSelecionados[0]?.produtoId || null,
+                sku_variacao: itensRetornoSelecionados[0]?.sku_variacao || '',
+                variacaoInfo: itensRetornoSelecionados[0]?.variacaoInfo || '-',
+                preco: valeObj.valor,
+                quantidade: itensRetornoSelecionados[0]?.quantidade || 1
+            },
+            produtosRetorno: itensRetornoSelecionados,
+            produtosNovos: [],
+            totalNovos: 0,
+            diferencaCaixa: 0,
+            valorRecebido: 0,
+            troco: 0,
+            formaPagamento: 'vale_troca',
+            prazoUltrapassado: !!window.senhaGerenteTroca,
+            senhaGerente: window.senhaGerenteTroca || null,
+            tipo: 'vale_troca',
+            valeTroca: valeObj
+        };
 
-function confirmarPagamentoTroca() {
-    if (!formaPagamentoTroca) return alert("Selecione uma forma de pagamento!");
+        try {
+            const response = await fetch('http://localhost:3000/processar-troca-pdv', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+            if (!response.ok || result.sucesso === false) {
+                console.warn('Servidor retornou aviso no vale-troca:', result?.erro || response.status);
+            } else if (typeof carregarProdutos === 'function') {
+                await carregarProdutos();
+            }
+        } catch (err) {
+            console.warn('Servidor indisponível no momento; vale salvo localmente:', err);
+        }
+    }
 
-    const diferenca = window.valorDiferencaTroca;
-    fecharModalPagamentoTroca();
+    async function enviarTrocaParaServidor(formaPgto, valorDiferenca) {
+        const valorRetorno = itensRetornoSelecionados.reduce((acc, x) => acc + (parseFloat(x.preco) || 0), 0);
+        const valorNovo = itensNovosSelecionados.reduce((acc, x) => acc + (parseFloat(x.preco) || 0), 0);
 
-    // Envia ao servidor salvando a forma correta selecionada e o valor
-    processarEnvioServidor(formaPagamentoTroca, diferenca);
-}
+        const dadosTroca = {
+            vendaOriginalId: vendaAtualTroca.id,
+            produtoRetorno: {
+                produtoId: produtoParaTrocar.produtoId,
+                sku_variacao: produtoParaTrocar.sku_variacao,
+                variacaoInfo: produtoParaTrocar.variacaoInfo,
+                preco: valorRetorno,
+                quantidade: produtoParaTrocar.quantidade || 1
+            },
+            produtosRetorno: itensRetornoSelecionados,
+            produtosNovos: itensNovosSelecionados,
+            totalNovos: valorNovo,
+            diferencaCaixa: valorDiferenca,
+            valorRecebido: valorDiferenca,
+            troco: 0,
+            formaPagamento: formaPgto,
+            prazoUltrapassado: !!window.senhaGerenteTroca,
+            senhaGerente: window.senhaGerenteTroca || null,
+            tipo: valorDiferenca > 0 ? 'troca_com_diferenca' : 'troca_sem_diferenca',
+            historicoCaixa: `Acréscimo de troca referente à venda ID: ${vendaAtualTroca.id}`
+        };
 
-async function processarEnvioServidor(formaPgto, valorDiferenca) {
-    const valorRetorno = parseFloat(produtoParaTrocar.preco || 0);
-    const valorNovo = produtosNovosTroca.reduce((acc, item) => acc + item.preco, 0);
+        try {
+            const response = await fetch('http://localhost:3000/processar-troca-pdv', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dadosTroca)
+            });
 
-    const dadosTroca = {
-        vendaOriginalId: vendaSelecionadaParaTroca.id,
-        produtoRetorno: {
-            produtoId: produtoParaTrocar.produtoId,
-            sku_variacao: produtoParaTrocar.sku_variacao,
-            variacaoInfo: produtoParaTrocar.variacaoInfo,
-            preco: valorRetorno
-        },
-        produtosNovos: produtosNovosTroca,
-        totalNovos: valorNovo,
-        diferencaCaixa: valorDiferenca,
-        valorRecebido: valorDiferenca,
-        troco: 0,
-        formaPagamento: formaPgto,
-        prazoUltrapassado: !!window.senhaGerenteTroca,
-        senhaGerente: window.senhaGerenteTroca || null,
-        tipo: valorDiferenca > 0 ? 'troca_com_diferenca' : 'troca_sem_diferenca',
-        // Descrição informativa para acréscimo de saldo do dia no backend
-        historicoCaixa: `Acréscimo de troca referente à venda ID: ${vendaSelecionadaParaTroca.id}`
+            const result = await response.json();
+
+            if (result.sucesso) {
+                let msgSucesso = '✅ Troca realizada com sucesso!\n🔄 Itens atualizados no estoque.';
+                if (valorDiferenca > 0) {
+                    msgSucesso += `\n💰 Acréscimo de ${fmtBRL(valorDiferenca)} lançado no Saldo do Dia via ${formaPgto.toUpperCase()}!`;
+                }
+                alert(msgSucesso);
+
+                fecharTrocaFoco();
+                if (typeof fecharModalHistorico === 'function') fecharModalHistorico();
+                if (typeof carregarProdutos === 'function') await carregarProdutos();
+                if (typeof atualizarResumoDiario === 'function') await atualizarResumoDiario();
+                if (typeof vendasCache !== 'undefined') vendasCache = [];
+            } else {
+                alert('Erro ao processar troca: ' + (result.erro || 'Erro desconhecido'));
+            }
+        } catch (err) {
+            console.error('Erro na conexão da troca:', err);
+            alert('Erro de conexão com o servidor!');
+        }
+    }
+
+    window.processarEnvioServidor = enviarTrocaParaServidor;
+
+    window.iniciarTroca = function (vendaId) {
+        const cache = typeof vendasCache !== 'undefined' ? vendasCache : [];
+        const venda = cache.find(v => String(v.id) === String(vendaId));
+        if (!venda) {
+            alert('Não foi possível localizar esta venda no histórico.');
+            return;
+        }
+
+        garantirEstruturaModalTroca();
+        vendaAtualTroca = venda;
+        vendaSelecionadaParaTroca = venda;
+        itensRetornoSelecionados = [];
+        itensNovosSelecionados = [];
+        produtoParaTrocar = null;
+        produtosNovosTroca = [];
+
+        alternarModalidadeTroca('produto');
+
+        const subEl = document.getElementById('troca-subtitulo-venda');
+        if (subEl) {
+            const cod = (venda.id || '').toString().slice(-6).toUpperCase();
+            subEl.innerText = `Venda #${cod}${venda.clienteNome ? ` · ${venda.clienteNome}` : ' · Cliente avulso'}`;
+        }
+
+        const buscaInput = document.getElementById('troca-input-busca-novo');
+        if (buscaInput) buscaInput.value = '';
+        filtrarBuscaTroca('');
+
+        renderizarListaRetorno();
+        renderizarNovosSelecionados();
+        atualizarResumoTroca();
+
+        document.getElementById('modal-troca-overlay').classList.add('ativo');
+        setTimeout(() => buscaInput?.focus(), 100);
     };
 
-    try {
-        const response = await fetch('http://localhost:3000/processar-troca-pdv', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(dadosTroca)
-        });
-
-        const result = await response.json();
-
-        if (result.sucesso) {
-            let msgSucesso = `✅ Troca realizada com sucesso!\n🔄 Itens atualizados no estoque.`;
-            if (valorDiferenca > 0) {
-                msgSucesso += `\n💰 Acréscimo de R$ ${valorDiferenca.toFixed(2).replace('.', ',')} lançado no Saldo do Dia via ${formaPgto.toUpperCase()}!`;
-            }
-            alert(msgSucesso);
-
-            fecharModalTroca();
-            fecharModalHistorico();
-
-            await carregarProdutos();
-            await atualizarResumoDiario();
-            vendasCache = []; // Reseta cache para forçar recarregamento atualizado
-        } else {
-            alert("Erro ao processar troca: " + result.erro);
-        }
-    } catch (err) {
-        console.error("Erro na conexão da troca:", err);
-        alert("Erro de conexão com o servidor!");
-    }
-}
-
-function fecharModalTroca() {
-    document.getElementById('modal-troca').style.display = 'none';
-    vendaSelecionadaParaTroca = null;
-    produtoParaTrocar = null;
-    produtosNovosTroca = [];
-    window.senhaGerenteTroca = null;
-    window.valorDiferencaTroca = null;
-
-    const inputBuscaNovo = document.getElementById('input-busca-produto-novo');
-    if (inputBuscaNovo) inputBuscaNovo.value = '';
-}
+    window.fecharModalTroca = fecharTrocaFoco;
+})();
 
 // Função para sincronizar o sistema com o GitHub no meio do expediente
 async function sincronizarSistema() {
@@ -2754,7 +3393,6 @@ window.abrirModalHistorico = abrirModalHistorico;
 window.fecharModalHistorico = fecharModalHistorico;
 window.fecharModal = fecharModal;
 window.iniciarTroca = iniciarTroca;
-window.selecionarProdutoRetorno = selecionarProdutoRetorno;
 window.selecionarProdutoNovo = selecionarProdutoNovo;
 window.finalizarSelecaoProdutoNovo = finalizarSelecaoProdutoNovo;
 window.confirmarTroca = confirmarTroca;
@@ -2776,3 +3414,9 @@ window.togglePaymentMenuFocus = togglePaymentMenuFocus;
 window.desativarModoFocoCarrinho = desativarModoFocoCarrinho;
 window.atualizarCarrinhoFocus = atualizarCarrinhoFocus;
 window.filtrarVendasPorData = filtrarVendasPorData;
+
+window.selecionarProdutoRetorno = function (index) {
+    if (typeof toggleItemRetorno === 'function') {
+        toggleItemRetorno(index);
+    }
+};

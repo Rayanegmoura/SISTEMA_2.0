@@ -10200,13 +10200,13 @@
           "nome": "Macaquinho Alfaiataria",
           "sku_variacao": "MAC0004PRU",
           "variacaoInfo": "PRETO / ÚNICO",
-          "preco": 100,
+          "preco": 125,
           "quantidade": 1
         }
       ],
-      "subtotal": 100,
+      "subtotal": 125,
       "desconto": 0,
-      "total": 100,
+      "total": 125,
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
