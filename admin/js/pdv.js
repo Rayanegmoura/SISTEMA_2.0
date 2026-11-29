@@ -828,6 +828,555 @@ function configurarBusca() {
     });
 }
 
+// ============================================================
+// MODO FOCO DO CARRINHO — VALOR GIGANTE + CARD VERDE ATIVO
+// ============================================================
+
+function obterTextoClienteFoco() {
+    if (clienteSelecionado && clienteSelecionado.nome) {
+        return clienteSelecionado.nome;
+    }
+    return 'Cliente avulso';
+}
+
+function sincronizarBadgeClienteFoco() {
+    const badge = document.getElementById('cliente-badge-topo-foco');
+    if (!badge) return;
+
+    const temCliente = Boolean(clienteSelecionado && clienteSelecionado.nome);
+    badge.innerHTML = `<i class="bi ${temCliente ? 'bi-person-check-fill' : 'bi-person'}"></i> ${obterTextoClienteFoco()}`;
+    badge.style.background = temCliente ? '#ecfdf5' : '#f1f5f9';
+    badge.style.color = temCliente ? '#047857' : '#475569';
+    badge.style.borderColor = temCliente ? '#a7f3d0' : '#e2e8f0';
+}
+
+function mostrarTodasFormasPagamentoFocus() {
+    formaPagamentoSelecionada = null;
+
+    document.querySelectorAll('#cards-pagamento-focus .foco-pay-card').forEach(card => {
+        card.classList.remove('selecionado');
+        card.classList.remove('oculto');
+        const tag = card.querySelector('.foco-pay-tag-ativo');
+        if (tag) tag.remove();
+    });
+
+    const btnTrocar = document.getElementById('btn-trocar-pagamento-focus');
+    if (btnTrocar) btnTrocar.style.display = 'none';
+
+    const areaTroco = document.getElementById('area-troco-focus');
+    if (areaTroco) areaTroco.style.display = 'none';
+
+    const inputRecebido = document.getElementById('valor-recebido-focus');
+    if (inputRecebido) inputRecebido.value = '';
+
+    const labelTroco = document.getElementById('valor-troco-focus');
+    if (labelTroco) labelTroco.innerText = 'R$ 0,00';
+}
+
+function selecionarPagamentoFocus(tipo) {
+    if (!tipo) {
+        mostrarTodasFormasPagamentoFocus();
+        return;
+    }
+
+    formaPagamentoSelecionada = tipo;
+
+    const cards = document.querySelectorAll('#cards-pagamento-focus .foco-pay-card');
+    cards.forEach(card => {
+        const ehSelecionado = card.getAttribute('data-tipo') === tipo;
+        const tagExistente = card.querySelector('.foco-pay-tag-ativo');
+        if (tagExistente) tagExistente.remove();
+
+        if (ehSelecionado) {
+            card.classList.remove('oculto');
+            card.classList.add('selecionado');
+
+            const tag = document.createElement('span');
+            tag.className = 'foco-pay-tag-ativo';
+            tag.textContent = '✓ SELECIONADO';
+            card.appendChild(tag);
+        } else {
+            card.classList.remove('selecionado');
+            card.classList.add('oculto');
+        }
+    });
+
+    const btnTrocar = document.getElementById('btn-trocar-pagamento-focus');
+    if (btnTrocar) btnTrocar.style.display = 'inline-flex';
+
+    const areaTroco = document.getElementById('area-troco-focus');
+    if (areaTroco) {
+        if (tipo === 'dinheiro') {
+            areaTroco.style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('valor-recebido-focus')?.focus();
+            }, 80);
+        } else {
+            areaTroco.style.display = 'none';
+            const input = document.getElementById('valor-recebido-focus');
+            if (input) input.value = '';
+            const labelTroco = document.getElementById('valor-troco-focus');
+            if (labelTroco) labelTroco.innerText = 'R$ 0,00';
+        }
+    }
+}
+
+function ativarModoFocoCarrinho() {
+    if (cartFocusMode) return;
+    cartFocusMode = true;
+
+    if (!document.getElementById('estilo-modo-foco-pdv')) {
+        const styleFoco = document.createElement('style');
+        styleFoco.id = 'estilo-modo-foco-pdv';
+        styleFoco.textContent = `
+            #cart-focus-overlay,
+            #cart-focus-overlay * {
+                box-sizing: border-box;
+            }
+            #cart-focus-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.62);
+                backdrop-filter: blur(3px);
+                z-index: 9990;
+            }
+            #cart-focus-overlay.ativo {
+                display: block;
+            }
+            #cart-container-focus {
+                display: none;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: min(1240px, 96vw) !important;
+                max-width: 96vw !important;
+                min-height: min(720px, 88vh);
+                max-height: 94vh;
+                overflow-y: auto;
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 20px;
+                padding: 24px 28px 28px;
+                box-shadow: 0 30px 70px rgba(15, 23, 42, 0.34);
+                z-index: 9995;
+                font-family: inherit;
+                font-variant-numeric: tabular-nums;
+            }
+            #cart-container-focus.ativo {
+                display: block;
+            }
+            .foco-topbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 16px;
+                padding-bottom: 18px;
+                margin-bottom: 22px;
+                border-bottom: 1px solid #e2e8f0;
+                flex-wrap: wrap;
+            }
+            .foco-topbar-esquerda {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+            .foco-cliente-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 6px 13px;
+                border-radius: 999px;
+                font-size: 12px;
+                font-weight: 700;
+                border: 1px solid #e2e8f0;
+                background: #f1f5f9;
+                color: #475569;
+            }
+            .foco-valor-pagar-card {
+                background: #0f172a;
+                color: #ffffff;
+                border-radius: 16px;
+                padding: 18px 20px;
+                margin-bottom: 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+            .foco-valor-pagar-label {
+                display: block;
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: #94a3b8;
+                margin-bottom: 3px;
+            }
+            #total-valor-focus {
+                font-size: 42px !important;
+                font-weight: 900 !important;
+                color: #34d399 !important;
+                line-height: 1 !important;
+                white-space: nowrap;
+            }
+            .foco-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1.38fr) minmax(350px, 0.92fr);
+                gap: 26px;
+                align-items: start;
+                width: 100%;
+            }
+            .foco-col {
+                min-width: 0;
+                width: 100%;
+            }
+            .foco-pay-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 10px;
+                min-height: 22px;
+            }
+            .foco-pay-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 11px;
+                margin-bottom: 16px;
+            }
+            .foco-pay-card {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                padding: 15px 16px;
+                background: #ffffff !important;
+                border: 2px solid #cbd5e1 !important;
+                border-radius: 12px;
+                cursor: pointer;
+                font-size: 14px;
+                font-weight: 700;
+                color: #1e293b !important;
+                transition: all 0.15s ease;
+                text-align: left;
+                width: 100%;
+            }
+            .foco-pay-card:hover {
+                border-color: #64748b !important;
+                background: #f8fafc !important;
+            }
+            .foco-pay-card.selecionado {
+                grid-column: 1 / -1 !important;
+                background: #059669 !important;
+                border-color: #047857 !important;
+                color: #ffffff !important;
+                box-shadow: 0 8px 20px rgba(5, 150, 105, 0.32) !important;
+            }
+            .foco-pay-card.selecionado i {
+                color: #ffffff !important;
+            }
+            .foco-pay-tag-ativo {
+                margin-left: auto;
+                font-size: 11px;
+                font-weight: 800;
+                padding: 4px 10px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.22);
+                color: #ffffff;
+            }
+            .foco-pay-card.oculto {
+                display: none !important;
+            }
+            .foco-pay-card i {
+                font-size: 18px;
+                flex-shrink: 0;
+            }
+            @media (max-width: 900px) {
+                #cart-container-focus {
+                    width: 96vw !important;
+                    min-height: auto;
+                    padding: 18px;
+                }
+                .foco-grid {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+                #total-valor-focus {
+                    font-size: 32px !important;
+                }
+            }
+        `;
+        document.head.appendChild(styleFoco);
+    }
+
+    let overlay = document.getElementById('cart-focus-overlay');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'cart-focus-overlay';
+        overlay.className = 'cart-focus-overlay';
+        overlay.onclick = desativarModoFocoCarrinho;
+        document.body.appendChild(overlay);
+    }
+
+    let containerFocus = document.getElementById('cart-container-focus');
+    if (!containerFocus) {
+        containerFocus = document.createElement('div');
+        containerFocus.id = 'cart-container-focus';
+        containerFocus.className = 'cart-container-focus';
+
+        containerFocus.innerHTML = `
+            <div class="foco-topbar">
+                <div class="foco-topbar-esquerda">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="width: 36px; height: 36px; border-radius: 10px; background: #ecfdf5; color: #059669; display: inline-flex; align-items: center; justify-content: center; font-size: 17px;">
+                            <i class="bi bi-cart-check-fill"></i>
+                        </span>
+                        <h3 style="margin: 0; font-size: 19px; font-weight: 800; color: #0f172a;">Nova Venda</h3>
+                    </div>
+                    <span id="cliente-badge-topo-foco" class="foco-cliente-pill">
+                        <i class="bi bi-person"></i> ${obterTextoClienteFoco()}
+                    </span>
+                </div>
+
+                <button type="button" onclick="desativarModoFocoCarrinho()" title="Minimizar (Esc)"
+                    style="background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 13px; cursor: pointer; font-size: 14px;">
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+            </div>
+
+            <div class="foco-grid">
+                <!-- ESQUERDA: LEITURA DE SKU + ITENS -->
+                <div class="foco-col">
+                    <div style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px 14px; margin-bottom: 16px;">
+                        <i class="bi bi-upc-scan" style="font-size: 19px; color: #0f172a; flex-shrink: 0;"></i>
+                        <input type="text" id="input-busca-focus" placeholder="Bipar código ou digitar SKU (Enter)..."
+                            style="flex: 1; min-width: 0; border: none; background: transparent; font-size: 14px; color: #0f172a; outline: none;">
+                        <button type="button" onclick="document.getElementById('input-busca-focus')?.focus()"
+                            style="background: #e2e8f0; color: #1e293b; border: none; border-radius: 7px; padding: 6px 10px; cursor: pointer; flex-shrink: 0;">
+                            <i class="bi bi-keyboard"></i>
+                        </button>
+                    </div>
+
+                    <div id="cart-items-focus" style="min-height: 460px; max-height: 520px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 14px; padding: 6px 16px; background: #ffffff;"></div>
+                </div>
+
+                <!-- DIREITA: VALOR A PAGAR + DESCONTO + RESUMO + PAGAMENTO + FINALIZAR -->
+                <div class="foco-col" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px;">
+                    <div class="foco-valor-pagar-card">
+                        <div>
+                            <span class="foco-valor-pagar-label">Valor a ser pago</span>
+                            <small style="color: #cbd5e1; font-size: 12px;">Total líquido do pedido</small>
+                        </div>
+                        <span id="total-valor-focus">R$ 0,00</span>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; align-items: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 11px 14px; margin-bottom: 14px;">
+                        <label for="input-desconto-focus" style="font-size: 13px; font-weight: 700; color: #334155; white-space: nowrap;">
+                            <i class="bi bi-tag-fill" style="color: #64748b;"></i> Desconto
+                        </label>
+                        <input type="number" id="input-desconto-focus" placeholder="0,00"
+                            style="flex: 1; min-width: 0; padding: 7px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; text-align: right; font-weight: 700; color: #0f172a;"
+                            oninput="calcularTotalComDescontoFocus()" step="0.01" min="0">
+                        <span style="font-size: 12px; font-weight: 700; color: #64748b;">R$</span>
+                    </div>
+
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 12px 15px; margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; color: #64748b;">
+                            <span>Subtotal</span>
+                            <strong id="subtotal-valor-focus" style="color: #0f172a;">R$ 0,00</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 13px; color: #ef4444;">
+                            <span>Desconto</span>
+                            <strong id="desconto-valor-focus">- R$ 0,00</strong>
+                        </div>
+                    </div>
+
+                    <div class="foco-pay-header">
+                        <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b;">
+                            Forma de Pagamento
+                        </span>
+                        <button type="button" id="btn-trocar-pagamento-focus" onclick="mostrarTodasFormasPagamentoFocus()"
+                            style="display: none; align-items: center; gap: 4px; background: #ffffff; color: #334155; border: 1px solid #cbd5e1; border-radius: 7px; padding: 3px 9px; font-size: 11px; font-weight: 700; cursor: pointer;">
+                            <i class="bi bi-arrow-repeat"></i> Trocar
+                        </button>
+                    </div>
+
+                    <div class="foco-pay-grid" id="cards-pagamento-focus">
+                        <button type="button" class="foco-pay-card" data-tipo="pix">
+                            <i class="bi bi-qr-code"></i>
+                            <span>PIX</span>
+                        </button>
+                        <button type="button" class="foco-pay-card" data-tipo="cartao_credito">
+                            <i class="bi bi-credit-card"></i>
+                            <span>Crédito</span>
+                        </button>
+                        <button type="button" class="foco-pay-card" data-tipo="cartao_debito">
+                            <i class="bi bi-credit-card-2-front"></i>
+                            <span>Débito</span>
+                        </button>
+                        <button type="button" class="foco-pay-card" data-tipo="dinheiro">
+                            <i class="bi bi-cash-stack"></i>
+                            <span>Dinheiro</span>
+                        </button>
+                    </div>
+
+                    <div id="area-troco-focus" style="display: none; margin-bottom: 16px; background: #ffffff; padding: 13px 15px; border-radius: 11px; border: 1px solid #cbd5e1;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <span style="font-size: 12px; font-weight: 700; color: #334155;">Valor Recebido:</span>
+                            <input type="number" id="valor-recebido-focus" placeholder="0,00"
+                                style="width: 120px; padding: 7px 10px; border-radius: 8px; border: 1px solid #cbd5e1; text-align: right; font-weight: 700;"
+                                oninput="calcularTrocoFocus()">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; color: #059669;">
+                            <span style="font-size: 12px; font-weight: 700;">Troco:</span>
+                            <strong id="valor-troco-focus" style="font-size: 16px;">R$ 0,00</strong>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="finalizarVenda()"
+                        style="width: 100%; padding: 15px 16px; border: none; border-radius: 12px; background: #059669; color: #ffffff; font-size: 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);">
+                        <i class="bi bi-check-circle-fill"></i> FINALIZAR (F5)
+                    </button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(containerFocus);
+
+        const gridPag = document.getElementById('cards-pagamento-focus');
+        if (gridPag) {
+            gridPag.addEventListener('click', function (e) {
+                const card = e.target.closest('.foco-pay-card');
+                if (!card) return;
+                e.preventDefault();
+                e.stopPropagation();
+                const tipo = card.getAttribute('data-tipo');
+                selecionarPagamentoFocus(tipo);
+            });
+        }
+    }
+
+    configurarBuscaFocus();
+    sincronizarBadgeClienteFoco();
+    atualizarCarrinhoFocus();
+
+    if (formaPagamentoSelecionada) {
+        selecionarPagamentoFocus(formaPagamentoSelecionada);
+    } else {
+        mostrarTodasFormasPagamentoFocus();
+    }
+
+    overlay.classList.add('ativo');
+    containerFocus.classList.add('ativo');
+
+    setTimeout(() => {
+        const inputFoco = document.getElementById('input-busca-focus');
+        if (inputFoco) {
+            inputFoco.value = '';
+            inputFoco.focus();
+        }
+    }, 150);
+}
+
+function desativarModoFocoCarrinho() {
+    if (!cartFocusMode) return;
+    cartFocusMode = false;
+
+    const overlay = document.getElementById('cart-focus-overlay');
+    const containerFocus = document.getElementById('cart-container-focus');
+
+    if (overlay) overlay.classList.remove('ativo');
+    if (containerFocus) containerFocus.classList.remove('ativo');
+}
+
+window.selecionarPagamentoFocus = selecionarPagamentoFocus;
+window.mostrarTodasFormasPagamentoFocus = mostrarTodasFormasPagamentoFocus;
+
+// ============================================================
+// CONTROLE FINAL DOS CARDS DE PAGAMENTO NO MODO FOCO
+// ============================================================
+
+(function () {
+    function aplicarEstadoCardFoco(tipo) {
+        const cards = document.querySelectorAll('#cards-pagamento-focus .foco-pay-card');
+        if (!cards.length) return;
+
+        // Se clicou no mesmo tipo já selecionado, deseleciona e reabre todos
+        if (!tipo || formaPagamentoSelecionada === tipo) {
+            formaPagamentoSelecionada = null;
+            cards.forEach(card => {
+                card.style.setProperty('display', 'flex', 'important');
+                card.style.setProperty('grid-column', 'auto', 'important');
+                card.style.setProperty('background', '#ffffff', 'important');
+                card.style.setProperty('border-color', '#cbd5e1', 'important');
+                card.style.setProperty('color', '#1e293b', 'important');
+                card.style.setProperty('box-shadow', 'none', 'important');
+                const badge = card.querySelector('.badge-card-selecionado');
+                if (badge) badge.remove();
+            });
+
+            const areaTroco = document.getElementById('area-troco-focus');
+            if (areaTroco) areaTroco.style.display = 'none';
+            return;
+        }
+
+        formaPagamentoSelecionada = tipo;
+
+        cards.forEach(card => {
+            const ehEscolhido = card.getAttribute('data-tipo') === tipo;
+            const badgeAntigo = card.querySelector('.badge-card-selecionado');
+            if (badgeAntigo) badgeAntigo.remove();
+
+            if (ehEscolhido) {
+                card.style.setProperty('display', 'flex', 'important');
+                card.style.setProperty('grid-column', '1 / -1', 'important');
+                card.style.setProperty('background', '#059669', 'important');
+                card.style.setProperty('border-color', '#047857', 'important');
+                card.style.setProperty('color', '#ffffff', 'important');
+                card.style.setProperty('box-shadow', '0 8px 20px rgba(5, 150, 105, 0.3)', 'important');
+
+                const badge = document.createElement('span');
+                badge.className = 'badge-card-selecionado';
+                badge.textContent = '✓ Selecionado';
+                badge.style.cssText = 'margin-left:auto; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,0.22); color:#fff;';
+                card.appendChild(badge);
+            } else {
+                card.style.setProperty('display', 'none', 'important');
+                card.style.setProperty('grid-column', 'auto', 'important');
+            }
+        });
+
+        const areaTroco = document.getElementById('area-troco-focus');
+        if (areaTroco) {
+            if (tipo === 'dinheiro') {
+                areaTroco.style.display = 'block';
+                setTimeout(() => document.getElementById('valor-recebido-focus')?.focus(), 80);
+            } else {
+                areaTroco.style.display = 'none';
+            }
+        }
+    }
+
+    // Intercepta cliques dentro do container de pagamento do modo foco na fase de captura
+    document.addEventListener('click', function (e) {
+        const card = e.target.closest('#cards-pagamento-focus .foco-pay-card');
+        if (!card) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+
+        const tipo = card.getAttribute('data-tipo');
+        aplicarEstadoCardFoco(tipo);
+    }, true);
+
+    window.selecionarPagamentoFocus = aplicarEstadoCardFoco;
+    window.mostrarTodasFormasPagamentoFocus = function () {
+        aplicarEstadoCardFoco(null);
+    };
+})();
+
 function reproduzirSomSucesso() {
     try {
         const context = new (window.AudioContext || window.webkitAudioContext)();

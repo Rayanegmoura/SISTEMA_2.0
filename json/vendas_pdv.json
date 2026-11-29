@@ -11674,6 +11674,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 60,
       "troco": 0
+    },
+    {
+      "id": "ad51f4a5-c1a9-4f95-883c-276a63ce76f3",
+      "data": "2026-11-29T22:19:46.792Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
+          "nome": "Biquini de Fita",
+          "sku_variacao": "MOP0001BRSM",
+          "variacaoInfo": "BRASIL / M",
+          "preco": 24.9,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 24.9,
+      "desconto": 0,
+      "total": 24.9,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
