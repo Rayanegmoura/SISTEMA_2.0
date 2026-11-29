@@ -634,7 +634,7 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 14px;
-            margin-top: 8px;
+            margin-top: 20px;
         }
 
         .vendas-section-header h2 {
@@ -2431,16 +2431,6 @@
                 <!-- Totais por Forma de Pagamento no Dia (com quantidade de vezes utilizada) -->
                 <div class="pagamentos-bar" id="resumo-pagamentos"></div>
 
-                <!-- Lista de Vendas do Dia -->
-                <div class="vendas-section-header">
-                    <h2>Vendas Detalhadas do Dia</h2>
-                    <span id="contador-lista" style="font-size: 13px; color: var(--text-sub);"></span>
-                </div>
-
-                <div id="lista-vendas-container">
-                    <div class="empty-state">Carregando vendas...</div>
-                </div>
-
                 <!-- Bloco Resumo Semanal (Domingo a Sábado) acima do restante -->
                 <section class="secao-semanal">
                     <div class="semanal-header">
@@ -2482,6 +2472,17 @@
 
                     <div class="dias-semana-grid" id="dias-semana-grid"></div>
                 </section>
+
+                <!-- Lista de Vendas do Dia -->
+                <div class="vendas-section-header">
+                    <h2>Vendas Detalhadas do Dia</h2>
+                    <span id="contador-lista" style="font-size: 13px; color: var(--text-sub);"></span>
+                </div>
+
+                <div id="lista-vendas-container">
+                    <div class="empty-state">Carregando vendas...</div>
+                </div>
+
             </div>
 
             <!-- =====================================================================
