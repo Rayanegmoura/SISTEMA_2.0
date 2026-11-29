@@ -1481,14 +1481,26 @@ async function abrirModalHistorico() {
     }
 }
 
-
 function renderizarVendas() {
     const listaVendas = document.getElementById('lista-vendas-dia');
     const filtroData = document.getElementById('filtro-data');
 
     if (!listaVendas) return;
 
-    // 1. Pega o valor da data selecionada
+    // Aplica blur no fundo/overlay do modal de histórico sem travar o Focus
+    const overlayHistorico =
+        listaVendas.closest('[id*="historico" i], [class*="historico" i], .modal-overlay, .modal-backdrop') ||
+        listaVendas.parentElement;
+
+    if (overlayHistorico) {
+        overlayHistorico.style.backdropFilter = 'blur(3px)';
+        overlayHistorico.style.webkitBackdropFilter = 'blur(3px)';
+        const bgAtual = getComputedStyle(overlayHistorico).backgroundColor;
+        if (!bgAtual || bgAtual === 'rgba(0, 0, 0, 0)' || bgAtual === 'transparent') {
+            overlayHistorico.style.backgroundColor = 'rgba(15, 23, 42, 0.45)';
+        }
+    }
+
     let dataSelecionada = filtroData?.value || '';
 
     if (!dataSelecionada) {
@@ -1499,106 +1511,110 @@ function renderizarVendas() {
         dataSelecionada = `${ano}-${mes}-${dia}`;
     }
 
-    // 2. Filtra as vendas comparando apenas o ano-mes-dia (respeitando o fuso local)
     const vendasFiltradas = vendasCache.filter(v => {
         if (!v.data) return false;
         const dataVenda = v.data.split('T')[0];
         return dataVenda === dataSelecionada;
     });
 
-    // 3. Ordena da mais recente para a mais antiga
     vendasFiltradas.sort((a, b) => new Date(b.data) - new Date(a.data));
 
     if (vendasFiltradas.length === 0) {
-        listaVendas.innerHTML = '<p style="text-align:center; padding:40px; color:#94a3b8;"><i class="bi bi-inbox" style="font-size:48px; display:block; margin-bottom:15px;"></i>Nenhuma venda encontrada</p>';
+        listaVendas.innerHTML = `
+            <div style="text-align:center; padding:42px 20px; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; color:#64748b;">
+                <i class="bi bi-inbox" style="font-size:40px; display:block; margin-bottom:10px; color:#94a3b8;"></i>
+                <div style="font-weight:700; color:#334155;">Nenhuma venda encontrada</div>
+                <div style="font-size:12px; margin-top:4px;">Selecione outra data no filtro acima para consultar.</div>
+            </div>
+        `;
         return;
     }
 
-    // 4. Calcula o total do dia perfeitamente
     let totalDia = 0;
 
     vendasFiltradas.forEach(v => {
         const subtotal = parseFloat(v.subtotal || v.total || 0);
         const desconto = parseFloat(v.desconto || 0);
-
         totalDia += subtotal - desconto;
     });
 
-    // Formata a data para o cabeçalho (pt-BR)
     const partes = dataSelecionada.split('-');
     const dataFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
 
     let html = `
-        <div style="margin-bottom: 25px;">
-            <div style="background: #000; color: white; padding: 12px 15px; border-radius: 12px; margin-bottom: 15px; font-weight: 600; font-size: 14px;">
-                📅 ${dataFormatada} 
-                <span style="float: right; font-size: 16px;">R$ ${totalDia.toFixed(2).replace('.', ',')}</span>
-                <div style="font-size: 11px; opacity: 0.9; margin-top: 4px;">${vendasFiltradas.length} venda${vendasFiltradas.length === 1 ? '' : 's'}</div>
+        <div style="margin-bottom: 16px; font-variant-numeric: tabular-nums;">
+            <div style="background: #0f172a; color: #ffffff; padding: 14px 18px; border-radius: 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);">
+                <div>
+                    <div style="font-size: 14px; font-weight: 800; letter-spacing: 0.01em;">
+                        📅 ${dataFormatada}
+                    </div>
+                    <div style="font-size: 11px; color: #cbd5e1; margin-top: 3px; font-weight: 600;">
+                        ${vendasFiltradas.length} venda${vendasFiltradas.length === 1 ? '' : 's'}
+                    </div>
+                </div>
+                <div style="font-size: 18px; font-weight: 900; color: #34d399;">
+                    R$ ${totalDia.toFixed(2).replace('.', ',')}
+                </div>
             </div>
     `;
 
-    // 5. Monta a lista de cards passando o ID correto
     vendasFiltradas.forEach(v => {
         const nomeForma = v.formaPagamento || 'N/A';
         const hora = new Date(v.data).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        const valorLiquido = parseFloat(v.subtotal || v.total || 0) - parseFloat(v.desconto || 0);
 
         let itensHtml = '';
         if (v.itens && v.itens.length > 0) {
-            itensHtml = '<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px;">';
-            vends = v.itens.forEach(item => {
-                // Apenas calcula o total do item (quantidade x preço)
+            itensHtml = '<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #f1f5f9;">';
+            v.itens.forEach(item => {
                 const precoTotal = (parseFloat(item.preco) || 0) * (item.quantidade || 1);
 
                 itensHtml += `
-                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed #e2e8f0;">
-                    <span>
-                        <strong>${item.quantidade || 1}x</strong> ${item.nome}
-                        <span style="color: #64748b;">(${item.variacaoInfo || '-'})</span>
-                    </span>
-                    
-                    <span style="color: #94a3b8; font-size: 11px; font-family: monospace; text-align: right;">
-                        ${item.sku_variacao || 'N/A'} <br>
-                        <strong style="color: #1e293b;">${precoTotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong>
-                    </span>
-                </div>
-            `;
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed #e2e8f0;">
+                        <span style="color: #0f172a;">
+                            <strong>${item.quantidade || 1}x</strong> ${item.nome}
+                            <span style="color: #64748b;">(${item.variacaoInfo || '-'})</span>
+                        </span>
+                        <span style="color: #64748b; font-size: 11px; font-family: monospace; text-align: right; flex-shrink: 0;">
+                            ${item.sku_variacao || 'N/A'}<br>
+                            <strong style="color: #0f172a; font-family: inherit; font-size: 12px;">${precoTotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong>
+                        </span>
+                    </div>
+                `;
             });
             itensHtml += '</div>';
         } else {
-            itensHtml = '<div style="font-size: 12px; color: #999;">Sem itens</div>';
+            itensHtml = '<div style="font-size: 12px; color: #94a3b8; margin-top: 8px;">Sem itens</div>';
         }
 
-        // ✅ AQUI: Passando o ID único da venda entre aspas simples
         html += `
-            <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; margin-bottom: 10px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer;" 
+            <div style="border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; background: #ffffff; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05); cursor: pointer;"
                  onclick="iniciarTroca('${v.id}')">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
                     <div>
-                        <strong style="color: #3b82f6;">#${(v.id || '').slice(-6).toUpperCase()}</strong>
-                        <span style="font-size: 12px; color: #999; margin-left: 8px;">${hora}</span>
-                        <div style="margin-top: 4px; font-size: 12px;">
-                            <span style="background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <strong style="color: #0f172a; font-size: 13px; font-family: monospace;">#${(v.id || '').slice(-6).toUpperCase()}</strong>
+                            <span style="font-size: 12px; color: #64748b; font-weight: 600;">${hora}</span>
+                        </div>
+                        <div style="margin-top: 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                            <span style="background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 700;">
                                 💳 ${nomeForma}
                             </span>
-                            <span style="background: #fef3c7; color: #92400e; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; margin-left: 5px;">
+                            <span style="background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 800;">
                                 🔄 Trocar
                             </span>
                         </div>
                     </div>
-                    <div style="text-align: right;">
+                    <div style="text-align: right; flex-shrink: 0;">
                         ${v.desconto > 0 ? `
-                    <div style="font-size: 12px; color: #ef4444; margin-bottom: 2px;">
-                        Desconto de R$ ${parseFloat(v.desconto || 0).toFixed(2).replace('.', ',')} no pagamento
+                            <div style="font-size: 11px; color: #dc2626; font-weight: 600; margin-bottom: 2px;">
+                                Desconto de R$ ${parseFloat(v.desconto || 0).toFixed(2).replace('.', ',')} no pagamento
+                            </div>
+                        ` : ''}
+                        <strong style="color: #059669; font-size: 17px; font-weight: 900;">
+                            R$ ${valorLiquido.toFixed(2).replace('.', ',')}
+                        </strong>
                     </div>
-    ` : ''}
-    
-    <strong style="color: #10b981; font-size: 18px;">
-        R$ ${(
-                parseFloat(v.subtotal || v.total || 0) -
-                parseFloat(v.desconto || 0)
-            ).toFixed(2).replace('.', ',')}
-    </strong>
-</div>
                 </div>
                 ${itensHtml}
             </div>
