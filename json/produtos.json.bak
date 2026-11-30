@@ -8707,7 +8707,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 4,
+          "estoque": 3,
           "sku_variacao": "BLU0002VMU"
         },
         {
@@ -8753,7 +8753,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:31:45.480Z",
-      "atualizado_em": "2026-11-28T20:58:18.726Z"
+      "atualizado_em": "2026-11-30T14:42:57.656Z"
     },
     {
       "id": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
@@ -10718,7 +10718,7 @@
         {
           "cor": "PRETO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012PRP"
         },
         {
@@ -10762,7 +10762,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-11-14T18:38:52.915Z"
+      "atualizado_em": "2026-11-30T14:42:57.656Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
@@ -16782,7 +16782,7 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 3,
           "sku_variacao": "CRO0051NDU"
         },
         {
