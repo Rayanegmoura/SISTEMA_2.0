@@ -128,8 +128,8 @@
                 </div>
 
                 <!-- Campo Desconto -->
-                <div class="desconto-section"
-                    style="margin: 15px 0; padding: 12px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border);">
+
+                <div class="cart-footer">
                     <div style="display: flex; gap: 10px; align-items: center;">
                         <label style="font-size: 13px; color: var(--text-sub); min-width: 60px;">
                             <i class="bi bi-tag-fill"></i> Desconto:
@@ -137,11 +137,8 @@
                         <input type="number" id="input-desconto" placeholder="0,00"
                             style="flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; text-align: right; font-weight: 600;"
                             oninput="calcularTotalComDesconto()" step="0.01" min="0">
-                        <span style="font-size: 12px; color: var(--text-sub);">R$</span>
+                        <span style="font-size: 12px; color: var(--text-sub);"></span>
                     </div>
-                </div>
-
-                <div class="cart-footer">
                     <div class="row-total"><span>Subtotal:</span><strong id="subtotal-valor">R$ 0,00</strong></div>
                     <div class="row-total" style="color: var(--danger);"><span>Desconto:</span><strong
                             id="desconto-valor">- R$ 0,00</strong></div>
