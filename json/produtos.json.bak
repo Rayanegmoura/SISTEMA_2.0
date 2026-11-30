@@ -11366,7 +11366,7 @@
       "sku": "MAC0004",
       "preco_compra": 50,
       "preco": 125,
-      "preco_promocional": 100,
+      "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
       ],
@@ -11426,7 +11426,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T19:47:02.809Z",
-      "atualizado_em": "2026-10-26T16:23:10.932Z"
+      "atualizado_em": "2026-11-30T15:38:42.323Z"
     },
     {
       "id": "5941fcd7-f294-4a01-b683-3b391e0130cf",
