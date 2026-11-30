@@ -501,7 +501,7 @@
         {
           "cor": "BRASIL",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0001BRSM"
         },
         {
@@ -609,7 +609,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:10:22.753Z",
-      "atualizado_em": "2026-08-28T21:59:36.887Z"
+      "atualizado_em": "2026-11-29T22:19:46.846Z"
     },
     {
       "id": "c3bd01aa-1a25-4d54-be20-c7bd9807dbbb",
@@ -8707,7 +8707,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 5,
+          "estoque": 4,
           "sku_variacao": "BLU0002VMU"
         },
         {
@@ -8753,7 +8753,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:31:45.480Z",
-      "atualizado_em": "2026-11-25T18:19:31.567Z"
+      "atualizado_em": "2026-11-28T20:58:18.726Z"
     },
     {
       "id": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
@@ -11376,7 +11376,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "MAC0004PRU"
         },
         {
@@ -14506,7 +14506,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0044AZU"
         },
         {
@@ -14553,7 +14553,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T18:34:51.648Z",
-      "atualizado_em": "2026-10-13T20:24:50.855Z"
+      "atualizado_em": "2026-11-30T12:44:10.288Z"
     },
     {
       "id": "272809a7-8bea-45c7-a7aa-b2d9fd234439",

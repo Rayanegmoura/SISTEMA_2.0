@@ -11674,6 +11674,35 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 60,
       "troco": 0
+    },
+    {
+      "id": "46440557-b54c-48a7-9ccb-82e134975cfb",
+      "data": "2026-11-30T14:42:57.655Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012PRP",
+          "variacaoInfo": "PRETO / P",
+          "preco": 50,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social Lateral",
+          "sku_variacao": "BLU0002VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 110,
+      "desconto": 0,
+      "total": 110,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
