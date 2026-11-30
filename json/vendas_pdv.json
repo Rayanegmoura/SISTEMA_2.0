@@ -11766,27 +11766,6 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
-    },
-    {
-      "id": "7dc06f2e-01cd-4e0b-8a8c-6d0eafc19db3",
-      "data": "2026-11-30T21:46:32.381Z",
-      "clienteId": null,
-      "itens": [
-        {
-          "produtoId": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
-          "nome": "Biquini de Fita",
-          "sku_variacao": "MOP0001VMG",
-          "variacaoInfo": "VERMELHO / G",
-          "preco": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 24.9,
-      "desconto": 0,
-      "total": 24.9,
-      "formaPagamento": "pix",
-      "valor_recebido": 0,
-      "troco": 0
     }
   ]
 }
