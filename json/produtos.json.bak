@@ -10886,7 +10886,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012AZCP"
         },
         {
@@ -10930,30 +10930,6 @@
           "tamanho": "GG",
           "estoque": 1,
           "sku_variacao": "SHO0012RSCGG"
-        },
-        {
-          "cor": "CARAMELO",
-          "tamanho": "P",
-          "estoque": 1,
-          "sku_variacao": "SHO0012CRLP"
-        },
-        {
-          "cor": "CARAMELO",
-          "tamanho": "M",
-          "estoque": 1,
-          "sku_variacao": "SHO0012CRLM"
-        },
-        {
-          "cor": "CARAMELO",
-          "tamanho": "G",
-          "estoque": 1,
-          "sku_variacao": "SHO0012CRLG"
-        },
-        {
-          "cor": "CARAMELO",
-          "tamanho": "GG",
-          "estoque": 1,
-          "sku_variacao": "SHO0012CRLGG"
         }
       ],
       "medidas": {
@@ -10978,7 +10954,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-01T00:20:07.258Z"
+      "atualizado_em": "2026-12-01T00:21:40.646Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
