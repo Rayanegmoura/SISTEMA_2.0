@@ -10635,7 +10635,7 @@
       "subcategoria": "",
       "sku": "SHO0012",
       "preco_compra": 20,
-      "preco": 50,
+      "preco": 60,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -10954,7 +10954,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-01T00:21:40.646Z"
+      "atualizado_em": "2026-12-01T00:22:45.724Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
