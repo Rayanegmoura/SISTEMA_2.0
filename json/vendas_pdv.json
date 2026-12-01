@@ -11808,6 +11808,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "e348df2b-c93a-4b1a-8c7e-cbce595be15c",
+      "data": "2026-12-01T20:09:59.738Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "ed7774f7-ee12-454a-8518-d504a787ab8d",
+          "nome": "Cropped",
+          "sku_variacao": "CRO0051BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "9d697d33-a440-4138-87f4-259cedd7d567",
+          "nome": "Conjunto Social",
+          "sku_variacao": "CON0012MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 125,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 175,
+      "desconto": 0,
+      "total": 175,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
