@@ -140,6 +140,228 @@ function renderizarGradeProdutos(lista) {
 
 let produtoModalAtual = null;
 
+let corSelecionadaDuasColunas = null;
+let tamanhoSelecionadoDuasColunas = null;
+
+function formatarPrecoVariacao(produto) {
+    const temPromo = produto && produto.preco_promocional && parseFloat(produto.preco_promocional) > 0;
+    const valor = temPromo ? parseFloat(produto.preco_promocional) : parseFloat(produto?.preco || 0);
+    return valor.toFixed(2).replace('.', ',');
+}
+
+function obterCorBolha(corNome) {
+    const corLower = String(corNome || '').toLowerCase();
+    if (corLower.includes('preto') || corLower.includes('black')) return '#0f172a';
+    if (corLower.includes('branco') || corLower.includes('white')) return '#f8fafc';
+    if (corLower.includes('vermelho') || corLower.includes('red')) return '#ef4444';
+    if (corLower.includes('azul claro') || corLower.includes('sky')) return '#38bdf8';
+    if (corLower.includes('azul') || corLower.includes('blue')) return '#2563eb';
+    if (corLower.includes('verde limão') || corLower.includes('lima') || corLower.includes('lime')) return '#84cc16';
+    if (corLower.includes('verde claro') || corLower.includes('menta')) return '#4ade80';
+    if (corLower.includes('verde') || corLower.includes('green')) return '#059669';
+    if (corLower.includes('amarelo') || corLower.includes('manteiga') || corLower.includes('yellow')) return '#eab308';
+    if (corLower.includes('rosa') || corLower.includes('pink')) return '#ec4899';
+    if (corLower.includes('cinza') || corLower.includes('gray')) return '#64748b';
+    if (corLower.includes('nude') || corLower.includes('bege')) return '#e7d3b8';
+    if (corLower.includes('caramelo') || corLower.includes('marrom') || corLower.includes('brown')) return '#92400e';
+    if (corLower.includes('salmão') || corLower.includes('coral')) return '#fb7185';
+    return '#94a3b8';
+}
+
+function eTamanhoUnico(variacoes) {
+    const tamanhos = [...new Set((variacoes || []).map(v => String(v.tamanho || '').trim().toUpperCase()).filter(Boolean))];
+    return tamanhos.length === 1 && (tamanhos[0] === 'ÚNICO' || tamanhos[0] === 'UNICO' || tamanhos[0] === 'U');
+}
+
+function atualizarResumoEstoqueModal(produto) {
+    const estoqueDisplay = document.getElementById('estoque-display');
+    if (!estoqueDisplay || !produto) return;
+
+    const variacoes = Array.isArray(produto.variacoes) ? produto.variacoes : [];
+    const totalGeralUnidades = variacoes.reduce((acc, v) => acc + (parseInt(v.estoque, 10) || 0), 0);
+
+    const variacaoAtiva = variacoes.find(
+        v => v.cor === corSelecionadaDuasColunas &&
+             String(v.tamanho || '').toUpperCase() === String(tamanhoSelecionadoDuasColunas || '').toUpperCase()
+    );
+    const estAtivo = variacaoAtiva ? (parseInt(variacaoAtiva.estoque, 10) || 0) : 0;
+
+    let linhaPrincipal = corSelecionadaDuasColunas || '-';
+    if (tamanhoSelecionadoDuasColunas) {
+        linhaPrincipal += ' · ' + tamanhoSelecionadoDuasColunas + (variacaoAtiva ? ' (' + estAtivo + ' un.)' : '');
+    } else if (!eTamanhoUnico(variacoes)) {
+        linhaPrincipal += ' · Escolha o tamanho';
+    }
+
+    estoqueDisplay.innerHTML =
+        '<strong style="color:#34d399; font-size:14px; font-weight:900; display:block;">' +
+        linhaPrincipal +
+        '</strong>' +
+        '<span style="color:#cbd5e1; font-size:11px; font-weight:600;">' +
+        totalGeralUnidades + ' un. no total do produto</span>';
+}
+
+function renderizarDuasColunasModal(produto, precoFormatado) {
+    const coresArea = document.getElementById('cores-tabs-area');
+    const tamanhosArea = document.getElementById('tamanhos-grid-area');
+    const variacoes = Array.isArray(produto.variacoes) ? produto.variacoes : [];
+
+    const coresUnicas = [...new Set(variacoes.map(v => v.cor).filter(Boolean))];
+    const ordem = ['PP', 'P', 'M', 'G', 'GG', 'G1', 'G2', 'G3', 'GGG', 'ÚNICO', 'UNICO'];
+    const tamanhosUnicos = [...new Set(variacoes.map(v => v.tamanho).filter(Boolean))].sort(function (a, b) {
+        const ta = String(a).toUpperCase().trim();
+        const tb = String(b).toUpperCase().trim();
+        const ia = ordem.indexOf(ta);
+        const ib = ordem.indexOf(tb);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return ta.localeCompare(tb);
+    });
+
+    const ehUnico = eTamanhoUnico(variacoes);
+
+    // ÁREA SUPERIOR: Tamanho Único OU Grade Completa de Cores (sem scroll interno)
+    if (coresArea) {
+        if (ehUnico) {
+            const tamLabel = tamanhosUnicos[0] || 'ÚNICO';
+            coresArea.style.display = 'flex';
+            coresArea.style.flexDirection = 'column';
+            coresArea.style.gap = '10px';
+            coresArea.style.maxHeight = 'none';
+            coresArea.style.overflowY = 'visible';
+            coresArea.style.padding = '4px 0';
+
+            coresArea.innerHTML =
+                '<div style="background:#0f172a; color:#ffffff; border-radius:14px; padding:16px; display:flex; flex-direction:column; justify-content:center; gap:4px;">' +
+                '<span style="font-size:10px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#94a3b8;">Tamanho</span>' +
+                '<strong style="font-size:22px; font-weight:900; color:#34d399;">' + tamLabel + '</strong>' +
+                '<span style="font-size:11px; color:#cbd5e1;">Clique na cor para adicionar</span>' +
+                '</div>';
+        } else {
+            coresArea.style.display = 'grid';
+            coresArea.style.gridTemplateColumns = 'repeat(auto-fill, minmax(132px, 1fr))';
+            coresArea.style.gap = '6px';
+            coresArea.style.maxHeight = 'none';
+            coresArea.style.overflowY = 'visible';
+            coresArea.style.padding = '4px 0';
+
+            coresArea.innerHTML =
+                '<div style="grid-column:1/-1; font-size:11px; font-weight:800; text-transform:uppercase; color:#64748b; padding:0 2px;">1. Selecione a cor (' + coresUnicas.length + ')</div>' +
+                coresUnicas.map(function (cor) {
+                    const ativo = cor === corSelecionadaDuasColunas;
+                    const qtdCor = variacoes
+                        .filter(v => v.cor === cor)
+                        .reduce((acc, v) => acc + (parseInt(v.estoque, 10) || 0), 0);
+                    const corColor = obterCorBolha(cor);
+                    const corJs = String(cor).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+                    return (
+                        '<button type="button" class="cor-tab ' + (ativo ? 'active' : '') + '" ' +
+                        'onclick="selecionarCorColuna(\'' + corJs + '\')" ' +
+                        'style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:7px 9px; border-radius:10px; cursor:pointer; font-size:11px; font-weight:700; text-align:left; transition:all 0.15s; font-variant-numeric:tabular-nums; ' +
+                        'background:' + (ativo ? '#0f172a' : '#ffffff') + '; border:1.5px solid ' + (ativo ? '#0f172a' : '#cbd5e1') + '; color:' + (ativo ? '#ffffff' : '#1e293b') + ';">' +
+                        '<span style="display:flex; align-items:center; gap:6px; min-width:0;">' +
+                        '<span style="width:9px; height:9px; border-radius:50%; flex-shrink:0; border:1px solid rgba(15,23,42,0.22); background:' + corColor + ';"></span>' +
+                        '<span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + cor + '</span>' +
+                        '</span>' +
+                        '<span style="font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px; flex-shrink:0; ' +
+                        'background:' + (ativo ? 'rgba(255,255,255,0.16)' : '#f1f5f9') + '; color:' + (ativo ? '#ffffff' : (qtdCor > 0 ? '#0f172a' : '#94a3b8')) + ';">' +
+                        qtdCor + ' un.</span>' +
+                        '</button>'
+                    );
+                }).join('');
+        }
+    }
+
+    // ÁREA INFERIOR: Cores (se tamanho único) OU Tamanhos da cor selecionada (sem scroll interno)
+    if (tamanhosArea) {
+        tamanhosArea.style.display = 'grid';
+        tamanhosArea.style.gridTemplateColumns = 'repeat(auto-fill, minmax(118px, 1fr))';
+        tamanhosArea.style.gap = '10px';
+        tamanhosArea.style.maxHeight = 'none';
+        tamanhosArea.style.overflowY = 'visible';
+        tamanhosArea.style.padding = '4px 0';
+
+        if (ehUnico) {
+            tamanhosArea.innerHTML = coresUnicas.map(function (cor) {
+                const vCor = variacoes.find(v => v.cor === cor);
+                const estoque = vCor ? (parseInt(vCor.estoque, 10) || 0) : 0;
+                const temEstoque = estoque > 0;
+                const corColor = obterCorBolha(cor);
+                const skuJs = String(vCor?.sku_variacao || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                const idJs = String(produto.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+                const badgeBg = !temEstoque ? '#fee2e2' : (estoque <= 3 ? '#fef3c7' : '#ecfdf5');
+                const badgeColor = !temEstoque ? '#b91c1c' : (estoque <= 3 ? '#92400e' : '#047857');
+                const badgeTexto = !temEstoque ? 'ESGOTADO' : estoque + ' un.';
+
+                return (
+                    '<button type="button" class="tamanho-card" ' + (temEstoque ? 'onclick="adicionarAoCarrinho(\'' + idJs + '\', \'' + skuJs + '\')"' : 'disabled') + ' ' +
+                    'style="background:' + (temEstoque ? '#ffffff' : '#f8fafc') + '; border:1.5px solid ' + (temEstoque ? '#cbd5e1' : '#e2e8f0') + '; border-radius:12px; padding:12px 10px; text-align:center; cursor:' + (temEstoque ? 'pointer' : 'not-allowed') + '; opacity:' + (temEstoque ? '1' : '0.45') + '; transition:all 0.15s; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:5px; min-height:112px; font-variant-numeric:tabular-nums;">' +
+                    '<span style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:800; color:#0f172a;">' +
+                    '<span style="width:10px; height:10px; border-radius:50%; border:1px solid rgba(15,23,42,0.22); background:' + corColor + ';"></span>' +
+                    '<span>' + cor + '</span>' +
+                    '</span>' +
+                    '<span style="font-size:9px; font-family:monospace; color:#475569; background:#f1f5f9; padding:2px 6px; border-radius:4px;">' + (vCor?.sku_variacao || '') + '</span>' +
+                    '<span style="font-size:13px; font-weight:800; color:#059669;">R$ ' + precoFormatado + '</span>' +
+                    '<span style="font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px; background:' + badgeBg + '; color:' + badgeColor + ';">' + badgeTexto + '</span>' +
+                    '</button>'
+                );
+            }).join('');
+        } else {
+            tamanhosArea.innerHTML =
+                '<div style="grid-column:1/-1; font-size:11px; font-weight:800; text-transform:uppercase; color:#64748b; padding:0 2px;">2. Clique no tamanho para adicionar (' + (corSelecionadaDuasColunas || '-') + ')</div>' +
+                tamanhosUnicos.map(function (tam) {
+                    const vExata = variacoes.find(
+                        v => v.cor === corSelecionadaDuasColunas &&
+                             String(v.tamanho || '').toUpperCase() === String(tam).toUpperCase()
+                    );
+                    const estExato = vExata ? (parseInt(vExata.estoque, 10) || 0) : 0;
+
+                    const temEstoque = estExato > 0;
+                    const skuAlvo = temEstoque ? vExata.sku_variacao : '';
+
+                    const badgeBg = !temEstoque ? '#fee2e2' : (estExato <= 3 ? '#fef3c7' : '#ecfdf5');
+                    const badgeColor = !temEstoque ? '#b91c1c' : (estExato <= 3 ? '#92400e' : '#047857');
+                    const badgeTexto = !temEstoque ? 'SEM ESTOQUE' : estExato + ' un.';
+
+                    const tamJs = String(tam).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    const skuJs = String(skuAlvo || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    const idJs = String(produto.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+                    return (
+                        '<button type="button" class="tamanho-card" ' + (temEstoque ? 'onclick="selecionarTamanhoColuna(\'' + tamJs + '\', \'' + idJs + '\', \'' + skuJs + '\')"' : 'disabled') + ' ' +
+                        'style="background:' + (temEstoque ? '#ffffff' : '#f8fafc') + '; border:1.5px solid ' + (temEstoque ? '#cbd5e1' : '#e2e8f0') + '; border-radius:12px; padding:12px 10px; text-align:center; cursor:' + (temEstoque ? 'pointer' : 'not-allowed') + '; opacity:' + (temEstoque ? '1' : '0.45') + '; transition:all 0.15s; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:5px; min-height:112px; font-variant-numeric:tabular-nums;">' +
+                        '<span style="font-size:17px; font-weight:800; color:#0f172a;">' + tam + '</span>' +
+                        '<span style="font-size:9px; font-family:monospace; color:#475569; background:#f1f5f9; padding:2px 6px; border-radius:4px;">' + (vExata?.sku_variacao || '-') + '</span>' +
+                        '<span style="font-size:13px; font-weight:800; color:#059669;">R$ ' + precoFormatado + '</span>' +
+                        '<span style="font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px; background:' + badgeBg + '; color:' + badgeColor + ';">' + badgeTexto + '</span>' +
+                        '</button>'
+                    );
+                }).join('');
+        }
+    }
+
+    atualizarResumoEstoqueModal(produto);
+}
+
+function selecionarCorColuna(cor) {
+    if (!produtoModalAtual) return;
+    corSelecionadaDuasColunas = cor;
+    tamanhoSelecionadoDuasColunas = null;
+    renderizarDuasColunasModal(produtoModalAtual, formatarPrecoVariacao(produtoModalAtual));
+}
+
+function selecionarTamanhoColuna(tamanho, produtoId, skuAlvo) {
+    if (!produtoModalAtual) return;
+    tamanhoSelecionadoDuasColunas = tamanho;
+
+    if (skuAlvo) {
+        adicionarAoCarrinho(produtoId, skuAlvo);
+    }
+}
+
 function abrirVariacoes(produtoId) {
     const produto = produtosData.find(p => p.id === produtoId);
     if (!produto) return;
@@ -148,144 +370,42 @@ function abrirVariacoes(produtoId) {
 
     const modal = document.getElementById('modal-variacoes');
     const titulo = document.getElementById('modal-titulo');
-    const coresArea = document.getElementById('cores-tabs-area');
-    const tamanhosArea = document.getElementById('tamanhos-grid-area');
     const precoDisplay = document.getElementById('preco-display');
-    const estoqueDisplay = document.getElementById('estoque-display');
 
-    // Define preço
-    const temPromo = produto.preco_promocional && parseFloat(produto.preco_promocional) > 0;
-    const preco = temPromo ? parseFloat(produto.preco_promocional) : parseFloat(produto.preco || 0);
-    const precoFormatado = preco.toFixed(2).replace('.', ',');
-
-    // Atualiza cabeçalho
-    titulo.innerText = produto.nome;
-    precoDisplay.innerText = 'R$ ' + precoFormatado;
-
-    // Agrupa por cor
-    const variacoes = produto.variacoes || [];
+    const precoFormatado = formatarPrecoVariacao(produto);
+    const variacoes = Array.isArray(produto.variacoes) ? produto.variacoes : [];
     const coresUnicas = [...new Set(variacoes.map(v => v.cor).filter(Boolean))];
 
-    // Gera abas de cores
-    var htmlCores = '';
-    coresUnicas.forEach(function (cor, index) {
-        var vCor = variacoes.filter(function (v) { return v.cor === cor; });
-        var comEstoque = vCor.filter(function (v) { return parseInt(v.estoque || 0) > 0; }).length;
+    corSelecionadaDuasColunas = coresUnicas[0] || null;
+    tamanhoSelecionadoDuasColunas = null;
 
-        var corLower = cor.toLowerCase();
-        var corColor = '#666666';
-        if (corLower.includes('preto') || corLower.includes('black')) corColor = '#1e1e1e';
-        else if (corLower.includes('branco') || corLower.includes('white')) corColor = '#f5f5f5';
-        else if (corLower.includes('vermelho') || corLower.includes('red')) corColor = '#dc2626';
-        else if (corLower.includes('azul') || corLower.includes('blue')) corColor = '#2563eb';
-        else if (corLower.includes('verde') || corLower.includes('green')) corColor = '#16a34a';
-        else if (corLower.includes('amarelo') || corLower.includes('yellow')) corColor = '#eab308';
-        else if (corLower.includes('rosa') || corLower.includes('pink')) corColor = '#ec4899';
-        else if (corLower.includes('cinza') || corLower.includes('gray')) corColor = '#6b7280';
+    if (titulo) titulo.innerText = produto.nome;
+    if (precoDisplay) precoDisplay.innerText = 'R$ ' + precoFormatado;
 
-        htmlCores += '<div class="cor-tab ' + (index === 0 ? 'active' : '') + '" ' +
-            'onclick="trocarCor(\'' + cor.replace(/'/g, "\\'") + '\', this)" ' +
-            'style="display:flex; align-items:center; gap:6px; padding:8px 14px; background:' + (index === 0 ? '#1e1e1e' : 'white') + '; border:2px solid ' + (index === 0 ? '#1e1e1e' : '#e4e4e7') + '; border-radius:18px; cursor:pointer; font-size:12px; font-weight:600; color:' + (index === 0 ? 'white' : '#1e1e1e') + '; transition:all 0.2s;">' +
-            '<span style="width:11px; height:11px; border-radius:50%; border:1px solid rgba(0,0,0,0.15); background:' + corColor + ';"></span>' +
-            '<span>' + cor + '</span>' +
-            '<span style="font-size:10px;opacity:0.7">(' + comEstoque + ')</span>' +
-            '</div>';
-    });
-    coresArea.innerHTML = htmlCores;
+    renderizarDuasColunasModal(produto, precoFormatado);
 
-    // Gera tamanhos da primeira cor
-    var primeiraCor = coresUnicas[0];
-    var variacoesPrimeiraCor = variacoes.filter(function (v) { return v.cor === primeiraCor; });
-    var htmlTamanhos = gerarTamanhos(variacoesPrimeiraCor, precoFormatado);
-    tamanhosArea.innerHTML = htmlTamanhos;
-
-    // Total com estoque
-    var totalEstoque = variacoes.filter(function (v) { return parseInt(v.estoque || 0) > 0; }).length;
-    estoqueDisplay.innerHTML = '<strong style="color:white; font-size:14px; display:block;">' + totalEstoque + '</strong>itens disponíveis';
-
-    modal.style.display = 'flex';
+    if (modal) {
+        modal.style.background = 'rgba(15, 23, 42, 0.62)';
+        modal.style.backdropFilter = 'blur(3px)';
+        modal.style.display = 'flex';
+    }
 }
 
 function gerarTamanhos(variacoesDaCor, precoFormatado) {
-    if (!variacoesDaCor || variacoesDaCor.length === 0) {
-        return '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#999;font-size:14px;">Nenhuma variação</div>';
-    }
-
-    // Ordena por tamanho
-    var ordem = ['PP', 'P', 'M', 'G', 'GG', 'GGG'];
-    var ordenadas = variacoesDaCor.sort(function (a, b) {
-        var ia = ordem.indexOf((a.tamanho || '').toUpperCase());
-        var ib = ordem.indexOf((b.tamanho || '').toUpperCase());
-        if (ia !== -1 && ib !== -1) return ia - ib;
-        if (ia !== -1) return -1;
-        if (ib !== -1) return 1;
-        return (a.tamanho || '').localeCompare(b.tamanho || '');
-    });
-
-    var html = '';
-    ordenadas.forEach(function (v) {
-        var estoque = parseInt(v.estoque || 0);
-        var temEstoque = estoque > 0;
-
-        var qtdClass = 'esgotado';
-        var qtdText = 'ESGOTADO';
-        var bgClass = '#fee2e7';
-        var colorText = '#dc2626';
-        if (temEstoque) {
-            if (estoque <= 3) {
-                qtdClass = 'ultimas';
-                qtdText = estoque + ' un.';
-                bgClass = '#fef3c7';
-                colorText = '#92400e';
-            } else {
-                qtdClass = 'disponivel';
-                qtdText = estoque + ' un.';
-                bgClass = '#dcfce7';
-                colorText = '#166534';
-            }
-        }
-
-        var onclick = temEstoque ? 'onclick="adicionarAoCarrinho(\'' + produtoModalAtual.id + '\', \'' + v.sku_variacao + '\')"' : '';
-        var style = temEstoque ? '' : 'style="opacity:0.4;cursor:not-allowed"';
-
-        html += '<div class="tamanho-card" ' + onclick + ' ' + style + ' ' +
-            'style="background:white; border:2px solid #e4e4e7; border-radius:12px; padding:14px 8px; text-align:center; cursor:pointer; transition:all 0.15s; display:flex; flex-direction:column; align-items:center; gap:4px; min-height:120px; justify-content:center;' + (!temEstoque ? 'opacity:0.4;cursor:not-allowed;background:#f8f8f8;' : '') + '">' +
-            '<span style="font-size:18px; font-weight:800;">' + (v.tamanho || '-') + '</span>' +
-            '<span style="font-size:8px; font-family:monospace; color:#71717a; background:#f1f5f9; padding:2px 5px; border-radius:3px;">' + (v.sku_variacao || '') + '</span>' +
-            '<span style="font-size:14px; font-weight:700; color:#10b981;">R$ ' + precoFormatado + '</span>' +
-            '<span style="font-size:10px; font-weight:600; padding:3px 6px; border-radius:5px; background:' + bgClass + '; color:' + colorText + ';">' + qtdText + '</span>' +
-            '</div>';
-    });
-    return html;
+    if (!produtoModalAtual) return '';
+    renderizarDuasColunasModal(produtoModalAtual, precoFormatado);
+    return document.getElementById('tamanhos-grid-area')?.innerHTML || '';
 }
 
-function trocarCor(cor, elemento) {
-    if (!produtoModalAtual) return;
-
-    // Atualiza tab ativa -.remove .active de todas e adiciona na clicada
-    var tabs = elemento.parentElement.querySelectorAll('.cor-tab');
-    tabs.forEach(function (tab) {
-        tab.style.background = 'white';
-        tab.style.borderColor = '#e4e4e7';
-        tab.style.color = '#1e1e1e';
-    });
-    elemento.style.background = '#1e1e1e';
-    elemento.style.borderColor = '#1e1e1e';
-    elemento.style.color = 'white';
-
-    // Atualiza grid de tamanhos
-    var precoFormatado = produtoModalAtual.preco_promocional && parseFloat(produtoModalAtual.preco_promocional) > 0
-        ? parseFloat(produtoModalAtual.preco_promocional).toFixed(2).replace('.', ',')
-        : parseFloat(produtoModalAtual.preco || 0).toFixed(2).replace('.', ',');
-
-    var sizesArea = document.getElementById('tamanhos-grid-area');
-    var variacoesDaCor = produtoModalAtual.variacoes.filter(function (v) { return v.cor === cor; });
-    sizesArea.innerHTML = gerarTamanhos(variacoesDaCor, precoFormatado);
+function trocarCor(cor) {
+    selecionarCorColuna(cor);
 }
 
 function fecharModal() {
     document.getElementById('modal-variacoes').style.display = 'none';
     produtoModalAtual = null;
+    corSelecionadaDuasColunas = null;
+    tamanhoSelecionadoDuasColunas = null;
 }
 
 function atualizarCarrinho() {
