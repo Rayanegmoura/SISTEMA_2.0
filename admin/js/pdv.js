@@ -2578,7 +2578,7 @@ let formaPagamentoTroca = null;
                 const listaLocal = rawVales ? JSON.parse(rawVales) : [];
                 listaLocal.push(valeObj);
                 localStorage.setItem('vales_troca_erfashion', JSON.stringify(listaLocal));
-            } catch (_) {}
+            } catch (_) { }
 
             // Abre o cartão na hora e envia para o servidor sem bloquear a tela
             exibirCartaoValeTroca(valeObj);
@@ -3303,10 +3303,12 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
     const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
     const idFormatado = vendaId !== 'N/A' ? `#${vendaId.slice(-6).toUpperCase()}` : '';
 
-    mostrarNotificacao(
-        `Venda ${idFormatado}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`,
-        'sucesso'
-    );
+    mostrarNotificacao('Venda Registrada', 'sucesso', {
+        total,
+        vendaId,
+        cliente: clienteTexto,
+        pagamento: formaTexto
+    });
 
     carrinho = [];
     clienteSelecionado = null;
