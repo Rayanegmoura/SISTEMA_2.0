@@ -11837,6 +11837,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "5734cb98-1836-4a2d-a30d-f860e176f1e9",
+      "data": "2026-12-01T21:41:24.941Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Ribana",
+          "sku_variacao": "SAM0002MREU",
+          "variacaoInfo": "MARROM ESCURO / ÚNICO",
+          "preco": 75,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 75,
+      "desconto": 0,
+      "total": 75,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

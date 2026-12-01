@@ -10305,7 +10305,7 @@
         {
           "cor": "MARROM ESCURO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SAM0002MREU"
         },
         {
@@ -10385,7 +10385,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-11-19T16:10:58.796Z"
+      "atualizado_em": "2026-12-01T21:41:24.952Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
