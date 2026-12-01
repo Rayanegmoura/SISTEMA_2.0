@@ -11787,6 +11787,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "8bf31c2e-f6aa-4422-a666-6da461672bdd",
+      "data": "2026-12-01T13:38:08.833Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "178d8377-1288-40b8-90f1-8a5589b35ef4",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0018VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 160,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 160,
+      "desconto": 0,
+      "total": 160,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

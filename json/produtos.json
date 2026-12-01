@@ -12050,7 +12050,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0018VMU"
         },
         {
@@ -12091,7 +12091,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:08:45.320Z",
-      "atualizado_em": "2026-11-07T15:35:21.645Z"
+      "atualizado_em": "2026-12-01T13:38:08.833Z"
     },
     {
       "id": "61b83a91-f240-489a-a1bb-73d517a1b147",
