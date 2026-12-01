@@ -11766,6 +11766,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "3d0c66b1-fa0c-4d4e-a3c5-210039f81db6",
+      "data": "2026-12-01T13:35:28.221Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "bdce6640-7064-4106-86d6-d1a6a2e269cc",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0017RSU",
+          "variacaoInfo": "ROSA / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
