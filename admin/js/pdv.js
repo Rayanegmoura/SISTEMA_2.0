@@ -692,19 +692,46 @@ function limparFormCliente() {
 }
 
 // Função para mostrar notificação visual no centro da tela
-function mostrarNotificacao(mensagem, tipo = 'sucesso') {
-    // Remove notificação anterior se existir
+function mostrarNotificacao(mensagem, tipo = 'sucesso', detalhes = null) {
     const notifExistente = document.getElementById('notificacao-pdv');
     if (notifExistente) notifExistente.remove();
 
-    const cores = {
-        sucesso: { bg: '#dcfce7', texto: '#166534', borda: '#22c55e' },
-        erro: { bg: '#fef2f2', texto: '#dc2626', borda: '#ef4444' },
-        aviso: { bg: '#fef3c7', texto: '#92400e', borda: '#f59e0b' },
-        info: { bg: '#eff6ff', texto: '#1d4ed8', borda: '#3b82f6' }
+    const temas = {
+        sucesso: {
+            bg: 'rgba(15, 23, 42, 0.96)',
+            texto: '#ffffff',
+            destaque: '#34d399',
+            borda: '#10b981',
+            pillBg: 'rgba(255, 255, 255, 0.08)',
+            icone: '<i class="bi bi-check-lg"></i>'
+        },
+        erro: {
+            bg: 'rgba(15, 23, 42, 0.96)',
+            texto: '#ffffff',
+            destaque: '#f87171',
+            borda: '#ef4444',
+            pillBg: 'rgba(239, 68, 68, 0.14)',
+            icone: '<i class="bi bi-x-lg"></i>'
+        },
+        aviso: {
+            bg: 'rgba(15, 23, 42, 0.96)',
+            texto: '#ffffff',
+            destaque: '#fbbf24',
+            borda: '#f59e0b',
+            pillBg: 'rgba(245, 158, 11, 0.14)',
+            icone: '<i class="bi bi-exclamation-triangle"></i>'
+        },
+        info: {
+            bg: 'rgba(15, 23, 42, 0.96)',
+            texto: '#ffffff',
+            destaque: '#60a5fa',
+            borda: '#3b82f6',
+            pillBg: 'rgba(59, 130, 246, 0.14)',
+            icone: '<i class="bi bi-info-lg"></i>'
+        }
     };
 
-    const estilo = cores[tipo] || cores.sucesso;
+    const t = temas[tipo] || temas.sucesso;
 
     const notif = document.createElement('div');
     notif.id = 'notificacao-pdv';
@@ -713,50 +740,69 @@ function mostrarNotificacao(mensagem, tipo = 'sucesso') {
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        background: ${estilo.bg};
-        color: ${estilo.texto};
-        padding: 20px 40px;
-        border-radius: 12px;
-        border: 2px solid ${estilo.borda};
-        font-size: 18px;
-        font-weight: 600;
-        font-family: sans-serif;
-        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-        z-index: 10000;
+        width: min(410px, calc(100vw - 32px));
+        background: ${t.bg};
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: ${t.texto};
+        padding: 24px 26px;
+        border-radius: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-top: 5px solid ${t.borda};
+        font-family: inherit;
+        font-variant-numeric: tabular-nums;
+        box-shadow: 0 30px 75px rgba(15, 23, 42, 0.45);
+        z-index: 10050;
         text-align: center;
-        min-width: 300px;
-        animation: notifAparecer 0.3s ease-out;
+        overflow: hidden;
+        animation: notifAparecer 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     `;
 
-    // Ícone berdasarkan tipo
-    const icones = {
-        sucesso: '✅',
-        erro: '❌',
-        aviso: '⚠️',
-        info: 'ℹ️'
-    };
+    const idBadge = detalhes?.vendaId && detalhes.vendaId !== 'N/A'
+        ? `<span style="font-size:11px; font-family:monospace; color:#94a3b8; font-weight:700;">#${String(detalhes.vendaId).slice(-6).toUpperCase()}</span>`
+        : '';
+
+    const valorHtml = detalhes?.total !== undefined
+        ? `<div style="font-size:34px; font-weight:900; color:#ffffff; line-height:1.1; margin:10px 0 14px;">R$ ${Number(detalhes.total || 0).toFixed(2).replace('.', ',')}</div>`
+        : `<div style="font-size:17px; font-weight:700; margin:12px 0 4px; white-space:pre-line;">${mensagem}</div>`;
+
+    const pills = [];
+    if (detalhes?.cliente) pills.push(`<span style="background:${t.pillBg}; padding:5px 11px; border-radius:999px; font-size:12px; color:#e2e8f0; font-weight:600;"><i class="bi bi-person"></i> ${detalhes.cliente}</span>`);
+    if (detalhes?.pagamento) pills.push(`<span style="background:${t.pillBg}; padding:5px 11px; border-radius:999px; font-size:12px; color:#e2e8f0; font-weight:600;"><i class="bi bi-wallet2"></i> ${String(detalhes.pagamento).replace(/_/g, ' ').toUpperCase()}</span>`);
 
     notif.innerHTML = `
-        <div style="font-size: 32px; margin-bottom: 10px;">${icones[tipo]}</div>
-        <div>${mensagem}</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
+            <span style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:${t.destaque};">
+                <span style="width:32px; height:32px; border-radius:10px; background:${t.pillBg}; display:inline-flex; align-items:center; justify-content:center; font-size:16px;">${t.icone}</span>
+                ${detalhes?.total !== undefined ? mensagem : ''}
+            </span>
+            ${idBadge}
+        </div>
+        ${valorHtml}
+        ${pills.length ? `<div style="display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:8px;">${pills.join('')}</div>` : ''}
+        <div style="position:absolute; left:0; bottom:0; height:4px; width:100%; background:${t.borda}; transform-origin:left; animation:barraNotifPDV 2.4s linear forwards;"></div>
     `;
 
     document.body.appendChild(notif);
 
-    // Remove após 2 segundos
     setTimeout(() => {
         notif.style.opacity = '0';
-        notif.style.transition = 'opacity 0.3s';
-        setTimeout(() => notif.remove(), 300);
-    }, 2000);
+        notif.style.transform = 'translate(-50%, -50%) scale(0.95)';
+        notif.style.transition = 'all 0.25s ease';
+        setTimeout(() => notif.remove(), 260);
+    }, 2400);
 }
 
 // Animação CSS (adicione no seu CSS ou via JS)
 const style = document.createElement('style');
 style.textContent = `
     @keyframes notifAparecer {
-        from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+        from { transform: translate(-50%, -50%) scale(0.9); opacity: 0; }
         to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+    @keyframes barraNotifPDV {
+        from { transform: scaleX(1); }
+        to { transform: scaleX(0); }
     }
 `;
 document.head.appendChild(style);

@@ -16373,7 +16373,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "P",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0016BRP"
         },
         {
@@ -16397,25 +16397,25 @@
         {
           "cor": "PRETO",
           "tamanho": "P",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SHO0016PRP"
         },
         {
           "cor": "PRETO",
           "tamanho": "M",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SHO0016PRM"
         },
         {
           "cor": "PRETO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "SHO0016PRG"
         },
         {
           "cor": "PRETO",
           "tamanho": "GG",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SHO0016PRGG"
         },
         {
@@ -16493,7 +16493,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "P",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0016VMP"
         },
         {
@@ -16523,7 +16523,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "M",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0016AZCM"
         },
         {
@@ -16535,7 +16535,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "GG",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0016AZCGG"
         },
         {
@@ -16660,7 +16660,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-11-30T15:41:49.879Z"
+      "atualizado_em": "2026-12-01T00:56:52.999Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
