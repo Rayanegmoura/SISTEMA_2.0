@@ -17172,7 +17172,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SAM0004ARMU"
         },
         {
@@ -17205,7 +17205,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T13:40:10.812Z",
-      "atualizado_em": "2026-11-25T16:33:40.862Z"
+      "atualizado_em": "2026-12-02T14:15:08.258Z"
     },
     {
       "id": "2ce6a7c1-960d-48e0-b233-26e754346f2b",
