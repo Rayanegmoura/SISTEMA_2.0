@@ -12161,8 +12161,8 @@
       "categoria_id": "SAM",
       "subcategoria": "",
       "sku": "SAM0003",
-      "preco_compra": 38,
-      "preco": 95,
+      "preco_compra": 40,
+      "preco": 100,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -12177,10 +12177,10 @@
           "sku_variacao": "SAM0003OFWU"
         },
         {
-          "cor": "MARROM",
+          "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "SAM0003MRU"
+          "estoque": 2,
+          "sku_variacao": "SAM0003BRU"
         },
         {
           "cor": "PRETO",
@@ -12191,7 +12191,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SAM0003ARMU"
         },
         {
@@ -12205,12 +12205,6 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "SAM0003VNU"
-        },
-        {
-          "cor": "VERMELHO",
-          "tamanho": "ÚNICO",
-          "estoque": 1,
-          "sku_variacao": "SAM0003VMU"
         }
       ],
       "medidas": {
@@ -12236,7 +12230,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:35:04.624Z",
-      "atualizado_em": "2026-11-24T15:03:44.015Z"
+      "atualizado_em": "2026-12-02T14:04:35.749Z"
     },
     {
       "id": "09e4e73c-ba98-4db8-8e50-437ff5218539",
