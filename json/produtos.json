@@ -18096,6 +18096,12 @@
           "tamanho": "ÚNICO",
           "estoque": 1,
           "sku_variacao": "CRO0054MRU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0054RSCU"
         }
       ],
       "medidas": {
@@ -18118,7 +18124,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-02T15:30:59.391Z",
-      "atualizado_em": "2026-12-02T15:30:59.391Z"
+      "atualizado_em": "2026-12-02T16:13:40.985Z"
     },
     {
       "id": "51638733-d68b-4e54-8d7d-471d72e5a3b5",
@@ -18179,7 +18185,7 @@
       "subcategoria": "",
       "sku": "CRO0056",
       "preco_compra": 25,
-      "preco": 0,
+      "preco": 60,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -18220,7 +18226,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-02T15:33:26.534Z",
-      "atualizado_em": "2026-12-02T15:33:26.534Z"
+      "atualizado_em": "2026-12-02T15:33:43.042Z"
     }
   ]
 }
