@@ -11929,6 +11929,35 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "d0297efb-4981-4eed-8308-33bc1bf5c170",
+      "data": "2026-12-02T17:08:07.617Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "37e05914-0035-4d2e-a752-3331d6632eef",
+          "nome": "Corselet Scuba",
+          "sku_variacao": "COR0001RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "a634ee37-9919-4320-8220-f44f277cb707",
+          "nome": "Short Alfaiataria ",
+          "sku_variacao": "SHO0016RSCGG",
+          "variacaoInfo": "ROSA CLARO / GG",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 110,
+      "desconto": 0,
+      "total": 110,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

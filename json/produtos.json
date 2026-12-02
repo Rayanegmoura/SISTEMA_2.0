@@ -16559,7 +16559,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0016RSCGG"
         },
         {
@@ -16660,7 +16660,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-02T13:54:26.129Z"
+      "atualizado_em": "2026-12-02T17:08:07.618Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
@@ -17057,7 +17057,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "COR0001RSCU"
         }
       ],
@@ -17083,7 +17083,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T20:40:35.066Z",
-      "atualizado_em": "2026-11-25T15:45:54.056Z"
+      "atualizado_em": "2026-12-02T17:08:07.618Z"
     },
     {
       "id": "c90aeb8c-f490-4c57-ab39-92cfaa66cdec",
