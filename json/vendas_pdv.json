@@ -11879,6 +11879,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "419a7429-680b-4f82-8b4e-d03fc1d211cd",
+      "data": "2026-12-02T16:15:51.321Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "318a6a9b-c940-4b57-9ebd-b695c92c25d0",
+          "nome": "Vestido Curto Poliamida",
+          "sku_variacao": "VEC0016ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 110,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 110,
+      "desconto": 0,
+      "total": 110,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
