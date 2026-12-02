@@ -14426,14 +14426,14 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 3,
           "sku_variacao": "CRO0042OFWU"
         },
         {
-          "cor": "MARROM",
+          "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "CRO0042MRU"
+          "estoque": 2,
+          "sku_variacao": "CRO0042VMU"
         },
         {
           "cor": "PRETO",
@@ -14442,22 +14442,10 @@
           "sku_variacao": "CRO0042PRU"
         },
         {
-          "cor": "AZUL MARINHO",
+          "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "CRO0042AZMU"
-        },
-        {
-          "cor": "VINHO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "CRO0042VNU"
-        },
-        {
-          "cor": "VERDE MILITAR",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "CRO0042VDTU"
+          "estoque": 1,
+          "sku_variacao": "CRO0042ARMU"
         }
       ],
       "medidas": {
@@ -14484,7 +14472,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T17:49:38.947Z",
-      "atualizado_em": "2026-11-20T18:04:50.871Z"
+      "atualizado_em": "2026-12-02T15:22:09.447Z"
     },
     {
       "id": "0a4d6dcd-d2f3-4f7a-85cd-797f358a846d",
