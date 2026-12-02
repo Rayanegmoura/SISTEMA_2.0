@@ -16148,14 +16148,26 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "VEM0033AZCU"
         },
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "VEM0033ARMU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "VEM0033VMU"
+        },
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0033OFWU"
         }
       ],
       "medidas": {
@@ -16181,7 +16193,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T16:56:39.942Z",
-      "atualizado_em": "2026-11-07T15:35:21.645Z"
+      "atualizado_em": "2026-12-02T15:04:29.048Z"
     },
     {
       "id": "c1ad3473-fa8c-48ef-b9a3-23a9ca620ac4",
