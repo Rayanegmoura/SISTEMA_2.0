@@ -12183,12 +12183,6 @@
           "sku_variacao": "SAM0003BRU"
         },
         {
-          "cor": "PRETO",
-          "tamanho": "ÚNICO",
-          "estoque": 2,
-          "sku_variacao": "SAM0003PRU"
-        },
-        {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
           "estoque": 2,
@@ -12230,7 +12224,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:35:04.624Z",
-      "atualizado_em": "2026-12-02T14:04:35.749Z"
+      "atualizado_em": "2026-12-02T14:07:01.714Z"
     },
     {
       "id": "09e4e73c-ba98-4db8-8e50-437ff5218539",
