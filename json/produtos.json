@@ -18119,6 +18119,57 @@
       "observacoes": "",
       "criado_em": "2026-12-02T15:30:59.391Z",
       "atualizado_em": "2026-12-02T15:30:59.391Z"
+    },
+    {
+      "id": "51638733-d68b-4e54-8d7d-471d72e5a3b5",
+      "nome": "Cropped Poliamida",
+      "colecao": "",
+      "categoria_id": "CRO",
+      "subcategoria": "",
+      "sku": "CRO0055",
+      "preco_compra": 25,
+      "preco": 60,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0055VMU"
+        },
+        {
+          "cor": "OFF WHITE",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "CRO0055OFWU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-12-02T15:32:25.490Z",
+      "atualizado_em": "2026-12-02T15:32:25.490Z"
     }
   ]
 }
