@@ -13992,22 +13992,28 @@
       "descricao": "",
       "variacoes": [
         {
-          "cor": "PRETO",
+          "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0028PRU"
+          "estoque": 2,
+          "sku_variacao": "VEM0028VMU"
         },
         {
-          "cor": "OFF WHITE",
+          "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0028OFWU"
+          "estoque": 1,
+          "sku_variacao": "VEM0028ARMU"
         },
         {
-          "cor": "VERDE MILITAR",
+          "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "VEM0028VDTU"
+          "estoque": 1,
+          "sku_variacao": "VEM0028AZCU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "VEM0028RSCU"
         }
       ],
       "medidas": {
@@ -14038,7 +14044,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T19:16:05.774Z",
-      "atualizado_em": "2026-09-08T18:41:29.186Z"
+      "atualizado_em": "2026-12-02T14:53:16.882Z"
     },
     {
       "id": "1183f162-c464-42c8-8441-e08228d9b1ae",
