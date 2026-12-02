@@ -16443,28 +16443,28 @@
           "sku_variacao": "SHO0016NDGG"
         },
         {
-          "cor": "CARAMELO",
+          "cor": "MARROM ESCURO",
           "tamanho": "P",
           "estoque": 1,
-          "sku_variacao": "SHO0016CRLP"
+          "sku_variacao": "SHO0016MREP"
         },
         {
-          "cor": "CARAMELO",
+          "cor": "MARROM ESCURO",
           "tamanho": "M",
           "estoque": 1,
-          "sku_variacao": "SHO0016CRLM"
+          "sku_variacao": "SHO0016MREM"
         },
         {
-          "cor": "CARAMELO",
+          "cor": "MARROM ESCURO",
           "tamanho": "G",
           "estoque": 1,
-          "sku_variacao": "SHO0016CRLG"
+          "sku_variacao": "SHO0016MREG"
         },
         {
-          "cor": "CARAMELO",
+          "cor": "MARROM ESCURO",
           "tamanho": "GG",
           "estoque": 1,
-          "sku_variacao": "SHO0016CRLGG"
+          "sku_variacao": "SHO0016MREGG"
         },
         {
           "cor": "MARROM",
@@ -16660,7 +16660,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-01T00:56:52.999Z"
+      "atualizado_em": "2026-12-02T13:54:26.129Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
