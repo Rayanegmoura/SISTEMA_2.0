@@ -12021,6 +12021,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "16736b49-c6e4-486a-9c7b-bdb041bf7917",
+      "data": "2026-12-02T19:34:47.896Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Ribana",
+          "sku_variacao": "SAM0002OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 75,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 75,
+      "desconto": 0,
+      "total": 75,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
