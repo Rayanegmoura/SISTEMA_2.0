@@ -12065,15 +12065,15 @@
       "troco": 0
     },
     {
-      "id": "e2f46fb7-2f09-48ab-b83b-77b1325b834e",
-      "data": "2026-12-03T00:09:53.368Z",
+      "id": "38ff8dca-357e-48cc-a0dc-ed076f56369f",
+      "data": "2026-12-03T00:39:07.229Z",
       "clienteId": null,
       "itens": [
         {
           "produtoId": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
           "nome": "Biquini de Fita",
-          "sku_variacao": "MOP0001PRG",
-          "variacaoInfo": "PRETO / G",
+          "sku_variacao": "MOP0001VDBP",
+          "variacaoInfo": "VERDE BANDEIRA / P",
           "preco": 24.9,
           "quantidade": 1
         }
