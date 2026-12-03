@@ -16968,7 +16968,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0051BRU"
         },
         {
@@ -17006,7 +17006,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T20:31:00.307Z",
-      "atualizado_em": "2026-12-01T20:09:59.740Z"
+      "atualizado_em": "2026-12-03T15:24:23.508Z"
     },
     {
       "id": "37e05914-0035-4d2e-a752-3331d6632eef",
