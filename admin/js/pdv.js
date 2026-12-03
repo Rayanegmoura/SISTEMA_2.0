@@ -1624,7 +1624,7 @@ async function abrirModalHistorico() {
         filtroData.value = `${ano}-${mes}-${dia}`;
     }
 
-    if (vendasCache.length > 0 && modalJaCarregado) {
+    if (vendasCache.length > 0) {
         renderizarVendas();
         return;
     }
@@ -1641,53 +1641,59 @@ async function abrirModalHistorico() {
         renderizarVendas();
     } catch (err) {
         console.error("Erro ao carregar histórico:", err);
+        modalJaCarregado = false;
         listaVendas.innerHTML = '<p style="text-align:center; color:#ef4444; padding:20px;">Erro ao carregar vendas. Tente novamente.</p>';
     }
+}
+
+function dataLocalISO(dataVal) {
+    const d = new Date(dataVal);
+    const ano = d.getFullYear();
+    const mes = String(d.getMonth() + 1).padStart(2, '0');
+    const dia = String(d.getDate()).padStart(2, '0');
+    return `${ano}-${mes}-${dia}`;
+}
+
+function obterCustoUnitarioItemPdv(item) {
+    if (item.preco_compra !== undefined && item.preco_compra !== null) {
+        return parseFloat(item.preco_compra) || 0;
+    }
+    const prod = (produtosData || []).find(p =>
+        (item.produtoId && String(p.id) === String(item.produtoId)) ||
+        (item.sku_variacao && p.variacoes?.some(v => (v.sku_variacao || '').trim().toLowerCase() === item.sku_variacao.trim().toLowerCase()))
+    );
+    return prod ? (parseFloat(prod.preco_compra) || 0) : 0;
 }
 
 function renderizarVendas() {
     const listaVendas = document.getElementById('lista-vendas-dia');
     const filtroData = document.getElementById('filtro-data');
-
     if (!listaVendas) return;
 
-    // Aplica blur no fundo/overlay do modal de histórico sem travar o Focus
-    const overlayHistorico =
-        listaVendas.closest('[id*="historico" i], [class*="historico" i], .modal-overlay, .modal-backdrop') ||
-        listaVendas.parentElement;
-
-    if (overlayHistorico) {
-        overlayHistorico.style.backdropFilter = 'blur(3px)';
-        overlayHistorico.style.webkitBackdropFilter = 'blur(3px)';
-        const bgAtual = getComputedStyle(overlayHistorico).backgroundColor;
-        if (!bgAtual || bgAtual === 'rgba(0, 0, 0, 0)' || bgAtual === 'transparent') {
-            overlayHistorico.style.backgroundColor = 'rgba(15, 23, 42, 0.45)';
-        }
+    // Cria ou reaproveita o topo fixo logo acima de #lista-vendas-dia
+    let topoResumo = document.getElementById('resumo-topo-historico');
+    if (!topoResumo && listaVendas.parentElement) {
+        topoResumo = document.createElement('div');
+        topoResumo.id = 'resumo-topo-historico';
+        topoResumo.style.flexShrink = '0';
+        listaVendas.parentElement.insertBefore(topoResumo, listaVendas);
     }
 
-    let dataSelecionada = filtroData?.value || '';
+    const dataSelecionada = filtroData?.value || dataLocalISO(new Date());
 
-    if (!dataSelecionada) {
-        const hoje = new Date();
-        const ano = hoje.getFullYear();
-        const mes = String(hoje.getMonth() + 1).padStart(2, '0');
-        const dia = String(hoje.getDate()).padStart(2, '0');
-        dataSelecionada = `${ano}-${mes}-${dia}`;
-    }
+    const vendasFiltradas = vendasCache
+        .filter(v => v.data && dataLocalISO(v.data) === dataSelecionada)
+        .sort((a, b) => new Date(b.data) - new Date(a.data));
 
-    const vendasFiltradas = vendasCache.filter(v => {
-        if (!v.data) return false;
-        const dataVenda = v.data.split('T')[0];
-        return dataVenda === dataSelecionada;
-    });
-
-    vendasFiltradas.sort((a, b) => new Date(b.data) - new Date(a.data));
+    const partes = dataSelecionada.split('-');
+    const dataFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
 
     if (vendasFiltradas.length === 0) {
+        if (topoResumo) topoResumo.innerHTML = '';
         listaVendas.innerHTML = `
             <div style="text-align:center; padding:42px 20px; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; color:#64748b;">
                 <i class="bi bi-inbox" style="font-size:40px; display:block; margin-bottom:10px; color:#94a3b8;"></i>
-                <div style="font-weight:700; color:#334155;">Nenhuma venda encontrada</div>
+                <div style="font-weight:700; color:#334155;">Nenhuma venda encontrada em ${dataFormatada}</div>
                 <div style="font-size:12px; margin-top:4px;">Selecione outra data no filtro acima para consultar.</div>
             </div>
         `;
@@ -1695,98 +1701,102 @@ function renderizarVendas() {
     }
 
     let totalDia = 0;
+    let totalProdutosDia = 0;
 
-    vendasFiltradas.forEach(v => {
-        const subtotal = parseFloat(v.subtotal || v.total || 0);
-        const desconto = parseFloat(v.desconto || 0);
-        totalDia += subtotal - desconto;
-    });
-
-    const partes = dataSelecionada.split('-');
-    const dataFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
-
-    let html = `
-        <div style="margin-bottom: 16px; font-variant-numeric: tabular-nums;">
-            <div style="background: #0f172a; color: #ffffff; padding: 14px 18px; border-radius: 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);">
-                <div>
-                    <div style="font-size: 14px; font-weight: 800; letter-spacing: 0.01em;">
-                        📅 ${dataFormatada}
-                    </div>
-                    <div style="font-size: 11px; color: #cbd5e1; margin-top: 3px; font-weight: 600;">
-                        ${vendasFiltradas.length} venda${vendasFiltradas.length === 1 ? '' : 's'}
-                    </div>
-                </div>
-                <div style="font-size: 18px; font-weight: 900; color: #34d399;">
-                    R$ ${totalDia.toFixed(2).replace('.', ',')}
-                </div>
-            </div>
-    `;
-
-    vendasFiltradas.forEach(v => {
-        const nomeForma = v.formaPagamento || 'N/A';
+    const cardsHtml = vendasFiltradas.map(v => {
         const hora = new Date(v.data).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-        const valorLiquido = parseFloat(v.subtotal || v.total || 0) - parseFloat(v.desconto || 0);
+        const formaLabel = v.formaPagamento || 'N/A';
+        const clienteTexto = v.clienteNome
+            ? `${v.clienteNome}${v.clienteTelefone ? ` (${v.clienteTelefone})` : ''}`
+            : 'Cliente avulso';
+        const idEscapado = String(v.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
-        let itensHtml = '';
-        if (v.itens && v.itens.length > 0) {
-            itensHtml = '<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #f1f5f9;">';
-            v.itens.forEach(item => {
-                const precoTotal = (parseFloat(item.preco) || 0) * (item.quantidade || 1);
+        let brutoVenda = 0;
+        let pecasDaVenda = 0;
 
-                itensHtml += `
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed #e2e8f0;">
-                        <span style="color: #0f172a;">
-                            <strong>${item.quantidade || 1}x</strong> ${item.nome}
-                            <span style="color: #64748b;">(${item.variacaoInfo || '-'})</span>
-                        </span>
-                        <span style="color: #64748b; font-size: 11px; font-family: monospace; text-align: right; flex-shrink: 0;">
-                            ${item.sku_variacao || 'N/A'}<br>
-                            <strong style="color: #0f172a; font-family: inherit; font-size: 12px;">${precoTotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong>
+        const itensHtml = (v.itens || []).map(item => {
+            const qtd = parseInt(item.quantidade, 10) || 1;
+            const totalItemVenda = (parseFloat(item.preco) || 0) * qtd;
+            brutoVenda += totalItemVenda;
+            pecasDaVenda += qtd;
+
+            return `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px; padding:5px 0; border-bottom:1px dashed #e2e8f0;">
+                    <div>
+                        <strong>${qtd}x</strong> ${item.nome}
+                        <span style="color:#64748b; font-size:12px;">(${item.variacaoInfo || '-'})</span>
+                        <span style="background:#f1f5f9; color:#64748b; padding:2px 6px; border-radius:4px; font-size:10px; font-family:monospace; margin-left:6px;">
+                            ${item.sku_variacao || 'N/A'}
                         </span>
                     </div>
-                `;
-            });
-            itensHtml += '</div>';
-        } else {
-            itensHtml = '<div style="font-size: 12px; color: #94a3b8; margin-top: 8px;">Sem itens</div>';
+                    <div style="text-align:right; flex-shrink:0;">
+                        <strong>${totalItemVenda.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        totalProdutosDia += pecasDaVenda;
+
+        const desconto = parseFloat(v.desconto || 0);
+        const baseBruta = brutoVenda > 0 ? brutoVenda : parseFloat(v.subtotal || v.total || 0);
+        let finalVenda = v.total !== undefined ? parseFloat(v.total) : Math.max(0, baseBruta - desconto);
+        if (desconto > 0 && v.total !== undefined && Math.abs(parseFloat(v.total) - baseBruta) < 0.01) {
+            finalVenda = Math.max(0, baseBruta - desconto);
         }
 
-        html += `
-            <div style="border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; background: #ffffff; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05); cursor: pointer;"
-                 onclick="iniciarTroca('${v.id}')">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+        totalDia += finalVenda;
+
+        return `
+            <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 18px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-bottom:10px; border-bottom:1px solid #f1f5f9;">
                     <div>
-                        <div style="display: flex; align-items: center; gap: 8px;">
-                            <strong style="color: #0f172a; font-size: 13px; font-family: monospace;">#${(v.id || '').slice(-6).toUpperCase()}</strong>
-                            <span style="font-size: 12px; color: #64748b; font-weight: 600;">${hora}</span>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <strong style="color:#3b82f6;">#${String(v.id || '').slice(-6).toUpperCase()}</strong>
+                            <span style="font-size:12px; color:#64748b; font-weight:600;">${hora}</span>
+                            <span style="font-size:12px; color:#1e293b; font-weight:700;">• 👤 ${clienteTexto}</span>
                         </div>
-                        <div style="margin-top: 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                            <span style="background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 700;">
-                                💳 ${nomeForma}
-                            </span>
-                            <span style="background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 800;">
+                        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+                            <span style="font-size:11px; font-weight:700; padding:3px 9px; border-radius:12px; background:#dcfce7; color:#166534;">💳 ${formaLabel}</span>
+                            <span style="font-size:11px; font-weight:700; padding:3px 9px; border-radius:12px; background:#f1f5f9; color:#334155;">🛍️ ${pecasDaVenda} ${pecasDaVenda === 1 ? 'produto' : 'produtos'}</span>
+                            <span onclick="event.stopPropagation(); iniciarTroca('${idEscapado}');"
+                                  style="font-size:11px; font-weight:800; padding:3px 9px; border-radius:12px; background:#fffbeb; color:#b45309; border:1px solid #fcd34d; cursor:pointer;">
                                 🔄 Trocar
                             </span>
                         </div>
                     </div>
-                    <div style="text-align: right; flex-shrink: 0;">
-                        ${v.desconto > 0 ? `
-                            <div style="font-size: 11px; color: #dc2626; font-weight: 600; margin-bottom: 2px;">
-                                Desconto de R$ ${parseFloat(v.desconto || 0).toFixed(2).replace('.', ',')} no pagamento
-                            </div>
-                        ` : ''}
-                        <strong style="color: #059669; font-size: 17px; font-weight: 900;">
-                            R$ ${valorLiquido.toFixed(2).replace('.', ',')}
-                        </strong>
+                    <div style="text-align:right; flex-shrink:0;">
+                        ${desconto > 0 ? `<div style="font-size:12px; color:#ef4444; font-weight:600;">Desconto: - ${desconto.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>` : ''}
+                        <div style="font-size:18px; font-weight:800; color:#10b981; margin-top:2px;">${finalVenda.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
                     </div>
                 </div>
-                ${itensHtml}
+                <div style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">
+                    ${itensHtml || '<div style="font-size:12px; color:#94a3b8;">Sem itens detalhados</div>'}
+                </div>
             </div>
         `;
-    });
+    }).join('');
 
-    html += '</div>';
-    listaVendas.innerHTML = html;
+    const resumoHtml = `
+        <div style="background:#0f172a; color:#ffffff; padding:14px 18px; border-radius:14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+            <div>
+                <div style="font-size:14px; font-weight:800;">📅 ${dataFormatada}</div>
+                <div style="font-size:11px; color:#cbd5e1; margin-top:3px; font-weight:600;">
+                    ${vendasFiltradas.length} ${vendasFiltradas.length === 1 ? 'venda' : 'vendas'} • ${totalProdutosDia} ${totalProdutosDia === 1 ? 'produto' : 'produtos'}
+                </div>
+            </div>
+            <div style="font-size:18px; font-weight:900; color:#34d399;">
+                ${totalDia.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+            </div>
+        </div>
+    `;
+
+    if (topoResumo) {
+        topoResumo.innerHTML = resumoHtml;
+        listaVendas.innerHTML = cardsHtml;
+    } else {
+        listaVendas.innerHTML = resumoHtml + cardsHtml;
+    }
 }
 
 function filtrarVendasPorData() {
@@ -3416,28 +3426,33 @@ async function finalizarVenda() {
     }
 }
 
-// Função auxiliar para evitar repetição de código de limpeza visual
 function concluirInterfaceSucesso(total, vendaId = 'N/A') {
     const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
     const idFormatado = vendaId !== 'N/A' ? `#${vendaId.slice(-6).toUpperCase()}` : '';
 
-    // 1. Mostra a notificação de sucesso para o operador
     mostrarNotificacao(
         `Venda ${idFormatado}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`,
         'sucesso'
     );
 
-    // O código abaixo se torna opcional já que a página vai atualizar, 
-    // mas mantemos aqui por segurança caso o recarregamento falhe por algum motivo.
     carrinho = [];
     clienteSelecionado = null;
 
     const inputDesconto = document.getElementById('input-desconto');
     const inputRecebido = document.getElementById('valor-recebido');
+    const inputDescontoFocus = document.getElementById('input-desconto-focus');
+    const inputRecebidoFocus = document.getElementById('valor-recebido-focus');
+
     if (inputDesconto) inputDesconto.value = '';
     if (inputRecebido) inputRecebido.value = '';
+    if (inputDescontoFocus) inputDescontoFocus.value = '';
+    if (inputRecebidoFocus) inputRecebidoFocus.value = '';
 
     formaPagamentoSelecionada = null;
+    if (typeof window.mostrarTodasFormasPagamentoFocus === 'function') {
+        window.mostrarTodasFormasPagamentoFocus();
+    }
+
     const nomeEl = document.getElementById('nome-forma-pagamento');
     if (nomeEl) {
         nomeEl.innerText = 'Selecione...';
@@ -3448,12 +3463,21 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
         opt.removeAttribute('style');
     });
 
+    // Fecha o modal/overlay do modo foco se estiver aberto
+    cartFocusMode = false;
+    const overlayFocus = document.getElementById('cart-focus-overlay');
+    const containerFocus = document.getElementById('cart-container-focus');
+    if (overlayFocus) overlayFocus.classList.remove('ativo');
+    if (containerFocus) containerFocus.classList.remove('ativo');
+
     atualizarInfoCliente();
     atualizarCarrinho();
+    atualizarCarrinhoFocus();
     carregarProdutos();
     atualizarResumoDiario();
     carregarClientes();
     vendasCache = [];
+    modalJaCarregado = false;
 }
 
 // FUNÇÃO NO FRONT-END (Sem depender de variáveis globais frágeis)

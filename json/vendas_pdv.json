@@ -12063,48 +12063,6 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
-    },
-    {
-      "id": "0163548b-79c0-44e0-9f3d-2eb560bcf54d",
-      "data": "2026-12-03T00:49:36.343Z",
-      "clienteId": null,
-      "itens": [
-        {
-          "produtoId": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
-          "nome": "Biquini de Fita",
-          "sku_variacao": "MOP0001VDBG",
-          "variacaoInfo": "VERDE BANDEIRA / G",
-          "preco": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 24.9,
-      "desconto": 0,
-      "total": 24.9,
-      "formaPagamento": "pix",
-      "valor_recebido": 0,
-      "troco": 0
-    },
-    {
-      "id": "b52e783a-b484-4e59-9090-c89471c81ef8",
-      "data": "2026-12-03T00:51:40.820Z",
-      "clienteId": null,
-      "itens": [
-        {
-          "produtoId": "db3b9deb-3684-4183-8cef-2bcc7c3bcc83",
-          "nome": "Saia de Tule",
-          "sku_variacao": "CAR0002VMU",
-          "variacaoInfo": "VERMELHO / ÚNICO",
-          "preco": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 24.9,
-      "desconto": 0,
-      "total": 24.9,
-      "formaPagamento": "pix",
-      "valor_recebido": 0,
-      "troco": 0
     }
   ]
 }
