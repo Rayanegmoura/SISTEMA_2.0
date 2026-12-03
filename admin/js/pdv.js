@@ -3421,30 +3421,23 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
     const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
     const idFormatado = vendaId !== 'N/A' ? `#${vendaId.slice(-6).toUpperCase()}` : '';
 
-    mostrarNotificacao('Venda Registrada', 'sucesso', {
-        total,
-        vendaId,
-        cliente: clienteTexto,
-        pagamento: formaTexto
-    });
+    // 1. Mostra a notificação de sucesso para o operador
+    mostrarNotificacao(
+        `Venda ${idFormatado}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`,
+        'sucesso'
+    );
 
+    // O código abaixo se torna opcional já que a página vai atualizar, 
+    // mas mantemos aqui por segurança caso o recarregamento falhe por algum motivo.
     carrinho = [];
     clienteSelecionado = null;
 
     const inputDesconto = document.getElementById('input-desconto');
-    const inputDescontoFocus = document.getElementById('input-desconto-focus');
     const inputRecebido = document.getElementById('valor-recebido');
-    const inputRecebidoFocus = document.getElementById('valor-recebido-focus');
     if (inputDesconto) inputDesconto.value = '';
-    if (inputDescontoFocus) inputDescontoFocus.value = '';
     if (inputRecebido) inputRecebido.value = '';
-    if (inputRecebidoFocus) inputRecebidoFocus.value = '';
 
     formaPagamentoSelecionada = null;
-    if (typeof mostrarTodasFormasPagamentoFocus === 'function') {
-        mostrarTodasFormasPagamentoFocus();
-    }
-
     const nomeEl = document.getElementById('nome-forma-pagamento');
     if (nomeEl) {
         nomeEl.innerText = 'Selecione...';
@@ -3457,13 +3450,6 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
 
     atualizarInfoCliente();
     atualizarCarrinho();
-    if (typeof atualizarCarrinhoFocus === 'function') {
-        atualizarCarrinhoFocus();
-    }
-    if (typeof desativarModoFocoCarrinho === 'function') {
-        desativarModoFocoCarrinho();
-    }
-
     carregarProdutos();
     atualizarResumoDiario();
     carregarClientes();

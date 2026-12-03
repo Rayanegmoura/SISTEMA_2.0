@@ -12065,36 +12065,15 @@
       "troco": 0
     },
     {
-      "id": "38ff8dca-357e-48cc-a0dc-ed076f56369f",
-      "data": "2026-12-03T00:39:07.229Z",
+      "id": "0163548b-79c0-44e0-9f3d-2eb560bcf54d",
+      "data": "2026-12-03T00:49:36.343Z",
       "clienteId": null,
       "itens": [
         {
           "produtoId": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
           "nome": "Biquini de Fita",
-          "sku_variacao": "MOP0001VDBP",
-          "variacaoInfo": "VERDE BANDEIRA / P",
-          "preco": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 24.9,
-      "desconto": 0,
-      "total": 24.9,
-      "formaPagamento": "pix",
-      "valor_recebido": 0,
-      "troco": 0
-    },
-    {
-      "id": "b589d8b4-da4e-419d-b6ed-ea0de106b84d",
-      "data": "2026-12-03T00:40:00.455Z",
-      "clienteId": null,
-      "itens": [
-        {
-          "produtoId": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
-          "nome": "Biquini de Fita",
-          "sku_variacao": "MOP0001VDBP",
-          "variacaoInfo": "VERDE BANDEIRA / P",
+          "sku_variacao": "MOP0001VDBG",
+          "variacaoInfo": "VERDE BANDEIRA / G",
           "preco": 24.9,
           "quantidade": 1
         }
