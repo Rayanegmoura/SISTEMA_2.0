@@ -14012,7 +14012,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0028RSCU"
         }
       ],
@@ -14044,7 +14044,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T19:16:05.774Z",
-      "atualizado_em": "2026-12-02T14:53:16.882Z"
+      "atualizado_em": "2026-12-03T19:53:22.510Z"
     },
     {
       "id": "1183f162-c464-42c8-8441-e08228d9b1ae",
