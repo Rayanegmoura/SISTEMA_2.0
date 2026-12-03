@@ -3302,9 +3302,6 @@ function adicionarAoCarrinho(produtoId, skuVariacao) {
 const finalizarVendaOriginal = finalizarVenda;
 
 async function finalizarVenda() {
-    // ============================================
-    // 1. VALIDAÇÕES INICIAIS
-    // ============================================
     if (carrinho.length === 0) {
         mostrarNotificacao('Carrinho vazio!', 'aviso');
         return;
@@ -3315,22 +3312,23 @@ async function finalizarVenda() {
         return;
     }
 
-    // ============================================
-    // 2. PREPARA DADOS DA VENDA
-    // ============================================
-    const totalEl = document.getElementById('total-valor');
-    const recebidoEl = document.getElementById('valor-recebido');
+    const totalEl = document.getElementById('total-valor-focus') || document.getElementById('total-valor');
+    const recebidoEl = document.getElementById('valor-recebido-focus') || document.getElementById('valor-recebido');
 
-    const total = totalEl ? parseFloat(totalEl.innerText.replace('R$ ', '').replace(',', '.')) || 0 : 0;
+    const total = totalEl
+        ? parseFloat(totalEl.innerText.replace('R$', '').trim().replace(/\./g, '').replace(',', '.')) || 0
+        : Math.max(0, subtotalCarrinho - descontoAplicado);
     const recebido = recebidoEl ? parseFloat(recebidoEl.value) || 0 : 0;
     const troco = Math.max(0, recebido - total);
+
+    const formaUsada = formaPagamentoSelecionada;
 
     const venda = {
         itens: carrinho,
         subtotal: subtotalCarrinho,
         desconto: descontoAplicado,
         total: total,
-        formaPagamento: formaPagamentoSelecionada,
+        formaPagamento: formaUsada,
         clienteId: clienteSelecionado?.id || null,
         clienteNome: clienteSelecionado?.nome || null,
         clienteTelefone: clienteSelecionado?.telefone || null,
@@ -3339,48 +3337,34 @@ async function finalizarVenda() {
         data: new Date().toISOString()
     };
 
-    // 💡 GUARDAMOS O CARRINHO ANTES DE ENVIAR PARA CASOS DE LIMPEZA EM SUCESSO PARCIAL
     const itensVendidos = [...carrinho];
 
     try {
-        // ============================================
-        // 3. ENVIA PARA O SERVIDOR
-        // ============================================
         const response = await fetch('http://localhost:3000/finalizar-venda-pdv', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(venda)
         });
 
-        // 🔍 SE O SERVIDOR DEVOLVEU OK (Status 200 a 299), A VENDA FOI COMPUTADA!
         if (response.ok) {
-            // Se o servidor deu OK, limpamos o carrinho na hora para evitar duplicidade
             carrinho = [];
             atualizarCarrinho();
         }
 
-        // ============================================
-        // 4. TRATA RESPOSTA COM SEGURANÇA
-        // ============================================
         let result;
         try {
             result = await response.json();
         } catch (e) {
-            // Se cair aqui, a venda foi salva (response.ok), mas o JSON falhou ou sumiu
             if (response.ok) {
-                concluirInterfaceSucesso(total);
-                return; // Encerra com sucesso simulado
+                concluirInterfaceSucesso(total, 'N/A', formaUsada);
+                return;
             }
             const text = await response.text();
             console.error("Resposta inválida do servidor:", text);
             throw new Error(`Servidor retornou erro ${response.status}`);
         }
 
-        // ============================================
-        // 5. VERIFICA STATUS DA RESPOSTA SE NÃO CONCLUIU ANTES
-        // ============================================
         if (!response.ok) {
-            // Se deu erro real, devolvemos os itens pro carrinho se ele foi limpo antes
             if (carrinho.length === 0) {
                 carrinho = itensVendidos;
                 atualizarCarrinho();
@@ -3398,19 +3382,11 @@ async function finalizarVenda() {
             throw new Error(result.erro || result.message || "Erro ao processar venda");
         }
 
-        // ============================================
-        // 7. SUCESSO TOTAL - FINALIZA
-        // ============================================
         const vendaId = result.vendaId || result.id || 'N/A';
-        concluirInterfaceSucesso(total, vendaId);
+        concluirInterfaceSucesso(total, vendaId, formaUsada);
 
     } catch (err) {
-        // ============================================
-        // 8. TRATAMENTO DE ERROS DE CONEXÃO
-        // ============================================
         console.error("Erro detalhado:", err);
-
-        // Mensagem amigável para o operador se a venda foi gravada mas a rede oscilou
         mostrarNotificacao(
             err.message || 'Erro de conexão, mas verifique o histórico se a venda foi computada!',
             'erro'
@@ -3418,29 +3394,35 @@ async function finalizarVenda() {
     }
 }
 
-// Função auxiliar para evitar repetição de código de limpeza visual
-function concluirInterfaceSucesso(total, vendaId = 'N/A') {
+function concluirInterfaceSucesso(total, vendaId = 'N/A', formaTexto = '') {
     const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
-    const idFormatado = vendaId !== 'N/A' ? `#${vendaId.slice(-6).toUpperCase()}` : '';
+    const pagamentoTexto = formaTexto || formaPagamentoSelecionada || 'N/A';
 
     mostrarNotificacao('Venda Registrada', 'sucesso', {
         total,
         vendaId,
         cliente: clienteTexto,
-        pagamento: formaTexto
+        pagamento: pagamentoTexto
     });
 
     carrinho = [];
     clienteSelecionado = null;
+    subtotalCarrinho = 0;
+    descontoAplicado = 0;
 
     const inputDesconto = document.getElementById('input-desconto');
     const inputDescontoFocus = document.getElementById('input-desconto-focus');
     const inputRecebido = document.getElementById('valor-recebido');
     const inputRecebidoFocus = document.getElementById('valor-recebido-focus');
+    const labelTrocoFocus = document.getElementById('valor-troco-focus');
+    const areaTrocoFocus = document.getElementById('area-troco-focus');
+
     if (inputDesconto) inputDesconto.value = '';
     if (inputDescontoFocus) inputDescontoFocus.value = '';
     if (inputRecebido) inputRecebido.value = '';
     if (inputRecebidoFocus) inputRecebidoFocus.value = '';
+    if (labelTrocoFocus) labelTrocoFocus.innerText = 'R$ 0,00';
+    if (areaTrocoFocus) areaTrocoFocus.style.display = 'none';
 
     formaPagamentoSelecionada = null;
     if (typeof mostrarTodasFormasPagamentoFocus === 'function') {
