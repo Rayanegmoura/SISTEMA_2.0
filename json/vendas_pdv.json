@@ -12063,27 +12063,6 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
-    },
-    {
-      "id": "f31a3ae5-0cfc-4a9a-a43b-c72fda954ab0",
-      "data": "2026-12-03T01:35:27.032Z",
-      "clienteId": null,
-      "itens": [
-        {
-          "produtoId": "6f798394-573f-42e8-978d-eb3d4eb0e145",
-          "nome": "Short Social Cinto",
-          "sku_variacao": "SHO0006VMP",
-          "variacaoInfo": "VERMELHO / P",
-          "preco": 29.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 29.9,
-      "desconto": 0,
-      "total": 29.9,
-      "formaPagamento": "pix",
-      "valor_recebido": 0,
-      "troco": 0
     }
   ]
 }

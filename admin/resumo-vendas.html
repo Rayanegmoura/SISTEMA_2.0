@@ -1500,6 +1500,109 @@
             font-weight: 800;
         }
 
+        /* Tabela Diária Completa dentro do Resumo Mensal */
+        .mes-tabela-diaria-card {
+            background: rgba(15, 23, 42, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .mes-tabela-diaria-topo {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .mes-tabela-diaria-topo h3 {
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mes-tabela-legenda {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            color: #cbd5e1;
+        }
+
+        .tabela-mensal-diaria {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .tabela-mensal-diaria th {
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 10.5px;
+            letter-spacing: 0.35px;
+            padding: 10px 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            white-space: nowrap;
+        }
+
+        .tabela-mensal-diaria td {
+            padding: 9px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            color: #f8fafc;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .tabela-mensal-diaria tbody tr:hover td {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tabela-mensal-diaria tbody tr.linha-melhor-dia td {
+            background: rgba(250, 204, 21, 0.16);
+            border-top: 1px solid rgba(250, 204, 21, 0.45);
+            border-bottom: 1px solid rgba(250, 204, 21, 0.45);
+        }
+
+        .tabela-mensal-diaria tbody tr.linha-pior-dia td {
+            background: rgba(239, 68, 68, 0.15);
+            border-top: 1px solid rgba(248, 113, 113, 0.4);
+            border-bottom: 1px solid rgba(248, 113, 113, 0.4);
+        }
+
+        .badge-extremo-dia {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-left: 6px;
+        }
+
+        .badge-extremo-melhor {
+            background: rgba(250, 204, 21, 0.25);
+            color: #fde047;
+            border: 1px solid rgba(250, 204, 21, 0.55);
+        }
+
+        .badge-extremo-pior {
+            background: rgba(239, 68, 68, 0.25);
+            color: #fca5a5;
+            border: 1px solid rgba(248, 113, 113, 0.5);
+        }
+
         /* Painel de Despesas da Loja no Mês (lista vertical + formulário expansível/escondido) */
         .despesas-painel {
             background: rgba(15, 23, 42, 0.52);
@@ -2558,12 +2661,12 @@
                                 <span>Média por venda no mês</span>
                             </div>
                             <div class="mes-box destaque-melhor">
-                                <small>Melhor Dia do Mês</small>
+                                <small>👑 Melhor Dia do Mês</small>
                                 <strong id="mes-melhor-dia-valor">R$ 0,00</strong>
                                 <span id="mes-melhor-dia-data">--</span>
                             </div>
                             <div class="mes-box destaque-pior">
-                                <small>Pior Dia do Mês</small>
+                                <small>📉 Pior Dia do Mês</small>
                                 <strong id="mes-pior-dia-valor">R$ 0,00</strong>
                                 <span id="mes-pior-dia-data">--</span>
                             </div>
@@ -2635,7 +2738,7 @@
                     <!-- Grupo 4: Card de Meta Mensal (Meta 1 até Meta 5 + Melhor Meta) -->
                     <div class="meta-mensal-card">
                         <div class="meta-mensal-topo">
-                            <h3><i class="bi bi-bullseye" style="color: #6ee7b7;"></i> Meta Mensal (Alvo Principal: R$ 6.000,00)</h3>
+                            <h3 id="mes-meta-titulo-principal"><i class="bi bi-bullseye" style="color: #6ee7b7;"></i> Meta Mensal (Alvo Principal: R$ 6.000,00)</h3>
                             <span class="meta-mensal-status-badge" id="mes-meta-status-badge">Em andamento</span>
                         </div>
 
@@ -2706,7 +2809,35 @@
                         </div>
                     </div>
 
-                    <!-- Grupo 6: Despesas da Loja (Uma embaixo da outra + formulário recolhível/escondido) -->
+                    <!-- Grupo 6: Tabela Diária Completa do Mês (Todos os dias) -->
+                    <div class="mes-tabela-diaria-card">
+                        <div class="mes-tabela-diaria-topo">
+                            <h3><i class="bi bi-table" style="color: #6ee7b7;"></i> Detalhamento Dia a Dia do Mês</h3>
+                            <div class="mes-tabela-legenda">
+                                <span>👑 Melhor Dia</span>
+                                <span>📉 Pior Dia</span>
+                            </div>
+                        </div>
+                        <div class="tabela-anual-wrap">
+                            <table class="tabela-mensal-diaria">
+                                <thead>
+                                    <tr>
+                                        <th>Dia</th>
+                                        <th>Vendas</th>
+                                        <th>Mercadoria</th>
+                                        <th>Lucro</th>
+                                        <th>Ticket Médio</th>
+                                        <th>Qtd. Vendas</th>
+                                        <th>Qtd. Produtos</th>
+                                        <th>Meta do Dia</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mes-tabela-diaria-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Grupo 7: Despesas da Loja (Uma embaixo da outra + formulário recolhível/escondido) -->
                     <div class="despesas-painel">
                         <div class="despesas-painel-topo">
                             <h3><i class="bi bi-wallet2" style="color: #fca5a5;"></i> Despesas da Loja (Mês Selecionado)</h3>
@@ -2929,7 +3060,7 @@
                                         <th>Mês</th>
                                         <th>Faturamento</th>
                                         <th>Lucro</th>
-                                        <th>Aproveitamento (Alvo R$ 6k)</th>
+                                        <th>Aproveitamento</th>
                                     </tr>
                                 </thead>
                                 <tbody id="dash-ranking-meses-body"></tbody>
@@ -3049,15 +3180,31 @@
         const METAS_NAO_BATIDAS = ['0 vendas', 'Meta Abaixo'];
         const METAS_BATIDAS = ['Meta 1', 'Meta 2', 'Meta 3', 'Meta 4', 'Meta 5', 'Meta Master'];
 
-        // Renomeado de Modelo 1..5 para Meta 1..5 + Melhor Meta (acima de R$ 6.000)
-        const METAS_MENSAIS_ESCALA = [
-            { nome: 'Meta 1', valor: 2000, tipo: 'modelo', desc: 'Início forte do mês' },
-            { nome: 'Meta 2', valor: 3000, tipo: 'modelo', desc: 'Ritmo constante' },
-            { nome: 'Meta 3', valor: 4000, tipo: 'modelo', desc: 'Aceleração ER' },
-            { nome: 'Meta 4', valor: 5000, tipo: 'modelo', desc: 'Reta final' },
-            { nome: 'Meta 5', valor: 6000, tipo: 'alvo', desc: 'Alvo principal do mês' },
-            { nome: 'Melhor Meta', valor: 7500, tipo: 'suprema', desc: 'Acima da meta de R$ 6.000' }
-        ];
+        function obterMetaMensalAlvo(mesIndex) {
+            return mesIndex === 11 ? 32000 : 6000;
+        }
+
+        function obterEscalaMetasMensais(mesIndex) {
+            const alvoPrincipal = obterMetaMensalAlvo(mesIndex);
+            if (mesIndex === 11) {
+                return [
+                    { nome: 'Meta 1', valor: 8000, tipo: 'modelo', desc: 'Início de dezembro' },
+                    { nome: 'Meta 2', valor: 14000, tipo: 'modelo', desc: 'Ritmo de festas' },
+                    { nome: 'Meta 3', valor: 20000, tipo: 'modelo', desc: 'Aceleração de fim de ano' },
+                    { nome: 'Meta 4', valor: 26000, tipo: 'modelo', desc: 'Reta final de dezembro' },
+                    { nome: 'Meta 5', valor: 32000, tipo: 'alvo', desc: 'Alvo principal de dezembro' },
+                    { nome: 'Melhor Meta', valor: 40000, tipo: 'suprema', desc: 'Acima da meta de R$ 32.000' }
+                ];
+            }
+            return [
+                { nome: 'Meta 1', valor: 2000, tipo: 'modelo', desc: 'Início forte do mês' },
+                { nome: 'Meta 2', valor: 3000, tipo: 'modelo', desc: 'Ritmo constante' },
+                { nome: 'Meta 3', valor: 4000, tipo: 'modelo', desc: 'Aceleração ER' },
+                { nome: 'Meta 4', valor: 5000, tipo: 'modelo', desc: 'Reta final' },
+                { nome: 'Meta 5', valor: alvoPrincipal, tipo: 'alvo', desc: 'Alvo principal do mês' },
+                { nome: 'Melhor Meta', valor: 7500, tipo: 'suprema', desc: 'Acima da meta de R$ 6.000' }
+            ];
+        }
 
         function carregarStorageJSON(chave, padrao) {
             try {
@@ -3712,7 +3859,6 @@
                 }
 
                 const descontoVenda = parseFloat(v.desconto || 0);
-                // Garante que o desconto seja abatido no valor total da venda
                 let liquidoVenda = v.total !== undefined
                     ? parseFloat(v.total)
                     : Math.max(0, brutoVenda - descontoVenda);
@@ -3759,6 +3905,8 @@
         function obterDadosConsolidadosMes(anoAlvo, mesIndex) {
             const chaveMes = `${anoAlvo}-${String(mesIndex + 1).padStart(2, '0')}`;
             const manual = mesesManuaisMap[chaveMes] || null;
+            const metaMensalAlvo = obterMetaMensalAlvo(mesIndex);
+            const escalaMensal = obterEscalaMetasMensais(mesIndex);
 
             const hojeISO = obterDataLocalISO();
             const [anoHoje, mesHoje, diaHoje] = hojeISO.split('-').map(Number);
@@ -3792,16 +3940,12 @@
             const lucro = totalVendas - totalMercadoria;
             const ticketMedio = qtdVendas > 0 ? (totalVendas / qtdVendas) : 0;
 
-            // Despesas do mês (lançadas na aba mensal + eventuais gastos manuais)
             const despesasMes = Array.isArray(despesasPorMes[chaveMes]) ? despesasPorMes[chaveMes] : [];
             const somaDespesasLista = despesasMes.reduce((acc, item) => acc + (parseFloat(item.valor) || 0), 0);
             const totalDespesasLoja = manual && manual.gastos !== undefined
                 ? parseFloat(manual.gastos)
                 : somaDespesasLista;
 
-            // Capital de Giro:
-            // - A partir de Nov/2026: 10% automático (a menos que editado manualmente no modal do mês)
-            // - Até Out/2026: valor salvo em capitalGiroManualPorMes ou no modal do mês
             const regraCapitalGiroAutomatica = chaveMes >= '2026-11';
             let capitalGiro = 0;
             if (manual && manual.capitalGiro !== undefined) {
@@ -3814,14 +3958,16 @@
 
             const proLabore = lucro - totalDespesasLoja - capitalGiro;
 
-            // Agrupa por dia do mês para achar Melhor Dia (que define também a Maior Meta Diária alcançada), Pior Dia e contagem de metas
-            const totaisPorDia = new Map();
+            // Agrupa vendas por dia do mês para métricas completas de cada dia
+            const vendasPorDiaMap = new Map();
             vendasDoMes.forEach(v => {
                 const isoDia = obterDataLocalISO(new Date(v.data));
-                const metricasSingle = calcularMetricasDeLista([v]);
-                totaisPorDia.set(isoDia, (totaisPorDia.get(isoDia) || 0) + metricasSingle.totalVendas);
+                const atualLista = vendasPorDiaMap.get(isoDia) || [];
+                atualLista.push(v);
+                vendasPorDiaMap.set(isoDia, atualLista);
             });
 
+            const diasDetalhados = [];
             let melhorDia = null;
             let piorDia = null;
             let somaMetasBatidas = 0;
@@ -3836,10 +3982,27 @@
             const contagemPorMeta = new Map();
             [...METAS_NAO_BATIDAS, ...METAS_BATIDAS].forEach(nomeMeta => contagemPorMeta.set(nomeMeta, 0));
 
-            for (let diaNum = 1; diaNum <= limiteDiaAteHoje; diaNum++) {
+            for (let diaNum = 1; diaNum <= ultimoDiaMesCalendario; diaNum++) {
                 const isoDia = `${anoAlvo}-${String(mesIndex + 1).padStart(2, '0')}-${String(diaNum).padStart(2, '0')}`;
-                const totalDia = totaisPorDia.get(isoDia) || 0;
+                const dataDiaObj = parseDataLocalISO(isoDia);
+                const vendasDiaLista = vendasPorDiaMap.get(isoDia) || [];
+                const mDia = calcularMetricasDeLista(vendasDiaLista);
                 const statusDia = obterStatusDia(isoDia);
+                const metaDia = calcularMetaDiaria(mDia.totalVendas, mesIndex, statusDia);
+                const contabilizadoAteHoje = diaNum <= limiteDiaAteHoje;
+
+                diasDetalhados.push({
+                    diaNum,
+                    isoDia,
+                    dataDiaObj,
+                    diaSemanaNome: NOMES_DIAS_SEMANA[dataDiaObj.getDay()],
+                    statusDia,
+                    contabilizadoAteHoje,
+                    metaDia,
+                    ...mDia
+                });
+
+                if (!contabilizadoAteHoje) continue;
 
                 if (statusDia === 'fechada') {
                     diasFechados += 1;
@@ -3852,42 +4015,40 @@
 
                 diasTrabalhados += 1;
 
-                if (totalDia > 0) {
-                    if (!melhorDia || totalDia > melhorDia.valor) {
-                        melhorDia = { iso: isoDia, valor: totalDia };
+                if (mDia.totalVendas > 0) {
+                    if (!melhorDia || mDia.totalVendas > melhorDia.valor) {
+                        melhorDia = { iso: isoDia, valor: mDia.totalVendas };
                     }
-                    if (!piorDia || totalDia < piorDia.valor) {
-                        piorDia = { iso: isoDia, valor: totalDia };
+                    if (!piorDia || mDia.totalVendas < piorDia.valor) {
+                        piorDia = { iso: isoDia, valor: mDia.totalVendas };
                     }
                 } else {
                     diasZeroContabilizados += 1;
                 }
 
-                const metaDoDia = calcularMetaDiaria(totalDia, mesIndex, 'aberta');
-                contagemPorMeta.set(metaDoDia.nome, (contagemPorMeta.get(metaDoDia.nome) || 0) + 1);
+                contagemPorMeta.set(metaDia.nome, (contagemPorMeta.get(metaDia.nome) || 0) + 1);
 
-                if (metaDoDia.batida) {
-                    somaMetasBatidas += totalDia;
+                if (metaDia.batida) {
+                    somaMetasBatidas += mDia.totalVendas;
                     qtdDiasMetaBatida += 1;
-                    // Garante que a Maior Meta seja exatamente a do maior dia de vendas
-                    if (!maiorMetaObj || totalDia > maiorMetaObj.valorDia) {
-                        maiorMetaObj = { ...metaDoDia, valorDia: totalDia, isoDia };
+                    if (!maiorMetaObj || mDia.totalVendas > maiorMetaObj.valorDia) {
+                        maiorMetaObj = { ...metaDia, valorDia: mDia.totalVendas, isoDia };
                     }
                 } else {
                     qtdDiasMetaNaoBatida += 1;
                 }
             }
 
-            const diasAbertosComVenda = Array.from(totaisPorDia.entries())
-                .filter(([iso, val]) => val > 0 && obterStatusDia(iso) === 'aberta');
+            const diasAbertosComVenda = diasDetalhados
+                .filter(d => d.contabilizadoAteHoje && d.statusDia === 'aberta' && d.totalVendas > 0)
+                .map(d => [d.isoDia, d.totalVendas]);
 
             const temDados = totalVendas > 0 || totalMercadoria > 0 || qtdVendas > 0 || totalDespesasLoja > 0 || Boolean(manual);
 
-            // Maior Meta Mensal atingida (exclusiva: apenas o maior patamar alcançado no mês)
             let maiorMetaMensal = null;
-            for (let i = METAS_MENSAIS_ESCALA.length - 1; i >= 0; i--) {
-                if (totalVendas >= METAS_MENSAIS_ESCALA[i].valor) {
-                    maiorMetaMensal = METAS_MENSAIS_ESCALA[i];
+            for (let i = escalaMensal.length - 1; i >= 0; i--) {
+                if (totalVendas >= escalaMensal[i].valor) {
+                    maiorMetaMensal = escalaMensal[i];
                     break;
                 }
             }
@@ -3896,10 +4057,13 @@
                 anoAlvo,
                 mesIndex,
                 chaveMes,
+                metaMensalAlvo,
+                escalaMensal,
                 temDados,
                 ehManual: Boolean(manual),
                 ehMesAtual,
                 limiteDiaAteHoje,
+                ultimoDiaMesCalendario,
                 totalVendas,
                 totalMercadoria,
                 lucro,
@@ -3914,6 +4078,7 @@
                 proLabore,
                 canais: mAuto.canais,
                 pagamentos: mAuto.pagamentos,
+                diasDetalhados,
                 melhorDia,
                 piorDia,
                 somaMetasBatidas,
@@ -3962,7 +4127,6 @@
             document.getElementById('mes-lucro').innerText = formatarMoeda(dados.lucro);
             document.getElementById('mes-margem-texto').innerText = `Margem: ${margemMes}%`;
 
-            // Capital de Giro (automático >= Nov/2026 vs editável com botão Salvar <= Out/2026)
             const cgTituloEl = document.getElementById('mes-capital-giro-titulo');
             const cgValorEl = document.getElementById('mes-capital-giro');
             const cgEditWrapEl = document.getElementById('mes-capital-giro-edit-wrap');
@@ -4011,7 +4175,7 @@
 
             if (dados.melhorDia) {
                 document.getElementById('mes-melhor-dia-valor').innerText = formatarMoeda(dados.melhorDia.valor);
-                document.getElementById('mes-melhor-dia-data').innerText = `Dia ${formatarDataCurtaBR(dados.melhorDia.iso)}`;
+                document.getElementById('mes-melhor-dia-data').innerText = `👑 Dia ${formatarDataCurtaBR(dados.melhorDia.iso)}`;
             } else {
                 document.getElementById('mes-melhor-dia-valor').innerText = 'R$ 0,00';
                 document.getElementById('mes-melhor-dia-data').innerText = 'Sem dados';
@@ -4019,7 +4183,7 @@
 
             if (dados.piorDia) {
                 document.getElementById('mes-pior-dia-valor').innerText = formatarMoeda(dados.piorDia.valor);
-                document.getElementById('mes-pior-dia-data').innerText = `Dia ${formatarDataCurtaBR(dados.piorDia.iso)}`;
+                document.getElementById('mes-pior-dia-data').innerText = `📉 Dia ${formatarDataCurtaBR(dados.piorDia.iso)}`;
             } else {
                 document.getElementById('mes-pior-dia-valor').innerText = 'R$ 0,00';
                 document.getElementById('mes-pior-dia-data').innerText = 'Sem dados';
@@ -4066,11 +4230,15 @@
                 </div>
             `;
 
-            // Card Meta Mensal (Meta 1 até Meta 5 + Melhor Meta)
-            const metaAlvoMensal = 6000;
+            // Card Meta Mensal (R$ 6.000 no mês normal; R$ 32.000 em dezembro)
+            const metaAlvoMensal = dados.metaMensalAlvo;
+            const tetoBarra = mesAlvo === 11 ? 40000 : 7500;
             const percentualMetaAlvo = Math.min(100, (dados.totalVendas / metaAlvoMensal) * 100);
-            const percentualBarra = Math.min(100, (dados.totalVendas / 7500) * 100);
+            const percentualBarra = Math.min(100, (dados.totalVendas / tetoBarra) * 100);
             const faltaParaMeta = Math.max(0, metaAlvoMensal - dados.totalVendas);
+
+            document.getElementById('mes-meta-titulo-principal').innerHTML =
+                `<i class="bi bi-bullseye" style="color: #6ee7b7;"></i> Meta Mensal (Alvo Principal: ${formatarMoeda(metaAlvoMensal)})`;
 
             const statusBadgeEl = document.getElementById('mes-meta-status-badge');
             if (!dados.temDados) {
@@ -4079,17 +4247,17 @@
                 statusBadgeEl.style.color = '#cbd5e1';
                 statusBadgeEl.style.borderColor = 'rgba(148, 163, 184, 0.4)';
             } else if (dados.totalVendas > metaAlvoMensal) {
-                statusBadgeEl.innerText = 'Acima da Meta 5 (R$ 6.000+ atingido!)';
+                statusBadgeEl.innerText = `Acima da Meta 5 (${formatarMoeda(metaAlvoMensal)}+ atingido!)`;
                 statusBadgeEl.style.background = 'rgba(251, 191, 36, 0.24)';
                 statusBadgeEl.style.color = '#fde047';
                 statusBadgeEl.style.borderColor = 'rgba(253, 224, 71, 0.5)';
             } else if (dados.totalVendas >= metaAlvoMensal) {
-                statusBadgeEl.innerText = 'Meta 5 (R$ 6.000) Batida!';
+                statusBadgeEl.innerText = `Meta 5 (${formatarMoeda(metaAlvoMensal)}) Batida!`;
                 statusBadgeEl.style.background = 'rgba(16, 185, 129, 0.28)';
                 statusBadgeEl.style.color = '#6ee7b7';
                 statusBadgeEl.style.borderColor = 'rgba(110, 231, 183, 0.55)';
             } else {
-                statusBadgeEl.innerText = `Meta não batida (${percentualMetaAlvo.toFixed(1).replace('.', ',')}% de R$ 6.000)`;
+                statusBadgeEl.innerText = `Meta não batida (${percentualMetaAlvo.toFixed(1).replace('.', ',')}% de ${formatarMoeda(metaAlvoMensal)})`;
                 statusBadgeEl.style.background = 'rgba(239, 68, 68, 0.22)';
                 statusBadgeEl.style.color = '#fca5a5';
                 statusBadgeEl.style.borderColor = 'rgba(252, 165, 165, 0.45)';
@@ -4099,17 +4267,17 @@
                 `Faturamento atual: ${formatarMoeda(dados.totalVendas)} de ${formatarMoeda(metaAlvoMensal)} (${percentualMetaAlvo.toFixed(1).replace('.', ',')}%)`;
 
             document.getElementById('mes-meta-falta-texto').innerText = faltaParaMeta > 0
-                ? `Faltam ${formatarMoeda(faltaParaMeta)} para bater a Meta 5 (R$ 6.000)`
+                ? `Faltam ${formatarMoeda(faltaParaMeta)} para bater a Meta 5 (${formatarMoeda(metaAlvoMensal)})`
                 : `Superou a Meta 5 em +${formatarMoeda(dados.totalVendas - metaAlvoMensal)}`;
 
             document.getElementById('mes-meta-barra').style.width = `${percentualBarra.toFixed(1)}%`;
 
-            document.getElementById('mes-modelos-meta-grid').innerHTML = METAS_MENSAIS_ESCALA.map(mod => {
+            document.getElementById('mes-modelos-meta-grid').innerHTML = dados.escalaMensal.map(mod => {
                 const atingida = dados.totalVendas >= mod.valor;
                 const classeExtra = mod.tipo === 'alvo' ? 'alvo' : (mod.tipo === 'suprema' ? 'suprema' : '');
                 const atingidaClass = atingida ? 'atingida' : '';
                 const rotuloTopo = mod.tipo === 'suprema'
-                    ? 'Melhor Meta (Acima de R$ 6k)'
+                    ? `Melhor Meta (Acima de ${formatarMoeda(metaAlvoMensal)})`
                     : (mod.tipo === 'alvo' ? `${mod.nome} • Alvo Principal` : mod.nome);
                 const statusTxt = atingida
                     ? `<span class="status-meta-txt" style="color: #6ee7b7;">✓ Meta atingida</span>`
@@ -4178,6 +4346,38 @@
                         <small>${nomeMeta}</small>
                         <strong>${qtdDias} ${qtdDias === 1 ? 'dia' : 'dias'}</strong>
                     </div>
+                `;
+            }).join('');
+
+            // Tabela Diária Completa do Mês (Todos os dias + coroa no melhor dia + ícone de pior dia)
+            const melhorIsoMes = dados.melhorDia ? dados.melhorDia.iso : null;
+            const piorIsoMes = dados.piorDia ? dados.piorDia.iso : null;
+
+            document.getElementById('mes-tabela-diaria-body').innerHTML = dados.diasDetalhados.map(d => {
+                const ehMelhor = melhorIsoMes && d.isoDia === melhorIsoMes && d.totalVendas > 0;
+                const ehPior = piorIsoMes && d.isoDia === piorIsoMes && d.totalVendas > 0;
+                const rowClass = ehMelhor ? 'linha-melhor-dia' : (ehPior ? 'linha-pior-dia' : '');
+
+                let badgeExtremo = '';
+                if (ehMelhor) {
+                    badgeExtremo = `<span class="badge-extremo-dia badge-extremo-melhor" title="Melhor dia do mês">👑 Melhor</span>`;
+                } else if (ehPior) {
+                    badgeExtremo = `<span class="badge-extremo-dia badge-extremo-pior" title="Pior dia do mês">📉 Pior</span>`;
+                }
+
+                const diaFormatado = `${String(d.diaNum).padStart(2, '0')}/${String(mesAlvo + 1).padStart(2, '0')} (${d.diaSemanaNome.slice(0, 3)})`;
+
+                return `
+                    <tr class="${rowClass}" onclick="selecionarDiaDaSemana('${d.isoDia}'); alternarPagina('diario-semana', document.querySelector('.nav-pagina-btn[data-pagina=\"diario-semana\"]'));" style="cursor: pointer;" title="Clique para abrir o resumo do dia ${diaFormatado}">
+                        <td><strong>${diaFormatado}</strong>${badgeExtremo}</td>
+                        <td><strong style="color: #6ee7b7;">${formatarMoeda(d.totalVendas)}</strong></td>
+                        <td style="color: #93c5fd;">${formatarMoeda(d.totalMercadoria)}</td>
+                        <td style="color: ${d.lucro >= 0 ? '#34d399' : '#fca5a5'}; font-weight: 700;">${formatarMoeda(d.lucro)}</td>
+                        <td>${formatarMoeda(d.ticketMedio)}</td>
+                        <td><strong>${d.qtdVendas}</strong></td>
+                        <td><strong>${d.totalPecas}</strong></td>
+                        <td><span class="meta-pill ${d.metaDia.badgeClass}">${d.metaDia.nome}</span></td>
+                    </tr>
                 `;
             }).join('');
 
@@ -4392,7 +4592,6 @@
                     ? `${grp.subItens.length} ${grp.subItens.length === 1 ? 'produto' : 'produtos'}`
                     : `${grp.subItens.length} ${grp.subItens.length === 1 ? 'variação' : 'variações'}`;
 
-                // Sem a quantidade "2x" na frente do #1, #2, #3 (pois já aparece na outra ponta)
                 const subItensHtml = grp.subItens.map((sub, vIdx) => {
                     const tagExtra = sub.extraTag
                         ? `<span style="background: #f1f5f9; color: #475569; padding: 1px 6px; border-radius: 4px; font-size: 10.5px; font-family: monospace;">${sub.extraTag}</span>`
@@ -4650,7 +4849,6 @@
             const margemAnual = totalVendasAno > 0 ? ((totalLucroAno / totalVendasAno) * 100) : 0;
             const ticketMedioAnual = totalVendasQtdAno > 0 ? (totalVendasAno / totalVendasQtdAno) : 0;
 
-            // Evolução entre primeiro e último mês com dados no ano
             let crescimentoTexto = 'Sem base comparativa';
             let crescimentoDetalhe = 'Menos de 2 meses ativos';
             if (mesesAtivos.length >= 2) {
@@ -4693,7 +4891,6 @@
 
             const resumo = obterResumoAnualCompleto(anoSelecionado);
 
-            // 1. Indicadores Consolidados do Ano (Grid sem scroll, com Total de Vendas e Total de Produtos Vendidos)
             document.getElementById('dash-indicadores-grid').innerHTML = `
                 <div class="dash-ind-card" style="border-left: 4px solid var(--primary);">
                     <small>Faturamento Total no Ano</small>
@@ -4737,7 +4934,6 @@
                 </div>
             `;
 
-            // 2. Tabela Completa dos 12 Meses (com "Sem dados" nos meses vazios e ícone Editar em todos)
             let faturamentoAnterior = null;
             document.getElementById('dash-tabela-meses-body').innerHTML = resumo.meses.map(m => {
                 const isMelhor = resumo.melhorMes && resumo.melhorMes.mesIndex === m.mesIndex;
@@ -4759,7 +4955,7 @@
 
                 let statusMetaHtml = '<span class="meta-pill meta-zero">Sem dados</span>';
                 if (m.temDados) {
-                    if (m.totalVendas >= 6000) {
+                    if (m.totalVendas >= m.metaMensalAlvo) {
                         statusMetaHtml = `<span class="meta-pill meta-5">Bateu (${m.maiorMetaMensal ? m.maiorMetaMensal.nome : 'Meta 5'})</span>`;
                     } else {
                         statusMetaHtml = `<span class="meta-pill meta-abaixo">Não batida</span>`;
@@ -4789,7 +4985,6 @@
                 `;
             }).join('');
 
-            // 3. Maior Meta Mensal Alcançada por Mês (sem repetir o mesmo mês em várias linhas) + 2 Cards (Jan–Nov vs Dezembro)
             let somaVendasJanNov = 0, lucroJanNov = 0;
             for (let i = 0; i <= 10; i++) {
                 somaVendasJanNov += resumo.meses[i].totalVendas;
@@ -4826,9 +5021,9 @@
                 </div>
             `;
 
-            // Agrupa cada mês exclusivamente na MAIOR meta que ele alcançou
+            const escalaPadrao = obterEscalaMetasMensais(0);
             const gruposMetaUnica = new Map();
-            METAS_MENSAIS_ESCALA.forEach(m => gruposMetaUnica.set(m.nome, []));
+            escalaPadrao.forEach(m => gruposMetaUnica.set(m.nome, []));
             gruposMetaUnica.set('Abaixo de Meta 1', []);
 
             resumo.mesesAtivos.forEach(m => {
@@ -4839,12 +5034,15 @@
                 }
             });
 
-            const linhasMetaUnica = [...METAS_MENSAIS_ESCALA].reverse().map(meta => {
+            const linhasMetaUnica = [...escalaPadrao].reverse().map(meta => {
                 const listaMeses = gruposMetaUnica.get(meta.nome) || [];
+                const valorAlvoExibido = meta.nome === 'Meta 5'
+                    ? 'R$ 6.000 (Dez: R$ 32.000)'
+                    : formatarMoeda(meta.valor);
                 return `
                     <tr>
                         <td><strong>${meta.nome}</strong></td>
-                        <td>${formatarMoeda(meta.valor)}</td>
+                        <td>${valorAlvoExibido}</td>
                         <td><strong>${listaMeses.length} mês(es)</strong></td>
                         <td>${listaMeses.length > 0 ? listaMeses.join(', ') : '<span style="color: var(--text-sub);">Nenhum</span>'}</td>
                     </tr>
@@ -4861,7 +5059,6 @@
             `);
             document.getElementById('dash-tabela-metas-mensais-body').innerHTML = linhasMetaUnica.join('');
 
-            // 4. Canais & Formas de Pagamento no Ano
             const anoCanais = { fisica: { valor: 0, qtd: 0 }, whatsapp: { valor: 0, qtd: 0 }, instagram: { valor: 0, qtd: 0 }, site: { valor: 0, qtd: 0 } };
             const anoPgtos = { pix: { valor: 0, qtd: 0 }, dinheiro: { valor: 0, qtd: 0 }, cartao_credito: { valor: 0, qtd: 0 }, cartao_debito: { valor: 0, qtd: 0 } };
 
@@ -4898,7 +5095,6 @@
                 </div>
             `;
 
-            // 5. Metas Diárias Jan–Nov vs Dezembro (incluindo Zero e Meta Abaixo)
             const todasFaixasOrdem = [...METAS_NAO_BATIDAS, ...METAS_BATIDAS];
             const regrasJanNov = {
                 '0 vendas': 'R$ 0,00',
@@ -4954,18 +5150,17 @@
                 `;
             }).join('');
 
-            // 6. Ranking dos Meses (Do Melhor ao Pior, sem Status, com % de aproveitamento sobre R$ 6.000)
             const mesesOrdenados = [...resumo.meses].sort((a, b) => b.totalVendas - a.totalVendas);
             document.getElementById('dash-ranking-meses-body').innerHTML = mesesOrdenados.map((m, idx) => {
                 const isMelhor = resumo.melhorMes && resumo.melhorMes.mesIndex === m.mesIndex;
                 const isPior = resumo.piorMes && resumo.piorMes.mesIndex === m.mesIndex && resumo.mesesAtivos.length > 1;
                 const rowClass = isMelhor ? 'linha-melhor' : (isPior ? 'linha-pior' : '');
-                const aproveitamentoPct = m.temDados ? ((m.totalVendas / 6000) * 100).toFixed(1).replace('.', ',') + '%' : 'Sem dados';
+                const aproveitamentoPct = m.temDados ? ((m.totalVendas / m.metaMensalAlvo) * 100).toFixed(1).replace('.', ',') + '%' : 'Sem dados';
 
                 return `
                     <tr class="${rowClass}">
                         <td><strong>#${idx + 1}</strong></td>
-                        <td><strong>${NOMES_MESES[m.mesIndex]}</strong> ${isMelhor ? '🏆' : (isPior ? '⚠️' : '')}</td>
+                        <td><strong>${NOMES_MESES[m.mesIndex]}</strong> ${isMelhor ? '👑' : (isPior ? '📉' : '')}</td>
                         <td>${m.temDados ? formatarMoeda(m.totalVendas) : 'Sem dados'}</td>
                         <td>${m.temDados ? formatarMoeda(m.lucro) : '—'}</td>
                         <td><strong>${aproveitamentoPct}</strong></td>
@@ -4973,7 +5168,6 @@
                 `;
             }).join('');
 
-            // 7. Comparativo Anual (Ano Selecionado vs Ano Escolhido no Dropdown)
             const resumoComp = obterResumoAnualCompleto(anoComparacao);
             const diffVendas = resumo.totalVendasAno - resumoComp.totalVendasAno;
             const pctDiffVendas = resumoComp.totalVendasAno > 0 ? ((diffVendas / resumoComp.totalVendasAno) * 100) : 0;
@@ -5006,7 +5200,6 @@
                 </div>
             `;
 
-            // 8. Gráfico Comparativo dos Anos (2020 a 2026) no final da página
             const todosResumosAnos = [...ANOS_DISPONIVEIS].reverse().map(a => obterResumoAnualCompleto(a));
             const maxFaturamentoAnos = Math.max(1, ...todosResumosAnos.map(r => r.totalVendasAno));
 
@@ -5076,7 +5269,6 @@
                 ? (metricasDia.totalPecas / metricasDia.qtdVendas).toFixed(1).replace('.', ',')
                 : '0,0';
 
-            // Destaque Especial de Meta Batida (com cor específica de cada meta)
             const bannerMetaEl = document.getElementById('meta-destaque-banner');
             bannerMetaEl.className = `meta-destaque-banner ${metaDia.bannerClass}`;
             document.getElementById('meta-icone-box').style.background = metaDia.corIcone;
@@ -5089,7 +5281,6 @@
             document.getElementById('meta-destaque-detalhe').innerText = metaDia.detalhe;
             document.getElementById('meta-destaque-regra').innerText = metaDia.regraResumo;
 
-            // Cards Principais do Dia
             document.getElementById('kpi-total-vendas').innerText = formatarMoeda(metricasDia.totalVendas);
             const badgeDescDia = document.getElementById('badge-desconto-dia');
             badgeDescDia.style.display = metricasDia.totalDesconto > 0 ? 'inline-block' : 'none';
@@ -5107,7 +5298,6 @@
             document.getElementById('kpi-pecas-por-venda').innerText = `Média de ${mediaPecasPorVenda} peças/venda`;
             document.getElementById('kpi-total-desconto').innerText = formatarMoeda(metricasDia.totalDesconto);
 
-            // 2 Cards de Canais no Dia: Loja Física vs Online (WhatsApp, Instagram, Site)
             const cDia = metricasDia.canais;
             const onlineDiaVal = cDia.whatsapp.valor + cDia.instagram.valor + cDia.site.valor;
             document.getElementById('dia-canal-fisica-valor').innerText = formatarMoeda(cDia.fisica.valor);
@@ -5120,7 +5310,6 @@
             document.getElementById('dia-online-site-val').innerText = formatarMoeda(cDia.site.valor);
             document.getElementById('dia-online-site-qtd').innerText = `${cDia.site.qtd} ${cDia.site.qtd === 1 ? 'venda' : 'vendas'}`;
 
-            // Formas de Pagamento no Dia (com contador de vezes)
             const pDia = metricasDia.pagamentos;
             document.getElementById('resumo-pagamentos').innerHTML = `
                 <div class="pgto-chip"><span><i class="bi bi-qr-code"></i> PIX <small>${pDia.pix.qtd}x utilizada</small></span><strong>${formatarMoeda(pDia.pix.valor)}</strong></div>
@@ -5129,7 +5318,6 @@
                 <div class="pgto-chip"><span><i class="bi bi-credit-card-2-front"></i> Débito <small>${pDia.cartao_debito.qtd}x utilizada</small></span><strong>${formatarMoeda(pDia.cartao_debito.valor)}</strong></div>
             `;
 
-            // Lista de Vendas Detalhadas do Dia
             const container = document.getElementById('lista-vendas-container');
             document.getElementById('contador-lista').innerText = `${metricasDia.qtdVendas} registro(s)`;
 
