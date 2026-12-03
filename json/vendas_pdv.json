@@ -12147,6 +12147,35 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "62424c0f-8335-49d3-ab33-9b37c5115101",
+      "data": "2026-12-03T21:46:55.691Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012VMP",
+          "variacaoInfo": "VERMELHO / P",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "26ed236e-f076-4c1c-9f25-c46bfee33274",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0056BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 120,
+      "desconto": 0,
+      "total": 120,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
