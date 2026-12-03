@@ -3433,7 +3433,7 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A', formaTexto = '') {
     if (nomeEl) {
         nomeEl.innerText = 'Selecione...';
         nomeEl.style.color = '#64748b';
-    }
+    } 
 
     document.querySelectorAll('.payment-option').forEach(opt => {
         opt.removeAttribute('style');
