@@ -1731,7 +1731,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 5,
+          "estoque": 4,
           "sku_variacao": "CAR0002VMU"
         },
         {
@@ -1769,7 +1769,7 @@
       "status_produto": "status_pausado",
       "observacoes": "",
       "criado_em": "2026-01-30T06:07:53.078Z",
-      "atualizado_em": "2026-06-25T17:49:53.641Z"
+      "atualizado_em": "2026-12-03T00:51:40.820Z"
     },
     {
       "id": "fcd8ca3d-60b2-4a3f-a8f8-6241decf9dc4",
