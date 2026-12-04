@@ -3236,6 +3236,171 @@ function selecionarPagamentoFocus(tipo) {
     }
 }
 
+(function () {
+    const NOTAS_RAPIDAS_DINHEIRO = [5, 10, 20, 50, 100];
+
+    function obterElementosDinheiro(ehFocus) {
+        if (ehFocus) {
+            return {
+                area: document.getElementById('area-troco-focus'),
+                input: document.getElementById('valor-recebido-focus'),
+                troco: document.getElementById('valor-troco-focus'),
+                recalcular: () => {
+                    if (typeof calcularTrocoFocus === 'function') calcularTrocoFocus();
+                }
+            };
+        }
+
+        const areasNormais = document.getElementsByClassName('troco-area');
+        const areaNormal = areasNormais.length > 0 ? areasNormais[0] : document.getElementById('area-troco');
+        return {
+            area: areaNormal,
+            input: document.getElementById('valor-recebido'),
+            troco: document.getElementById('valor-troco'),
+            recalcular: () => {
+                if (typeof calcularTroco === 'function') calcularTroco();
+            }
+        };
+    }
+
+    function limparValorDinheiro(ehFocus) {
+        const { input, troco, recalcular } = obterElementosDinheiro(ehFocus);
+        if (input) {
+            input.value = '';
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (troco) {
+            troco.innerText = 'R$ 0,00';
+        }
+        recalcular();
+    }
+
+    function somarNotaDinheiro(nota, ehFocus) {
+        const { input, recalcular } = obterElementosDinheiro(ehFocus);
+        if (!input) return;
+
+        const atual = parseFloat(input.value) || 0;
+        const novoValor = atual + (Number(nota) || 0);
+        input.value = novoValor.toFixed(2);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        recalcular();
+    }
+
+    function montarBotoesNotas(area, ehFocus) {
+        if (!area) return;
+
+        const idPainel = ehFocus ? 'painel-notas-focus' : 'painel-notas-normal';
+        if (document.getElementById(idPainel)) return;
+
+        const painel = document.createElement('div');
+        painel.id = idPainel;
+        painel.style.cssText = `
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            touch-action: manipulation;
+        `;
+
+        const gridNotas = document.createElement('div');
+        gridNotas.style.cssText = `
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 6px;
+            flex: 1;
+        `;
+
+        NOTAS_RAPIDAS_DINHEIRO.forEach(nota => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = `+${nota}`;
+            btn.title = `Adicionar R$ ${nota},00`;
+            btn.style.cssText = `
+                padding: 9px 4px;
+                border-radius: 9px;
+                border: 1.5px solid #cbd5e1;
+                background: #f8fafc;
+                color: #0f172a;
+                font-size: 12px;
+                font-weight: 800;
+                cursor: pointer;
+                font-variant-numeric: tabular-nums;
+                transition: all 0.12s ease;
+            `;
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                somarNotaDinheiro(nota, ehFocus);
+            });
+            gridNotas.appendChild(btn);
+        });
+
+        const btnLimpar = document.createElement('button');
+        btnLimpar.type = 'button';
+        btnLimpar.innerHTML = '&times;';
+        btnLimpar.title = 'Limpar valor recebido';
+        btnLimpar.setAttribute('aria-label', 'Limpar valor recebido');
+        btnLimpar.style.cssText = `
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            border-radius: 9px;
+            border: 1.5px solid #fecaca;
+            background: #fef2f2;
+            color: #dc2626;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        `;
+        btnLimpar.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            limparValorDinheiro(ehFocus);
+        });
+
+        painel.appendChild(gridNotas);
+        painel.appendChild(btnLimpar);
+        area.insertBefore(painel, area.firstChild);
+    }
+
+    function aplicarVisibilidadeDinheiro() {
+        const ehDinheiro = formaPagamentoSelecionada === 'dinheiro';
+
+        const normal = obterElementosDinheiro(false);
+        if (normal.area) {
+            montarBotoesNotas(normal.area, false);
+            normal.area.style.display = ehDinheiro ? 'block' : 'none';
+            if (!ehDinheiro) {
+                if (normal.input) normal.input.value = '';
+                if (normal.troco) normal.troco.innerText = 'R$ 0,00';
+            }
+        }
+
+        const focus = obterElementosDinheiro(true);
+        if (focus.area) {
+            montarBotoesNotas(focus.area, true);
+            focus.area.style.display = ehDinheiro ? 'block' : 'none';
+            if (!ehDinheiro) {
+                if (focus.input) focus.input.value = '';
+                if (focus.troco) focus.troco.innerText = 'R$ 0,00';
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', aplicarVisibilidadeDinheiro);
+    document.addEventListener('click', function () {
+        setTimeout(aplicarVisibilidadeDinheiro, 20);
+    }, true);
+
+    const observer = new MutationObserver(aplicarVisibilidadeDinheiro);
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+
+
 function calcularTrocoFocus() {
     const totalEl = document.getElementById('total-valor-focus');
     const trocoEl = document.getElementById('valor-troco-focus');

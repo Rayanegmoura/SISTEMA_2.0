@@ -18230,8 +18230,13 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1796391125717-81277682-9f3a-429f-994e-2bbb1a2c675d.jpg",
+      "imagens": [
+        "uploads/produtos/1796391125717-81277682-9f3a-429f-994e-2bbb1a2c675d.jpg",
+        "uploads/produtos/1796391125718-144bf3bd-093d-4589-8733-2b9e4995b034.jpg",
+        "uploads/produtos/1796391125721-1104dd4f-1fba-4ae6-964e-7c313be609f1.jpg",
+        "uploads/produtos/1796391125723-30b8e4aa-51c9-4dc8-b9a6-bd7fff8dad6b.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -18241,7 +18246,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-02T15:33:26.534Z",
-      "atualizado_em": "2026-12-03T21:46:55.692Z"
+      "atualizado_em": "2026-12-04T13:32:05.689Z"
     }
   ]
 }
