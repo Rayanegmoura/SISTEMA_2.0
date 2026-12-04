@@ -10652,7 +10652,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "M",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHO0012BRM"
         },
         {
@@ -10954,7 +10954,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-03T21:46:55.692Z"
+      "atualizado_em": "2026-12-04T20:41:06.896Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
