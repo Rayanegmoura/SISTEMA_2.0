@@ -17978,8 +17978,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1796390964365-Gemini_Generated_Image (2).jpeg",
+      "imagens": [
+        "uploads/produtos/1796390964365-Gemini_Generated_Image (2).jpeg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -17989,7 +17991,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T22:20:56.752Z",
-      "atualizado_em": "2026-11-25T22:20:56.752Z"
+      "atualizado_em": "2026-12-04T13:29:24.327Z"
     },
     {
       "id": "8a6f2122-4478-46aa-8bcc-1710f6db4dab",
