@@ -12197,6 +12197,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "7bf3e6f9-c1a9-4778-b851-cff1d45ef92b",
+      "data": "2026-12-04T16:49:12.952Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "c9c8e2bf-4fc6-457e-a092-4849809dfc0e",
+          "nome": "Short Saia Alfaiataria",
+          "sku_variacao": "SHS0008BRM",
+          "variacaoInfo": "BRANCO / M",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 50,
+      "desconto": 0,
+      "total": 50,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

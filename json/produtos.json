@@ -9259,7 +9259,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0008BRM"
         },
         {
@@ -9329,7 +9329,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:45:13.613Z",
-      "atualizado_em": "2026-11-27T16:34:23.740Z"
+      "atualizado_em": "2026-12-04T16:49:12.976Z"
     },
     {
       "id": "305e5ab2-4959-403a-b7e9-e74978a9b464",
