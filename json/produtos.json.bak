@@ -17978,8 +17978,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1796390964365-Gemini_Generated_Image (2).jpeg",
+      "imagens": [
+        "uploads/produtos/1796390964365-Gemini_Generated_Image (2).jpeg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -17989,7 +17991,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T22:20:56.752Z",
-      "atualizado_em": "2026-11-25T22:20:56.752Z"
+      "atualizado_em": "2026-12-04T13:29:24.327Z"
     },
     {
       "id": "8a6f2122-4478-46aa-8bcc-1710f6db4dab",
@@ -18035,8 +18037,10 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1796390985052-Gemini_Generated_Image (3).jpeg",
+      "imagens": [
+        "uploads/produtos/1796390985052-Gemini_Generated_Image (3).jpeg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -18046,7 +18050,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T22:21:48.813Z",
-      "atualizado_em": "2026-11-25T22:21:48.813Z"
+      "atualizado_em": "2026-12-04T13:29:45.025Z"
     },
     {
       "id": "5cc43e04-e6b4-4d75-9fec-a4c2bced5460",
@@ -18116,8 +18120,14 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1796391067120-IMG_1231.jpg",
+      "imagens": [
+        "uploads/produtos/1796391067120-IMG_1231.jpg",
+        "uploads/produtos/1796391067123-IMG_1228.jpg",
+        "uploads/produtos/1796391067131-IMG_1230.jpg",
+        "uploads/produtos/1796391067134-IMG_1229.jpg",
+        "uploads/produtos/1796391067136-IMG_1227.jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -18127,7 +18137,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-02T15:30:59.391Z",
-      "atualizado_em": "2026-12-02T16:22:07.470Z"
+      "atualizado_em": "2026-12-04T13:31:07.082Z"
     },
     {
       "id": "51638733-d68b-4e54-8d7d-471d72e5a3b5",
