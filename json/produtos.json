@@ -16154,7 +16154,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEM0033VMU"
         },
         {
@@ -16187,7 +16187,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T16:56:39.942Z",
-      "atualizado_em": "2026-12-02T21:25:29.744Z"
+      "atualizado_em": "2026-12-05T16:45:59.782Z"
     },
     {
       "id": "c1ad3473-fa8c-48ef-b9a3-23a9ca620ac4",
