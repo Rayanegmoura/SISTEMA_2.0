@@ -12502,6 +12502,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "721ff813-8459-4166-9c38-bbb51bdb990c",
+      "data": "2026-12-05T17:12:53.894Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "dc71f04a-4188-4e02-915b-9b5f1c049e2d",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0010AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
