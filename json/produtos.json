@@ -17196,7 +17196,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0004VMU"
         }
       ],
@@ -17223,7 +17223,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T13:40:10.812Z",
-      "atualizado_em": "2026-12-02T16:22:07.471Z"
+      "atualizado_em": "2026-12-05T15:12:21.579Z"
     },
     {
       "id": "2ce6a7c1-960d-48e0-b233-26e754346f2b",
@@ -18071,7 +18071,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0054VMU"
         },
         {
@@ -18137,7 +18137,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-02T15:30:59.391Z",
-      "atualizado_em": "2026-12-04T13:31:07.082Z"
+      "atualizado_em": "2026-12-05T15:12:21.579Z"
     },
     {
       "id": "51638733-d68b-4e54-8d7d-471d72e5a3b5",
