@@ -12365,6 +12365,43 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "cd23b699-bd64-4402-ae7b-b45aa37d7058",
+      "data": "2026-12-05T15:05:25.578Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "026e8923-bf84-49de-af04-ae84f8848bdd",
+          "nome": "Conjunto Alfaiataria",
+          "sku_variacao": "CON0011ARMM",
+          "variacaoInfo": "AMARELO MANTEIGA / M",
+          "preco": 140,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "a634ee37-9919-4320-8220-f44f277cb707",
+          "nome": "Short Alfaiataria ",
+          "sku_variacao": "SHO0016PRP",
+          "variacaoInfo": "PRETO / P",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "ed7774f7-ee12-454a-8518-d504a787ab8d",
+          "nome": "Cropped",
+          "sku_variacao": "CRO0051NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 250,
+      "desconto": 0,
+      "total": 250,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
