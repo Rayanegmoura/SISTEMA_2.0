@@ -12628,6 +12628,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "fdb27664-d346-4ca3-bc8d-21cfefe59b9a",
+      "data": "2026-12-05T23:02:49.293Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "bdce6640-7064-4106-86d6-d1a6a2e269cc",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0017ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
