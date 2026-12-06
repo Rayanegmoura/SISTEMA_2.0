@@ -1464,11 +1464,120 @@ window.mostrarTodasFormasPagamentoFocus = mostrarTodasFormasPagamentoFocus;
 // ============================================================
 
 (function () {
+    const NOTAS_TROCO = [5, 10, 20, 50, 100];
+
+    function obterTotalFoco() {
+        const totalFocusEl = document.getElementById('total-valor-focus');
+        if (totalFocusEl && totalFocusEl.innerText) {
+            return parseFloat(totalFocusEl.innerText.replace(/[^\d,.-]/g, '').replace(',', '.')) || 0;
+        }
+        return Math.max(0, (Number(subtotalCarrinho) || 0) - (Number(descontoAplicado) || 0));
+    }
+
+    function calcularTrocoFocus() {
+        const inputRecebido = document.getElementById('valor-recebido-focus');
+        const trocoEl = document.getElementById('valor-troco-focus');
+        if (!inputRecebido || !trocoEl) return;
+
+        const recebido = parseFloat(inputRecebido.value) || 0;
+        const total = obterTotalFoco();
+        const troco = Math.max(0, recebido - total);
+
+        trocoEl.innerText = `R$ ${troco.toFixed(2).replace('.', ',')}`;
+    }
+
+    function limparValorRecebidoFocus() {
+        const inputRecebido = document.getElementById('valor-recebido-focus');
+        if (inputRecebido) {
+            inputRecebido.value = '';
+        }
+        calcularTrocoFocus();
+    }
+
+    function somarNotaTrocoFocus(valorNota) {
+        const inputRecebido = document.getElementById('valor-recebido-focus');
+        if (!inputRecebido) return;
+
+        const atual = parseFloat(inputRecebido.value) || 0;
+        const novoValor = Number((atual + Number(valorNota || 0)).toFixed(2));
+        inputRecebido.value = novoValor > 0 ? String(novoValor) : '';
+        calcularTrocoFocus();
+    }
+
+    function montarBotoesTrocoFocus() {
+        const areaTroco = document.getElementById('area-troco-focus');
+        const inputRecebido = document.getElementById('valor-recebido-focus');
+        if (!areaTroco || !inputRecebido) return;
+
+        let btnLimpar = document.getElementById('btn-limpar-troco-focus');
+        if (!btnLimpar) {
+            btnLimpar = document.createElement('button');
+            btnLimpar.type = 'button';
+            btnLimpar.id = 'btn-limpar-troco-focus';
+            btnLimpar.title = 'Apagar valor recebido';
+            btnLimpar.textContent = '×';
+            btnLimpar.style.cssText =
+                'width:34px; height:34px; border-radius:8px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; font-weight:900; font-size:17px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;';
+            btnLimpar.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                limparValorRecebidoFocus();
+            });
+            inputRecebido.insertAdjacentElement('afterend', btnLimpar);
+        }
+
+        let barraNotas = document.getElementById('barra-notas-troco-focus');
+        if (!barraNotas) {
+            barraNotas = document.createElement('div');
+            barraNotas.id = 'barra-notas-troco-focus';
+            barraNotas.style.cssText =
+                'display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-bottom:10px;';
+
+            NOTAS_TROCO.forEach((nota) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = String(nota);
+                btn.style.cssText =
+                    'padding:9px 4px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-weight:800; font-size:13px; cursor:pointer;';
+
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    somarNotaTrocoFocus(nota);
+                });
+
+                barraNotas.appendChild(btn);
+            });
+
+            // Insere sempre dentro de #area-troco-focus, logo após a linha do input
+            const linhaRecebido = inputRecebido.closest('div')?.parentElement;
+            if (linhaRecebido && areaTroco.contains(linhaRecebido)) {
+                linhaRecebido.insertAdjacentElement('afterend', barraNotas);
+            } else {
+                areaTroco.appendChild(barraNotas);
+            }
+        }
+
+        if (!inputRecebido.dataset.listenerTrocoFocus) {
+            inputRecebido.addEventListener('input', calcularTrocoFocus);
+            inputRecebido.dataset.listenerTrocoFocus = '1';
+        }
+    }
+
+    function ocultarAreaTrocoFocus() {
+        const areaTroco = document.getElementById('area-troco-focus');
+        const barraNotas = document.getElementById('barra-notas-troco-focus');
+        if (barraNotas) barraNotas.style.display = 'none';
+        if (areaTroco) areaTroco.style.display = 'none';
+        limparValorRecebidoFocus();
+    }
+
     function aplicarEstadoCardFoco(tipo) {
         const cards = document.querySelectorAll('#cards-pagamento-focus .foco-pay-card');
         if (!cards.length) return;
 
-        // Se clicou no mesmo tipo já selecionado, deseleciona e reabre todos
+        const areaTroco = document.getElementById('area-troco-focus');
+
         if (!tipo || formaPagamentoSelecionada === tipo) {
             formaPagamentoSelecionada = null;
             cards.forEach(card => {
@@ -1478,12 +1587,10 @@ window.mostrarTodasFormasPagamentoFocus = mostrarTodasFormasPagamentoFocus;
                 card.style.setProperty('border-color', '#cbd5e1', 'important');
                 card.style.setProperty('color', '#1e293b', 'important');
                 card.style.setProperty('box-shadow', 'none', 'important');
-                const badge = card.querySelector('.badge-card-selecionado');
-                if (badge) badge.remove();
+                card.querySelectorAll('.badge-card-selecionado, .foco-pay-tag-ativo').forEach(el => el.remove());
             });
 
-            const areaTroco = document.getElementById('area-troco-focus');
-            if (areaTroco) areaTroco.style.display = 'none';
+            ocultarAreaTrocoFocus();
             return;
         }
 
@@ -1491,8 +1598,7 @@ window.mostrarTodasFormasPagamentoFocus = mostrarTodasFormasPagamentoFocus;
 
         cards.forEach(card => {
             const ehEscolhido = card.getAttribute('data-tipo') === tipo;
-            const badgeAntigo = card.querySelector('.badge-card-selecionado');
-            if (badgeAntigo) badgeAntigo.remove();
+            card.querySelectorAll('.badge-card-selecionado, .foco-pay-tag-ativo').forEach(el => el.remove());
 
             if (ehEscolhido) {
                 card.style.setProperty('display', 'flex', 'important');
@@ -1513,18 +1619,21 @@ window.mostrarTodasFormasPagamentoFocus = mostrarTodasFormasPagamentoFocus;
             }
         });
 
-        const areaTroco = document.getElementById('area-troco-focus');
-        if (areaTroco) {
-            if (tipo === 'dinheiro') {
-                areaTroco.style.display = 'block';
-                setTimeout(() => document.getElementById('valor-recebido-focus')?.focus(), 80);
-            } else {
-                areaTroco.style.display = 'none';
-            }
+        if (tipo === 'dinheiro') {
+            montarBotoesTrocoFocus();
+            const barraNotas = document.getElementById('barra-notas-troco-focus');
+            if (barraNotas) barraNotas.style.display = 'grid';
+            if (areaTroco) areaTroco.style.display = 'block';
+            calcularTrocoFocus();
+        } else {
+            ocultarAreaTrocoFocus();
         }
     }
 
-    // Intercepta cliques dentro do container de pagamento do modo foco na fase de captura
+    document.addEventListener('DOMContentLoaded', () => {
+        ocultarAreaTrocoFocus();
+    });
+
     document.addEventListener('click', function (e) {
         const card = e.target.closest('#cards-pagamento-focus .foco-pay-card');
         if (!card) return;
@@ -1541,6 +1650,7 @@ window.mostrarTodasFormasPagamentoFocus = mostrarTodasFormasPagamentoFocus;
     window.mostrarTodasFormasPagamentoFocus = function () {
         aplicarEstadoCardFoco(null);
     };
+    window.calcularTrocoFocus = calcularTrocoFocus;
 })();
 
 function reproduzirSomSucesso() {
