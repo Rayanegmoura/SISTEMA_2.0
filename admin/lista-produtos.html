@@ -5,33 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo de Produtos</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="/admin/css/menu.css">
     <link rel="stylesheet" href="/admin/css/lista-produtos.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
     <script src="/admin/js/menu.js" defer></script>
     <script src="/admin/js/lista-produtos.js" defer></script>
-
-    <!-- Biblioteca JsBarcode (adicione no head) -->
-    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
-
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
 </head>
 
 <body>
-
-
-    <script src="/admin/js/lista-produtos.js" defer></script>
-
     <div id="container-menu"></div>
 
     <main class="main-content">
@@ -40,12 +24,12 @@
                 <h1>Produtos</h1>
                 <p>Gerencie seu catálogo de produtos</p>
             </div>
-            <button class="btn-new" onclick="location.href='/admin/cadastro.html'">
+            <button type="button" class="btn-new" onclick="location.href='/admin/cadastro.html'">
                 <i class="bi bi-plus-lg"></i> Novo Produto
             </button>
         </div>
 
-        <div class="stats-container" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="stats-container">
             <div class="stat-card">
                 <div class="stat-info">
                     <span>Total de Produtos</span>
@@ -65,27 +49,24 @@
                     <span>Valor em Estoque (Custo)</span>
                     <strong id="card-valor-custo" style="font-size: 18px;">-</strong>
                 </div>
-                <div class="stat-icon bg-green"><i class="bi-cash-stack"></i></div>
+                <div class="stat-icon bg-green"><i class="bi bi-cash-stack"></i></div>
             </div>
             <div class="stat-card">
                 <div class="stat-info">
                     <span>Valor Estimado (Venda)</span>
                     <strong id="card-valor-venda" class="price-text" style="font-size: 18px;">-</strong>
                 </div>
-                <div class="stat-icon bg-blue" style="background:#e0f2fe; color:#0369a1;"><i
-                        class="bi bi-graph-up-arrow"></i></div>
+                <div class="stat-icon bg-blue"><i class="bi bi-graph-up-arrow"></i></div>
             </div>
         </div>
 
         <div class="filter-controls">
-            <div class="search-wrapper" style="margin-right: 15px; flex: 1;">
+            <div class="search-wrapper" style="flex: 1;">
                 <i class="bi bi-search"></i>
                 <input type="text" id="inputBusca" placeholder="Buscar por nome, SKU ou código...">
             </div>
 
-            <!-- Filtro de Mês de Cadastro -->
-            <select class="category-select" id="selectMesCadastro" onchange="filtrarPorSelect()"
-                style="margin-right: 10px;">
+            <select class="category-select" id="selectMesCadastro" onchange="filtrarPorSelect()">
                 <option value="todos">Todos os Meses</option>
                 <option value="01">Janeiro</option>
                 <option value="02">Fevereiro</option>
@@ -123,16 +104,15 @@
             </thead>
             <tbody id="lista-produtos-corpo">
                 <tr>
-                    <td colspan="9" style="text-align:center; padding:40px;">Carregando produtos...</td>
+                    <td colspan="10" style="text-align:center; padding:40px;">Carregando produtos...</td>
                 </tr>
             </tbody>
         </table>
-        </div>
     </main>
 
     <!-- Modal para Editar Estoque -->
     <div class="modal fade" id="modalEstoque" tabindex="-1" aria-labelledby="modalEstoqueLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="modalEstoqueLabel">Movimentação de Estoque</h5>
@@ -140,11 +120,11 @@
                 </div>
                 <div class="modal-body">
                     <div class="product-info-header mb-4">
-                        <h4 id="produtoNome" class="text-primary mb-1">Nome do Produto</h4>
-                        <p class="text-muted small">Selecione o tipo de operação e informe as quantidades.</p>
+                        <h4 id="produtoNome" class="mb-1" style="color: var(--navy); font-weight: 700;">Nome do Produto</h4>
+                        <p class="text-muted small mb-0">Selecione o tipo de operação e informe as quantidades.</p>
                     </div>
 
-                    <div class="operation-selector mb-4 p-3 bg-light rounded border">
+                    <div class="operation-selector mb-4 p-3 rounded">
                         <label class="form-label d-block fw-bold mb-3">Tipo de Operação:</label>
                         <div class="d-flex gap-4">
                             <div class="form-check">
@@ -170,8 +150,7 @@
                         <div class="col-3 text-center">QTD. MOVIMENTAR</div>
                     </div>
 
-                    <div id="variacoesContainer" class="border rounded overflow-hidden">
-                    </div>
+                    <div id="variacoesContainer" class="border rounded overflow-hidden"></div>
 
                     <div class="mt-3">
                         <label for="observacaoMovimento" class="form-label small fw-bold">Observação (Opcional):</label>
@@ -179,7 +158,7 @@
                             placeholder="Ex: Reposição de estoque via fornecedor X"></textarea>
                     </div>
                 </div>
-                <div class="modal-footer bg-light">
+                <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                     <button type="button" class="btn btn-primary px-4" onclick="salvarEstoque()">
                         <i class="bi bi-check-lg"></i> Confirmar Movimentação
@@ -191,22 +170,20 @@
 
     <!-- Modal para Editar Promoção -->
     <div class="modal fade" id="modalPromocao" tabindex="-1" aria-labelledby="modalPromocaoLabel" aria-hidden="true">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="modalPromocaoLabel">Editar Promoção do Produto</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <p id="produtoNomePromo">Carregando...</p>
+                    <p id="produtoNomePromo" class="fw-semibold">Carregando...</p>
 
-                    <!-- Preço Atual (somente leitura) -->
                     <div class="mb-3">
                         <label class="form-label">Preço Atual (R$)</label>
                         <input type="text" class="form-control" id="precoAtual" readonly>
                     </div>
 
-                    <!-- Tipo de Desconto -->
                     <div class="mb-3">
                         <label class="form-label">Tipo de Desconto</label>
                         <div class="form-check">
@@ -225,14 +202,12 @@
                         </div>
                     </div>
 
-                    <!-- Valor do Desconto -->
                     <div class="mb-3">
                         <label for="valorDesconto" class="form-label">Valor do Desconto</label>
                         <input type="number" class="form-control" id="valorDesconto" step="0.01" min="0"
                             placeholder="Ex: 10.00 ou 10">
                     </div>
 
-                    <!-- Preço Promocional Calculado (somente leitura) -->
                     <div class="mb-3">
                         <label for="precoPromocional" class="form-label">Preço Promocional Calculado (R$)</label>
                         <input type="text" class="form-control" id="precoPromocional" readonly>
@@ -246,8 +221,9 @@
         </div>
     </div>
 
+    <!-- Modal de Marketing -->
     <div class="modal fade" id="modalMarketing" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Marketing</h5>
@@ -258,10 +234,19 @@
                     <h5 id="marketingProdutoNome" class="mb-3"></h5>
 
                     <label class="form-label fw-bold">Status da postagem</label>
-                    <div class="mb-3">
-                        <input type="radio" name="status_postagem_modal" value="sim"> Sim
-                        <input type="radio" name="status_postagem_modal" value="nao" checked> Não
-                        <input type="radio" name="status_postagem_modal" value="agendado"> Agendado
+                    <div class="mb-3 d-flex gap-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="status_postagem_modal" value="sim" id="postSim">
+                            <label class="form-check-label" for="postSim">Sim</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="status_postagem_modal" value="nao" id="postNao" checked>
+                            <label class="form-check-label" for="postNao">Não</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="status_postagem_modal" value="agendado" id="postAgendado">
+                            <label class="form-check-label" for="postAgendado">Agendado</label>
+                        </div>
                     </div>
 
                     <div class="mb-3">
@@ -271,7 +256,7 @@
 
                     <div class="mb-3">
                         <label class="form-label fw-bold">Canais de Divulgação:</label>
-                        <div id="container-redes-sociais" class="d-flex flex-wrap gap-3 p-2 border rounded bg-light">
+                        <div id="container-redes-sociais" class="d-flex flex-wrap gap-3 p-2 border rounded" style="background: var(--bg-soft);">
                             <small class="text-muted">Carregando redes...</small>
                         </div>
                     </div>
@@ -291,14 +276,13 @@
 
     <!-- Modal de Impressão de Etiquetas -->
     <div class="modal fade" id="modalImpressao" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Imprimir Etiquetas</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
                 <div class="modal-body">
-                    <!-- Dados da Loja -->
                     <div class="row g-3 mb-3">
                         <div class="col-md-6">
                             <label class="form-label">Nome da Loja</label>
@@ -311,14 +295,13 @@
                         </div>
                     </div>
 
-                    <!-- Lista de Variações -->
-                    <div class="card mb-3">
-                        <div class="card-header bg-light">
-                            <h6 class="mb-0">Variações do Produto</h6>
+                    <div class="card mb-3" style="border-color: var(--border-light);">
+                        <div class="card-header" style="background: var(--bg-soft);">
+                            <h6 class="mb-0 fw-bold">Variações do Produto</h6>
                         </div>
                         <div class="card-body p-0">
                             <table class="table table-sm table-hover mb-0" id="tabela-variacoes-etiqueta">
-                                <thead class="table-light">
+                                <thead>
                                     <tr>
                                         <th>Variação</th>
                                         <th class="text-center">Estoque</th>
@@ -326,16 +309,13 @@
                                         <th class="text-center">Ação</th>
                                     </tr>
                                 </thead>
-                                <tbody id="corpo-tabela-variacoes">
-                                    <!-- Preenchido via JS -->
-                                </tbody>
+                                <tbody id="corpo-tabela-variacoes"></tbody>
                             </table>
                         </div>
                     </div>
 
-                    <!-- Botões de Ação -->
                     <div class="d-flex gap-2 mb-3">
-                        <button type="button" class="btn btn-outline-primary btn-sm" onclick="imprimirTodasEstoque()">
+                        <button type="button" class="btn btn-outline-dark btn-sm" onclick="imprimirTodasEstoque()">
                             <i class="bi bi-printer"></i> Imprimir Tudo (Estoque)
                         </button>
                         <button type="button" class="btn btn-outline-secondary btn-sm" onclick="limparSelecao()">
@@ -343,13 +323,11 @@
                         </button>
                     </div>
 
-                    <!-- Visualização das Etiquetas -->
-                    <div class="border rounded bg-white p-3" id="area-visualizacao-etiquetas"
-                        style="min-height: 150px; max-height: 300px; overflow-y: auto;">
+                    <div class="border rounded p-3" id="area-visualizacao-etiquetas"
+                        style="background: var(--bg-soft); min-height: 150px; max-height: 300px; overflow-y: auto;">
                         <h6 class="text-muted mb-2">Prévia das Etiquetas</h6>
                         <div class="etiquetas-grid" id="grid-etiquetas">
-                            <p class="text-muted text-center w-100 py-3">Selecione as variações acima para visualizar as
-                                etiquetas</p>
+                            <p class="text-muted text-center w-100 py-3">Selecione as variações acima para visualizar as etiquetas</p>
                         </div>
                     </div>
                 </div>
@@ -363,12 +341,11 @@
         </div>
     </div>
 
-    <!-- Área Oculta para Impressão -->
     <div id="area-impressao" style="display: none;"></div>
 
     <!-- Modal para Editar Tags do Produto -->
     <div class="modal fade" id="modalTags" tabindex="-1" aria-labelledby="modalTagsLabel" aria-hidden="true">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="modalTagsLabel">Editar Tags do Produto</h5>
@@ -379,22 +356,19 @@
 
                     <div class="mb-3">
                         <label class="form-label fw-bold">Tags Disponíveis:</label>
-                        <div id="listaTagsDisponiveis" class="d-flex flex-wrap gap-2 p-2 border rounded bg-light"
-                            style="max-height: 200px; overflow-y: auto;">
-                            <!-- Tags serão carregadas aqui -->
-                        </div>
+                        <div id="listaTagsDisponiveis" class="d-flex flex-wrap gap-2 p-2 border rounded"
+                            style="background: var(--bg-soft); max-height: 200px; overflow-y: auto;"></div>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-bold">Tags Atuais do Produto:</label>
-                        <div id="tagsAtuaisContainer" class="d-flex flex-wrap gap-2 p-2 border rounded bg-light">
-                            <!-- Tags atuais serão mostradas aqui -->
-                        </div>
+                        <div id="tagsAtuaisContainer" class="d-flex flex-wrap gap-2 p-2 border rounded"
+                            style="background: var(--bg-soft);"></div>
                     </div>
 
                     <div class="input-group">
                         <input type="text" class="form-control" id="novaTagInput" placeholder="Digite uma nova tag...">
-                        <button class="btn btn-outline-primary" type="button" onclick="adicionarNovaTag()">
+                        <button class="btn btn-outline-dark" type="button" onclick="adicionarNovaTag()">
                             <i class="bi bi-plus"></i>
                         </button>
                     </div>
@@ -408,7 +382,6 @@
             </div>
         </div>
     </div>
-
 </body>
 
 </html>
