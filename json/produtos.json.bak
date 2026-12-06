@@ -15981,7 +15981,7 @@
       "tags": [
         "Coleção Nova"
       ],
-      "fornecedor": "",
+      "fornecedor": "47cf581b-fb4e-4ff2-abcb-46675e2b4f2a",
       "descricao": "",
       "variacoes": [
         {
@@ -16038,7 +16038,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T16:23:32.218Z",
-      "atualizado_em": "2026-11-27T20:35:35.945Z"
+      "atualizado_em": "2026-12-06T22:13:14.428Z"
     },
     {
       "id": "2ee8a6c7-774b-47ae-8431-766580eba1bf",
