@@ -1504,6 +1504,15 @@ window.mostrarTodasFormasPagamentoFocus = mostrarTodasFormasPagamentoFocus;
         calcularTrocoFocus();
     }
 
+    function preencherValorExatoFocus() {
+        const inputRecebido = document.getElementById('valor-recebido-focus');
+        if (!inputRecebido) return;
+
+        const total = Number(obterTotalFoco().toFixed(2));
+        inputRecebido.value = total > 0 ? total.toFixed(2) : '';
+        calcularTrocoFocus();
+    }
+
     function montarBotoesTrocoFocus() {
         const areaTroco = document.getElementById('area-troco-focus');
         const inputRecebido = document.getElementById('valor-recebido-focus');
@@ -1531,7 +1540,7 @@ window.mostrarTodasFormasPagamentoFocus = mostrarTodasFormasPagamentoFocus;
             barraNotas = document.createElement('div');
             barraNotas.id = 'barra-notas-troco-focus';
             barraNotas.style.cssText =
-                'display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-bottom:10px;';
+                'display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; margin-bottom:10px;';
 
             NOTAS_TROCO.forEach((nota) => {
                 const btn = document.createElement('button');
@@ -1549,7 +1558,22 @@ window.mostrarTodasFormasPagamentoFocus = mostrarTodasFormasPagamentoFocus;
                 barraNotas.appendChild(btn);
             });
 
-            // Insere sempre dentro de #area-troco-focus, logo após a linha do input
+            const btnExato = document.createElement('button');
+            btnExato.type = 'button';
+            btnExato.id = 'btn-valor-exato-focus';
+            btnExato.title = 'Preencher com o valor total da venda';
+            btnExato.textContent = 'Exato';
+            btnExato.style.cssText =
+                'padding:9px 4px; border-radius:8px; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-weight:800; font-size:12px; cursor:pointer;';
+
+            btnExato.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                preencherValorExatoFocus();
+            });
+
+            barraNotas.appendChild(btnExato);
+
             const linhaRecebido = inputRecebido.closest('div')?.parentElement;
             if (linhaRecebido && areaTroco.contains(linhaRecebido)) {
                 linhaRecebido.insertAdjacentElement('afterend', barraNotas);
