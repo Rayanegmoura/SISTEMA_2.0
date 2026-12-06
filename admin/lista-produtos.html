@@ -19,14 +19,42 @@
     <div id="container-menu"></div>
 
     <main class="main-content">
+        
         <div class="header-section">
             <div>
                 <h1>Produtos</h1>
                 <p>Gerencie seu catálogo de produtos</p>
             </div>
-            <button type="button" class="btn-new" onclick="location.href='/admin/cadastro.html'">
-                <i class="bi bi-plus-lg"></i> Novo Produto
-            </button>
+
+            <div class="header-direita">
+                <button type="button" class="btn-atalho" onclick="window.location.href='/admin/reposicao.html'"
+                    title="Reposição de Estoque (Esgotados)">
+                    <i class="bi bi-arrow-repeat"></i>
+                </button>
+                <button type="button" class="btn-atalho" onclick="window.location.href='catalogo-cliente.html'"
+                    title="Catálogo Acesso Rápido (Cliente)">
+                    <i class="bi bi-images"></i>
+                </button>
+                <button type="button" class="btn-atalho" onclick="window.location.href='/admin/pdv.html'"
+                    title="Abrir PDV">
+                    <i class="bi bi-shop"></i>
+                </button>
+                <button type="button" class="btn-atalho" onclick="window.location.href='/admin/resumo-vendas.html'"
+                    title="Resumo de Vendas do Dia">
+                    <i class="bi bi-bar-chart-line"></i>
+                </button>
+                <button type="button" class="btn-atalho" onclick="sincronizarSistema()"
+                    title="Sincronizar Sistema (Git Pull)">
+                    <i class="bi bi-arrow-clockwise" id="icone-sincronizar"></i>
+                </button>
+                <button type="button" class="btn-atalho btn-historico-mobile" onclick="abrirModalHistorico()"
+                    title="Histórico Rápido">
+                    <i class="bi bi-clock-history"></i>
+                </button>
+                <button type="button" class="btn-new" onclick="location.href='/admin/cadastro.html'">
+                    <i class="bi bi-plus-lg"></i> Novo Produto
+                </button>
+            </div>
         </div>
 
         <div class="stats-container">

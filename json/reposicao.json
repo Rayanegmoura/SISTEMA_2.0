@@ -1,6 +1,34 @@
 {
   "itens": [
     {
+      "id": "ceb1c392-feb0-49cd-a199-bc16e6a72134",
+      "produtoId": "26ed236e-f076-4c1c-9f25-c46bfee33274",
+      "nome": "Cropped Poliamida",
+      "sku": "CRO0056",
+      "sku_variacao": "CRO0056BRU",
+      "cor": "BRANCO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "eeb4f468-00e6-4004-8140-619721d8c711",
+      "preco_compra": 25,
+      "imagem": "uploads/produtos/1796391125717-81277682-9f3a-429f-994e-2bbb1a2c675d.jpg",
+      "qtd_repor": 2,
+      "adicionado_em": "2026-12-06T22:56:42.297Z"
+    },
+    {
+      "id": "81a0ac42-f344-428e-9f99-73c9fd9deecc",
+      "produtoId": "0d571b91-de38-4f8b-ab15-8f10161e7b24",
+      "nome": "Saia Midi Poliamida",
+      "sku": "SAM0003",
+      "sku_variacao": "SAM0003VMU",
+      "cor": "VERMELHO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "eeb4f468-00e6-4004-8140-619721d8c711",
+      "preco_compra": 40,
+      "imagem": "uploads/produtos/1778880904628-IMG_0968.jpg",
+      "qtd_repor": 1,
+      "adicionado_em": "2026-12-06T22:54:32.901Z"
+    },
+    {
       "id": "70b7792a-0a39-4093-b6f6-2eb325c45544",
       "produtoId": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
       "nome": "Vestido Midi Drapeado",

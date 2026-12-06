@@ -566,6 +566,179 @@
             background: #f0fdf4;
             border-color: #bbf7d0;
         }
+
+        .grupo-fornecedor-bloco {
+            background: #ffffff;
+            border: 1.5px solid #e4e4e7;
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 2px 10px rgba(24, 24, 27, 0.03);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .grupo-fornecedor-bloco.contatado {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .fornecedor-cabecalho {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1.5px solid #e4e4e7;
+            flex-wrap: wrap;
+        }
+
+        .fornecedor-info-principal {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .fornecedor-titulo-bloco {
+            font-size: 14px;
+            font-weight: 800;
+            color: #18181b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .fornecedor-meta-linha {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+            font-size: 11px;
+            color: #52525b;
+            font-weight: 600;
+        }
+
+        .fornecedor-acoes {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .link-zap {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #ecfdf5;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+            padding: 5px 9px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 11px;
+            text-decoration: none;
+            transition: background 0.15s ease;
+        }
+
+        .link-zap:hover {
+            background: #d1fae5;
+        }
+
+        .btn-contatado {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 5px 9px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-contatado:hover {
+            background: #eef2ff;
+            border-color: #94a3b8;
+        }
+
+        .btn-contatado.marcado {
+            background: #dcfce7;
+            border-color: #4ade80;
+            color: #15803d;
+        }
+
+        .grupo-produto-card {
+            background: #fafafa;
+            border: 1px solid #e4e4e7;
+            border-radius: 13px;
+            padding: 10px 12px;
+        }
+
+        .grupo-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e4e4e7;
+        }
+
+        .grupo-produto-trigger {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+            cursor: pointer;
+            border-radius: 9px;
+        }
+
+        .grupo-produto-trigger:hover .grupo-titulo-nome {
+            color: #d16c7c;
+        }
+
+        .grupo-img {
+            width: 50px;
+            height: 60px;
+            border-radius: 9px;
+            object-fit: cover;
+            background: #e4e4e7;
+            flex-shrink: 0;
+            border: 1px solid #e4e4e7;
+        }
+
+        .grupo-titulo-nome {
+            font-size: 13px;
+            font-weight: 800;
+            color: #18181b;
+            line-height: 1.3;
+            transition: color 0.15s ease;
+        }
+
+        .grupo-variacoes {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .var-linha-lista {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #e4e4e7;
+            border-radius: 9px;
+            padding: 7px 10px;
+            font-size: 12px;
+        }
     </style>
 </head>
 
@@ -680,7 +853,7 @@
         let produtos = [];
         let fornecedores = [];
         let listaRepor = [];
-        let contatosFeitos = {}; // chaveProduto -> assinatura do estado (qtds/variacoes) quando contatou
+        let contatosFeitos = {}; // chaveFornecedor -> assinatura quando contatou
         let produtoAtual = null;
         let ultimaVendaPorProduto = new Map();
         let ultimaVendaPorSku = new Map();
@@ -709,6 +882,13 @@
             window._toastTimer = setTimeout(() => el.classList.remove('visivel'), 2200);
         }
 
+        function formatarCorTamanho(v) {
+            const cor = (v?.cor || 'Padrão').trim();
+            const tamBruto = (v?.tamanho || '').trim();
+            const ehUnico = !tamBruto || tamBruto.toLowerCase() === 'único' || tamBruto.toLowerCase() === 'unico';
+            return ehUnico ? cor : `${cor} · ${tamBruto}`;
+        }
+
         function carregarLocal() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -732,25 +912,26 @@
             } catch (_) {}
         }
 
-        function assinaturaGrupo(grupo) {
-            return grupo.variacoes
-                .map(v => `${v.sku_variacao}:${v.qtd_repor}`)
+        function assinaturaFornecedor(blocoFornecedor) {
+            return blocoFornecedor.produtos
+                .flatMap(p => p.variacoes.map(v => `${p.produtoId}:${v.sku_variacao}:${v.qtd_repor}`))
                 .sort()
                 .join('|');
         }
 
-        function estaContatado(grupo) {
-            const chave = String(grupo.produtoId || grupo.sku || grupo.nome);
-            return Boolean(contatosFeitos[chave]) && contatosFeitos[chave] === assinaturaGrupo(grupo);
+        function fornecedorJaContatado(blocoFornecedor) {
+            const sig = assinaturaFornecedor(blocoFornecedor);
+            return Boolean(contatosFeitos[blocoFornecedor.chaveFornecedor]) &&
+                contatosFeitos[blocoFornecedor.chaveFornecedor] === sig;
         }
 
-        function alternarContatoFornecedor(chaveGrupo, assinaturaAtual) {
-            if (contatosFeitos[chaveGrupo] === assinaturaAtual) {
-                delete contatosFeitos[chaveGrupo];
-                mostrarToast('Marcação de contato removida');
+        function alternarContatoFornecedor(chaveFornecedor, assinaturaAtual) {
+            if (contatosFeitos[chaveFornecedor] === assinaturaAtual) {
+                delete contatosFeitos[chaveFornecedor];
+                mostrarToast('Contato desmarcado');
             } else {
-                contatosFeitos[chaveGrupo] = assinaturaAtual;
-                mostrarToast('Marcado como já contatado / pedido feito!');
+                contatosFeitos[chaveFornecedor] = assinaturaAtual;
+                mostrarToast('Fornecedor marcado como já contatado!');
             }
             salvarLocal();
             renderizarLista();
@@ -790,6 +971,9 @@
             );
 
             const nome = encontrado?.nome || ref || 'Sem fornecedor';
+            const chave = encontrado?.id
+                ? `id:${String(encontrado.id)}`
+                : `nome:${nome.toLowerCase()}`;
             const telefone = encontrado?.celular || encontrado?.telefone || '';
             const instagram = encontrado?.instagram || '';
             const localizacao = encontrado?.localizacao || '';
@@ -797,6 +981,7 @@
             const zapDigits = digits.length >= 10 && !digits.startsWith('55') ? `55${digits}` : digits;
 
             return {
+                chave,
                 nome,
                 telefone,
                 instagram,
@@ -975,10 +1160,11 @@
 
             produtoAtual = p;
             const custoUnit = parseFloat(p.preco_compra || 0) || 0;
+            const forn = obterInfoFornecedor(p.fornecedor, p.id);
             document.getElementById('m-sku').innerText = p.sku || '';
             document.getElementById('m-nome').innerText = p.nome;
             document.getElementById('m-detalhe').innerText =
-                `Valor de compra: ${fmtBRL(custoUnit)} • Fornecedor: ${p.fornecedor || 'Não informado'}`;
+                `Valor de compra: ${fmtBRL(custoUnit)} • Fornecedor: ${forn.nome}`;
 
             const vars = p.variacoes || [];
             const btnTodas = document.getElementById('btn-add-todas');
@@ -1010,9 +1196,9 @@
                 return `
                     <div class="var-item ${cls}" onclick="adicionarItem('${p.id}', '${v.sku_variacao}')">
                         <div>
-                            <strong style="font-size: 14px; color: #18181b;">${v.cor || 'Padrão'} · ${v.tamanho || 'Único'}</strong>
-                            <div style="font-size: 11px; font-family: monospace; color: #71717a;">
-                                ${v.sku_variacao || ''} • Custo: ${fmtBRL(custoUnit)}${dataVarStr ? ` • Vendido ${dataVarStr}` : ''}
+                            <strong style="font-size: 14px; color: #18181b;">${formatarCorTamanho(v)}</strong>
+                            <div style="font-size: 11px; color: #71717a;">
+                                Custo: ${fmtBRL(custoUnit)}${dataVarStr ? ` • Vendido ${dataVarStr}` : ''}
                             </div>
                         </div>
                         <div>${dir}</div>
@@ -1050,7 +1236,7 @@
                 });
                 salvarLocal();
                 renderizarLista();
-                mostrarToast(`Adicionado: ${p.nome} (${v.cor} / ${v.tamanho})`);
+                mostrarToast(`Adicionado: ${p.nome} (${formatarCorTamanho(v)})`);
                 if (produtoAtual) abrirModal(produtoId);
             }
 
@@ -1115,57 +1301,92 @@
             fetch('http://localhost:3000/api/reposicao', { method: 'DELETE' }).catch(() => {});
         }
 
-        function agruparListaPorProduto() {
-            const gruposMap = new Map();
+        function agruparListaPorFornecedorEProduto() {
+            const fornecedoresMap = new Map();
 
             listaRepor.forEach(item => {
-                const chave = String(item.produtoId || item.sku || item.nome);
                 const prodAtual = produtos.find(p => String(p.id) === String(item.produtoId));
+                const fornInfo = obterInfoFornecedor(prodAtual?.fornecedor || item.fornecedor, item.produtoId);
                 const custoUnit = obterPrecoCompraProduto(item.produtoId, item.preco_compra);
                 const qtd = Math.max(1, parseInt(item.qtd_repor, 10) || 1);
+                const subtotalItem = custoUnit * qtd;
 
-                if (!gruposMap.has(chave)) {
-                    gruposMap.set(chave, {
-                        chaveGrupo: chave,
-                        produtoId: item.produtoId,
-                        nome: prodAtual?.nome || item.nome,
-                        sku: prodAtual?.sku || item.sku || '',
-                        imagem: prodAtual?.imagem_principal || item.imagem || 'admin/img/sem-foto.jpg',
-                        fornecedorRef: prodAtual?.fornecedor || item.fornecedor || '',
-                        precoCompraUnit: custoUnit,
-                        variacoes: [],
+                if (!fornecedoresMap.has(fornInfo.chave)) {
+                    fornecedoresMap.set(fornInfo.chave, {
+                        chaveFornecedor: fornInfo.chave,
+                        fornecedor: fornInfo,
+                        produtosMap: new Map(),
                         totalUnidades: 0,
-                        subtotalCompra: 0
+                        subtotalFornecedor: 0
                     });
                 }
 
-                const grupo = gruposMap.get(chave);
-                grupo.variacoes.push({
+                const blocoForn = fornecedoresMap.get(fornInfo.chave);
+                const chaveProd = String(item.produtoId || item.sku || item.nome);
+
+                if (!blocoForn.produtosMap.has(chaveProd)) {
+                    blocoForn.produtosMap.set(chaveProd, {
+                        produtoId: item.produtoId,
+                        nome: prodAtual?.nome || item.nome,
+                        imagem: prodAtual?.imagem_principal || item.imagem || 'admin/img/sem-foto.jpg',
+                        precoCompraUnit: custoUnit,
+                        variacoes: [],
+                        totalUnidades: 0,
+                        subtotalProduto: 0
+                    });
+                }
+
+                const grupoProd = blocoForn.produtosMap.get(chaveProd);
+                grupoProd.variacoes.push({
                     ...item,
                     qtd_repor: qtd,
                     preco_compra: custoUnit,
-                    subtotalItem: custoUnit * qtd
+                    subtotalItem
                 });
-                grupo.totalUnidades += qtd;
-                grupo.subtotalCompra += custoUnit * qtd;
+                grupoProd.totalUnidades += qtd;
+                grupoProd.subtotalProduto += subtotalItem;
+
+                blocoForn.totalUnidades += qtd;
+                blocoForn.subtotalFornecedor += subtotalItem;
             });
 
-            return Array.from(gruposMap.values());
+            return Array.from(fornecedoresMap.values()).map(bf => ({
+                ...bf,
+                produtos: Array.from(bf.produtosMap.values())
+            }));
+        }
+
+        function gerarLinkZapFornecedor(blocoForn) {
+            if (!blocoForn.fornecedor.zapLink) return '';
+
+            const linhas = ['Olá! Gostaria de ver reposição para os itens abaixo:\n'];
+
+            blocoForn.produtos.forEach(prod => {
+                linhas.push(`*${prod.nome}*`);
+                prod.variacoes.forEach(v => {
+                    linhas.push(`• ${formatarCorTamanho(v)}: *${v.qtd_repor} un.*`);
+                });
+                linhas.push('');
+            });
+
+            const textoCodificado = encodeURIComponent(linhas.join('\n').trim());
+            return `${blocoForn.fornecedor.zapLink}?text=${textoCodificado}`;
         }
 
         function renderizarLista() {
             const box = document.getElementById('lista-repor');
-            const grupos = agruparListaPorProduto();
+            const blocosFornecedor = agruparListaPorFornecedorEProduto();
 
-            const totalUn = grupos.reduce((s, g) => s + g.totalUnidades, 0);
-            const custoTotal = grupos.reduce((s, g) => s + g.subtotalCompra, 0);
+            const totalProdutos = blocosFornecedor.reduce((s, bf) => s + bf.produtos.length, 0);
+            const totalUn = blocosFornecedor.reduce((s, bf) => s + bf.totalUnidades, 0);
+            const custoTotal = blocosFornecedor.reduce((s, bf) => s + bf.subtotalFornecedor, 0);
 
             document.getElementById('resumo-itens').innerText =
-                `${grupos.length} ${grupos.length === 1 ? 'produto' : 'produtos'} (${totalUn} un.)`;
+                `${totalProdutos} ${totalProdutos === 1 ? 'produto' : 'produtos'} (${totalUn} un.)`;
             document.getElementById('resumo-custo').innerText = fmtBRL(custoTotal);
             document.getElementById('rodape-custo').innerText = fmtBRL(custoTotal);
 
-            if (!grupos.length) {
+            if (!blocosFornecedor.length) {
                 box.innerHTML = `
                     <div style="text-align: center; padding: 36px 14px; color: #a1a1aa; font-size: 13px;">
                         Nenhum item na lista ainda.<br>Clique em um produto ao lado para adicionar variações.
@@ -1174,165 +1395,147 @@
                 return;
             }
 
-            box.innerHTML = grupos.map(grupo => {
-                const forn = obterInfoFornecedor(grupo.fornecedorRef, grupo.produtoId);
-                const pedidoFeito = estaContatado(grupo);
-                const sig = assinaturaGrupo(grupo).replace(/'/g, "\\'");
+            box.innerHTML = blocosFornecedor.map(bf => {
+                const forn = bf.fornecedor;
+                const pedidoFeito = fornecedorJaContatado(bf);
+                const sig = assinaturaFornecedor(bf).replace(/'/g, "\\'");
+                const zapHref = gerarLinkZapFornecedor(bf);
 
-                const linhasVariacoes = grupo.variacoes.map(v => {
-                    const estAtual = obterEstoqueAtualVariacao(grupo.produtoId, v.sku_variacao);
-                    const aindaTem = estAtual > 0;
-                    const estoqueFinal = estAtual + v.qtd_repor;
+                const cardsProdutosHtml = bf.produtos.map(grupo => {
+                    const linhasVariacoes = grupo.variacoes.map(v => {
+                        const estAtual = obterEstoqueAtualVariacao(grupo.produtoId, v.sku_variacao);
+                        const aindaTem = estAtual > 0;
+                        const estoqueFinal = estAtual + v.qtd_repor;
 
-                    const estiloLinha = aindaTem
-                        ? 'background: #fffbeb; border-color: #fde68a;'
-                        : 'background: #ffffff; border-color: #e4e4e7;';
+                        const estiloLinha = aindaTem
+                            ? 'background: #fffbeb; border-color: #fde68a;'
+                            : 'background: #ffffff; border-color: #e4e4e7;';
 
-                    const badgeEstoque = aindaTem
-                        ? `<span style="display: inline-flex; align-items: center; gap: 3px; background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-left: 6px;">
-                               Tem ${estAtual} na loja
-                           </span>`
-                        : `<span style="display: inline-flex; align-items: center; background: #fee2e2; color: #b91c1c; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-left: 6px;">
-                               Zerado
-                           </span>`;
+                        const badgeEstoque = aindaTem
+                            ? `<span style="display: inline-flex; align-items: center; gap: 3px; background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-left: 6px;">
+                                   Tem ${estAtual} na loja
+                               </span>`
+                            : `<span style="display: inline-flex; align-items: center; background: #fee2e2; color: #b91c1c; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-left: 6px;">
+                                   Zerado
+                               </span>`;
 
-                    return `
-                        <div class="var-linha-lista" style="${estiloLinha}">
-                            <div style="min-width: 0;">
-                                <div style="display: flex; align-items: center; flex-wrap: wrap;">
-                                    <strong style="color: #18181b;">${v.cor || 'Padrão'} · ${v.tamanho || 'Único'}</strong>
-                                    ${badgeEstoque}
+                        return `
+                            <div class="var-linha-lista" style="${estiloLinha}">
+                                <div style="min-width: 0;">
+                                    <div style="display: flex; align-items: center; flex-wrap: wrap;">
+                                        <strong style="color: #18181b;">${formatarCorTamanho(v)}</strong>
+                                        ${badgeEstoque}
+                                    </div>
+                                    <div style="font-size: 11px; color: #71717a; margin-top: 2px;">
+                                        Subtotal: <strong>${fmtBRL(v.subtotalItem)}</strong>
+                                        ${aindaTem ? ` • <span style="color: #92400e; font-weight: 700;">Ficará com ${estoqueFinal} un.</span>` : ''}
+                                    </div>
                                 </div>
-                                <div style="font-size: 11px; color: #71717a; margin-top: 2px;">
-                                    Subtotal: <strong>${fmtBRL(v.subtotalItem)}</strong>
-                                    ${aindaTem ? ` • <span style="color: #92400e; font-weight: 700;">Ficará com ${estoqueFinal} un.</span>` : ''}
+                                <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                                    <div class="qtd-box" style="${aindaTem ? 'background: #ffffff; border-color: #fcd34d;' : ''}">
+                                        <button type="button" onclick="alterarQtd('${v.sku_variacao}', -1)">-</button>
+                                        <span style="font-size: 12px; font-weight: 800; min-width: 16px; text-align: center;">${v.qtd_repor}</span>
+                                        <button type="button" onclick="alterarQtd('${v.sku_variacao}', 1)">+</button>
+                                    </div>
+                                    <button type="button" onclick="removerItem('${v.sku_variacao}')" title="Remover variação"
+                                        style="background: none; border: none; color: #e11d48; cursor: pointer; font-size: 14px; padding: 2px 4px;">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
                                 </div>
                             </div>
-                            <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
-                                <div class="qtd-box" style="${aindaTem ? 'background: #ffffff; border-color: #fcd34d;' : ''}">
-                                    <button type="button" onclick="alterarQtd('${v.sku_variacao}', -1)">-</button>
-                                    <span style="font-size: 12px; font-weight: 800; min-width: 16px; text-align: center;">${v.qtd_repor}</span>
-                                    <button type="button" onclick="alterarQtd('${v.sku_variacao}', 1)">+</button>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="grupo-produto-card">
+                            <div class="grupo-topo">
+                                <div class="grupo-produto-trigger" onclick="abrirModal('${grupo.produtoId}')" title="Clique para ver ou adicionar variações deste produto">
+                                    <img class="grupo-img" src="http://localhost:3000/${grupo.imagem}" alt="${grupo.nome}">
+                                    <div style="min-width: 0;">
+                                        <div class="grupo-titulo-nome">${grupo.nome}</div>
+                                        <div style="font-size: 11px; color: #71717a; font-weight: 600; margin-top: 2px;">
+                                            Custo: <strong>${fmtBRL(grupo.precoCompraUnit)}</strong> un. • Total: <strong style="color: #059669;">${fmtBRL(grupo.subtotalProduto)}</strong>
+                                        </div>
+                                        <div style="font-size: 10.5px; color: #d16c7c; font-weight: 700; margin-top: 2px;">
+                                            <i class="bi bi-box-arrow-up-right"></i> Ver variações (${grupo.totalUnidades} un.)
+                                        </div>
+                                    </div>
                                 </div>
-                                <button type="button" onclick="removerItem('${v.sku_variacao}')" title="Remover variação"
-                                    style="background: none; border: none; color: #e11d48; cursor: pointer; font-size: 14px; padding: 2px 4px;">
-                                    <i class="bi bi-trash"></i>
-                                </button>
+                            </div>
+
+                            <div class="grupo-variacoes">
+                                ${linhasVariacoes}
                             </div>
                         </div>
                     `;
                 }).join('');
 
                 return `
-                    <div class="grupo-produto-card ${pedidoFeito ? 'contatado' : ''}">
-                        <div class="grupo-topo">
-                            <div class="grupo-produto-trigger" onclick="abrirModal('${grupo.produtoId}')" title="Clique para ver ou adicionar variações deste produto">
-                                <img class="grupo-img" src="http://localhost:3000/${grupo.imagem}" alt="${grupo.nome}">
-                                <div style="min-width: 0;">
-                                    <div class="grupo-titulo-nome">
-                                        ${grupo.nome}
-                                        ${pedidoFeito ? `<span style="display: inline-block; background: #16a34a; color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle;">PEDIDO FEITO</span>` : ''}
-                                    </div>
-                                    <div style="font-size: 11px; color: #71717a; font-weight: 600; margin-top: 2px;">
-                                        Custo: <strong>${fmtBRL(grupo.precoCompraUnit)}</strong> un. • Total: <strong style="color: #059669;">${fmtBRL(grupo.subtotalCompra)}</strong>
-                                    </div>
-                                    <div style="font-size: 10.5px; color: #d16c7c; font-weight: 700; margin-top: 2px;">
-                                        <i class="bi bi-box-arrow-up-right"></i> Ver variações (${grupo.totalUnidades} un.)
-                                    </div>
+                    <div class="grupo-fornecedor-bloco ${pedidoFeito ? 'contatado' : ''}">
+                        <div class="fornecedor-cabecalho">
+                            <div class="fornecedor-info-principal">
+                                <div class="fornecedor-titulo-bloco">
+                                    <span><i class="bi bi-shop" style="color: #d16c7c;"></i> ${forn.nome}</span>
+                                    ${pedidoFeito ? `<span style="background: #16a34a; color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;">CONTATADO</span>` : ''}
+                                </div>
+                                <div class="fornecedor-meta-linha">
+                                    <span>Total fornecedor: <strong style="color: #059669;">${fmtBRL(bf.subtotalFornecedor)}</strong> (${bf.totalUnidades} un.)</span>
+                                    ${forn.telefone ? `<span><i class="bi bi-telephone"></i> ${forn.telefone}</span>` : ''}
+                                    ${forn.instagram ? `<span><i class="bi bi-instagram"></i> ${forn.instagram}</span>` : ''}
+                                    ${!forn.telefone && !forn.instagram && forn.localizacao ? `<span><i class="bi bi-geo-alt"></i> ${forn.localizacao}</span>` : ''}
                                 </div>
                             </div>
 
-                            <div class="fornecedor-box">
-                                <div class="fornecedor-nome" title="${forn.nome}">
-                                    <i class="bi bi-shop" style="color: #d16c7c;"></i> ${forn.nome}
-                                </div>
-                                ${forn.telefone ? `
-                                    <div class="fornecedor-contato">
-                                        <i class="bi bi-telephone"></i> ${forn.telefone}
-                                    </div>
-                                ` : ''}
-                                ${forn.instagram ? `
-                                    <div class="fornecedor-contato">
-                                        <i class="bi bi-instagram"></i> ${forn.instagram}
-                                    </div>
-                                ` : ''}
-                                ${!forn.telefone && !forn.instagram && forn.localizacao ? `
-                                    <div class="fornecedor-contato">
-                                        <i class="bi bi-geo-alt"></i> ${forn.localizacao}
-                                    </div>
-                                ` : ''}
-                                ${!forn.telefone && !forn.instagram && !forn.localizacao ? `
-                                    <div style="color: #94a3b8; font-size: 10.5px;">Sem contato</div>
-                                ` : ''}
-                               ${forn.zapLink ? `
-                                    <a href="${gerarLinkZapGrupo(grupo, forn)}" target="_blank" rel="noopener" class="link-zap" onclick="event.stopPropagation()">
+                            <div class="fornecedor-acoes">
+                                ${zapHref ? `
+                                    <a href="${zapHref}" target="_blank" rel="noopener" class="link-zap">
                                         <i class="bi bi-whatsapp"></i> Chamar no Zap
                                     </a>
                                 ` : ''}
                                 <button type="button" class="btn-contatado ${pedidoFeito ? 'marcado' : ''}"
-                                    onclick="event.stopPropagation(); alternarContatoFornecedor('${grupo.chaveGrupo}', '${sig}')">
+                                    onclick="alternarContatoFornecedor('${bf.chaveFornecedor}', '${sig}')">
                                     <i class="bi ${pedidoFeito ? 'bi-check-circle-fill' : 'bi-chat-dots'}"></i>
                                     ${pedidoFeito ? 'Já contatado' : 'Marcar contato'}
                                 </button>
                             </div>
                         </div>
 
-                        <div class="grupo-variacoes">
-                            ${linhasVariacoes}
-                        </div>
+                        ${cardsProdutosHtml}
                     </div>
                 `;
             }).join('');
         }
 
-        function formatarCorTamanho(v) {
-            const cor = (v?.cor || 'Padrão').trim();
-            const tamBruto = (v?.tamanho || '').trim();
-            const ehUnico = !tamBruto || tamBruto.toLowerCase() === 'único' || tamBruto.toLowerCase() === 'unico';
-            return ehUnico ? cor : `${cor} · ${tamBruto}`;
-        }
-
-        function gerarLinkZapGrupo(grupo, forn) {
-            if (!forn.zapLink) return '';
-
-            const linhas = [
-                `Olá! Gostaria de ver reposição para *${grupo.nome}*:`
-            ];
-
-            grupo.variacoes.forEach(v => {
-                const rotulo = formatarCorTamanho(v);
-                linhas.push(`• *${rotulo}*: ${v.qtd_repor} ${v.qtd_repor === 1 ? 'un.' : 'un.'}`);
-            });
-
-            const textoCodificado = encodeURIComponent(linhas.join('\n'));
-            return `${forn.zapLink}?text=${textoCodificado}`;
-        }
-
         function copiarLista() {
-            const grupos = agruparListaPorProduto();
-            if (!grupos.length) {
+            const blocosFornecedor = agruparListaPorFornecedorEProduto();
+            if (!blocosFornecedor.length) {
                 mostrarToast('Lista vazia!');
                 return;
             }
 
-            const custoTotal = grupos.reduce((s, g) => s + g.subtotalCompra, 0);
+            const custoTotal = blocosFornecedor.reduce((s, bf) => s + bf.subtotalFornecedor, 0);
             const linhas = ['*LISTA DE REPOSIÇÃO - ER FASHION*\n'];
 
-            grupos.forEach((g, idx) => {
-                const forn = obterInfoFornecedor(g.fornecedorRef, g.produtoId);
-                const contatoStr = [forn.nome, forn.telefone, forn.instagram].filter(Boolean).join(' | ');
-                const statusPedido = estaContatado(g) ? ' [PEDIDO FEITO]' : '';
-                linhas.push(`${idx + 1}. *${g.nome}*${statusPedido} — ${fmtBRL(g.subtotalCompra)}`);
-                if (contatoStr) linhas.push(`   Fornecedor: ${contatoStr}`);
-                g.variacoes.forEach(v => {
-                    linhas.push(`   • ${v.cor || 'Padrão'} / ${v.tamanho || 'Único'}: *${v.qtd_repor} un.* (${fmtBRL(v.subtotalItem)})`);
+            blocosFornecedor.forEach((bf, idx) => {
+                const forn = bf.fornecedor;
+                const contatoStr = [forn.telefone, forn.instagram].filter(Boolean).join(' | ');
+                const statusForn = fornecedorJaContatado(bf) ? ' [CONTATADO]' : '';
+                linhas.push(`${idx + 1}. *${forn.nome}*${statusForn} — ${fmtBRL(bf.subtotalFornecedor)}`);
+                if (contatoStr) linhas.push(`   Contato: ${contatoStr}`);
+
+                bf.produtos.forEach(prod => {
+                    linhas.push(`   • *${prod.nome}* (${fmtBRL(prod.subtotalProduto)})`);
+                    prod.variacoes.forEach(v => {
+                        linhas.push(`     - ${formatarCorTamanho(v)}: *${v.qtd_repor} un.* (${fmtBRL(v.subtotalItem)})`);
+                    });
                 });
+                linhas.push('');
             });
 
-            linhas.push(`\n*TOTAL DE COMPRA: ${fmtBRL(custoTotal)}*`);
+            linhas.push(`*TOTAL DE COMPRA: ${fmtBRL(custoTotal)}*`);
 
-            navigator.clipboard.writeText(linhas.join('\n')).then(() => {
-                mostrarToast('Lista copiada com valores e fornecedores!');
+            navigator.clipboard.writeText(linhas.join('\n').trim()).then(() => {
+                mostrarToast('Lista copiada agrupada por fornecedor!');
             });
         }
     </script>

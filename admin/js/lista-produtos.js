@@ -1017,6 +1017,30 @@ document.getElementById('cnpjLojaEtiqueta').addEventListener('input', function (
     }
 });
 
+async function sincronizarSistema() {
+    const icone = document.getElementById('icone-sincronizar');
+    if (icone) icone.classList.add('girando-sync');
+
+    try {
+        const res = await fetch('http://localhost:3000/sincronizar', {
+            method: 'POST'
+        });
+        const dados = await res.json().catch(() => ({}));
+
+        if (res.ok) {
+            await carregarDados();
+            alert(dados.mensagem || 'Sistema sincronizado com sucesso!');
+        } else {
+            alert(dados.erro || 'Não foi possível sincronizar o sistema.');
+        }
+    } catch (erro) {
+        console.error('Erro ao sincronizar:', erro);
+        alert('Erro de conexão ao tentar sincronizar.');
+    } finally {
+        if (icone) icone.classList.remove('girando-sync');
+    }
+}
+
 window.onload = carregarDados;
 
 function carregarDadosSalvos() {
