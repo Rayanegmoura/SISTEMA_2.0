@@ -905,6 +905,19 @@
       "ultima-compra": "06/12/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "47cf581b-fb4e-4ff2-abcb-46675e2b4f2a",
+      "nome": "Oliv Boutique",
+      "telefone": "",
+      "celular": "21959520389",
+      "localizacao": "Feirão Azul - Caxias RJ",
+      "instagram": "",
+      "produto_principal": "",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "06/12/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }

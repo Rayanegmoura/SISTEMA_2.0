@@ -4,135 +4,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fornecedores</title>
+    <title>ER Fashion - Fornecedores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-       <link rel="stylesheet" href="/admin/css/menu.css">
-       <link rel="stylesheet" href="/admin/css/fornecedores.css">
+    <link rel="stylesheet" href="/admin/css/menu.css">
+    <link rel="stylesheet" href="/admin/css/fornecedores.css">
     <script src="/admin/js/menu.js" defer></script>
     <script src="/admin/js/fornecedores.js" defer></script>
-
-</head>
-
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ER Fashion - Fornecedores</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="style-global.css">  <!-- Link adicionado para puxar o CSS global -->
-    <script src="menu.js" defer></script>  <!-- Script do menu, para consistência -->
 </head>
 
 <body>
     <div id="container-menu"></div>
 
     <main class="main-content">
-        <div class="header-flex">  <!-- Mantive o nome da classe como está -->
+        <div class="header-flex">
             <div>
+                <span class="eyebrow">ER FASHION · REDE DE PARCEIROS</span>
                 <h1>Fornecedores</h1>
-                <p>Gerencie sua rede de fornecedores</p>
+                <p>Gerencie sua rede de fornecedores, compras e avaliações</p>
             </div>
-            <button id="btnNovoFornecedor" class="btn-new"><i class="bi bi-plus-lg"></i> Novo Fornecedor</button>
+            <button id="btnNovoFornecedor" class="btn-new">
+                <i class="bi bi-plus-lg"></i> Novo Fornecedor
+            </button>
         </div>
 
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-info">
                     <span>Total de Fornecedores</span>
-                    <strong>0</strong> <!-- Valor inicial, será atualizado dinamicamente -->
+                    <strong>0</strong>
                 </div>
-                <div class="stat-icon bg-blue"><i class="bi bi-truck"></i></div>  <!-- Classe mantida, estilizada via CSS global -->
+                <div class="stat-icon icon-rose"><i class="bi bi-truck"></i></div>
             </div>
             <div class="stat-card">
                 <div class="stat-info">
                     <span>Fornecedores Ativos</span>
-                    <strong style="color: var(--success);">0</strong>
-                    <!-- Valor inicial, será atualizado dinamicamente -->
+                    <strong class="metric-success">0</strong>
                 </div>
-                <div class="stat-icon bg-green"><i class="bi bi-patch-check"></i></div>  <!-- Classe mantida, estilizada via CSS global -->
+                <div class="stat-icon icon-gold"><i class="bi bi-patch-check"></i></div>
             </div>
             <div class="stat-card">
                 <div class="stat-info">
                     <span>Total em Compras</span>
-                    <strong style="color: var(--info);">R$ 0,00</strong>
-                    <!-- Valor inicial, será atualizado dinamicamente -->
+                    <strong class="metric-accent">R$ 0,00</strong>
                 </div>
-                <div class="stat-icon bg-purple"><i class="bi bi-cart-check"></i></div>  <!-- Classe mantida, estilizada via CSS global -->
+                <div class="stat-icon icon-champagne"><i class="bi bi-cart-check"></i></div>
             </div>
         </div>
 
-        <div class="main-card">  <!-- Classe mantida, estilizada via CSS global -->
-            <div class="toolbar">  <!-- Classe mantida, estilizada via CSS global -->
-                <div class="search-box">  <!-- Classe mantida, estilizada via CSS global -->
+        <div class="main-card">
+            <div class="toolbar">
+                <div class="search-box">
                     <i class="bi bi-search"></i>
                     <input type="text" id="searchInput" placeholder="Buscar por nome, contato, categoria ou código...">
                 </div>
-                <button class="tab-btn"><i class="bi bi-funnel"></i> Filtros</button>  <!-- Classe mantida, estilizada via CSS global -->
+                <button type="button" class="tab-btn btn-filter">
+                    <i class="bi bi-funnel"></i> Filtros
+                </button>
             </div>
 
-            <div class="filters">  <!-- Classe mantida, estilizada via CSS global -->
-                <button class="tab-btn active">Todos</button>
-                <button class="tab-btn">Ativos</button>
-                <button class="tab-btn">Inativos</button>
+            <div class="filters">
+                <button type="button" class="tab-btn active">Todos</button>
+                <button type="button" class="tab-btn">Ativos</button>
+                <button type="button" class="tab-btn">Inativos</button>
             </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Código</th>
-                        <th>Fornecedor</th>
-                        <th>Contato</th>
-                        <th>Localização</th>
-                        <th>Total Compras</th>
-                        <th>Última Compra</th>
-                        <th>Avaliação</th>
-                        <th>Status</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-                <tbody id="tbodyFornecedores">
-                    <!-- A tabela será populada dinamicamente via JavaScript -->
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Fornecedor</th>
+                            <th>Contato</th>
+                            <th>Localização</th>
+                            <th>Total Compras</th>
+                            <th>Última Compra</th>
+                            <th>Avaliação</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyFornecedores"></tbody>
+                </table>
+            </div>
         </div>
     </main>
 
-    <div id="modalFornecedor" class="modal" style="display:none;">  <!-- Adicionei classe .modal para padronização -->
-        <div class="modal-content" style="background:white; padding:30px; border-radius:15px; width:450px; max-height: 90vh; overflow-y: auto;">  <!-- Adicionei classe .modal-content para padronização -->
-            <h3 id="modalTitle" style="margin-top:0">Novo Fornecedor</h3>
-            <form id="formFornecedor">
-                <input type="text" id="nome" placeholder="Nome do Fornecedor" required style="width:100%; margin-bottom:10px; padding:8px;">
+    <div id="modalFornecedor" class="modal-overlay" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker">CADASTRO · ER FASHION</span>
+                    <h3 id="modalTitle">Novo Fornecedor</h3>
+                </div>
+                <button type="button" class="modal-close" onclick="fecharModal()" aria-label="Fechar modal">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
 
-                <div style="display:flex; gap:10px; margin-bottom:10px;">
-                    <input type="text" id="telefone" placeholder="Telefone" style="flex:1; padding:8px;">
-                    <input type="text" id="celular" placeholder="Celular" style="flex:1; padding:8px;">
+            <form id="formFornecedor" class="modal-form">
+                <div class="form-group">
+                    <label for="nome">Nome do Fornecedor</label>
+                    <input type="text" id="nome" placeholder="Ex: Ateliê Aurora" required>
                 </div>
 
-                <input type="text" id="localizacao" placeholder="Localizacao (Ex: Rio de Janeiro)" style="width:100%; margin-bottom:10px; padding:8px;">
-                <input type="text" id="instagram" placeholder="Instagram (Ex: @loja)" style="width:100%; margin-bottom:10px; padding:8px;">
-                <input type="text" id="produto_principal" placeholder="Produto Principal (Ex: ROUPA)" style="width:100%; margin-bottom:10px; padding:8px;">
-
-                <div style="display:flex; gap:10px; margin-bottom:10px;">
-                    <input type="text" id="total_compra" placeholder="Total em Compras (R$)" style="flex:1; padding:8px;">
-                    <input type="number" id="avaliacao" placeholder="Avaliação (1-5)" step="0.1" min="0" max="5" style="flex:1; padding:8px;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefone">Telefone</label>
+                        <input type="text" id="telefone" placeholder="(21) 0000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="celular">Celular / WhatsApp</label>
+                        <input type="text" id="celular" placeholder="(21) 90000-0000">
+                    </div>
                 </div>
 
-                <select id="status" style="width:100%; margin-bottom:10px; padding:8px; border: 1px solid var(--border); border-radius: 5px;">
-                    <option value="status_confiavel">✅ Confiável</option>
-                    <option value="status_atraso">⚠️ Atrasa Entrega</option>
-                    <option value="status_nao_entrega">❌ Não Entrega</option>
-                    <option value="status_analise">🔍 Em Análise</option>
-                </select>
+                <div class="form-group">
+                    <label for="localizacao">Localização</label>
+                    <input type="text" id="localizacao" placeholder="Ex: Rua Tiers, 315 - Brás">
+                </div>
 
-                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:15px;">
-                    <button type="button" onclick="fecharModal()" class="btn-action">Cancelar</button>
-                    <button type="submit" class="btn-new" style="padding:10px 20px">Salvar</button>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="instagram">Instagram</label>
+                        <input type="text" id="instagram" placeholder="Ex: @lojaerfashion">
+                    </div>
+                    <div class="form-group">
+                        <label for="produto_principal">Produto Principal</label>
+                        <input type="text" id="produto_principal" placeholder="Ex: Vestidos, Alfaiataria">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="total_compra">Total em Compras (R$)</label>
+                        <input type="text" id="total_compra" placeholder="R$ 0,00">
+                    </div>
+                    <div class="form-group">
+                        <label for="avaliacao">Avaliação (0 a 5)</label>
+                        <input type="number" id="avaliacao" placeholder="4.8" step="0.1" min="0" max="5">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status do Fornecedor</label>
+                    <select id="status">
+                        <option value="status_confiavel">Confiável</option>
+                        <option value="status_analise">Em Análise</option>
+                        <option value="status_atraso">Atrasa Entrega</option>
+                        <option value="status_nao_entrega">Não Entrega</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" onclick="fecharModal()" class="btn-cancel">Cancelar</button>
+                    <button type="submit" class="btn-save">Salvar Fornecedor</button>
                 </div>
             </form>
         </div>
     </div>
-
 </body>
 
-</html> 
+</html>
