@@ -17146,7 +17146,8 @@
         "uploads/produtos/1795553665674-IMG_1203.jpg",
         "uploads/produtos/1795553665678-IMG_1204.jpg",
         "uploads/produtos/1795553665691-IMG_1205.jpg",
-        "uploads/produtos/1795553665694-IMG_1206.jpg"
+        "uploads/produtos/1795553665694-IMG_1206.jpg",
+        "uploads/produtos/1796576532642-Gemini_Generated_Image_71s97q71s97q71s9.jpg"
       ],
       "marketing": {
         "postado": false,
@@ -17157,7 +17158,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T20:54:25.630Z",
-      "atualizado_em": "2026-11-24T20:54:25.630Z"
+      "atualizado_em": "2026-12-06T17:02:12.530Z"
     },
     {
       "id": "e819181e-ada3-43d9-bd07-76532690800c",
@@ -17686,7 +17687,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0017ARMU"
         },
         {
@@ -17718,7 +17719,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T18:53:50.717Z",
-      "atualizado_em": "2026-12-01T13:35:28.223Z"
+      "atualizado_em": "2026-12-05T23:02:49.293Z"
     },
     {
       "id": "5720839a-daff-412a-baba-d3ebd17739d8",

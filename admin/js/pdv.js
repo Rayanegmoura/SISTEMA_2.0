@@ -58,25 +58,42 @@ async function carregarProdutos() {
     }
 }
 
-// Renderiza produtos
+// ==================================================================
+// Renderizar Grade Produtos
+// ==================================================================
+
 function renderizarGradeProdutos(lista) {
     const grid = document.querySelector('.products-grid');
     if (!grid) return;
 
     const temEstoque = (p) => p.variacoes.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) > 0;
 
-    const listaOrdenada = [...(lista || [])].reverse().sort((a, b) => {
+    const listaComIndice = (lista || []).map((p, index) => ({ ...p, _indiceOriginal: index }));
+
+    const listaOrdenada = listaComIndice.sort((a, b) => {
         const estoqueA = temEstoque(a);
         const estoqueB = temEstoque(b);
         const pausadoA = a.status_produto === 'status_pausado';
         const pausadoB = b.status_produto === 'status_pausado';
 
+        // 1. Mantém a lógica atual: com estoque sempre antes de esgotado
         if (estoqueA && !estoqueB) return -1;
         if (!estoqueA && estoqueB) return 1;
+
+        // 2. Mantém a lógica atual: ativo sempre antes de pausado
         if (!pausadoA && pausadoB) return -1;
         if (pausadoA && !pausadoB) return 1;
 
-        return 0; // Mantém a nova ordem invertida para os que empatarem
+        // 3. Ordena pelo atualizado_em mais recente primeiro
+        const dataA = a.atualizado_em ? new Date(a.atualizado_em).getTime() : 0;
+        const dataB = b.atualizado_em ? new Date(b.atualizado_em).getTime() : 0;
+
+        if (dataA !== dataB) {
+            return dataB - dataA;
+        }
+
+        // 4. Fallback caso algum produto não tenha atualizado_em
+        return b._indiceOriginal - a._indiceOriginal;
     });
 
     grid.innerHTML = listaOrdenada.map(p => {
@@ -133,7 +150,6 @@ function renderizarGradeProdutos(lista) {
     }).join('');
 }
 
-// Modal variações
 // ==================================================================
 // MODAL DE VARIAÇÕES - DESIGN DEFINITIVO
 // ==================================================================

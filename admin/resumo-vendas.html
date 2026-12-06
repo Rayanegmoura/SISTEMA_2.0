@@ -2626,7 +2626,7 @@
                                         <i class="bi bi-check2"></i> Salvar
                                     </button>
                                 </div>
-                                <span id="mes-capital-giro-regra">Sai do lucro bruto (desde Nov/2026)</span>
+                                <span id="mes-capital-giro-regra">Iniciado em Jul/2026 (Ago: 15% = R$ 848,25)</span>
                             </div>
                             <div class="mes-box gastos-total">
                                 <small>Total de Gastos da Loja</small>
@@ -3164,10 +3164,272 @@
         const STORAGE_DIAS_FECHADOS_LEGADO_KEY = 'er_fashion_dias_fechados_v1';
         const STORAGE_MESES_MANUAIS_KEY = 'er_fashion_meses_manuais_v1';
 
-        let despesasPorMes = carregarStorageJSON(STORAGE_DESPESAS_KEY, {});
-        let capitalGiroManualPorMes = carregarStorageJSON(STORAGE_CAPITAL_GIRO_MANUAL_KEY, {});
+        const DADOS_MANUAIS_INICIAIS = {
+            "2025-01": {
+                        "faturamento": 1175.0,
+                        "mercadoria": 362.0,
+                        "gastos": 72.0,
+                        "qtdVendas": 21,
+                        "capitalGiroSemDados": true,
+                        "produtosSemDados": true
+            },
+            "2025-02": {
+                        "faturamento": 1835.0,
+                        "mercadoria": 825.0,
+                        "gastos": 1572.0,
+                        "qtdVendas": 28,
+                        "capitalGiroSemDados": true,
+                        "produtosSemDados": true
+            },
+            "2025-03": {
+                        "faturamento": 2722.0,
+                        "mercadoria": 1182.0,
+                        "gastos": 1572.0,
+                        "qtdVendas": 24,
+                        "capitalGiroSemDados": true,
+                        "produtosSemDados": true
+            },
+            "2025-04": {
+                        "faturamento": 2240.0,
+                        "mercadoria": 788.0,
+                        "gastos": 1572.0,
+                        "qtdVendas": 26,
+                        "capitalGiroSemDados": true,
+                        "produtosSemDados": true
+            },
+            "2025-05": {
+                        "faturamento": 2185.0,
+                        "mercadoria": 976.0,
+                        "gastos": 1577.0,
+                        "qtdVendas": 30,
+                        "capitalGiroSemDados": true,
+                        "produtosSemDados": true
+            },
+            "2025-06": {
+                        "faturamento": 4005.0,
+                        "mercadoria": 1691.0,
+                        "gastos": 2027.0,
+                        "qtdVendas": 41,
+                        "capitalGiroSemDados": true,
+                        "produtosSemDados": true
+            },
+            "2025-07": {
+                        "faturamento": 2060.0,
+                        "mercadoria": 901.0,
+                        "gastos": 1577.0,
+                        "qtdVendas": 31,
+                        "capitalGiroSemDados": true,
+                        "produtosSemDados": true
+            },
+            "2025-08": {
+                        "faturamento": 2850.0,
+                        "mercadoria": 1162.0,
+                        "gastos": 3128.5,
+                        "qtdVendas": 30,
+                        "capitalGiroSemDados": true,
+                        "produtosSemDados": true
+            },
+            "2025-09": {
+                        "faturamento": 2775.0,
+                        "mercadoria": 1130.0,
+                        "gastos": 2600.0,
+                        "qtdVendas": 35,
+                        "capitalGiroSemDados": true,
+                        "produtosSemDados": true
+            },
+            "2025-10": {
+                        "faturamento": 1955.0,
+                        "mercadoria": 887.0,
+                        "gastos": 1777.0,
+                        "qtdVendas": 37,
+                        "capitalGiroSemDados": true,
+                        "produtosSemDados": true
+            },
+            "2025-11": {
+                        "faturamento": 2660.0,
+                        "mercadoria": 1176.0,
+                        "gastos": 1777.0,
+                        "qtdVendas": 48,
+                        "capitalGiroSemDados": true,
+                        "produtosSemDados": true
+            },
+            "2025-12": {
+                        "faturamento": 32598.68,
+                        "mercadoria": 16299.34,
+                        "gastos": 8627.0,
+                        "qtdVendas": 417,
+                        "capitalGiroSemDados": true,
+                        "produtosSemDados": true
+            },
+            "2026-01": {
+                        "faturamento": 2075.0,
+                        "mercadoria": 988.0,
+                        "gastos": 887.5,
+                        "capitalGiro": 0,
+                        "capitalGiroSemDados": true,
+                        "qtdVendas": 33,
+                        "qtdPecas": 33
+            },
+            "2026-02": {
+                        "faturamento": 1848.0,
+                        "mercadoria": 1036.0,
+                        "gastos": 427.0,
+                        "capitalGiro": 0,
+                        "capitalGiroSemDados": true,
+                        "qtdVendas": 39,
+                        "qtdPecas": 44
+            },
+            "2026-03": {
+                        "gastos": 675.09,
+                        "capitalGiro": 0,
+                        "capitalGiroSemDados": true
+            },
+            "2026-04": {
+                        "gastos": 731.88,
+                        "capitalGiro": 0,
+                        "capitalGiroSemDados": true
+            },
+            "2026-05": {
+                        "gastos": 1018.36,
+                        "capitalGiro": 0,
+                        "capitalGiroSemDados": true
+            },
+            "2026-06": {
+                        "gastos": 1135.91,
+                        "capitalGiro": 0,
+                        "capitalGiroSemDados": true
+            },
+            "2026-07": {
+                        "gastos": 1024.44
+            },
+            "2026-08": {
+                        "gastos": 980.3,
+                        "capitalGiro": 848.25
+            },
+            "2026-09": {
+                        "gastos": 674.99
+            },
+            "2026-10": {
+                        "gastos": 1019.25
+            },
+            "2026-11": {
+                        "gastos": 761.0
+            },
+            "2026-12": {
+                        "gastos": 702.38
+            }
+};
+        const DESPESAS_INICIAIS = {
+            "2026-01": [
+                        {
+                                    "id": "seed-2026-01-gastos",
+                                    "descricao": "Gastos do m\u00eas (2026-01)",
+                                    "valor": 887.5,
+                                    "data": "2026-01-28"
+                        }
+            ],
+            "2026-02": [
+                        {
+                                    "id": "seed-2026-02-gastos",
+                                    "descricao": "Gastos do m\u00eas (2026-02)",
+                                    "valor": 427.0,
+                                    "data": "2026-02-28"
+                        }
+            ],
+            "2026-03": [
+                        {
+                                    "id": "seed-2026-03-gastos",
+                                    "descricao": "Gastos do m\u00eas (2026-03)",
+                                    "valor": 675.09,
+                                    "data": "2026-03-28"
+                        }
+            ],
+            "2026-04": [
+                        {
+                                    "id": "seed-2026-04-gastos",
+                                    "descricao": "Gastos do m\u00eas (2026-04)",
+                                    "valor": 731.88,
+                                    "data": "2026-04-28"
+                        }
+            ],
+            "2026-05": [
+                        {
+                                    "id": "seed-2026-05-gastos",
+                                    "descricao": "Gastos do m\u00eas (2026-05)",
+                                    "valor": 1018.36,
+                                    "data": "2026-05-28"
+                        }
+            ],
+            "2026-06": [
+                        {
+                                    "id": "seed-2026-06-gastos",
+                                    "descricao": "Gastos do m\u00eas (2026-06)",
+                                    "valor": 1135.91,
+                                    "data": "2026-06-28"
+                        }
+            ],
+            "2026-07": [
+                        {
+                                    "id": "seed-2026-07-gastos",
+                                    "descricao": "Gastos do m\u00eas (2026-07)",
+                                    "valor": 1024.44,
+                                    "data": "2026-07-28"
+                        }
+            ],
+            "2026-08": [
+                        {
+                                    "id": "seed-2026-08-gastos",
+                                    "descricao": "Gastos do m\u00eas (2026-08)",
+                                    "valor": 980.3,
+                                    "data": "2026-08-28"
+                        }
+            ],
+            "2026-09": [
+                        {
+                                    "id": "seed-2026-09-gastos",
+                                    "descricao": "Gastos do m\u00eas (2026-09)",
+                                    "valor": 674.99,
+                                    "data": "2026-09-28"
+                        }
+            ],
+            "2026-10": [
+                        {
+                                    "id": "seed-2026-10-gastos",
+                                    "descricao": "Gastos do m\u00eas (2026-10)",
+                                    "valor": 1019.25,
+                                    "data": "2026-10-28"
+                        }
+            ],
+            "2026-11": [
+                        {
+                                    "id": "seed-2026-11-gastos",
+                                    "descricao": "Gastos do m\u00eas (2026-11)",
+                                    "valor": 761.0,
+                                    "data": "2026-11-28"
+                        }
+            ],
+            "2026-12": [
+                        {
+                                    "id": "seed-2026-12-gastos",
+                                    "descricao": "Gastos do m\u00eas (2026-12)",
+                                    "valor": 702.38,
+                                    "data": "2026-12-28"
+                        }
+            ]
+};
+        const CAPITAL_GIRO_INICIAL = {
+            "2026-08": 848.25
+        };
+
+        function mesclarDadosIniciais(armazenado, padrao) {
+            const resultado = { ...padrao, ...(armazenado || {}) };
+            return resultado;
+        }
+
+        let despesasPorMes = mesclarDadosIniciais(carregarStorageJSON(STORAGE_DESPESAS_KEY, {}), DESPESAS_INICIAIS);
+        let capitalGiroManualPorMes = mesclarDadosIniciais(carregarStorageJSON(STORAGE_CAPITAL_GIRO_MANUAL_KEY, {}), CAPITAL_GIRO_INICIAL);
         let statusDiasMap = carregarStatusDiasInicial();
-        let mesesManuaisMap = carregarStorageJSON(STORAGE_MESES_MANUAIS_KEY, {});
+        let mesesManuaisMap = mesclarDadosIniciais(carregarStorageJSON(STORAGE_MESES_MANUAIS_KEY, {}), DADOS_MANUAIS_INICIAIS);
 
         const NOMES_DIAS_SEMANA = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
         const NOMES_MESES = [
@@ -3935,7 +4197,9 @@
             const totalVendas = manual && manual.faturamento !== undefined ? parseFloat(manual.faturamento) : mAuto.totalVendas;
             const totalMercadoria = manual && manual.mercadoria !== undefined ? parseFloat(manual.mercadoria) : mAuto.totalMercadoria;
             const qtdVendas = manual && manual.qtdVendas !== undefined ? parseInt(manual.qtdVendas) : mAuto.qtdVendas;
-            const totalPecas = manual && manual.qtdPecas !== undefined ? parseInt(manual.qtdPecas) : mAuto.totalPecas;
+            const produtosSemDados = Boolean((manual && manual.produtosSemDados) || anoAlvo <= 2025);
+            const totalPecas = produtosSemDados ? 0 : (manual && manual.qtdPecas !== undefined ? parseInt(manual.qtdPecas) : mAuto.totalPecas);
+            const capitalGiroSemDados = Boolean((manual && manual.capitalGiroSemDados) || anoAlvo <= 2025);
             const totalDesconto = mAuto.totalDesconto;
             const lucro = totalVendas - totalMercadoria;
             const ticketMedio = qtdVendas > 0 ? (totalVendas / qtdVendas) : 0;
@@ -3946,17 +4210,26 @@
                 ? parseFloat(manual.gastos)
                 : somaDespesasLista;
 
-            const regraCapitalGiroAutomatica = chaveMes >= '2026-11';
+            const ehAno2025 = chaveMes.startsWith('2025-');
+            const regraCapitalGiroAutomatica = !ehAno2025 && chaveMes >= '2026-07';
             let capitalGiro = 0;
-            if (manual && manual.capitalGiro !== undefined) {
-                capitalGiro = parseFloat(manual.capitalGiro);
+            if (ehAno2025) {
+                capitalGiro = 0;
+            } else if (manual && manual.capitalGiro !== undefined) {
+                capitalGiro = parseFloat(manual.capitalGiro) || 0;
+            } else if (capitalGiroManualPorMes[chaveMes] !== undefined) {
+                capitalGiro = parseFloat(capitalGiroManualPorMes[chaveMes]) || 0;
+            } else if (chaveMes === '2026-08') {
+                capitalGiro = totalVendas > 0 ? totalVendas * 0.15 : 848.25;
             } else if (regraCapitalGiroAutomatica) {
                 capitalGiro = totalVendas * 0.10;
             } else {
-                capitalGiro = parseFloat(capitalGiroManualPorMes[chaveMes]) || 0;
+                capitalGiro = 0;
             }
 
-            const proLabore = lucro - totalDespesasLoja - capitalGiro;
+            const proLabore = (manual && manual.proLabore !== undefined)
+                ? parseFloat(manual.proLabore)
+                : (lucro - totalDespesasLoja - capitalGiro);
 
             // Agrupa vendas por dia do mês para métricas completas de cada dia
             const vendasPorDiaMap = new Map();
@@ -4061,6 +4334,8 @@
                 escalaMensal,
                 temDados,
                 ehManual: Boolean(manual),
+                produtosSemDados,
+                capitalGiroSemDados,
                 ehMesAtual,
                 limiteDiaAteHoje,
                 ultimoDiaMesCalendario,
@@ -4138,7 +4413,7 @@
                 cgValorEl.style.display = 'block';
                 cgValorEl.innerText = formatarMoeda(dados.capitalGiro);
                 cgEditWrapEl.style.display = 'none';
-                cgRegraEl.innerText = '10% vendas retirado do lucro bruto';
+                cgRegraEl.innerText = 'Retirada de capital de giro (desde Jul/2026)';
             } else {
                 cgTituloEl.innerText = 'Retirada Capital de Giro (Editável)';
                 cgValorEl.style.display = 'none';
@@ -4956,7 +5231,8 @@
                 let statusMetaHtml = '<span class="meta-pill meta-zero">Sem dados</span>';
                 if (m.temDados) {
                     if (m.totalVendas >= m.metaMensalAlvo) {
-                        statusMetaHtml = `<span class="meta-pill meta-5">Bateu (${m.maiorMetaMensal ? m.maiorMetaMensal.nome : 'Meta 5'})</span>`;
+                        const nomeMetaAlcancada = m.maiorMetaMensal ? m.maiorMetaMensal.nome : 'Meta 5';
+                        statusMetaHtml = `<span class="meta-pill meta-5">${nomeMetaAlcancada}</span>`;
                     } else {
                         statusMetaHtml = `<span class="meta-pill meta-abaixo">Não batida</span>`;
                     }
@@ -4964,17 +5240,17 @@
 
                 return `
                     <tr class="${rowClass}">
-                        <td><strong>${NOMES_MESES[m.mesIndex]}</strong> ${m.ehManual ? '<span style="font-size:10px; color:#2563eb;">(Manual)</span>' : ''}</td>
+                        <td><strong>${NOMES_MESES[m.mesIndex]}</strong></td>
                         <td><strong>${m.temDados ? formatarMoeda(m.totalVendas) : 'Sem dados'}</strong></td>
                         <td style="color: var(--blue); font-weight: 600;">${m.temDados ? formatarMoeda(m.totalMercadoria) : '—'}</td>
                         <td style="color: var(--emerald-dark); font-weight: 700;">${m.temDados ? formatarMoeda(m.lucro) : '—'}</td>
                         <td>${m.temDados ? margemPct : '—'}</td>
                         <td>${evolucaoHtml}</td>
                         <td style="color: var(--danger);">${m.temDados ? formatarMoeda(m.totalDespesasLoja) : '—'}</td>
-                        <td>${m.temDados ? formatarMoeda(m.capitalGiro) : '—'}</td>
+                        <td>${m.capitalGiroSemDados ? '<span style="color: var(--text-sub);">Sem dados</span>' : (m.temDados ? formatarMoeda(m.capitalGiro) : '—')}</td>
                         <td><strong>${m.temDados ? formatarMoeda(m.proLabore) : '—'}</strong></td>
                         <td>${m.temDados ? m.qtdVendas : '—'}</td>
-                        <td>${m.temDados ? m.totalPecas : '—'}</td>
+                        <td>${m.produtosSemDados ? '<span style="color: var(--text-sub);">Sem dados</span>' : (m.temDados ? m.totalPecas : '—')}</td>
                         <td>${statusMetaHtml}</td>
                         <td style="text-align: center;">
                             <button type="button" class="btn-editar-mes-icon" onclick="abrirModalEditarMes(${anoSelecionado}, ${m.mesIndex})" title="Editar ou preencher ${NOMES_MESES[m.mesIndex]}">

@@ -543,7 +543,7 @@
         {
           "cor": "VERDE BANDEIRA",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0001VDBG"
         },
         {
@@ -609,7 +609,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:10:22.753Z",
-      "atualizado_em": "2026-12-03T00:49:36.343Z"
+      "atualizado_em": "2026-12-06T21:11:03.799Z"
     },
     {
       "id": "c3bd01aa-1a25-4d54-be20-c7bd9807dbbb",
