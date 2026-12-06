@@ -12649,27 +12649,6 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
-    },
-    {
-      "id": "3670e10c-1f8e-49e0-8e48-c7e58c2ef20c",
-      "data": "2026-12-06T21:11:03.798Z",
-      "clienteId": null,
-      "itens": [
-        {
-          "produtoId": "cd8984cf-b18a-4dc1-aad2-e083edcd4827",
-          "nome": "Biquini de Fita",
-          "sku_variacao": "MOP0001VDBG",
-          "variacaoInfo": "VERDE BANDEIRA / G",
-          "preco": 24.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 24.9,
-      "desconto": 0,
-      "total": 24.9,
-      "formaPagamento": "cartao_debito",
-      "valor_recebido": 0,
-      "troco": 0
     }
   ]
 }

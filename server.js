@@ -1802,6 +1802,101 @@ app.get('/api/atualizar-sistema', (req, res) => {
 });
 
 // ==========================================
+//  ROTAS PARA LISTA DE REPOSIÇÃO DE ESTOQUE
+// ==========================================
+const reposicaoPath = path.join(__dirname, 'json', 'reposicao.json');
+
+function lerReposicao() {
+    try {
+        if (!fs.existsSync(reposicaoPath)) {
+            fs.writeFileSync(reposicaoPath, JSON.stringify({ itens: [] }, null, 2));
+            return { itens: [] };
+        }
+        return JSON.parse(fs.readFileSync(reposicaoPath, 'utf8'));
+    } catch (err) {
+        console.error('Erro ao ler reposicao.json:', err);
+        return { itens: [] };
+    }
+}
+
+function salvarReposicao(dados) {
+    try {
+        fs.writeFileSync(reposicaoPath, JSON.stringify(dados, null, 2));
+    } catch (err) {
+        console.error('Erro ao salvar reposicao.json:', err);
+    }
+}
+
+// Listar itens na fila de reposição
+app.get('/api/reposicao', (req, res) => {
+    res.json(lerReposicao());
+});
+
+// Adicionar variação esgotada na fila de reposição
+app.post('/api/reposicao', (req, res) => {
+    try {
+        const dados = lerReposicao();
+        const item = req.body;
+
+        const existe = dados.itens.some(i => i.sku_variacao === item.sku_variacao);
+        if (existe) {
+            return res.json({ sucesso: true, jaExistia: true, itens: dados.itens });
+        }
+
+        dados.itens.unshift({
+            id: uuidv4(),
+            produtoId: item.produtoId,
+            nome: item.nome,
+            sku: item.sku,
+            sku_variacao: item.sku_variacao,
+            cor: item.cor,
+            tamanho: item.tamanho,
+            fornecedor: item.fornecedor || 'Não informado',
+            preco_compra: parseFloat(item.preco_compra || 0),
+            imagem: item.imagem || '',
+            qtd_repor: parseInt(item.qtd_repor, 10) || 1,
+            adicionado_em: new Date().toISOString()
+        });
+
+        salvarReposicao(dados);
+        res.json({ sucesso: true, itens: dados.itens });
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: err.message });
+    }
+});
+
+// Atualizar quantidade a repor ou remover item da lista
+app.put('/api/reposicao/:sku_variacao', (req, res) => {
+    try {
+        const dados = lerReposicao();
+        const item = dados.itens.find(i => i.sku_variacao === req.params.sku_variacao);
+        if (item && req.body.qtd_repor !== undefined) {
+            item.qtd_repor = Math.max(1, parseInt(req.body.qtd_repor, 10) || 1);
+            salvarReposicao(dados);
+        }
+        res.json({ sucesso: true, itens: dados.itens });
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: err.message });
+    }
+});
+
+app.delete('/api/reposicao/:sku_variacao', (req, res) => {
+    try {
+        const dados = lerReposicao();
+        dados.itens = dados.itens.filter(i => i.sku_variacao !== req.params.sku_variacao);
+        salvarReposicao(dados);
+        res.json({ sucesso: true, itens: dados.itens });
+    } catch (err) {
+        res.status(500).json({ sucesso: false, erro: err.message });
+    }
+});
+
+app.delete('/api/reposicao', (req, res) => {
+    salvarReposicao({ itens: [] });
+    res.json({ sucesso: true });
+});
+
+// ==========================================
 //  INICIALIZAÇÃO DO SERVIDOR
 // ==========================================
 app.listen(PORT, () => {

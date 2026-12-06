@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ER Fashion - Reposição de Estoque</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f5f7;
+            color: #18181b;
+        }
+
+        .topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e4e4e7;
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            flex-wrap: wrap;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-voltar {
+            text-decoration: none;
+            background: #f4f4f5;
+            color: #27272a;
+            border: 1px solid #e4e4e7;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-voltar:hover {
+            background: #e4e4e7;
+        }
+
+        .brand-dot {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: #fff1f2;
+            color: #d16c7c;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            border: 1px solid #fecdd3;
+        }
+
+        .main-wrap {
+            max-width: 1580px;
+            margin: 0 auto;
+            padding: 24px 28px 40px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(440px, 1.05fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .card-painel {
+            background: #ffffff;
+            border: 1px solid #e4e4e7;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+        }
+
+        .barra-filtros {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .input-busca {
+            flex: 1;
+            min-width: 210px;
+            padding: 11px 14px;
+            border-radius: 11px;
+            border: 1.5px solid #e4e4e7;
+            background: #fafafa;
+            font-size: 13px;
+            color: #18181b;
+            outline: none;
+            transition: all 0.15s ease;
+        }
+
+        .input-busca:focus {
+            background: #ffffff;
+            border-color: #d16c7c;
+            box-shadow: 0 0 0 3px rgba(209, 108, 124, 0.12);
+        }
+
+        .select-filtro {
+            padding: 11px 14px;
+            border-radius: 11px;
+            border: 1.5px solid #e4e4e7;
+            background: #ffffff;
+            color: #18181b;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .contador-linha {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: #71717a;
+            margin-bottom: 14px;
+        }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 14px;
+        }
+
+        .prod-card {
+            background: #ffffff;
+            border: 1.5px solid #e4e4e7;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prod-card:hover {
+            transform: translateY(-3px);
+            border-color: #d16c7c;
+            box-shadow: 0 12px 24px rgba(24, 24, 27, 0.08);
+        }
+
+        .prod-img {
+            position: relative;
+            width: 100%;
+            height: 185px;
+            background: #f4f4f5;
+            overflow: hidden;
+        }
+
+        .prod-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .tag-sku {
+            position: absolute;
+            top: 9px;
+            left: 9px;
+            background: rgba(24, 24, 27, 0.78);
+            backdrop-filter: blur(4px);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .tag-falta {
+            position: absolute;
+            top: 9px;
+            right: 9px;
+            background: #e11d48;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .tag-esgotado {
+            position: absolute;
+            top: 9px;
+            right: 9px;
+            background: #27272a;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .prod-info {
+            padding: 11px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .prod-nome {
+            font-size: 13px;
+            font-weight: 700;
+            color: #18181b;
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .prod-sub {
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        /* Painel Direito: Lista Agrupada */
+        .sticky-col {
+            position: sticky;
+            top: 82px;
+        }
+
+        .resumo-dark {
+            background: #18181b;
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 16px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .lista-repor {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 58vh;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .grupo-produto-card {
+            background: #fafafa;
+            border: 1.5px solid #e4e4e7;
+            border-radius: 15px;
+            padding: 12px;
+            transition: border-color 0.15s ease;
+        }
+
+        .grupo-produto-card:hover {
+            border-color: #d4d4d8;
+        }
+
+        .grupo-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e4e4e7;
+        }
+
+        .grupo-produto-trigger {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            flex: 1;
+            min-width: 0;
+            cursor: pointer;
+            border-radius: 10px;
+            padding: 2px;
+        }
+
+        .grupo-produto-trigger:hover .grupo-titulo-nome {
+            color: #d16c7c;
+        }
+
+        .grupo-img {
+            width: 56px;
+            height: 68px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #e4e4e7;
+            flex-shrink: 0;
+            border: 1px solid #e4e4e7;
+        }
+
+        .grupo-titulo-nome {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #18181b;
+            line-height: 1.3;
+            transition: color 0.15s ease;
+        }
+
+        .fornecedor-box {
+            max-width: 175px;
+            background: #ffffff;
+            border: 1px solid #e4e4e7;
+            border-radius: 10px;
+            padding: 7px 9px;
+            font-size: 11px;
+            flex-shrink: 0;
+            text-align: left;
+        }
+
+        .fornecedor-nome {
+            font-weight: 800;
+            color: #18181b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 3px;
+        }
+
+        .fornecedor-contato {
+            color: #52525b;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            word-break: break-word;
+        }
+
+        .link-zap {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 4px;
+            color: #059669;
+            font-weight: 800;
+            font-size: 10.5px;
+            text-decoration: none;
+        }
+
+        .link-zap:hover {
+            text-decoration: underline;
+        }
+
+        .grupo-variacoes {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-top: 10px;
+        }
+
+        .var-linha-lista {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #e4e4e7;
+            border-radius: 10px;
+            padding: 7px 10px;
+            font-size: 12px;
+        }
+
+        .qtd-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f4f4f5;
+            border: 1px solid #d4d4d8;
+            border-radius: 8px;
+            padding: 2px 5px;
+        }
+
+        .qtd-box button {
+            width: 21px;
+            height: 21px;
+            border: none;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #18181b;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-primario {
+            background: #18181b;
+            color: #ffffff;
+            border: none;
+            border-radius: 11px;
+            padding: 11px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: opacity 0.15s ease;
+        }
+
+        .btn-primario:hover {
+            opacity: 0.9;
+        }
+
+        .btn-suave-vermelho {
+            background: #fff1f2;
+            color: #e11d48;
+            border: 1px solid #fecdd3;
+            border-radius: 11px;
+            padding: 11px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(3px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.aberto {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 18px;
+            width: min(550px, 95vw);
+            max-height: 86vh;
+            overflow-y: auto;
+            padding: 22px;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.28);
+        }
+
+        .var-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #e4e4e7;
+            margin-bottom: 8px;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        .var-item.zerada {
+            border-color: #fecdd3;
+            background: #fff1f2;
+        }
+
+        .var-item.zerada:hover {
+            border-color: #e11d48;
+            background: #ffe4e6;
+        }
+
+        .var-item.com-estoque {
+            border-color: #e4e4e7;
+            background: #ffffff;
+        }
+
+        .var-item.com-estoque:hover {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .var-item.adicionada {
+            border-color: #a7f3d0;
+            background: #ecfdf5;
+        }
+
+        .toast-aviso {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #18181b;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.2s ease;
+            pointer-events: none;
+        }
+
+        .toast-aviso.visivel {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1020px) {
+            .main-wrap {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+            .sticky-col {
+                position: static;
+            }
+        }
+
+        .btn-contatado {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 6px;
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-size: 10.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-contatado:hover {
+            background: #eef2ff;
+            border-color: #94a3b8;
+        }
+
+        .btn-contatado.marcado {
+            background: #dcfce7;
+            border-color: #86efac;
+            color: #15803d;
+        }
+
+        .grupo-produto-card.contatado {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-left">
+            <a href="/admin/pdv.html" class="btn-voltar">
+                <i class="bi bi-arrow-left"></i> PDV
+            </a>
+            <span class="brand-dot"><i class="bi bi-arrow-repeat"></i></span>
+            <div>
+                <h1 style="margin: 0; font-size: 17px; font-weight: 800; color: #18181b;">Reposição de Estoque</h1>
+                <small style="color: #71717a; font-size: 12px;">Clique no produto para ver variações e montar sua lista</small>
+            </div>
+        </div>
+
+        <button type="button" class="btn-primario" onclick="copiarLista()" style="background: #059669;">
+            <i class="bi bi-whatsapp"></i> Copiar Lista
+        </button>
+    </header>
+
+    <main class="main-wrap">
+        <section class="card-painel">
+            <div class="barra-filtros">
+                <input type="text" id="campo-busca" class="input-busca"
+                    placeholder="Buscar produto ou SKU..." oninput="renderizarProdutos()">
+                <select id="filtro-estoque" class="select-filtro" onchange="renderizarProdutos()">
+                    <option value="com_falta">Com variações fora de estoque</option>
+                    <option value="esgotado">Totalmente esgotados</option>
+                    <option value="todos">Todos</option>
+                </select>
+            </div>
+
+            <div class="contador-linha">
+                <span id="texto-contador">Carregando...</span>
+            </div>
+
+            <div id="grid-produtos" class="grid-produtos"></div>
+        </section>
+
+        <aside class="card-painel sticky-col">
+            <div class="resumo-dark">
+                <div>
+                    <span style="font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #a1a1aa;">
+                        Lista de Reposição
+                    </span>
+                    <div id="resumo-itens" style="font-size: 17px; font-weight: 800; color: #e2e8f0; margin-top: 2px;">
+                        0 produtos (0 un.)
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #a1a1aa; display: block;">
+                        Total de Compra
+                    </span>
+                    <strong id="resumo-custo" style="font-size: 21px; font-weight: 900; color: #34d399;">R$ 0,00</strong>
+                </div>
+            </div>
+
+            <div id="lista-repor" class="lista-repor">
+                <div style="text-align: center; padding: 36px 14px; color: #a1a1aa; font-size: 13px;">
+                    Nenhum item na lista ainda.<br>Clique em um produto ao lado para adicionar variações.
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 4px; font-size: 13px; font-weight: 800; color: #18181b;">
+                <span>Valor total da lista (custo):</span>
+                <span id="rodape-custo" style="font-size: 16px; color: #059669;">R$ 0,00</span>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 12px;">
+                <button type="button" class="btn-suave-vermelho" onclick="limparLista()" style="flex: 0.65;">
+                    <i class="bi bi-trash"></i> Limpar
+                </button>
+                <button type="button" class="btn-primario" onclick="copiarLista()" style="flex: 1.35;">
+                    <i class="bi bi-clipboard"></i> Copiar Lista
+                </button>
+            </div>
+        </aside>
+    </main>
+
+    <div id="modal-var" class="modal-backdrop" onclick="fecharModal()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e4e4e7; margin-bottom: 14px;">
+                <div>
+                    <span id="m-sku" style="font-size: 11px; font-weight: 800; color: #d16c7c; font-family: monospace;"></span>
+                    <h3 id="m-nome" style="margin: 2px 0 4px; font-size: 18px; color: #18181b;"></h3>
+                    <small id="m-detalhe" style="color: #71717a; font-size: 12px;"></small>
+                </div>
+                <button type="button" onclick="fecharModal()"
+                    style="width: 34px; height: 34px; border-radius: 50%; border: none; background: #f4f4f5; color: #52525b; font-size: 20px; cursor: pointer;">
+                    &times;
+                </button>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 12px; font-weight: 700; color: #52525b;">Clique na variação para adicionar na lista:</span>
+                <button type="button" id="btn-add-todas" onclick="adicionarTodasVariacoes()"
+                    style="background: #18181b; color: #ffffff; border: none; border-radius: 8px; padding: 6px 12px; font-size: 11px; font-weight: 800; cursor: pointer;">
+                    + Enviar Todas
+                </button>
+            </div>
+
+            <div id="m-lista"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-aviso"></div>
+
+    <script>
+        const STORAGE_KEY = 'er_fashion_lista_reposicao_v1';
+        const CONTATOS_KEY = 'er_fashion_reposicao_contatos_v1';
+        let produtos = [];
+        let fornecedores = [];
+        let listaRepor = [];
+        let contatosFeitos = {}; // chaveProduto -> assinatura do estado (qtds/variacoes) quando contatou
+        let produtoAtual = null;
+        let ultimaVendaPorProduto = new Map();
+        let ultimaVendaPorSku = new Map();
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            carregarLocal();
+            await Promise.all([
+                carregarFornecedores(),
+                carregarHistoricoVendas(),
+                carregarProdutos(),
+                sincronizarListaServidor()
+            ]);
+            renderizarProdutos();
+            renderizarLista();
+        });
+
+        function fmtBRL(v) {
+            return `R$ ${Number(v || 0).toFixed(2).replace('.', ',')}`;
+        }
+
+        function mostrarToast(msg) {
+            const el = document.getElementById('toast');
+            el.innerText = msg;
+            el.classList.add('visivel');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.remove('visivel'), 2200);
+        }
+
+        function carregarLocal() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                listaRepor = raw ? JSON.parse(raw) : [];
+            } catch (_) {
+                listaRepor = [];
+            }
+            try {
+                const rawContatos = localStorage.getItem(CONTATOS_KEY);
+                contatosFeitos = rawContatos ? JSON.parse(rawContatos) : {};
+            } catch (_) {
+                contatosFeitos = {};
+            }
+            renderizarLista();
+        }
+
+        function salvarLocal() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(listaRepor));
+                localStorage.setItem(CONTATOS_KEY, JSON.stringify(contatosFeitos));
+            } catch (_) {}
+        }
+
+        function assinaturaGrupo(grupo) {
+            return grupo.variacoes
+                .map(v => `${v.sku_variacao}:${v.qtd_repor}`)
+                .sort()
+                .join('|');
+        }
+
+        function estaContatado(grupo) {
+            const chave = String(grupo.produtoId || grupo.sku || grupo.nome);
+            return Boolean(contatosFeitos[chave]) && contatosFeitos[chave] === assinaturaGrupo(grupo);
+        }
+
+        function alternarContatoFornecedor(chaveGrupo, assinaturaAtual) {
+            if (contatosFeitos[chaveGrupo] === assinaturaAtual) {
+                delete contatosFeitos[chaveGrupo];
+                mostrarToast('Marcação de contato removida');
+            } else {
+                contatosFeitos[chaveGrupo] = assinaturaAtual;
+                mostrarToast('Marcado como já contatado / pedido feito!');
+            }
+            salvarLocal();
+            renderizarLista();
+        }
+
+        async function sincronizarListaServidor() {
+            try {
+                const res = await fetch('http://localhost:3000/api/reposicao');
+                if (!res.ok) return;
+                const data = await res.json();
+                if (Array.isArray(data.itens) && data.itens.length > 0) {
+                    listaRepor = data.itens;
+                    salvarLocal();
+                    renderizarLista();
+                    if (produtoAtual) abrirModal(produtoAtual.id);
+                }
+            } catch (_) {}
+        }
+
+        async function carregarFornecedores() {
+            try {
+                const res = await fetch('http://localhost:3000/fornecedores');
+                if (!res.ok) return;
+                const data = await res.json();
+                fornecedores = data.fornecedores || [];
+                renderizarLista();
+            } catch (_) {}
+        }
+
+        function obterInfoFornecedor(nomeOuIdFornecedor, produtoId) {
+            const prod = produtos.find(p => String(p.id) === String(produtoId));
+            const ref = (nomeOuIdFornecedor || prod?.fornecedor || '').toString().trim();
+
+            const encontrado = fornecedores.find(f =>
+                String(f.id) === ref ||
+                (f.nome && f.nome.trim().toLowerCase() === ref.toLowerCase())
+            );
+
+            const nome = encontrado?.nome || ref || 'Sem fornecedor';
+            const telefone = encontrado?.celular || encontrado?.telefone || '';
+            const instagram = encontrado?.instagram || '';
+            const localizacao = encontrado?.localizacao || '';
+            const digits = telefone.replace(/\D/g, '');
+            const zapDigits = digits.length >= 10 && !digits.startsWith('55') ? `55${digits}` : digits;
+
+            return {
+                nome,
+                telefone,
+                instagram,
+                localizacao,
+                zapLink: zapDigits.length >= 12 ? `https://wa.me/${zapDigits}` : ''
+            };
+        }
+
+        function obterPrecoCompraProduto(produtoId, fallback = 0) {
+            const prod = produtos.find(p => String(p.id) === String(produtoId));
+            const val = prod?.preco_compra !== undefined && prod?.preco_compra !== null
+                ? parseFloat(prod.preco_compra)
+                : parseFloat(fallback);
+            return Number.isNaN(val) ? 0 : val;
+        }
+
+        function obterEstoqueAtualVariacao(produtoId, skuVariacao) {
+            const prod = produtos.find(p => String(p.id) === String(produtoId));
+            if (!prod) return 0;
+            const variacao = (prod.variacoes || []).find(v => v.sku_variacao === skuVariacao);
+            return variacao ? (parseInt(variacao.estoque, 10) || 0) : 0;
+        }
+
+        async function carregarHistoricoVendas() {
+            ultimaVendaPorProduto.clear();
+            ultimaVendaPorSku.clear();
+
+            const registrarRegistro = (dataIso, itens) => {
+                const ts = dataIso ? new Date(dataIso).getTime() : 0;
+                if (!ts || Number.isNaN(ts)) return;
+
+                (itens || []).forEach(item => {
+                    const pid = item.produtoId ? String(item.produtoId) : '';
+                    const sku = (item.sku_variacao || item.skuVariacao || '').trim().toLowerCase();
+
+                    if (pid) {
+                        const atual = ultimaVendaPorProduto.get(pid) || 0;
+                        if (ts > atual) ultimaVendaPorProduto.set(pid, ts);
+                    }
+                    if (sku) {
+                        const atualSku = ultimaVendaPorSku.get(sku) || 0;
+                        if (ts > atualSku) ultimaVendaPorSku.set(sku, ts);
+                    }
+                });
+            };
+
+            try {
+                const resPdv = await fetch('http://localhost:3000/vendas-pdv');
+                if (resPdv.ok) {
+                    const dataPdv = await resPdv.json();
+                    (dataPdv.vendas || []).forEach(v => registrarRegistro(v.data, v.itens));
+                }
+            } catch (_) {}
+
+            try {
+                const resPed = await fetch('http://localhost:3000/pedidos');
+                if (resPed.ok) {
+                    const dataPed = await resPed.json();
+                    (dataPed.pedidos || []).forEach(p => {
+                        if (p.status !== 'cancelado') {
+                            registrarRegistro(p.data, p.itens);
+                        }
+                    });
+                }
+            } catch (_) {}
+        }
+
+        function obterTimestampUltimaVenda(produto) {
+            const porId = ultimaVendaPorProduto.get(String(produto.id)) || 0;
+            let porSku = 0;
+
+            (produto.variacoes || []).forEach(v => {
+                const sku = (v.sku_variacao || '').trim().toLowerCase();
+                if (sku) {
+                    const t = ultimaVendaPorSku.get(sku) || 0;
+                    if (t > porSku) porSku = t;
+                }
+            });
+
+            return Math.max(porId, porSku);
+        }
+
+        function formatarDataCurta(ts) {
+            if (!ts) return '';
+            const d = new Date(ts);
+            if (Number.isNaN(d.getTime())) return '';
+            return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+        }
+
+        async function carregarProdutos() {
+            try {
+                const res = await fetch('http://localhost:3000/produtos');
+                const data = await res.json();
+                produtos = data.produtos || [];
+                renderizarProdutos();
+                renderizarLista();
+            } catch (err) {
+                console.error(err);
+                document.getElementById('texto-contador').innerText = 'Erro ao carregar produtos';
+            }
+        }
+
+        function renderizarProdutos() {
+            const termo = document.getElementById('campo-busca').value.toLowerCase().trim();
+            const filtro = document.getElementById('filtro-estoque').value;
+            const grid = document.getElementById('grid-produtos');
+            const contador = document.getElementById('texto-contador');
+
+            const filtrados = produtos
+                .map((p, idx) => ({
+                    ...p,
+                    _idx: idx,
+                    _ultimaVenda: obterTimestampUltimaVenda(p)
+                }))
+                .filter(p => {
+                    const vars = p.variacoes || [];
+                    const totalEst = vars.reduce((s, v) => s + (parseInt(v.estoque, 10) || 0), 0);
+                    const qtdZeradas = vars.filter(v => (parseInt(v.estoque, 10) || 0) <= 0).length;
+
+                    if (filtro === 'com_falta' && qtdZeradas === 0) return false;
+                    if (filtro === 'esgotado' && totalEst > 0) return false;
+
+                    if (!termo) return true;
+                    return (p.nome || '').toLowerCase().includes(termo) ||
+                        (p.sku || '').toLowerCase().includes(termo);
+                })
+                .sort((a, b) => {
+                    if (b._ultimaVenda !== a._ultimaVenda) {
+                        return b._ultimaVenda - a._ultimaVenda;
+                    }
+                    return b._idx - a._idx;
+                });
+
+            contador.innerText = `${filtrados.length} ${filtrados.length === 1 ? 'produto' : 'produtos'} • Ordenado por últimos vendidos`;
+
+            if (!filtrados.length) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 36px; color: #a1a1aa;">Nenhum produto encontrado.</div>';
+                return;
+            }
+
+            grid.innerHTML = filtrados.map(p => {
+                const vars = p.variacoes || [];
+                const totalEst = vars.reduce((s, v) => s + (parseInt(v.estoque, 10) || 0), 0);
+                const zeradas = vars.filter(v => (parseInt(v.estoque, 10) || 0) <= 0).length;
+                const dataVendaStr = formatarDataCurta(p._ultimaVenda);
+
+                let badge = '';
+                if (totalEst <= 0) {
+                    badge = '<span class="tag-esgotado">ESGOTADO</span>';
+                } else if (zeradas > 0) {
+                    badge = `<span class="tag-falta">${zeradas} ${zeradas === 1 ? 'FALTA' : 'FALTAM'}</span>`;
+                }
+
+                return `
+                    <div class="prod-card" onclick="abrirModal('${p.id}')">
+                        <div class="prod-img">
+                            <span class="tag-sku">${p.sku || 'S/ SKU'}</span>
+                            ${badge}
+                            <img src="http://localhost:3000/${p.imagem_principal || 'admin/img/sem-foto.jpg'}" alt="${p.nome}">
+                        </div>
+                        <div class="prod-info">
+                            <div class="prod-nome">${p.nome}</div>
+                            <div class="prod-sub" style="color: ${zeradas > 0 ? '#e11d48' : '#059669'};">
+                                ${zeradas > 0 ? `${zeradas} de ${vars.length} fora de estoque` : `${totalEst} un. em estoque`}
+                            </div>
+                            ${dataVendaStr ? `<div style="font-size: 10px; color: #71717a; font-weight: 600;">Última venda: ${dataVendaStr}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function abrirModal(produtoId) {
+            const p = produtos.find(item => String(item.id) === String(produtoId));
+            if (!p) return;
+
+            produtoAtual = p;
+            const custoUnit = parseFloat(p.preco_compra || 0) || 0;
+            document.getElementById('m-sku').innerText = p.sku || '';
+            document.getElementById('m-nome').innerText = p.nome;
+            document.getElementById('m-detalhe').innerText =
+                `Valor de compra: ${fmtBRL(custoUnit)} • Fornecedor: ${p.fornecedor || 'Não informado'}`;
+
+            const vars = p.variacoes || [];
+            const btnTodas = document.getElementById('btn-add-todas');
+            btnTodas.style.display = vars.length > 0 ? 'inline-block' : 'none';
+            btnTodas.innerText = '+ Enviar Todas';
+
+            document.getElementById('m-lista').innerHTML = vars.map(v => {
+                const est = parseInt(v.estoque, 10) || 0;
+                const zerada = est <= 0;
+                const jaTem = listaRepor.some(i => i.sku_variacao === v.sku_variacao);
+                const skuKey = (v.sku_variacao || '').trim().toLowerCase();
+                const tsVar = ultimaVendaPorSku.get(skuKey) || 0;
+                const dataVarStr = formatarDataCurta(tsVar);
+
+                let cls = 'com-estoque';
+                let dir = '';
+
+                if (jaTem) {
+                    cls = 'adicionada';
+                    dir = `<span style="font-size: 12px; font-weight: 800; color: #047857;"><i class="bi bi-check-circle-fill"></i> Na lista</span>`;
+                } else if (zerada) {
+                    cls = 'zerada';
+                    dir = `<span style="font-size: 12px; font-weight: 800; color: #e11d48;"><i class="bi bi-plus-circle-fill"></i> 0 un. · Repor</span>`;
+                } else {
+                    cls = 'com-estoque';
+                    dir = `<span style="font-size: 12px; font-weight: 800; color: #059669;"><i class="bi bi-plus-circle-fill"></i> ${est} un. · Repor</span>`;
+                }
+
+                return `
+                    <div class="var-item ${cls}" onclick="adicionarItem('${p.id}', '${v.sku_variacao}')">
+                        <div>
+                            <strong style="font-size: 14px; color: #18181b;">${v.cor || 'Padrão'} · ${v.tamanho || 'Único'}</strong>
+                            <div style="font-size: 11px; font-family: monospace; color: #71717a;">
+                                ${v.sku_variacao || ''} • Custo: ${fmtBRL(custoUnit)}${dataVarStr ? ` • Vendido ${dataVarStr}` : ''}
+                            </div>
+                        </div>
+                        <div>${dir}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('modal-var').classList.add('aberto');
+        }
+
+        function fecharModal() {
+            document.getElementById('modal-var').classList.remove('aberto');
+            produtoAtual = null;
+        }
+
+        async function adicionarItem(produtoId, skuVariacao) {
+            const p = produtos.find(item => String(item.id) === String(produtoId));
+            const v = p?.variacoes?.find(item => item.sku_variacao === skuVariacao);
+            if (!p || !v) return;
+
+            const custoUnit = parseFloat(p.preco_compra || 0) || 0;
+
+            if (!listaRepor.some(i => i.sku_variacao === skuVariacao)) {
+                listaRepor.unshift({
+                    produtoId: p.id,
+                    nome: p.nome,
+                    sku: p.sku,
+                    sku_variacao: v.sku_variacao,
+                    cor: v.cor,
+                    tamanho: v.tamanho,
+                    fornecedor: p.fornecedor || '',
+                    preco_compra: custoUnit,
+                    imagem: p.imagem_principal || '',
+                    qtd_repor: 1
+                });
+                salvarLocal();
+                renderizarLista();
+                mostrarToast(`Adicionado: ${p.nome} (${v.cor} / ${v.tamanho})`);
+                if (produtoAtual) abrirModal(produtoId);
+            }
+
+            try {
+                await fetch('http://localhost:3000/api/reposicao', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        produtoId: p.id,
+                        nome: p.nome,
+                        sku: p.sku,
+                        sku_variacao: v.sku_variacao,
+                        cor: v.cor,
+                        tamanho: v.tamanho,
+                        fornecedor: p.fornecedor || '',
+                        preco_compra: custoUnit,
+                        imagem: p.imagem_principal || '',
+                        qtd_repor: 1
+                    })
+                });
+            } catch (_) {}
+        }
+
+        async function adicionarTodasVariacoes() {
+            if (!produtoAtual) return;
+            for (const v of (produtoAtual.variacoes || [])) {
+                await adicionarItem(produtoAtual.id, v.sku_variacao);
+            }
+        }
+
+        function alterarQtd(skuVariacao, delta) {
+            const item = listaRepor.find(i => i.sku_variacao === skuVariacao);
+            if (!item) return;
+            item.qtd_repor = Math.max(1, (parseInt(item.qtd_repor, 10) || 1) + delta);
+            salvarLocal();
+            renderizarLista();
+            fetch(`http://localhost:3000/api/reposicao/${encodeURIComponent(skuVariacao)}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ qtd_repor: item.qtd_repor })
+            }).catch(() => {});
+        }
+
+        function removerItem(skuVariacao) {
+            listaRepor = listaRepor.filter(i => i.sku_variacao !== skuVariacao);
+            salvarLocal();
+            renderizarLista();
+            if (produtoAtual) abrirModal(produtoAtual.id);
+            fetch(`http://localhost:3000/api/reposicao/${encodeURIComponent(skuVariacao)}`, {
+                method: 'DELETE'
+            }).catch(() => {});
+        }
+
+        function limparLista() {
+            if (!listaRepor.length) return;
+            listaRepor = [];
+            contatosFeitos = {};
+            salvarLocal();
+            renderizarLista();
+            if (produtoAtual) abrirModal(produtoAtual.id);
+            mostrarToast('Lista limpa');
+            fetch('http://localhost:3000/api/reposicao', { method: 'DELETE' }).catch(() => {});
+        }
+
+        function agruparListaPorProduto() {
+            const gruposMap = new Map();
+
+            listaRepor.forEach(item => {
+                const chave = String(item.produtoId || item.sku || item.nome);
+                const prodAtual = produtos.find(p => String(p.id) === String(item.produtoId));
+                const custoUnit = obterPrecoCompraProduto(item.produtoId, item.preco_compra);
+                const qtd = Math.max(1, parseInt(item.qtd_repor, 10) || 1);
+
+                if (!gruposMap.has(chave)) {
+                    gruposMap.set(chave, {
+                        chaveGrupo: chave,
+                        produtoId: item.produtoId,
+                        nome: prodAtual?.nome || item.nome,
+                        sku: prodAtual?.sku || item.sku || '',
+                        imagem: prodAtual?.imagem_principal || item.imagem || 'admin/img/sem-foto.jpg',
+                        fornecedorRef: prodAtual?.fornecedor || item.fornecedor || '',
+                        precoCompraUnit: custoUnit,
+                        variacoes: [],
+                        totalUnidades: 0,
+                        subtotalCompra: 0
+                    });
+                }
+
+                const grupo = gruposMap.get(chave);
+                grupo.variacoes.push({
+                    ...item,
+                    qtd_repor: qtd,
+                    preco_compra: custoUnit,
+                    subtotalItem: custoUnit * qtd
+                });
+                grupo.totalUnidades += qtd;
+                grupo.subtotalCompra += custoUnit * qtd;
+            });
+
+            return Array.from(gruposMap.values());
+        }
+
+        function renderizarLista() {
+            const box = document.getElementById('lista-repor');
+            const grupos = agruparListaPorProduto();
+
+            const totalUn = grupos.reduce((s, g) => s + g.totalUnidades, 0);
+            const custoTotal = grupos.reduce((s, g) => s + g.subtotalCompra, 0);
+
+            document.getElementById('resumo-itens').innerText =
+                `${grupos.length} ${grupos.length === 1 ? 'produto' : 'produtos'} (${totalUn} un.)`;
+            document.getElementById('resumo-custo').innerText = fmtBRL(custoTotal);
+            document.getElementById('rodape-custo').innerText = fmtBRL(custoTotal);
+
+            if (!grupos.length) {
+                box.innerHTML = `
+                    <div style="text-align: center; padding: 36px 14px; color: #a1a1aa; font-size: 13px;">
+                        Nenhum item na lista ainda.<br>Clique em um produto ao lado para adicionar variações.
+                    </div>
+                `;
+                return;
+            }
+
+            box.innerHTML = grupos.map(grupo => {
+                const forn = obterInfoFornecedor(grupo.fornecedorRef, grupo.produtoId);
+                const pedidoFeito = estaContatado(grupo);
+                const sig = assinaturaGrupo(grupo).replace(/'/g, "\\'");
+
+                const linhasVariacoes = grupo.variacoes.map(v => {
+                    const estAtual = obterEstoqueAtualVariacao(grupo.produtoId, v.sku_variacao);
+                    const aindaTem = estAtual > 0;
+                    const estoqueFinal = estAtual + v.qtd_repor;
+
+                    const estiloLinha = aindaTem
+                        ? 'background: #fffbeb; border-color: #fde68a;'
+                        : 'background: #ffffff; border-color: #e4e4e7;';
+
+                    const badgeEstoque = aindaTem
+                        ? `<span style="display: inline-flex; align-items: center; gap: 3px; background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-left: 6px;">
+                               Tem ${estAtual} na loja
+                           </span>`
+                        : `<span style="display: inline-flex; align-items: center; background: #fee2e2; color: #b91c1c; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-left: 6px;">
+                               Zerado
+                           </span>`;
+
+                    return `
+                        <div class="var-linha-lista" style="${estiloLinha}">
+                            <div style="min-width: 0;">
+                                <div style="display: flex; align-items: center; flex-wrap: wrap;">
+                                    <strong style="color: #18181b;">${v.cor || 'Padrão'} · ${v.tamanho || 'Único'}</strong>
+                                    ${badgeEstoque}
+                                </div>
+                                <div style="font-size: 11px; color: #71717a; margin-top: 2px;">
+                                    Subtotal: <strong>${fmtBRL(v.subtotalItem)}</strong>
+                                    ${aindaTem ? ` • <span style="color: #92400e; font-weight: 700;">Ficará com ${estoqueFinal} un.</span>` : ''}
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                                <div class="qtd-box" style="${aindaTem ? 'background: #ffffff; border-color: #fcd34d;' : ''}">
+                                    <button type="button" onclick="alterarQtd('${v.sku_variacao}', -1)">-</button>
+                                    <span style="font-size: 12px; font-weight: 800; min-width: 16px; text-align: center;">${v.qtd_repor}</span>
+                                    <button type="button" onclick="alterarQtd('${v.sku_variacao}', 1)">+</button>
+                                </div>
+                                <button type="button" onclick="removerItem('${v.sku_variacao}')" title="Remover variação"
+                                    style="background: none; border: none; color: #e11d48; cursor: pointer; font-size: 14px; padding: 2px 4px;">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="grupo-produto-card ${pedidoFeito ? 'contatado' : ''}">
+                        <div class="grupo-topo">
+                            <div class="grupo-produto-trigger" onclick="abrirModal('${grupo.produtoId}')" title="Clique para ver ou adicionar variações deste produto">
+                                <img class="grupo-img" src="http://localhost:3000/${grupo.imagem}" alt="${grupo.nome}">
+                                <div style="min-width: 0;">
+                                    <div class="grupo-titulo-nome">
+                                        ${grupo.nome}
+                                        ${pedidoFeito ? `<span style="display: inline-block; background: #16a34a; color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle;">PEDIDO FEITO</span>` : ''}
+                                    </div>
+                                    <div style="font-size: 11px; color: #71717a; font-weight: 600; margin-top: 2px;">
+                                        Custo: <strong>${fmtBRL(grupo.precoCompraUnit)}</strong> un. • Total: <strong style="color: #059669;">${fmtBRL(grupo.subtotalCompra)}</strong>
+                                    </div>
+                                    <div style="font-size: 10.5px; color: #d16c7c; font-weight: 700; margin-top: 2px;">
+                                        <i class="bi bi-box-arrow-up-right"></i> Ver variações (${grupo.totalUnidades} un.)
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="fornecedor-box">
+                                <div class="fornecedor-nome" title="${forn.nome}">
+                                    <i class="bi bi-shop" style="color: #d16c7c;"></i> ${forn.nome}
+                                </div>
+                                ${forn.telefone ? `
+                                    <div class="fornecedor-contato">
+                                        <i class="bi bi-telephone"></i> ${forn.telefone}
+                                    </div>
+                                ` : ''}
+                                ${forn.instagram ? `
+                                    <div class="fornecedor-contato">
+                                        <i class="bi bi-instagram"></i> ${forn.instagram}
+                                    </div>
+                                ` : ''}
+                                ${!forn.telefone && !forn.instagram && forn.localizacao ? `
+                                    <div class="fornecedor-contato">
+                                        <i class="bi bi-geo-alt"></i> ${forn.localizacao}
+                                    </div>
+                                ` : ''}
+                                ${!forn.telefone && !forn.instagram && !forn.localizacao ? `
+                                    <div style="color: #94a3b8; font-size: 10.5px;">Sem contato</div>
+                                ` : ''}
+                                ${forn.zapLink ? `
+                                    <a href="${forn.zapLink}" target="_blank" rel="noopener" class="link-zap" onclick="event.stopPropagation()">
+                                        <i class="bi bi-whatsapp"></i> Chamar no Zap
+                                    </a>
+                                ` : ''}
+                                <button type="button" class="btn-contatado ${pedidoFeito ? 'marcado' : ''}"
+                                    onclick="event.stopPropagation(); alternarContatoFornecedor('${grupo.chaveGrupo}', '${sig}')">
+                                    <i class="bi ${pedidoFeito ? 'bi-check-circle-fill' : 'bi-chat-dots'}"></i>
+                                    ${pedidoFeito ? 'Já contatado' : 'Marcar contato'}
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grupo-variacoes">
+                            ${linhasVariacoes}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function copiarLista() {
+            const grupos = agruparListaPorProduto();
+            if (!grupos.length) {
+                mostrarToast('Lista vazia!');
+                return;
+            }
+
+            const custoTotal = grupos.reduce((s, g) => s + g.subtotalCompra, 0);
+            const linhas = ['*LISTA DE REPOSIÇÃO - ER FASHION*\n'];
+
+            grupos.forEach((g, idx) => {
+                const forn = obterInfoFornecedor(g.fornecedorRef, g.produtoId);
+                const contatoStr = [forn.nome, forn.telefone, forn.instagram].filter(Boolean).join(' | ');
+                const statusPedido = estaContatado(g) ? ' [PEDIDO FEITO]' : '';
+                linhas.push(`${idx + 1}. *${g.nome}*${statusPedido} — ${fmtBRL(g.subtotalCompra)}`);
+                if (contatoStr) linhas.push(`   Fornecedor: ${contatoStr}`);
+                g.variacoes.forEach(v => {
+                    linhas.push(`   • ${v.cor || 'Padrão'} / ${v.tamanho || 'Único'}: *${v.qtd_repor} un.* (${fmtBRL(v.subtotalItem)})`);
+                });
+            });
+
+            linhas.push(`\n*TOTAL DE COMPRA: ${fmtBRL(custoTotal)}*`);
+
+            navigator.clipboard.writeText(linhas.join('\n')).then(() => {
+                mostrarToast('Lista copiada com valores e fornecedores!');
+            });
+        }
+    </script>
+
+</body>
+</html>

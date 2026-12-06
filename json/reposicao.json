@@ -1,0 +1,102 @@
+{
+  "itens": [
+    {
+      "id": "2903e588-3bdc-4ab4-bb86-1d7726efb7ac",
+      "produtoId": "ed5228e0-3d35-4e1d-9101-6f4d67ba64ba",
+      "nome": "Macaquinho Alfaiataria",
+      "sku": "MAC0009",
+      "sku_variacao": "MAC0009VMU",
+      "cor": "VERMELHO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "ca9565f1-d887-44f6-b853-8f423d61c955",
+      "preco_compra": 45,
+      "imagem": "uploads/produtos/1795549583462-IMG_1196.jpg",
+      "qtd_repor": 1,
+      "adicionado_em": "2026-12-06T22:00:19.824Z"
+    },
+    {
+      "id": "e66d096c-1c9e-497e-90aa-02ad6fadec69",
+      "produtoId": "ed5228e0-3d35-4e1d-9101-6f4d67ba64ba",
+      "nome": "Macaquinho Alfaiataria",
+      "sku": "MAC0009",
+      "sku_variacao": "MAC0009RSCU",
+      "cor": "ROSA CLARO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "ca9565f1-d887-44f6-b853-8f423d61c955",
+      "preco_compra": 45,
+      "imagem": "uploads/produtos/1795549583462-IMG_1196.jpg",
+      "qtd_repor": 1,
+      "adicionado_em": "2026-12-06T22:00:19.307Z"
+    },
+    {
+      "id": "aa76c9d4-d711-4af8-976f-bb5f7cf99c23",
+      "produtoId": "ed7774f7-ee12-454a-8518-d504a787ab8d",
+      "nome": "Cropped",
+      "sku": "CRO0051",
+      "sku_variacao": "CRO0051NDU",
+      "cor": "NUDE",
+      "tamanho": "ÚNICO",
+      "fornecedor": "0a2e3b3e-2fe4-4f12-a6ea-d187a63eb489",
+      "preco_compra": 20,
+      "imagem": "uploads/produtos/1795552293998-IMG_1201.jpg",
+      "qtd_repor": 3,
+      "adicionado_em": "2026-12-06T21:56:51.584Z"
+    },
+    {
+      "id": "92b98a76-6197-4c0d-98c0-08335c54a9d3",
+      "produtoId": "51638733-d68b-4e54-8d7d-471d72e5a3b5",
+      "nome": "Cropped Poliamida",
+      "sku": "CRO0055",
+      "sku_variacao": "CRO0055VMU",
+      "cor": "VERMELHO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "Não informado",
+      "preco_compra": 25,
+      "imagem": "uploads/produtos/1796391093151-Gemini_Generated_Image (1).jpeg",
+      "qtd_repor": 1,
+      "adicionado_em": "2026-12-06T21:55:57.741Z"
+    },
+    {
+      "id": "a95c9ca0-b5d8-4db9-b4a3-0d35399e76fc",
+      "produtoId": "ed7774f7-ee12-454a-8518-d504a787ab8d",
+      "nome": "Cropped",
+      "sku": "CRO0051",
+      "sku_variacao": "CRO0051VMU",
+      "cor": "VERMELHO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "0a2e3b3e-2fe4-4f12-a6ea-d187a63eb489",
+      "preco_compra": 20,
+      "imagem": "uploads/produtos/1795552293998-IMG_1201.jpg",
+      "qtd_repor": 2,
+      "adicionado_em": "2026-12-06T21:55:47.436Z"
+    },
+    {
+      "id": "86c3442a-e5c2-40fd-bc7b-11779923bbe0",
+      "produtoId": "ed7774f7-ee12-454a-8518-d504a787ab8d",
+      "nome": "Cropped",
+      "sku": "CRO0051",
+      "sku_variacao": "CRO0051BRU",
+      "cor": "BRANCO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "0a2e3b3e-2fe4-4f12-a6ea-d187a63eb489",
+      "preco_compra": 20,
+      "imagem": "uploads/produtos/1795552293998-IMG_1201.jpg",
+      "qtd_repor": 3,
+      "adicionado_em": "2026-12-06T21:55:46.893Z"
+    },
+    {
+      "id": "5fbade42-6b76-4070-81db-d939750bda4a",
+      "produtoId": "ed7774f7-ee12-454a-8518-d504a787ab8d",
+      "nome": "Cropped",
+      "sku": "CRO0051",
+      "sku_variacao": "CRO0051PRU",
+      "cor": "PRETO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "0a2e3b3e-2fe4-4f12-a6ea-d187a63eb489",
+      "preco_compra": 20,
+      "imagem": "uploads/produtos/1795552293998-IMG_1201.jpg",
+      "qtd_repor": 1,
+      "adicionado_em": "2026-12-06T21:55:46.574Z"
+    }
+  ]
+}

@@ -892,6 +892,19 @@
       "ultima-compra": "25/11/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "eeb4f468-00e6-4004-8140-619721d8c711",
+      "nome": "Kediva",
+      "telefone": "2196967808",
+      "celular": "",
+      "localizacao": "Feirão Azul - Caxias",
+      "instagram": "",
+      "produto_principal": "Poliamida",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "06/12/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
