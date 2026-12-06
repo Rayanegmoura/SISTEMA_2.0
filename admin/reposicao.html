@@ -1264,8 +1264,8 @@
                                 ${!forn.telefone && !forn.instagram && !forn.localizacao ? `
                                     <div style="color: #94a3b8; font-size: 10.5px;">Sem contato</div>
                                 ` : ''}
-                                ${forn.zapLink ? `
-                                    <a href="${forn.zapLink}" target="_blank" rel="noopener" class="link-zap" onclick="event.stopPropagation()">
+                               ${forn.zapLink ? `
+                                    <a href="${gerarLinkZapGrupo(grupo, forn)}" target="_blank" rel="noopener" class="link-zap" onclick="event.stopPropagation()">
                                         <i class="bi bi-whatsapp"></i> Chamar no Zap
                                     </a>
                                 ` : ''}
@@ -1283,6 +1283,29 @@
                     </div>
                 `;
             }).join('');
+        }
+
+        function formatarCorTamanho(v) {
+            const cor = (v?.cor || 'Padrão').trim();
+            const tamBruto = (v?.tamanho || '').trim();
+            const ehUnico = !tamBruto || tamBruto.toLowerCase() === 'único' || tamBruto.toLowerCase() === 'unico';
+            return ehUnico ? cor : `${cor} · ${tamBruto}`;
+        }
+
+        function gerarLinkZapGrupo(grupo, forn) {
+            if (!forn.zapLink) return '';
+
+            const linhas = [
+                `Olá! Gostaria de ver reposição para *${grupo.nome}*:`
+            ];
+
+            grupo.variacoes.forEach(v => {
+                const rotulo = formatarCorTamanho(v);
+                linhas.push(`• *${rotulo}*: ${v.qtd_repor} ${v.qtd_repor === 1 ? 'un.' : 'un.'}`);
+            });
+
+            const textoCodificado = encodeURIComponent(linhas.join('\n'));
+            return `${forn.zapLink}?text=${textoCodificado}`;
         }
 
         function copiarLista() {

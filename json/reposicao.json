@@ -1,21 +1,63 @@
 {
   "itens": [
     {
-      "id": "2903e588-3bdc-4ab4-bb86-1d7726efb7ac",
-      "produtoId": "ed5228e0-3d35-4e1d-9101-6f4d67ba64ba",
-      "nome": "Macaquinho Alfaiataria",
-      "sku": "MAC0009",
-      "sku_variacao": "MAC0009VMU",
-      "cor": "VERMELHO",
+      "id": "70b7792a-0a39-4093-b6f6-2eb325c45544",
+      "produtoId": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
+      "nome": "Vestido Midi Drapeado",
+      "sku": "VEM0001",
+      "sku_variacao": "VEM0001OFWU",
+      "cor": "OFF WHITE",
       "tamanho": "ÚNICO",
-      "fornecedor": "ca9565f1-d887-44f6-b853-8f423d61c955",
-      "preco_compra": 45,
-      "imagem": "uploads/produtos/1795549583462-IMG_1196.jpg",
-      "qtd_repor": 1,
-      "adicionado_em": "2026-12-06T22:00:19.824Z"
+      "fornecedor": "50cc20b8-75d6-4c64-b6be-5f3ecc5b3854",
+      "preco_compra": 50,
+      "imagem": "uploads/produtos/1769753793142-IMG_9589.jpg",
+      "qtd_repor": 2,
+      "adicionado_em": "2026-12-06T22:30:17.255Z"
     },
     {
-      "id": "e66d096c-1c9e-497e-90aa-02ad6fadec69",
+      "id": "1bea246e-fe60-423c-ab97-38752ee6ec5b",
+      "produtoId": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
+      "nome": "Vestido Midi Drapeado",
+      "sku": "VEM0001",
+      "sku_variacao": "VEM0001VMU",
+      "cor": "VERMELHO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "50cc20b8-75d6-4c64-b6be-5f3ecc5b3854",
+      "preco_compra": 50,
+      "imagem": "uploads/produtos/1769753793142-IMG_9589.jpg",
+      "qtd_repor": 2,
+      "adicionado_em": "2026-12-06T22:29:36.999Z"
+    },
+    {
+      "id": "e7df4db0-773a-4335-8b33-acbdec070812",
+      "produtoId": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
+      "nome": "Vestido Midi Drapeado",
+      "sku": "VEM0001",
+      "sku_variacao": "VEM0001ARMU",
+      "cor": "AMARELO MANTEIGA",
+      "tamanho": "ÚNICO",
+      "fornecedor": "50cc20b8-75d6-4c64-b6be-5f3ecc5b3854",
+      "preco_compra": 50,
+      "imagem": "uploads/produtos/1769753793142-IMG_9589.jpg",
+      "qtd_repor": 1,
+      "adicionado_em": "2026-12-06T22:29:35.903Z"
+    },
+    {
+      "id": "30f24bec-f4b6-4543-b57f-6d1a5f19ca1e",
+      "produtoId": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
+      "nome": "Vestido Midi Drapeado",
+      "sku": "VEM0001",
+      "sku_variacao": "VEM0001PRU",
+      "cor": "PRETO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "50cc20b8-75d6-4c64-b6be-5f3ecc5b3854",
+      "preco_compra": 50,
+      "imagem": "uploads/produtos/1769753793142-IMG_9589.jpg",
+      "qtd_repor": 1,
+      "adicionado_em": "2026-12-06T22:29:35.030Z"
+    },
+    {
+      "id": "cb87ecc4-7d25-4cfd-84ab-a48599949b5d",
       "produtoId": "ed5228e0-3d35-4e1d-9101-6f4d67ba64ba",
       "nome": "Macaquinho Alfaiataria",
       "sku": "MAC0009",
@@ -26,7 +68,7 @@
       "preco_compra": 45,
       "imagem": "uploads/produtos/1795549583462-IMG_1196.jpg",
       "qtd_repor": 1,
-      "adicionado_em": "2026-12-06T22:00:19.307Z"
+      "adicionado_em": "2026-12-06T22:28:45.903Z"
     },
     {
       "id": "aa76c9d4-d711-4af8-976f-bb5f7cf99c23",
@@ -81,7 +123,7 @@
       "fornecedor": "0a2e3b3e-2fe4-4f12-a6ea-d187a63eb489",
       "preco_compra": 20,
       "imagem": "uploads/produtos/1795552293998-IMG_1201.jpg",
-      "qtd_repor": 3,
+      "qtd_repor": 4,
       "adicionado_em": "2026-12-06T21:55:46.893Z"
     },
     {
