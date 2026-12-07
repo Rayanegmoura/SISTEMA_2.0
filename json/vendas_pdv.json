@@ -12649,6 +12649,51 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "78a9045b-6986-4d52-a95e-f6820378085f",
+      "data": "2026-12-07T14:29:26.902Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "d4509a24-7ed4-4037-80f4-e34750223e8f",
+          "nome": "Blusa Regata Renda",
+          "sku_variacao": "BLU0014ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "a634ee37-9919-4320-8220-f44f277cb707",
+          "nome": "Short Alfaiataria ",
+          "sku_variacao": "SHO0016NDGG",
+          "variacaoInfo": "NUDE / GG",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012ARMGG",
+          "variacaoInfo": "AMARELO MANTEIGA / GG",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "ed7774f7-ee12-454a-8518-d504a787ab8d",
+          "nome": "Cropped",
+          "sku_variacao": "CRO0051NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 220,
+      "desconto": 0,
+      "total": 220,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
