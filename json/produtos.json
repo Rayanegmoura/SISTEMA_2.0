@@ -10993,7 +10993,7 @@
         {
           "cor": "PRETO",
           "tamanho": "G2",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0013PRG2"
         },
         {
@@ -11043,7 +11043,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:57:59.799Z",
-      "atualizado_em": "2026-11-28T16:26:17.734Z"
+      "atualizado_em": "2026-12-07T18:19:12.174Z"
     },
     {
       "id": "09115f29-9882-4b1f-9c9b-7bc227f60793",
