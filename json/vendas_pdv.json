@@ -12765,6 +12765,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "956c9567-4865-4d8e-9519-16f5686db321",
+      "data": "2026-12-07T21:00:08.545Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "f8bdc741-356b-40f8-9533-daafb3c3bc4d",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0049RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
