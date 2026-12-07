@@ -10886,13 +10886,13 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "P",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0012AZCP"
         },
         {
           "cor": "AZUL CLARO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012AZCM"
         },
         {
@@ -10954,7 +10954,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-04T20:41:06.896Z"
+      "atualizado_em": "2026-12-07T13:29:26.292Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",

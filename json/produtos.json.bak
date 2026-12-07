@@ -10892,7 +10892,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012AZCM"
         },
         {
@@ -10954,7 +10954,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-04T20:41:06.896Z"
+      "atualizado_em": "2026-12-07T13:25:42.179Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
@@ -11665,6 +11665,12 @@
           "tamanho": "ÚNICO",
           "estoque": 0,
           "sku_variacao": "VEM0016VDOU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0016VMU"
         }
       ],
       "medidas": {
@@ -11690,7 +11696,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T19:59:04.732Z",
-      "atualizado_em": "2026-10-07T15:23:29.654Z"
+      "atualizado_em": "2026-12-06T22:57:47.837Z"
     },
     {
       "id": "341c6419-67ef-4183-92f6-15f4c9b04ef9",
