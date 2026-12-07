@@ -14456,7 +14456,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0042VMU"
         },
         {
@@ -14496,7 +14496,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T17:49:38.947Z",
-      "atualizado_em": "2026-12-02T15:22:09.447Z"
+      "atualizado_em": "2026-12-07T15:02:09.773Z"
     },
     {
       "id": "0a4d6dcd-d2f3-4f7a-85cd-797f358a846d",
@@ -16778,7 +16778,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0013VMU"
         },
         {
@@ -16826,7 +16826,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T18:54:27.997Z",
-      "atualizado_em": "2026-12-05T17:10:22.102Z"
+      "atualizado_em": "2026-12-07T15:02:09.773Z"
     },
     {
       "id": "ed5228e0-3d35-4e1d-9101-6f4d67ba64ba",
