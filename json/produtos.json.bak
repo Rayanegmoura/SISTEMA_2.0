@@ -17263,7 +17263,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEL0014AZU"
         },
         {
@@ -17295,7 +17295,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T16:35:53.943Z",
-      "atualizado_em": "2026-11-25T18:01:07.484Z"
+      "atualizado_em": "2026-12-08T20:14:42.790Z"
     },
     {
       "id": "d4509a24-7ed4-4037-80f4-e34750223e8f",

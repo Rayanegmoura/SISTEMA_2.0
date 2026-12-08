@@ -13012,6 +13012,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "de5977cb-925e-4d4a-bd7e-c93d75f1dd54",
+      "data": "2026-12-08T21:43:29.270Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "a634ee37-9919-4320-8220-f44f277cb707",
+          "nome": "Short Alfaiataria ",
+          "sku_variacao": "SHO0016BRP",
+          "variacaoInfo": "BRANCO / P",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "d425dd35-0898-4c28-a09e-28f8409371ed",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0053VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 100,
+      "desconto": 0,
+      "total": 100,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
