@@ -12807,6 +12807,35 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "08903c4d-d8ef-4ad2-b1f4-73c86046e72c",
+      "data": "2026-12-08T17:05:35.950Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "0ec49e89-b8df-4402-bc0f-45f790916025",
+          "nome": "Body Poliamida",
+          "sku_variacao": "BOD0009MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 80,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "c1ad3473-fa8c-48ef-b9a3-23a9ca620ac4",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0034VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 220,
+      "desconto": 0,
+      "total": 220,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
