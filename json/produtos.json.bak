@@ -10736,7 +10736,7 @@
         {
           "cor": "PRETO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012PRGG"
         },
         {
@@ -10954,7 +10954,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-07T14:29:26.903Z"
+      "atualizado_em": "2026-12-08T17:24:07.497Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
@@ -17045,7 +17045,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "COR0001PRU"
         },
         {
@@ -17101,7 +17101,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T20:40:35.066Z",
-      "atualizado_em": "2026-12-05T17:10:22.102Z"
+      "atualizado_em": "2026-12-08T17:24:07.497Z"
     },
     {
       "id": "c90aeb8c-f490-4c57-ab39-92cfaa66cdec",
