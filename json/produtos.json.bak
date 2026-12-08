@@ -16391,7 +16391,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0016BRP"
         },
         {
@@ -16678,7 +16678,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-07T14:29:26.903Z"
+      "atualizado_em": "2026-12-08T21:43:29.270Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
@@ -17912,7 +17912,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0053VMU"
         },
         {
@@ -17951,7 +17951,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T19:39:55.875Z",
-      "atualizado_em": "2026-12-04T17:37:16.868Z"
+      "atualizado_em": "2026-12-08T21:43:29.270Z"
     },
     {
       "id": "e06b60e4-c13e-4d94-93ad-63eee97dba24",
