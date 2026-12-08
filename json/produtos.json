@@ -16847,7 +16847,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MAC0009ARMU"
         },
         {
@@ -16891,7 +16891,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T19:46:23.396Z",
-      "atualizado_em": "2026-12-05T15:59:41.089Z"
+      "atualizado_em": "2026-12-08T21:53:18.283Z"
     },
     {
       "id": "43c1bbd3-a81f-4afb-9da8-c3f4bf05fe75",

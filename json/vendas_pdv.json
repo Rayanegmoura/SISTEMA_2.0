@@ -13062,6 +13062,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "1f6351f1-6109-4654-a45e-19d4d8916456",
+      "data": "2026-12-08T21:53:18.283Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "ed5228e0-3d35-4e1d-9101-6f4d67ba64ba",
+          "nome": "Macaquinho Alfaiataria",
+          "sku_variacao": "MAC0009ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 120,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 120,
+      "desconto": 0,
+      "total": 120,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
