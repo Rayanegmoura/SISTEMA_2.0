@@ -13125,27 +13125,6 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
-    },
-    {
-      "id": "e6cda03c-ad54-42d6-aca9-cc3a62c7a3c0",
-      "data": "2026-12-09T03:01:13.179Z",
-      "clienteId": null,
-      "itens": [
-        {
-          "produtoId": "31d36b3d-e7d0-4af6-99df-a3fc3fe2ae32",
-          "nome": "Vestido Curto Suplex",
-          "sku_variacao": "VEC0007PRU",
-          "variacaoInfo": "PRETO / ÚNICO",
-          "preco": 59.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 59.9,
-      "desconto": 0,
-      "total": 59.9,
-      "formaPagamento": "dinheiro",
-      "valor_recebido": 0,
-      "troco": 0
     }
   ]
 }
