@@ -13125,6 +13125,35 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "0b5fa0ce-97c0-42e6-9323-f4a5ce0b5fe2",
+      "data": "2026-12-09T12:36:05.622Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5bc39d9c-750f-4796-8c96-93c9f1e6be12",
+          "nome": "Body Poliamida",
+          "sku_variacao": "BOD0010OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
+          "nome": "Macaquinho Alfaiataria",
+          "sku_variacao": "MAC0008ARU",
+          "variacaoInfo": "AMARELO / ÚNICO",
+          "preco": 100,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 160,
+      "desconto": 0,
+      "total": 160,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

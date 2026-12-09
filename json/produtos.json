@@ -13522,7 +13522,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BOD0010OFWU"
         },
         {
@@ -13573,7 +13573,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-05T20:07:38.357Z",
-      "atualizado_em": "2026-09-12T17:05:46.601Z"
+      "atualizado_em": "2026-12-09T12:36:05.626Z"
     },
     {
       "id": "91e80d37-28ed-4137-8499-677562a31f4b",
@@ -16741,7 +16741,7 @@
         {
           "cor": "AMARELO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MAC0008ARU"
         }
       ],
@@ -16775,7 +16775,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T17:30:45.264Z",
-      "atualizado_em": "2026-11-24T17:30:45.264Z"
+      "atualizado_em": "2026-12-09T12:36:05.626Z"
     },
     {
       "id": "4228ec80-8965-4237-a228-f892de07a64c",
