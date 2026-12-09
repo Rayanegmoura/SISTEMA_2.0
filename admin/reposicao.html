@@ -528,6 +528,7 @@
                 grid-template-columns: 1fr;
                 padding: 16px;
             }
+
             .sticky-col {
                 position: static;
             }
@@ -751,7 +752,8 @@
             <span class="brand-dot"><i class="bi bi-arrow-repeat"></i></span>
             <div>
                 <h1 style="margin: 0; font-size: 17px; font-weight: 800; color: #18181b;">Reposição de Estoque</h1>
-                <small style="color: #71717a; font-size: 12px;">Clique no produto para ver variações e montar sua lista</small>
+                <small style="color: #71717a; font-size: 12px;">Clique no produto para ver variações e montar sua
+                    lista</small>
             </div>
         </div>
 
@@ -763,8 +765,8 @@
     <main class="main-wrap">
         <section class="card-painel">
             <div class="barra-filtros">
-                <input type="text" id="campo-busca" class="input-busca"
-                    placeholder="Buscar produto ou SKU..." oninput="renderizarProdutos()">
+                <input type="text" id="campo-busca" class="input-busca" placeholder="Buscar produto ou SKU..."
+                    oninput="renderizarProdutos()">
                 <select id="filtro-estoque" class="select-filtro" onchange="renderizarProdutos()">
                     <option value="com_falta">Com variações fora de estoque</option>
                     <option value="esgotado">Totalmente esgotados</option>
@@ -782,7 +784,8 @@
         <aside class="card-painel sticky-col">
             <div class="resumo-dark">
                 <div>
-                    <span style="font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #a1a1aa;">
+                    <span
+                        style="font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #a1a1aa;">
                         Lista de Reposição
                     </span>
                     <div id="resumo-itens" style="font-size: 17px; font-weight: 800; color: #e2e8f0; margin-top: 2px;">
@@ -790,10 +793,12 @@
                     </div>
                 </div>
                 <div style="text-align: right;">
-                    <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #a1a1aa; display: block;">
+                    <span
+                        style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #a1a1aa; display: block;">
                         Total de Compra
                     </span>
-                    <strong id="resumo-custo" style="font-size: 21px; font-weight: 900; color: #34d399;">R$ 0,00</strong>
+                    <strong id="resumo-custo" style="font-size: 21px; font-weight: 900; color: #34d399;">R$
+                        0,00</strong>
                 </div>
             </div>
 
@@ -803,16 +808,21 @@
                 </div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 4px; font-size: 13px; font-weight: 800; color: #18181b;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 4px; font-size: 13px; font-weight: 800; color: #18181b;">
                 <span>Valor total da lista (custo):</span>
                 <span id="rodape-custo" style="font-size: 16px; color: #059669;">R$ 0,00</span>
             </div>
 
-            <div style="display: flex; gap: 10px; margin-top: 12px;">
+            <div style="display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;">
                 <button type="button" class="btn-suave-vermelho" onclick="limparLista()" style="flex: 0.65;">
                     <i class="bi bi-trash"></i> Limpar
                 </button>
-                <button type="button" class="btn-primario" onclick="copiarLista()" style="flex: 1.35;">
+                <button type="button" id="btn-salvar-lista" class="btn-primario" onclick="salvarListaServidor()"
+                    style="flex: 1; background: #2563eb;">
+                    <i class="bi bi-cloud-upload"></i> Salvar Lista
+                </button>
+                <button type="button" class="btn-primario" onclick="copiarLista()" style="flex: 1.25;">
                     <i class="bi bi-clipboard"></i> Copiar Lista
                 </button>
             </div>
@@ -821,9 +831,11 @@
 
     <div id="modal-var" class="modal-backdrop" onclick="fecharModal()">
         <div class="modal-card" onclick="event.stopPropagation()">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e4e4e7; margin-bottom: 14px;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e4e4e7; margin-bottom: 14px;">
                 <div>
-                    <span id="m-sku" style="font-size: 11px; font-weight: 800; color: #d16c7c; font-family: monospace;"></span>
+                    <span id="m-sku"
+                        style="font-size: 11px; font-weight: 800; color: #d16c7c; font-family: monospace;"></span>
                     <h3 id="m-nome" style="margin: 2px 0 4px; font-size: 18px; color: #18181b;"></h3>
                     <small id="m-detalhe" style="color: #71717a; font-size: 12px;"></small>
                 </div>
@@ -834,7 +846,8 @@
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <span style="font-size: 12px; font-weight: 700; color: #52525b;">Clique na variação para adicionar na lista:</span>
+                <span style="font-size: 12px; font-weight: 700; color: #52525b;">Clique na variação para adicionar na
+                    lista:</span>
                 <button type="button" id="btn-add-todas" onclick="adicionarTodasVariacoes()"
                     style="background: #18181b; color: #ffffff; border: none; border-radius: 8px; padding: 6px 12px; font-size: 11px; font-weight: 800; cursor: pointer;">
                     + Enviar Todas
@@ -909,7 +922,7 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(listaRepor));
                 localStorage.setItem(CONTATOS_KEY, JSON.stringify(contatosFeitos));
-            } catch (_) {}
+            } catch (_) { }
         }
 
         function assinaturaFornecedor(blocoFornecedor) {
@@ -942,13 +955,75 @@
                 const res = await fetch('http://localhost:3000/api/reposicao');
                 if (!res.ok) return;
                 const data = await res.json();
+
+                let mudou = false;
+
                 if (Array.isArray(data.itens) && data.itens.length > 0) {
                     listaRepor = data.itens;
+                    mudou = true;
+                }
+
+                if (data.contatos && typeof data.contatos === 'object') {
+                    contatosFeitos = { ...contatosFeitos, ...data.contatos };
+                    mudou = true;
+                }
+
+                if (mudou) {
                     salvarLocal();
                     renderizarLista();
                     if (produtoAtual) abrirModal(produtoAtual.id);
                 }
-            } catch (_) {}
+            } catch (_) { }
+        }
+
+        async function salvarListaServidor() {
+            const btn = document.getElementById('btn-salvar-lista');
+            const htmlOriginal = btn ? btn.innerHTML : '';
+
+            try {
+                salvarLocal();
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="bi bi-arrow-repeat"></i> Salvando...';
+                }
+
+                const res = await fetch('http://localhost:3000/api/reposicao/salvar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        itens: listaRepor,
+                        contatos: contatosFeitos
+                    })
+                });
+
+                const texto = await res.text();
+                let data = {};
+                try {
+                    data = texto ? JSON.parse(texto) : {};
+                } catch (_) {
+                    throw new Error(`Resposta inválida (${res.status}): ${texto.slice(0, 80)}`);
+                }
+
+                if (!res.ok || !data.sucesso) {
+                    throw new Error(data.erro || `Falha HTTP ${res.status}`);
+                }
+
+                if (data.contatos && typeof data.contatos === 'object') {
+                    contatosFeitos = data.contatos;
+                    salvarLocal();
+                    renderizarLista();
+                }
+
+                mostrarToast('Lista e contatos salvos no GitHub!');
+            } catch (err) {
+                console.error('Erro ao salvar lista:', err);
+                mostrarToast(`Erro: ${err.message || 'falha ao salvar lista'}`);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = htmlOriginal;
+                }
+            }
         }
 
         async function carregarFornecedores() {
@@ -958,7 +1033,7 @@
                 const data = await res.json();
                 fornecedores = data.fornecedores || [];
                 renderizarLista();
-            } catch (_) {}
+            } catch (_) { }
         }
 
         function obterInfoFornecedor(nomeOuIdFornecedor, produtoId) {
@@ -1034,7 +1109,7 @@
                     const dataPdv = await resPdv.json();
                     (dataPdv.vendas || []).forEach(v => registrarRegistro(v.data, v.itens));
                 }
-            } catch (_) {}
+            } catch (_) { }
 
             try {
                 const resPed = await fetch('http://localhost:3000/pedidos');
@@ -1046,7 +1121,7 @@
                         }
                     });
                 }
-            } catch (_) {}
+            } catch (_) { }
         }
 
         function obterTimestampUltimaVenda(produto) {
@@ -1257,7 +1332,7 @@
                         qtd_repor: 1
                     })
                 });
-            } catch (_) {}
+            } catch (_) { }
         }
 
         async function adicionarTodasVariacoes() {
@@ -1277,7 +1352,7 @@
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ qtd_repor: item.qtd_repor })
-            }).catch(() => {});
+            }).catch(() => { });
         }
 
         function removerItem(skuVariacao) {
@@ -1287,7 +1362,7 @@
             if (produtoAtual) abrirModal(produtoAtual.id);
             fetch(`http://localhost:3000/api/reposicao/${encodeURIComponent(skuVariacao)}`, {
                 method: 'DELETE'
-            }).catch(() => {});
+            }).catch(() => { });
         }
 
         function limparLista() {
@@ -1298,7 +1373,41 @@
             renderizarLista();
             if (produtoAtual) abrirModal(produtoAtual.id);
             mostrarToast('Lista limpa');
-            fetch('http://localhost:3000/api/reposicao', { method: 'DELETE' }).catch(() => {});
+            fetch('http://localhost:3000/api/reposicao', { method: 'DELETE' }).catch(() => { });
+        }
+
+        async function salvarListaServidor() {
+            const btn = document.getElementById('btn-salvar-lista');
+            const htmlOriginal = btn ? btn.innerHTML : '';
+
+            try {
+                salvarLocal();
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="bi bi-arrow-repeat"></i> Salvando...';
+                }
+
+                const res = await fetch('http://localhost:3000/api/reposicao/salvar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ itens: listaRepor })
+                });
+
+                const data = await res.json();
+                if (!res.ok || !data.sucesso) {
+                    throw new Error(data.erro || 'Falha ao salvar lista');
+                }
+
+                mostrarToast('Lista salva e enviada para o GitHub!');
+            } catch (err) {
+                console.error(err);
+                mostrarToast('Erro ao salvar lista no servidor!');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = htmlOriginal;
+                }
+            }
         }
 
         function agruparListaPorFornecedorEProduto() {
@@ -1541,4 +1650,5 @@
     </script>
 
 </body>
+
 </html>

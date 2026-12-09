@@ -1809,13 +1809,19 @@ const reposicaoPath = path.join(__dirname, 'json', 'reposicao.json');
 function lerReposicao() {
     try {
         if (!fs.existsSync(reposicaoPath)) {
-            fs.writeFileSync(reposicaoPath, JSON.stringify({ itens: [] }, null, 2));
-            return { itens: [] };
+            const inicial = { itens: [], contatos: {} };
+            fs.writeFileSync(reposicaoPath, JSON.stringify(inicial, null, 2));
+            return inicial;
         }
-        return JSON.parse(fs.readFileSync(reposicaoPath, 'utf8'));
+        const parsed = JSON.parse(fs.readFileSync(reposicaoPath, 'utf8'));
+        return {
+            ...parsed,
+            itens: Array.isArray(parsed.itens) ? parsed.itens : [],
+            contatos: parsed.contatos && typeof parsed.contatos === 'object' ? parsed.contatos : {}
+        };
     } catch (err) {
         console.error('Erro ao ler reposicao.json:', err);
-        return { itens: [] };
+        return { itens: [], contatos: {} };
     }
 }
 
@@ -1827,12 +1833,10 @@ function salvarReposicao(dados) {
     }
 }
 
-// Listar itens na fila de reposição
 app.get('/api/reposicao', (req, res) => {
     res.json(lerReposicao());
 });
 
-// Adicionar variação esgotada na fila de reposição
 app.post('/api/reposicao', (req, res) => {
     try {
         const dados = lerReposicao();
@@ -1840,7 +1844,7 @@ app.post('/api/reposicao', (req, res) => {
 
         const existe = dados.itens.some(i => i.sku_variacao === item.sku_variacao);
         if (existe) {
-            return res.json({ sucesso: true, jaExistia: true, itens: dados.itens });
+            return res.json({ sucesso: true, jaExistia: true, itens: dados.itens, contatos: dados.contatos });
         }
 
         dados.itens.unshift({
@@ -1859,13 +1863,53 @@ app.post('/api/reposicao', (req, res) => {
         });
 
         salvarReposicao(dados);
-        res.json({ sucesso: true, itens: dados.itens });
+        res.json({ sucesso: true, itens: dados.itens, contatos: dados.contatos });
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: err.message });
     }
 });
 
-// Atualizar quantidade a repor ou remover item da lista
+app.post('/api/reposicao/salvar', async (req, res) => {
+    try {
+        const atual = lerReposicao();
+        const itensRecebidos = Array.isArray(req.body?.itens) ? req.body.itens : atual.itens;
+        const contatosRecebidos =
+            req.body?.contatos && typeof req.body.contatos === 'object'
+                ? req.body.contatos
+                : atual.contatos;
+
+        const payload = {
+            ...atual,
+            itens: itensRecebidos,
+            contatos: contatosRecebidos,
+            atualizado_em: new Date().toISOString()
+        };
+
+        salvarReposicao(payload);
+
+        const totalItens = payload.itens.length;
+        const totalUnidades = payload.itens.reduce(
+            (acc, i) => acc + (parseInt(i.qtd_repor, 10) || 1),
+            0
+        );
+
+        await commitInteligente(
+            'REPOSICAO',
+            `Salvou lista (${totalItens} var. / ${totalUnidades} un.)`,
+            'LISTA-REP'
+        );
+
+        res.json({
+            sucesso: true,
+            itens: payload.itens,
+            contatos: payload.contatos
+        });
+    } catch (err) {
+        console.error('Erro ao salvar lista de reposição:', err);
+        res.status(500).json({ sucesso: false, erro: err.message || 'Erro ao salvar lista' });
+    }
+});
+
 app.put('/api/reposicao/:sku_variacao', (req, res) => {
     try {
         const dados = lerReposicao();
@@ -1874,7 +1918,7 @@ app.put('/api/reposicao/:sku_variacao', (req, res) => {
             item.qtd_repor = Math.max(1, parseInt(req.body.qtd_repor, 10) || 1);
             salvarReposicao(dados);
         }
-        res.json({ sucesso: true, itens: dados.itens });
+        res.json({ sucesso: true, itens: dados.itens, contatos: dados.contatos });
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: err.message });
     }
@@ -1885,14 +1929,14 @@ app.delete('/api/reposicao/:sku_variacao', (req, res) => {
         const dados = lerReposicao();
         dados.itens = dados.itens.filter(i => i.sku_variacao !== req.params.sku_variacao);
         salvarReposicao(dados);
-        res.json({ sucesso: true, itens: dados.itens });
+        res.json({ sucesso: true, itens: dados.itens, contatos: dados.contatos });
     } catch (err) {
         res.status(500).json({ sucesso: false, erro: err.message });
     }
 });
 
 app.delete('/api/reposicao', (req, res) => {
-    salvarReposicao({ itens: [] });
+    salvarReposicao({ itens: [], contatos: {} });
     res.json({ sucesso: true });
 });
 

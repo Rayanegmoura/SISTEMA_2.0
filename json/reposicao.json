@@ -1,6 +1,48 @@
 {
   "itens": [
     {
+      "id": "ed5ec496-2725-457e-94b9-eaee29716230",
+      "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+      "nome": "Blusa Social Lateral",
+      "sku": "BLU0002",
+      "sku_variacao": "BLU0002NDU",
+      "cor": "NUDE",
+      "tamanho": "ÚNICO",
+      "fornecedor": "f6997c3b-4f09-40ee-b635-af2f568d3cdb",
+      "preco_compra": 20,
+      "imagem": "uploads/produtos/1778869964199-IMG_1632.jpg",
+      "qtd_repor": 1,
+      "adicionado_em": "2026-12-09T02:45:20.430Z"
+    },
+    {
+      "id": "27ea1be8-fb53-4ae8-b62d-53304ca91a5e",
+      "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+      "nome": "Blusa Social Lateral",
+      "sku": "BLU0002",
+      "sku_variacao": "BLU0002VDCU",
+      "cor": "VERDE CLARO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "f6997c3b-4f09-40ee-b635-af2f568d3cdb",
+      "preco_compra": 20,
+      "imagem": "uploads/produtos/1778869964199-IMG_1632.jpg",
+      "qtd_repor": 1,
+      "adicionado_em": "2026-12-09T02:45:19.230Z"
+    },
+    {
+      "id": "9c641d4d-0b75-4049-9d62-f8b0c6da2ff2",
+      "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+      "nome": "Blusa Social Lateral",
+      "sku": "BLU0002",
+      "sku_variacao": "BLU0002ARMU",
+      "cor": "AMARELO MANTEIGA",
+      "tamanho": "ÚNICO",
+      "fornecedor": "f6997c3b-4f09-40ee-b635-af2f568d3cdb",
+      "preco_compra": 20,
+      "imagem": "uploads/produtos/1778869964199-IMG_1632.jpg",
+      "qtd_repor": 2,
+      "adicionado_em": "2026-12-09T02:45:18.567Z"
+    },
+    {
       "id": "982fe218-d642-45e2-a508-6f0d8a86d597",
       "produtoId": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
       "nome": "Vestido Midi Drapeado",
@@ -910,5 +952,7 @@
       "qtd_repor": 1,
       "adicionado_em": "2026-12-09T02:20:08.675Z"
     }
-  ]
+  ],
+  "contatos": {},
+  "atualizado_em": "2026-12-09T03:00:21.396Z"
 }
