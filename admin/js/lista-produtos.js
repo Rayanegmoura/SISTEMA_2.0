@@ -907,13 +907,13 @@ function renderizarCodigosBarras(containerId) {
         try {
             JsBarcode(`#${el.id}`, codigo, {
                 format: "CODE128",
-                width: 1.7, // Altura da barra
-                height: 65, // Largura da barra
-                displayValue: true, // Se quiser o texto do SKU abaixo das barras
-                fontSize: 22,  // Tamanho da fonte do texto do SKU
-                fontOptions: "bold", // Deixa o texto em negrito para melhor legibilidade
-                margin: 0, // Remove margens extras
-                textMargin: 5 // Espaçamento entre a barra e o texto
+                width: 0.95,
+                height: 46,
+                displayValue: true,
+                fontSize: 13,
+                fontOptions: "bold",
+                margin: 0,
+                textMargin: 1
             });
         } catch (e) {
             console.error("Erro ao gerar código para: " + codigo, e);
