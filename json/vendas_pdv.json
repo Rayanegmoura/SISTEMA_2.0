@@ -13338,6 +13338,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "5a306ea4-bc68-4b7f-a9c8-566c0ed47df4",
+      "data": "2026-12-10T22:29:57.032Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "2ce6a7c1-960d-48e0-b233-26e754346f2b",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0014CRU",
+          "variacaoInfo": "CORAL / ÚNICO",
+          "preco": 125,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 125,
+      "desconto": 0,
+      "total": 125,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
