@@ -17293,7 +17293,7 @@
         {
           "cor": "CORAL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0014CRU"
         }
       ],
@@ -17319,7 +17319,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T16:35:53.943Z",
-      "atualizado_em": "2026-12-08T20:14:42.790Z"
+      "atualizado_em": "2026-12-10T22:29:57.033Z"
     },
     {
       "id": "d4509a24-7ed4-4037-80f4-e34750223e8f",

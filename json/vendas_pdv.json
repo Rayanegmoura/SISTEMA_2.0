@@ -13359,6 +13359,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "6d9a67b4-0ee0-4769-8b77-e7d3b2a78dfc",
+      "data": "2026-12-10T22:40:20.569Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Ribana",
+          "sku_variacao": "SAM0002PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 75,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 75,
+      "desconto": 0,
+      "total": 75,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
