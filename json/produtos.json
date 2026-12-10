@@ -2291,7 +2291,7 @@
         {
           "cor": "PINK",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0001PKU"
         },
         {
@@ -2360,7 +2360,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:17:37.700Z",
-      "atualizado_em": "2026-11-25T19:25:16.087Z"
+      "atualizado_em": "2026-12-10T22:02:07.948Z"
     },
     {
       "id": "d77639b6-3ccd-4880-abba-8d184ea31f66",
