@@ -13275,6 +13275,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "307d5aaf-c661-4936-8d9c-457a2c6e7179",
+      "data": "2026-12-10T18:14:44.510Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5720839a-daff-412a-baba-d3ebd17739d8",
+          "nome": "Corselet Alfaiataria",
+          "sku_variacao": "COR0002PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
