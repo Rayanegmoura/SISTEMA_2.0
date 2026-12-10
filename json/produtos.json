@@ -10688,7 +10688,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012BRGG"
         },
         {
@@ -10978,7 +10978,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-10T15:59:05.864Z"
+      "atualizado_em": "2026-12-10T23:09:47.460Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
