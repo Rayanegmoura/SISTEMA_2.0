@@ -10706,7 +10706,7 @@
         {
           "cor": "NUDE",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012NDG"
         },
         {
@@ -10978,7 +10978,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-10T23:09:47.460Z"
+      "atualizado_em": "2026-12-11T22:14:21.696Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
@@ -15690,7 +15690,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "CRO0046PRU"
         },
         {
@@ -15752,7 +15752,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:43:47.659Z",
-      "atualizado_em": "2026-11-25T19:23:22.738Z"
+      "atualizado_em": "2026-12-11T22:14:21.696Z"
     },
     {
       "id": "6b0c75ad-fc56-460f-95de-9d8a786e2d2f",

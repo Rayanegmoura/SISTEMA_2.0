@@ -13506,6 +13506,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "0d86be1d-566a-4e98-bef0-320c318bc1f7",
+      "data": "2026-12-11T22:14:21.696Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "6b475fe4-7297-4c16-82d6-8ea770ae8177",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0046PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012NDG",
+          "variacaoInfo": "NUDE / G",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 100,
+      "desconto": 0,
+      "total": 100,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
