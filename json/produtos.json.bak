@@ -10688,7 +10688,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012BRGG"
         },
         {
@@ -10978,7 +10978,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-10T15:59:05.864Z"
+      "atualizado_em": "2026-12-10T23:09:47.460Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
@@ -18329,8 +18329,12 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1796956159596-image (2).jpg",
+      "imagens": [
+        "uploads/produtos/1796956159596-image (2).jpg",
+        "uploads/produtos/1796956159624-image (3).jpg",
+        "uploads/produtos/1796956159636-image (5).jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -18340,7 +18344,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-07T20:21:39.829Z",
-      "atualizado_em": "2026-12-07T20:21:39.829Z"
+      "atualizado_em": "2026-12-11T02:29:19.456Z"
     },
     {
       "id": "a2dd3efb-7b95-4028-a787-c3751dc11946",
