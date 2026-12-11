@@ -590,7 +590,7 @@
             { valor: 3000, label: 'R$ 3.000' },
             { valor: 4500, label: 'R$ 4.500' },
             { valor: 5500, label: 'R$ 5.500' },
-            { valor: 6500, label: 'Acima de 6.000 (R$ 6.500)', acimaFaixa: true, limite: 6000 }
+            { valor: 6500, label: 'Acima de 6.000', acimaFaixa: true, limite: 6000 }
         ];
 
         const METAS_DEZEMBRO = [
@@ -598,7 +598,7 @@
             { valor: 22000, label: 'R$ 22.000' },
             { valor: 35000, label: 'R$ 35.000' },
             { valor: 44000, label: 'R$ 44.000' },
-            { valor: 50000, label: 'Acima de 44.000 (R$ 50.000)', acimaFaixa: true, limite: 44000 }
+            { valor: 50000, label: 'Acima de 44.000', acimaFaixa: true, limite: 44000 }
         ];
 
         function fmtBRL(valor) {
@@ -763,43 +763,6 @@
             if (modo === 'fechado') return false;
             if (modo === 'aberto') return true;
             return (ESTADO.feriadosOperacao[iso] || 'fechado') === 'aberto';
-        }
-
-        function alterarModoDia(event, iso, dow, novoModo) {
-            if (event) event.stopPropagation();
-
-            ESTADO.feriadosManual.delete(iso);
-            ESTADO.diasAbertosManual.delete(iso);
-            ESTADO.diasFechadosManual.delete(iso);
-
-            if (novoModo === 'feriado') {
-                ESTADO.feriadosManual.add(iso);
-                if (!ESTADO.feriadosOperacao[iso]) {
-                    ESTADO.feriadosOperacao[iso] = ESTADO.diasSemanaAbertos.has(dow) ? 'aberto' : 'fechado';
-                }
-            } else if (novoModo === 'aberto') {
-                delete ESTADO.feriadosOperacao[iso];
-                if (!ESTADO.diasSemanaAbertos.has(dow)) {
-                    ESTADO.diasAbertosManual.add(iso);
-                }
-            } else if (novoModo === 'fechado') {
-                delete ESTADO.feriadosOperacao[iso];
-                if (ESTADO.diasSemanaAbertos.has(dow)) {
-                    ESTADO.diasFechadosManual.add(iso);
-                }
-            }
-
-            ESTADO.simulacaoPorDia = {};
-            recalcularPainel();
-            salvarConfiguracaoCompleta(true);
-        }
-
-        function alternarOperacaoFeriado(event, iso, novoStatus) {
-            if (event) event.stopPropagation();
-            ESTADO.feriadosOperacao[iso] = novoStatus;
-            ESTADO.simulacaoPorDia = {};
-            recalcularPainel();
-            salvarConfiguracaoCompleta(true);
         }
 
         function obterVendaRealDoDia(iso) {
@@ -1032,26 +995,6 @@
             popularSeletorDiaCorte();
         }
 
-        function aplicarAtalhoMeta(valor, abrirEdicaoSeAcima) {
-            ESTADO.metaMensal = valor;
-            ESTADO.metasPorMes[obterChaveMesAtual()] = valor;
-            const input = document.getElementById('input-meta-mensal');
-            if (input) input.value = valor;
-
-            if (abrirEdicaoSeAcima) {
-                ESTADO.editandoMeta = true;
-                document.getElementById('box-input-meta-oculto')?.classList.remove('hidden');
-                const btnTexto = document.getElementById('texto-btn-editar-meta');
-                if (btnTexto) btnTexto.innerText = 'Concluir';
-                setTimeout(() => input?.focus(), 40);
-            }
-
-            atualizarTagTipoMeta(valor);
-            renderizarSugestoesMetas();
-            ESTADO.simulacaoPorDia = {};
-            recalcularPainel();
-            salvarConfiguracaoCompleta(true);
-        }
 
         function aoAlterarMetaManual() {
             const input = document.getElementById('input-meta-mensal');
@@ -1062,51 +1005,6 @@
             renderizarSugestoesMetas();
             ESTADO.simulacaoPorDia = {};
             recalcularPainel();
-        }
-
-        function toggleDiaSemana(dow) {
-            if (ESTADO.diasSemanaAbertos.has(dow)) {
-                if (ESTADO.diasSemanaAbertos.size === 1) return;
-                ESTADO.diasSemanaAbertos.delete(dow);
-            } else {
-                ESTADO.diasSemanaAbertos.add(dow);
-            }
-
-            const diasMes = obterDiasNoMes(ESTADO.ano, ESTADO.mes);
-            for (let d = 1; d <= diasMes; d++) {
-                const dt = new Date(ESTADO.ano, ESTADO.mes - 1, d);
-                if (dt.getDay() === dow) {
-                    const iso = gerarISO(ESTADO.ano, ESTADO.mes, d);
-                    ESTADO.diasFechadosManual.delete(iso);
-                    ESTADO.diasAbertosManual.delete(iso);
-                }
-            }
-
-            atualizarBotoesDiasSemana();
-            ESTADO.simulacaoPorDia = {};
-            recalcularPainel();
-            salvarConfiguracaoCompleta(true);
-        }
-
-        function selecionarPresetDias(tipo) {
-            if (tipo === 'seg-sab') {
-                ESTADO.diasSemanaAbertos = new Set([1, 2, 3, 4, 5, 6]);
-            } else {
-                ESTADO.diasSemanaAbertos = new Set([0, 1, 2, 3, 4, 5, 6]);
-            }
-
-            const prefixo = `${ESTADO.ano}-${pad2(ESTADO.mes)}-`;
-            Array.from(ESTADO.diasFechadosManual).forEach(k => {
-                if (k.startsWith(prefixo)) ESTADO.diasFechadosManual.delete(k);
-            });
-            Array.from(ESTADO.diasAbertosManual).forEach(k => {
-                if (k.startsWith(prefixo)) ESTADO.diasAbertosManual.delete(k);
-            });
-
-            atualizarBotoesDiasSemana();
-            ESTADO.simulacaoPorDia = {};
-            recalcularPainel();
-            salvarConfiguracaoCompleta(true);
         }
 
         function atualizarBotoesDiasSemana() {
@@ -1630,6 +1528,127 @@
             recalcularPainel();
         }
 
+        function aplicarAtalhoMeta(valor, abrirEdicaoSeAcima) {
+            ESTADO.metaMensal = valor;
+            ESTADO.metasPorMes[obterChaveMesAtual()] = valor;
+            const input = document.getElementById('input-meta-mensal');
+            if (input) input.value = valor;
+
+            if (abrirEdicaoSeAcima) {
+                ESTADO.editandoMeta = true;
+                document.getElementById('box-input-meta-oculto')?.classList.remove('hidden');
+                const btnTexto = document.getElementById('texto-btn-editar-meta');
+                if (btnTexto) btnTexto.innerText = 'Concluir';
+                setTimeout(() => input?.focus(), 40);
+            }
+
+            atualizarTagTipoMeta(valor);
+            renderizarSugestoesMetas();
+            ESTADO.simulacaoPorDia = {};
+            recalcularPainel();
+        }
+
+        function alterarModoDia(event, iso, dow, novoModo) {
+            if (event) event.stopPropagation();
+
+            ESTADO.feriadosManual.delete(iso);
+            ESTADO.diasAbertosManual.delete(iso);
+            ESTADO.diasFechadosManual.delete(iso);
+
+            if (novoModo === 'feriado') {
+                ESTADO.feriadosManual.add(iso);
+                if (!ESTADO.feriadosOperacao[iso]) {
+                    ESTADO.feriadosOperacao[iso] = ESTADO.diasSemanaAbertos.has(dow) ? 'aberto' : 'fechado';
+                }
+            } else if (novoModo === 'aberto') {
+                delete ESTADO.feriadosOperacao[iso];
+                if (!ESTADO.diasSemanaAbertos.has(dow)) {
+                    ESTADO.diasAbertosManual.add(iso);
+                }
+            } else if (novoModo === 'fechado') {
+                delete ESTADO.feriadosOperacao[iso];
+                if (ESTADO.diasSemanaAbertos.has(dow)) {
+                    ESTADO.diasFechadosManual.add(iso);
+                }
+            }
+
+            ESTADO.simulacaoPorDia = {};
+            recalcularPainel();
+        }
+
+        function alternarOperacaoFeriado(event, iso, novoStatus) {
+            if (event) event.stopPropagation();
+            ESTADO.feriadosOperacao[iso] = novoStatus;
+            ESTADO.simulacaoPorDia = {};
+            recalcularPainel();
+        }
+
+        function toggleDiaSemana(dow) {
+            if (ESTADO.diasSemanaAbertos.has(dow)) {
+                if (ESTADO.diasSemanaAbertos.size === 1) return;
+                ESTADO.diasSemanaAbertos.delete(dow);
+            } else {
+                ESTADO.diasSemanaAbertos.add(dow);
+            }
+
+            const diasMes = obterDiasNoMes(ESTADO.ano, ESTADO.mes);
+            for (let d = 1; d <= diasMes; d++) {
+                const dt = new Date(ESTADO.ano, ESTADO.mes - 1, d);
+                if (dt.getDay() === dow) {
+                    const iso = gerarISO(ESTADO.ano, ESTADO.mes, d);
+                    ESTADO.diasFechadosManual.delete(iso);
+                    ESTADO.diasAbertosManual.delete(iso);
+                }
+            }
+
+            atualizarBotoesDiasSemana();
+            ESTADO.simulacaoPorDia = {};
+            recalcularPainel();
+        }
+
+        function selecionarPresetDias(tipo) {
+            if (tipo === 'seg-sab') {
+                ESTADO.diasSemanaAbertos = new Set([1, 2, 3, 4, 5, 6]);
+            } else {
+                ESTADO.diasSemanaAbertos = new Set([0, 1, 2, 3, 4, 5, 6]);
+            }
+
+            const prefixo = `${ESTADO.ano}-${pad2(ESTADO.mes)}-`;
+            Array.from(ESTADO.diasFechadosManual).forEach(k => {
+                if (k.startsWith(prefixo)) ESTADO.diasFechadosManual.delete(k);
+            });
+            Array.from(ESTADO.diasAbertosManual).forEach(k => {
+                if (k.startsWith(prefixo)) ESTADO.diasAbertosManual.delete(k);
+            });
+
+            atualizarBotoesDiasSemana();
+            ESTADO.simulacaoPorDia = {};
+            recalcularPainel();
+        }
+
+        async function salvarValorDiaModal() {
+            if (!ESTADO.diaEditandoISO) return;
+            const iso = ESTADO.diaEditandoISO;
+            const valorDesejado = Math.max(0, parseFloat(document.getElementById('modal-dia-valor').value) || 0);
+            const vendaPdv = parseFloat(ESTADO.vendasPdvPorDia[iso]) || 0;
+
+            const ajusteManual = valorDesejado - vendaPdv;
+            if (Math.abs(ajusteManual) < 0.005) {
+                delete ESTADO.lancamentosManuais[iso];
+            } else {
+                ESTADO.lancamentosManuais[iso] = Number(ajusteManual.toFixed(2));
+            }
+
+            const diaLancado = parseInt(iso.split('-')[2], 10);
+            if (diaLancado > ESTADO.diaCorte && valorDesejado > 0) {
+                ESTADO.diaCorte = diaLancado;
+                popularSeletorDiaCorte();
+            }
+
+            fecharModalDia();
+            recalcularPainel();
+        }
+
         function renderizarProjecoes(acumulado, mediaRealAtual, mediaInicialPlanejada, diasRealizados, diasRestantes, metaTotal) {
             // Peso do ritmo real cresce conforme mais dias ativos são realizados (máx. 70% de peso real),
             // evitando que 1 ou 2 dias atípicos distorçam a projeção do mês inteiro.
@@ -1716,30 +1735,6 @@
         function fecharModalDia() {
             document.getElementById('modal-editar-dia').classList.add('hidden');
             ESTADO.diaEditandoISO = null;
-        }
-
-        async function salvarValorDiaModal() {
-            if (!ESTADO.diaEditandoISO) return;
-            const iso = ESTADO.diaEditandoISO;
-            const valorDesejado = Math.max(0, parseFloat(document.getElementById('modal-dia-valor').value) || 0);
-            const vendaPdv = parseFloat(ESTADO.vendasPdvPorDia[iso]) || 0;
-
-            const ajusteManual = valorDesejado - vendaPdv;
-            if (Math.abs(ajusteManual) < 0.005) {
-                delete ESTADO.lancamentosManuais[iso];
-            } else {
-                ESTADO.lancamentosManuais[iso] = Number(ajusteManual.toFixed(2));
-            }
-
-            const diaLancado = parseInt(iso.split('-')[2], 10);
-            if (diaLancado > ESTADO.diaCorte && valorDesejado > 0) {
-                ESTADO.diaCorte = diaLancado;
-                popularSeletorDiaCorte();
-            }
-
-            fecharModalDia();
-            recalcularPainel();
-            await salvarConfiguracaoCompleta(true);
         }
 
         document.getElementById('input-mes-ano').addEventListener('change', async function (e) {
