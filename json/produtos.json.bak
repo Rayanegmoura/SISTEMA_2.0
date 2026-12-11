@@ -10335,7 +10335,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 5,
+          "estoque": 4,
           "sku_variacao": "SAM0002VMU"
         },
         {
@@ -10409,7 +10409,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-12-10T22:40:20.569Z"
+      "atualizado_em": "2026-12-11T17:18:14.285Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
