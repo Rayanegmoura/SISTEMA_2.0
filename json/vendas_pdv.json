@@ -13464,6 +13464,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "1447d1e9-240a-4cba-9bec-edd6737a309a",
+      "data": "2026-12-11T19:53:48.942Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "b667fb14-759f-4473-8257-82abc350107c",
+          "nome": "Vestido Midi Poliamida",
+          "sku_variacao": "VEM0030LIU",
+          "variacaoInfo": "LILÁS / ÚNICO",
+          "preco": 130,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 130,
+      "desconto": 0,
+      "total": 130,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
