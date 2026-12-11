@@ -1941,6 +1941,83 @@ app.delete('/api/reposicao', (req, res) => {
 });
 
 // ==========================================
+//  ROTAS DE METAS INTELIGENTES (JSON + GIT)
+// ==========================================
+const metasInteligentesPath = path.join(__dirname, 'json', 'metas.json');
+
+function lerMetasInteligentes() {
+    try {
+        if (!fs.existsSync(metasInteligentesPath)) {
+            const inicial = {
+                config: {
+                    mesAno: '2026-12',
+                    metaMensal: 44000,
+                    metasPorMes: { '2026-12': 44000 },
+                    diasSemanaAbertos: [0, 1, 2, 3, 4, 5, 6],
+                    diasFechadosManual: [],
+                    diasAbertosManual: [],
+                    feriadosManual: [],
+                    feriadosStatus: {},
+                    diaCorte: new Date().getDate(),
+                    lancamentosManuais: {}
+                },
+                simulacao: {}
+            };
+            fs.writeFileSync(metasInteligentesPath, JSON.stringify(inicial, null, 2));
+            return inicial;
+        }
+        return JSON.parse(fs.readFileSync(metasInteligentesPath, 'utf8'));
+    } catch (err) {
+        console.error('Erro ao ler json/metas.json:', err);
+        return { config: {}, simulacao: {} };
+    }
+}
+
+function salvarMetasInteligentes(dados) {
+    if (fs.existsSync(metasInteligentesPath)) {
+        fs.copyFileSync(metasInteligentesPath, metasInteligentesPath + '.bak');
+    }
+    fs.writeFileSync(metasInteligentesPath, JSON.stringify(dados, null, 2));
+}
+
+app.get('/api/metas-inteligentes', (req, res) => {
+    const dados = lerMetasInteligentes();
+    res.json(dados);
+});
+
+app.post('/api/metas-inteligentes/salvar', async (req, res) => {
+    try {
+        const atual = lerMetasInteligentes();
+        const { config, simulacao, syncGit } = req.body || {};
+
+        const novoEstado = {
+            ...atual,
+            config: {
+                ...(atual.config || {}),
+                ...(config || {})
+            },
+            simulacao: simulacao && typeof simulacao === 'object' ? simulacao : (atual.simulacao || {}),
+            atualizado_em: new Date().toISOString()
+        };
+
+        salvarMetasInteligentes(novoEstado);
+
+        let gitOk = false;
+        if (syncGit) {
+            const mesRef = novoEstado.config?.mesAno || 'MES';
+            const metaRef = Number(novoEstado.config?.metaMensal || 0).toLocaleString('pt-BR');
+            await commitInteligente('META', `${mesRef} -> R$ ${metaRef} (dias/feriados atualizados)`, mesRef);
+            gitOk = true;
+        }
+
+        res.json({ sucesso: true, git: { ok: gitOk }, dados: novoEstado });
+    } catch (err) {
+        console.error('Erro ao salvar /api/metas-inteligentes/salvar:', err);
+        res.status(500).json({ sucesso: false, erro: err.message });
+    }
+});
+
+// ==========================================
 //  INICIALIZAÇÃO DO SERVIDOR
 // ==========================================
 app.listen(PORT, () => {

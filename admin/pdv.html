@@ -34,7 +34,7 @@
                 <button class="btn-barcode-small"><i class="bi bi-upc-scan"></i></button>
             </div>
         </div>
-        <div class="header-direita" style="display: flex; gap: 10px; align-items: center;">
+       <div class="header-direita" style="display: flex; gap: 10px; align-items: center;">
             <button type="button" class="btn" onclick="window.location.href='/admin/reposicao.html'"
                 title="Reposição de Estoque (Esgotados)"
                 style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 8px 12px; border-radius: 8px; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s;">
@@ -56,6 +56,12 @@
                 title="Resumo de Vendas do Dia"
                 style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 8px 12px; border-radius: 8px; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s;">
                 <i class="bi bi-bar-chart-line"></i>
+            </button>
+
+            <button type="button" class="btn" onclick="window.location.href='/admin/metas-inteligentes.html'"
+                title="Metas Inteligentes"
+                style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; padding: 8px 12px; border-radius: 8px; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s;">
+                <i class="bi bi-bullseye"></i>
             </button>
 
             <button type="button" class="btn" onclick="sincronizarSistema()" title="Sincronizar Sistema (Git Pull)"
