@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metas Inteligentes · ER Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            margin: 0;
+        }
+        .card-pdv {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+        .hero-pdv {
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+        }
+        .day-btn-active {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+        .day-btn-inactive {
+            background: #ffffff;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .cal-cell {
+            transition: all 0.16s ease;
+        }
+        .cal-cell:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-14">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center text-lg shadow-sm">
+                    <i class="bi bi-bullseye"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-black tracking-tight text-slate-900 m-0">Metas Inteligentes</h1>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            ER Fashion
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-medium m-0">Painel estratégico de faturamento dinâmico e projeção mensal</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <a href="/admin/pdv.html" onclick="voltarParaPDV(event)"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-extrabold transition cursor-pointer no-underline">
+                    <i class="bi bi-arrow-left"></i>
+                    <span>Voltar ao PDV</span>
+                </a>
+
+                <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
+                    <i class="bi bi-calendar3 text-slate-500 text-sm"></i>
+                    <input type="month" id="input-mes-ano" value="2026-12"
+                        class="bg-transparent text-xs sm:text-sm font-extrabold text-slate-800 outline-none cursor-pointer">
+                </div>
+
+                <div class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Sync automático</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="aviso-sistema" class="hidden max-w-[1400px] mx-auto px-4 sm:px-6 pt-4">
+        <div id="aviso-sistema-box" class="rounded-xl px-4 py-2.5 text-xs font-bold flex items-center justify-between border">
+            <span id="aviso-sistema-texto"></span>
+            <button type="button" onclick="ocultarAviso()" class="ml-3 font-black cursor-pointer">&times;</button>
+        </div>
+    </div>
+
+    <main class="max-w-[1400px] mx-auto px-4 sm:px-6 pt-6 space-y-6">
+
+        <section class="card-pdv p-5 sm:p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div class="space-y-2.5 flex-1">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                            1. Definir Meta Mensal Personalizada
+                        </span>
+                        <span id="tag-tipo-meta" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                            👑 Meta Extraordinária
+                        </span>
+                        <button type="button" id="btn-toggle-editar-meta" onclick="alternarEdicaoMeta()"
+                            class="ml-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-extrabold transition cursor-pointer">
+                            <i class="bi bi-pencil-square"></i>
+                            <span id="texto-btn-editar-meta">Editar</span>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center justify-between gap-3 bg-slate-900 text-white rounded-xl px-4 py-2.5 min-w-[210px]">
+                            <div>
+                                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Meta Definida</span>
+                                <span id="display-meta-atual" class="text-xl font-black text-emerald-400">R$ 35.000,00</span>
+                            </div>
+                            <span id="badge-status-sync-git" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-slate-200">
+                                JSON + Git
+                            </span>
+                        </div>
+
+                        <div id="box-input-meta-oculto" class="hidden flex items-center bg-slate-50 border-2 border-emerald-600 rounded-xl px-3.5 py-2 w-full sm:w-60 transition">
+                            <span class="text-sm font-extrabold text-slate-400 mr-2">R$</span>
+                            <input type="number" id="input-meta-mensal" value="35000" min="0" step="50"
+                                class="w-full bg-transparent text-xl font-black text-slate-900 outline-none"
+                                oninput="aoAlterarMetaManual()">
+                        </div>
+                    </div>
+
+                    <div id="sugestoes-metas-container" class="pt-1 space-y-2"></div>
+                </div>
+
+                <div class="space-y-2.5 lg:border-l lg:border-slate-200 lg:pl-6">
+                    <div class="flex items-center justify-between gap-4">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                            Dias da Semana Abertos
+                        </span>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="selecionarPresetDias('seg-sab')"
+                                class="text-[11px] font-bold text-slate-600 hover:text-slate-900 underline cursor-pointer">
+                                Seg–Sáb
+                            </button>
+                            <span class="text-slate-300">•</span>
+                            <button type="button" onclick="selecionarPresetDias('todos')"
+                                class="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 underline cursor-pointer">
+                                Todos os dias
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5" id="dias-semana-selector">
+                        <button type="button" data-dow="0" onclick="toggleDiaSemana(0)" class="day-btn-inactive w-10 h-9 rounded-xl border text-xs font-extrabold cursor-pointer transition">Dom</button>
+                        <button type="button" data-dow="1" onclick="toggleDiaSemana(1)" class="day-btn-active w-10 h-9 rounded-xl border text-xs font-extrabold cursor-pointer transition">Seg</button>
+                        <button type="button" data-dow="2" onclick="toggleDiaSemana(2)" class="day-btn-active w-10 h-9 rounded-xl border text-xs font-extrabold cursor-pointer transition">Ter</button>
+                        <button type="button" data-dow="3" onclick="toggleDiaSemana(3)" class="day-btn-active w-10 h-9 rounded-xl border text-xs font-extrabold cursor-pointer transition">Qua</button>
+                        <button type="button" data-dow="4" onclick="toggleDiaSemana(4)" class="day-btn-active w-10 h-9 rounded-xl border text-xs font-extrabold cursor-pointer transition">Qui</button>
+                        <button type="button" data-dow="5" onclick="toggleDiaSemana(5)" class="day-btn-active w-10 h-9 rounded-xl border text-xs font-extrabold cursor-pointer transition">Sex</button>
+                        <button type="button" data-dow="6" onclick="toggleDiaSemana(6)" class="day-btn-active w-10 h-9 rounded-xl border text-xs font-extrabold cursor-pointer transition">Sáb</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5 lg:border-l lg:border-slate-200 lg:pl-6">
+                    <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                        Data de Corte (Hoje)
+                    </span>
+                    <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
+                        <i class="bi bi-clock-history text-slate-500 text-sm"></i>
+                        <select id="select-dia-corte" onchange="salvarEstadoServidor(false, true); recalcularPainel()"
+                            class="bg-transparent text-xs sm:text-sm font-extrabold text-slate-800 outline-none cursor-pointer">
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="hero-pdv lg:col-span-5 p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-slate-400">
+                            Faturamento Acumulado
+                        </span>
+                        <div id="kpi-acumulado" class="text-3xl sm:text-4xl font-black text-emerald-400 mt-1 tracking-tight">
+                            R$ 0,00
+                        </div>
+                        <p id="kpi-sub-acumulado" class="text-xs text-slate-300 mt-1 m-0">
+                            de R$ 35.000,00 planejados
+                        </p>
+                    </div>
+
+                    <div class="text-right">
+                        <span class="inline-block px-3 py-1.5 rounded-xl bg-white/10 text-emerald-300 text-lg font-black" id="kpi-percentual">
+                            0,0%
+                        </span>
+                        <span class="block text-[11px] text-slate-400 mt-1 font-semibold">alcançado</span>
+                    </div>
+                </div>
+
+                <div class="my-5">
+                    <div class="w-full h-3.5 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-700">
+                        <div id="barra-progresso-meta" class="h-full bg-gradient-to-r from-emerald-500 to-emerald-300 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-slate-400 font-semibold mt-2">
+                        <span id="kpi-dias-passados">0 dias realizados</span>
+                        <span id="kpi-ritmo-atual">Média atual: R$ 0,00/dia</span>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-300 flex items-center justify-center">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                        </span>
+                        <div>
+                            <span class="block text-[11px] font-bold text-slate-300">Ritmo Recalculado Dinamicamente</span>
+                            <span id="kpi-status-ritmo" class="text-xs font-extrabold text-amber-300">Ajustado conforme oscilações reais</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="card-pdv p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Falta para a Meta</span>
+                            <span class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base">
+                                <i class="bi bi-flag-fill"></i>
+                            </span>
+                        </div>
+                        <div id="kpi-falta" class="text-2xl sm:text-3xl font-black text-slate-900">
+                            R$ 0,00
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100">
+                        <span id="kpi-falta-detalhe" class="text-xs font-semibold text-slate-500">
+                            0,0% restante do objetivo
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card-pdv p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Dias Restantes</span>
+                            <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base">
+                                <i class="bi bi-calendar2-check-fill"></i>
+                            </span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span id="kpi-dias-restantes" class="text-2xl sm:text-3xl font-black text-slate-900">0</span>
+                            <span class="text-xs font-bold text-slate-400">dias ativos</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100">
+                        <span id="kpi-total-dias-ativos" class="text-xs font-semibold text-slate-500">
+                            de 0 dias abertos no mês
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card-pdv p-5 flex flex-col justify-between border-2 border-emerald-500/40 bg-emerald-50/20">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Média Necessária</span>
+                            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-base">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </span>
+                        </div>
+                        <div id="kpi-media-necessaria" class="text-2xl sm:text-3xl font-black text-emerald-700">
+                            R$ 0,00
+                        </div>
+                        <span class="text-[11px] font-bold text-emerald-800/80">por dia restante</span>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-emerald-100">
+                        <span id="kpi-comparacao-inicial" class="text-xs font-bold text-slate-600">
+                            Meta inicial: R$ 0,00/dia
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card-pdv p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                    <h2 class="text-base font-extrabold text-slate-900 m-0 flex items-center gap-2">
+                        <i class="bi bi-trophy-fill text-amber-500"></i> Marcos Intermediários da Meta
+                    </h2>
+                    <p class="text-xs text-slate-500 m-0 mt-0.5">
+                        Acompanhe etapas parciais ao longo do mês até o objetivo final
+                    </p>
+                </div>
+                <div id="proximo-marco-badge" class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-900">
+                    Carregando marcos...
+                </div>
+            </div>
+
+            <div id="milestones-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        </section>
+
+        <section class="card-pdv p-5 sm:p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                <div>
+                    <h2 class="text-base font-extrabold text-slate-900 m-0 flex items-center gap-2">
+                        <i class="bi bi-calendar-week-fill text-slate-800"></i> Calendário Inteligente de Performance
+                    </h2>
+                    <p class="text-xs text-slate-500 m-0 mt-0.5">
+                        Exibe vendas reais registradas ou lançamentos manuais. Clique em <strong>Aberto/Fechado</strong> ou <strong>Feriado</strong> para salvar na hora, ou clique no dia para lançar valor.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span> Fraco (&lt;70%)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                        <span class="w-2 h-2 rounded-full bg-sky-500"></span> Bom (70%–115%)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Excelente (&gt;115%) 👑
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                        <span class="w-2 h-2 rounded-full bg-slate-400"></span> Futuro (Meta Recalculada)
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-7 gap-2 mb-2 text-center text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                <div>Dom</div>
+                <div>Seg</div>
+                <div>Ter</div>
+                <div>Qua</div>
+                <div>Qui</div>
+                <div>Sex</div>
+                <div>Sáb</div>
+            </div>
+
+            <div id="calendario-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5"></div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="card-pdv p-5 sm:p-6 lg:col-span-7 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-900 m-0 flex items-center gap-2">
+                                <i class="bi bi-sliders2 text-emerald-600"></i> Simulador de Metas Variáveis
+                            </h2>
+                            <p class="text-xs text-slate-500 m-0 mt-0.5">
+                                Distribua valores diferentes entre os dias restantes para simular combinações até a meta
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="aplicarPerfilSimulacao('igual')"
+                                class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer transition">
+                                Distribuir Igual
+                            </button>
+                            <button type="button" onclick="aplicarPerfilSimulacao('fim-de-semana')"
+                                class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 cursor-pointer transition">
+                                Fins de Semana Fortes
+                            </button>
+                            <button type="button" onclick="aplicarPerfilSimulacao('progressivo')"
+                                class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 cursor-pointer transition">
+                                Reta Final Forte
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="simulador-lista-dias" class="max-h-[340px] overflow-y-auto pr-1 space-y-2 border border-slate-100 rounded-xl p-2.5 bg-slate-50/70"></div>
+                </div>
+
+                <div class="mt-4 bg-slate-900 text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                            Fechamento Simulado (Realizado + Simulado)
+                        </span>
+                        <div class="flex items-baseline gap-2.5 mt-0.5">
+                            <span id="sim-total-fechamento" class="text-2xl font-black text-emerald-400">R$ 0,00</span>
+                            <span id="sim-soma-restante" class="text-xs text-slate-300 font-semibold">(+ R$ 0,00 simulados)</span>
+                        </div>
+                    </div>
+
+                    <div id="sim-resultado-badge" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold">
+                        Aguardando simulação
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-pdv p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between">
+                <div>
+                    <div class="mb-4">
+                        <h2 class="text-base font-extrabold text-slate-900 m-0 flex items-center gap-2">
+                            <i class="bi bi-compass-fill text-amber-500"></i> Projeção de Fechamento
+                        </h2>
+                        <p class="text-xs text-slate-500 m-0 mt-0.5">
+                            Estimativa baseada no faturamento real acumulado nos dias ativos
+                        </p>
+                    </div>
+
+                    <div class="space-y-3.5" id="cenarios-container">
+                        <div class="p-4 rounded-2xl border border-rose-200 bg-rose-50/40">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-rose-800 flex items-center gap-1.5">
+                                    <i class="bi bi-shield-exclamation"></i> Cenário Conservador
+                                </span>
+                                <span id="cen-cons-pct" class="text-xs font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">0,0%</span>
+                            </div>
+                            <div id="cen-cons-valor" class="text-2xl font-black text-slate-900">R$ 0,00</div>
+                            <div class="flex items-center justify-between text-xs mt-1.5">
+                                <span id="cen-cons-ritmo" class="text-slate-500 font-medium">Ritmo cauteloso (75%)</span>
+                                <span id="cen-cons-diff" class="font-extrabold text-rose-700">- R$ 0,00</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl border-2 border-slate-900 bg-slate-900 text-white shadow-md">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                                    <i class="bi bi-bullseye"></i> Cenário Provável (Ritmo Atual)
+                                </span>
+                                <span id="cen-prov-pct" class="text-xs font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">0,0%</span>
+                            </div>
+                            <div id="cen-prov-valor" class="text-2xl font-black text-white">R$ 0,00</div>
+                            <div class="flex items-center justify-between text-xs mt-1.5">
+                                <span id="cen-prov-ritmo" class="text-slate-300 font-medium">Mantendo média atual</span>
+                                <span id="cen-prov-diff" class="font-extrabold text-emerald-400">- R$ 0,00</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/50">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+                                    <i class="bi bi-stars"></i> Cenário Otimista
+                                </span>
+                                <span id="cen-otim-pct" class="text-xs font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">0,0%</span>
+                            </div>
+                            <div id="cen-otim-valor" class="text-2xl font-black text-slate-900">R$ 0,00</div>
+                            <div class="flex items-center justify-between text-xs mt-1.5">
+                                <span id="cen-otim-ritmo" class="text-slate-500 font-medium">Aceleração de +25%</span>
+                                <span id="cen-otim-diff" class="font-extrabold text-emerald-700">- R$ 0,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center gap-1.5">
+                    <i class="bi bi-info-circle text-slate-400"></i>
+                    <span>Projeção considera apenas os dias marcados como abertos no calendário.</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-editar-dia" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4" onclick="fecharModalDia()">
+        <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600">Lançamento Manual</span>
+                    <h3 id="modal-dia-titulo" class="text-lg font-black text-slate-900 m-0">Dia</h3>
+                </div>
+                <button type="button" onclick="fecharModalDia()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold cursor-pointer">
+                    &times;
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex justify-between items-center text-xs">
+                    <span class="text-slate-500 font-semibold">Meta dinâmica deste dia:</span>
+                    <strong id="modal-dia-meta-ref" class="text-slate-900 font-extrabold">R$ 0,00</strong>
+                </div>
+
+                <div>
+                    <label for="modal-dia-valor" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
+                        Valor Vendido no Dia (R$)
+                    </label>
+                    <div class="flex items-center bg-white border-2 border-slate-300 focus-within:border-emerald-600 rounded-xl px-3.5 py-2.5">
+                        <span class="text-sm font-extrabold text-slate-400 mr-2">R$</span>
+                        <input type="number" id="modal-dia-valor" step="0.01" min="0" placeholder="0,00"
+                            class="w-full text-xl font-black text-slate-900 outline-none">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="setValorModalDia(500)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer">R$ 500</button>
+                    <button type="button" onclick="setValorModalDia(1500)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer">R$ 1.500</button>
+                    <button type="button" onclick="setValorModalDia(2500)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer">R$ 2.500</button>
+                    <button type="button" onclick="setValorModalDia(3500)" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-xs font-bold text-emerald-800 cursor-pointer">R$ 3.500</button>
+                </div>
+
+                <div class="flex gap-2.5 pt-2">
+                    <button type="button" onclick="fecharModalDia()"
+                        class="flex-1 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-extrabold cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="button" onclick="salvarValorDiaModal()"
+                        class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer shadow-sm">
+                        Salvar & Recalcular
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const EH_AMBIENTE_LOCAL =
+            window.location.hostname === 'localhost' ||
+            window.location.hostname === '127.0.0.1' ||
+            window.location.protocol === 'file:';
+        const API_BASE = EH_AMBIENTE_LOCAL
+            ? (window.location.origin && window.location.origin.startsWith('http://localhost:3000')
+                ? window.location.origin
+                : 'http://localhost:3000')
+            : null;
+        const URL_METAS_GET = API_BASE ? `${API_BASE}/api/metas-inteligentes` : null;
+        const URL_METAS_SAVE = API_BASE ? `${API_BASE}/api/metas-inteligentes/salvar` : null;
+        const URL_VENDAS_PDV = API_BASE ? `${API_BASE}/vendas-pdv` : null;
+
+        const NOMES_SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+        const agoraLocal = new Date();
+        const INTERVALO_SYNC_AUTO_MS = 10000;
+        let sincronizacaoEmAndamento = false;
+
+        const ESTADO = {
+            ano: agoraLocal.getFullYear(),
+            mes: agoraLocal.getMonth() + 1,
+            metaMensal: (agoraLocal.getMonth() + 1) === 12 ? 35000 : 5000,
+            metasPorMes: {},
+            editandoMeta: false,
+            diasSemanaAbertos: new Set([1, 2, 3, 4, 5, 6]),
+            diasFechadosManual: new Set(),
+            diasAbertosManual: new Set(),
+            feriadosManual: new Set(),
+            diaCorte: agoraLocal.getDate(),
+            vendasPdvPorDia: {},
+            lancamentosManuais: {},
+            simulacaoPorDia: {},
+            diaEditandoISO: null
+        };
+
+        const METAS_JAN_A_NOV = [
+            { valor: 2500, label: 'R$ 2.500' },
+            { valor: 3000, label: 'R$ 3.000' },
+            { valor: 5000, label: 'R$ 5.000' },
+            { valor: 6500, label: 'Acima de 6.000 (R$ 6.500)' }
+        ];
+
+        const METAS_DEZEMBRO = [
+            { valor: 150000, label: 'R$ 150.000' },
+            { valor: 22000, label: 'R$ 22.000' },
+            { valor: 35000, label: 'R$ 35.000' },
+            { valor: 440000, label: 'R$ 440.000' },
+            { valor: 460000, label: 'Acima de 440.000 (R$ 460.000)' }
+        ];
+
+        function pad2(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function obterDiasNoMes(ano, mes) {
+            return new Date(ano, mes, 0).getDate();
+        }
+
+        function gerarISO(ano, mes, dia) {
+            return `${ano}-${pad2(mes)}-${pad2(dia)}`;
+        }
+
+        function fmtBRL(valor) {
+            return Number(valor || 0).toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        }
+
+        function extrairDataISO(rawData) {
+            if (!rawData) return null;
+            if (typeof rawData === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawData.trim())) {
+                return rawData.trim();
+            }
+            const dt = new Date(rawData);
+            if (Number.isNaN(dt.getTime())) return null;
+            return gerarISO(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+        }
+
+        function parseNumeroMoeda(val) {
+            if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+            if (typeof val !== 'string') return 0;
+            const limpo = val.replace(/[^\d,.-]/g, '').trim();
+            if (!limpo) return 0;
+            if (limpo.includes(',') && limpo.includes('.')) {
+                const normalizado = limpo.replace(/\./g, '').replace(',', '.');
+                const n = parseFloat(normalizado);
+                return Number.isNaN(n) ? 0 : n;
+            }
+            if (limpo.includes(',')) {
+                const n = parseFloat(limpo.replace(',', '.'));
+                return Number.isNaN(n) ? 0 : n;
+            }
+            const n = parseFloat(limpo);
+            return Number.isNaN(n) ? 0 : n;
+        }
+
+        function extrairValorVenda(venda) {
+            if (!venda || typeof venda !== 'object') return 0;
+            if (venda.total !== undefined && venda.total !== null) {
+                return Math.max(0, parseNumeroMoeda(venda.total));
+            }
+            if (venda.valorTotal !== undefined && venda.valorTotal !== null) {
+                return Math.max(0, parseNumeroMoeda(venda.valorTotal));
+            }
+            if (venda.valor !== undefined && venda.valor !== null) {
+                return Math.max(0, parseNumeroMoeda(venda.valor));
+            }
+            if (Array.isArray(venda.itens)) {
+                const somaItens = venda.itens.reduce((acc, item) => {
+                    const qtd = parseInt(item?.quantidade, 10) || 1;
+                    const preco = parseNumeroMoeda(item?.preco ?? item?.valorUnitario ?? 0);
+                    return acc + (qtd * preco);
+                }, 0);
+                const desc = parseNumeroMoeda(venda.desconto || 0);
+                return Math.max(0, somaItens - desc);
+            }
+            return 0;
+        }
+
+        function mostrarAviso(mensagem, tipo = 'info') {
+            const wrap = document.getElementById('aviso-sistema');
+            const box = document.getElementById('aviso-sistema-box');
+            const texto = document.getElementById('aviso-sistema-texto');
+            if (!wrap || !box || !texto) return;
+
+            texto.innerText = mensagem;
+            if (tipo === 'sucesso') {
+                box.className = 'rounded-xl px-4 py-2.5 text-xs font-bold flex items-center justify-between border bg-emerald-50 border-emerald-200 text-emerald-900';
+            } else if (tipo === 'erro') {
+                box.className = 'rounded-xl px-4 py-2.5 text-xs font-bold flex items-center justify-between border bg-rose-50 border-rose-200 text-rose-900';
+            } else {
+                box.className = 'rounded-xl px-4 py-2.5 text-xs font-bold flex items-center justify-between border bg-sky-50 border-sky-200 text-sky-900';
+            }
+            wrap.classList.remove('hidden');
+        }
+
+        function ocultarAviso() {
+            const wrap = document.getElementById('aviso-sistema');
+            if (wrap) wrap.classList.add('hidden');
+        }
+
+        function obterChaveMesAtual() {
+            return `${ESTADO.ano}-${pad2(ESTADO.mes)}`;
+        }
+
+        function obterSugestoesPorMes(mes) {
+            return mes === 12 ? METAS_DEZEMBRO : METAS_JAN_A_NOV;
+        }
+
+        function renderizarSugestoesMetas() {
+            const wrap = document.getElementById('sugestoes-metas-container');
+            if (!wrap) return;
+
+            const ehDezembro = ESTADO.mes === 12;
+            const lista = obterSugestoesPorMes(ESTADO.mes);
+            const tituloFaixa = ehDezembro
+                ? 'Metas de Dezembro (em destaque):'
+                : 'Metas de Janeiro a Novembro (em destaque):';
+            const badgeFaixa = ehDezembro
+                ? '🎄 Dezembro'
+                : '📅 Jan a Nov';
+
+            const botoesHtml = lista.map(item => {
+                const selecionada = Math.abs(ESTADO.metaMensal - item.valor) < 0.01;
+                const estiloBotao = selecionada
+                    ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm'
+                    : (ehDezembro
+                        ? 'border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950'
+                        : 'border-slate-200 bg-white hover:bg-slate-100 text-slate-800');
+
+                return `
+                    <button type="button" onclick="aplicarAtalhoMeta(${item.valor})"
+                        class="px-3 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${estiloBotao}">
+                        ${item.label}
+                    </button>
+                `;
+            }).join('');
+
+            wrap.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">${tituloFaixa}</span>
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${ehDezembro ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">${badgeFaixa}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    ${botoesHtml}
+                </div>
+            `;
+        }
+
+        function alternarEdicaoMeta() {
+            ESTADO.editandoMeta = !ESTADO.editandoMeta;
+            const boxInput = document.getElementById('box-input-meta-oculto');
+            const btnTexto = document.getElementById('texto-btn-editar-meta');
+            const inputMeta = document.getElementById('input-meta-mensal');
+
+            if (boxInput) {
+                boxInput.classList.toggle('hidden', !ESTADO.editandoMeta);
+            }
+            if (btnTexto) {
+                btnTexto.innerText = ESTADO.editandoMeta ? 'Concluir' : 'Editar';
+            }
+            if (ESTADO.editandoMeta && inputMeta) {
+                inputMeta.value = ESTADO.metaMensal;
+                setTimeout(() => inputMeta.focus(), 40);
+            } else if (!ESTADO.editandoMeta) {
+                salvarEstadoServidor(true, true);
+            }
+        }
+
+        function isDiaAberto(iso, dow) {
+            if (ESTADO.diasFechadosManual.has(iso)) return false;
+            if (ESTADO.diasAbertosManual.has(iso)) return true;
+            return ESTADO.diasSemanaAbertos.has(dow);
+        }
+
+        function isFeriado(iso) {
+            return ESTADO.feriadosManual.has(iso);
+        }
+
+        function alternarFeriadoDia(event, iso, dow) {
+            if (event) event.stopPropagation();
+            if (ESTADO.feriadosManual.has(iso)) {
+                ESTADO.feriadosManual.delete(iso);
+            } else {
+                ESTADO.feriadosManual.add(iso);
+            }
+            recalcularPainel();
+            salvarEstadoServidor(true, true);
+        }
+
+        function obterVendaRealDoDia(iso) {
+            const vendaPdv = parseFloat(ESTADO.vendasPdvPorDia[iso]) || 0;
+            const lancManual = Object.prototype.hasOwnProperty.call(ESTADO.lancamentosManuais, iso)
+                ? (parseFloat(ESTADO.lancamentosManuais[iso]) || 0)
+                : 0;
+            return vendaPdv + lancManual;
+        }
+
+        async function voltarParaPDV(event) {
+            if (event) event.preventDefault();
+            await salvarEstadoServidor(false, true);
+            window.location.href = '/admin/pdv.html';
+        }
+
+        function montarPayloadJson() {
+            const chaveMes = obterChaveMesAtual();
+            const metasPorMesAtualizado = {
+                ...(ESTADO.metasPorMes || {}),
+                [chaveMes]: ESTADO.metaMensal
+            };
+            ESTADO.metasPorMes = metasPorMesAtualizado;
+
+            return {
+                config: {
+                    mesAno: chaveMes,
+                    metaMensal: ESTADO.metaMensal,
+                    metasPorMes: metasPorMesAtualizado,
+                    diasSemanaAbertos: Array.from(ESTADO.diasSemanaAbertos),
+                    diasFechadosManual: Array.from(ESTADO.diasFechadosManual),
+                    diasAbertosManual: Array.from(ESTADO.diasAbertosManual),
+                    feriadosManual: Array.from(ESTADO.feriadosManual),
+                    diaCorte: ESTADO.diaCorte,
+                    lancamentosManuais: ESTADO.lancamentosManuais
+                },
+                simulacao: ESTADO.simulacaoPorDia,
+                syncGit: true
+            };
+        }
+
+        function aplicarConfiguracaoJson(respostaServidor) {
+            if (!respostaServidor || typeof respostaServidor !== 'object') return;
+            const cfg = respostaServidor.config && typeof respostaServidor.config === 'object'
+                ? respostaServidor.config
+                : respostaServidor;
+
+            const hoje = new Date();
+            const anoAtual = hoje.getFullYear();
+            const mesAtual = hoje.getMonth() + 1;
+            const diaAtual = hoje.getDate();
+
+            if (typeof cfg.mesAno === 'string' && /^\d{4}-\d{2}$/.test(cfg.mesAno)) {
+                const [a, m] = cfg.mesAno.split('-').map(Number);
+                if (a >= 2000 && m >= 1 && m <= 12) {
+                    ESTADO.ano = a;
+                    ESTADO.mes = m;
+                }
+            } else {
+                ESTADO.ano = anoAtual;
+                ESTADO.mes = mesAtual;
+            }
+
+            if (cfg.metasPorMes && typeof cfg.metasPorMes === 'object') {
+                ESTADO.metasPorMes = { ...cfg.metasPorMes };
+            }
+
+            const chaveMes = obterChaveMesAtual();
+            if (ESTADO.metasPorMes[chaveMes] !== undefined && !Number.isNaN(parseFloat(ESTADO.metasPorMes[chaveMes]))) {
+                ESTADO.metaMensal = Math.max(0, parseFloat(ESTADO.metasPorMes[chaveMes]));
+            } else if (cfg.metaMensal !== undefined && !Number.isNaN(parseFloat(cfg.metaMensal))) {
+                ESTADO.metaMensal = Math.max(0, parseFloat(cfg.metaMensal));
+            } else {
+                ESTADO.metaMensal = ESTADO.mes === 12 ? 35000 : 5000;
+            }
+
+            if (Array.isArray(cfg.diasSemanaAbertos)) {
+                const validos = cfg.diasSemanaAbertos
+                    .map(n => parseInt(n, 10))
+                    .filter(n => n >= 0 && n <= 6);
+                ESTADO.diasSemanaAbertos = new Set(validos.length > 0 ? validos : [1, 2, 3, 4, 5, 6]);
+            }
+
+            if (Array.isArray(cfg.diasFechadosManual)) {
+                ESTADO.diasFechadosManual = new Set(cfg.diasFechadosManual.filter(Boolean));
+            }
+
+            if (Array.isArray(cfg.diasAbertosManual)) {
+                ESTADO.diasAbertosManual = new Set(cfg.diasAbertosManual.filter(Boolean));
+            }
+
+            if (Array.isArray(cfg.feriadosManual)) {
+                ESTADO.feriadosManual = new Set(cfg.feriadosManual.filter(Boolean));
+            }
+
+            if (cfg.lancamentosManuais && typeof cfg.lancamentosManuais === 'object') {
+                ESTADO.lancamentosManuais = { ...cfg.lancamentosManuais };
+            }
+
+            if (respostaServidor.simulacao && typeof respostaServidor.simulacao === 'object') {
+                ESTADO.simulacaoPorDia = { ...respostaServidor.simulacao };
+            }
+
+            const diasMes = obterDiasNoMes(ESTADO.ano, ESTADO.mes);
+            if (cfg.diaCorte !== undefined && !Number.isNaN(parseInt(cfg.diaCorte, 10))) {
+                ESTADO.diaCorte = Math.max(1, Math.min(diasMes, parseInt(cfg.diaCorte, 10)));
+            } else if (ESTADO.ano === anoAtual && ESTADO.mes === mesAtual) {
+                ESTADO.diaCorte = Math.max(1, Math.min(diasMes, diaAtual));
+            } else {
+                ESTADO.diaCorte = 1;
+            }
+        }
+
+        async function carregarMetasDoServidor() {
+            if (!URL_METAS_GET) return;
+            try {
+                const res = await fetch(URL_METAS_GET, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const dados = await res.json();
+                aplicarConfiguracaoJson(dados);
+                sincronizarControlesComEstado();
+            } catch (err) {
+                console.warn('Aviso ao carregar metas do servidor:', err?.message || err);
+            }
+        }
+
+        async function carregarVendasReaisPdv() {
+            if (!URL_VENDAS_PDV) {
+                ESTADO.vendasPdvPorDia = {};
+                return;
+            }
+            try {
+                const res = await fetch(URL_VENDAS_PDV, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const dados = await res.json();
+
+                let vendas = [];
+                if (Array.isArray(dados)) {
+                    vendas = dados;
+                } else if (Array.isArray(dados?.vendas)) {
+                    vendas = dados.vendas;
+                } else if (dados && typeof dados === 'object') {
+                    vendas = Object.values(dados).filter(v => v && typeof v === 'object' && ('data' in v || 'total' in v || 'itens' in v));
+                }
+
+                const mapaVendas = {};
+                let maiorDiaComVendaNoMes = 0;
+                const prefixoMesAtual = `${ESTADO.ano}-${pad2(ESTADO.mes)}-`;
+
+                for (const venda of vendas) {
+                    const iso = extrairDataISO(venda?.data ?? venda?.dataVenda ?? venda?.criadoEm ?? venda?.createdAt);
+                    if (!iso) continue;
+                    const valor = extrairValorVenda(venda);
+                    mapaVendas[iso] = (mapaVendas[iso] || 0) + valor;
+
+                    if (iso.startsWith(prefixoMesAtual) && valor > 0) {
+                        const diaVenda = parseInt(iso.split('-')[2], 10);
+                        if (!Number.isNaN(diaVenda) && diaVenda > maiorDiaComVendaNoMes) {
+                            maiorDiaComVendaNoMes = diaVenda;
+                        }
+                    }
+                }
+
+                ESTADO.vendasPdvPorDia = mapaVendas;
+
+                const hoje = new Date();
+                const ehMesAtualDoCalendario = ESTADO.ano === hoje.getFullYear() && ESTADO.mes === (hoje.getMonth() + 1);
+                if (ehMesAtualDoCalendario && maiorDiaComVendaNoMes > ESTADO.diaCorte) {
+                    ESTADO.diaCorte = maiorDiaComVendaNoMes;
+                    popularSeletorDiaCorte();
+                }
+            } catch (err) {
+                console.warn('Aviso ao carregar vendas do PDV:', err?.message || err);
+            }
+        }
+
+        async function salvarEstadoServidor(exibirFeedback = false, sincronizarGit = true) {
+            if (!URL_METAS_SAVE) return;
+            const badgeGit = document.getElementById('badge-status-sync-git');
+            try {
+                const payload = montarPayloadJson();
+                payload.syncGit = sincronizarGit;
+                const res = await fetch(URL_METAS_SAVE, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                const retorno = await res.json().catch(() => ({}));
+                if (badgeGit) {
+                    badgeGit.innerText = retorno?.git?.ok ? 'JSON + Git OK' : 'JSON Salvo';
+                    badgeGit.className = retorno?.git?.ok
+                        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300'
+                        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300';
+                }
+                if (exibirFeedback) {
+                    const infoGit = retorno?.git?.ok ? ' e sincronizado no Git.' : ' no JSON.';
+                    mostrarAviso(`Configurações salvas automaticamente${infoGit}`, 'sucesso');
+                }
+            } catch (err) {
+                console.warn('Falha ao salvar automaticamente:', err?.message || err);
+                if (badgeGit) {
+                    badgeGit.innerText = 'Offline';
+                    badgeGit.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300';
+                }
+                if (exibirFeedback) {
+                    mostrarAviso('Não foi possível salvar no servidor agora.', 'erro');
+                }
+            }
+        }
+
+        async function sincronizarComServidor() {
+            if (sincronizacaoEmAndamento) return;
+            sincronizacaoEmAndamento = true;
+            try {
+                await Promise.all([carregarMetasDoServidor(), carregarVendasReaisPdv()]);
+                recalcularPainel();
+            } finally {
+                sincronizacaoEmAndamento = false;
+            }
+        }
+
+        function iniciarSincronizacaoAutomatica() {
+            setInterval(() => {
+                if (!document.hidden && document.getElementById('modal-editar-dia')?.classList.contains('hidden')) {
+                    sincronizarComServidor();
+                }
+            }, INTERVALO_SYNC_AUTO_MS);
+
+            window.addEventListener('focus', () => {
+                sincronizarComServidor();
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    sincronizarComServidor();
+                }
+            });
+        }
+
+        function atualizarTagTipoMeta(valor) {
+            const tag = document.getElementById('tag-tipo-meta');
+            const displayMeta = document.getElementById('display-meta-atual');
+            if (displayMeta) {
+                displayMeta.innerText = fmtBRL(valor);
+            }
+            if (!tag) return;
+            if (valor >= 150000) {
+                tag.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900';
+                tag.innerText = '👑 Meta Recorde';
+            } else if (valor >= 22000) {
+                tag.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                tag.innerText = '👑 Meta Extraordinária';
+            } else if (valor >= 5000) {
+                tag.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                tag.innerText = '🚀 Meta Intermediária';
+            } else {
+                tag.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700';
+                tag.innerText = '🎯 Meta Mensal';
+            }
+        }
+
+        function sincronizarControlesComEstado() {
+            const mesInput = document.getElementById('input-mes-ano');
+            if (mesInput) mesInput.value = `${ESTADO.ano}-${pad2(ESTADO.mes)}`;
+
+            const metaInput = document.getElementById('input-meta-mensal');
+            if (metaInput) metaInput.value = ESTADO.metaMensal;
+
+            atualizarTagTipoMeta(ESTADO.metaMensal);
+            renderizarSugestoesMetas();
+            atualizarBotoesDiasSemana();
+            popularSeletorDiaCorte();
+        }
+
+        function aplicarAtalhoMeta(valor) {
+            ESTADO.metaMensal = valor;
+            ESTADO.metasPorMes[obterChaveMesAtual()] = valor;
+            const input = document.getElementById('input-meta-mensal');
+            if (input) input.value = valor;
+            atualizarTagTipoMeta(valor);
+            renderizarSugestoesMetas();
+            ESTADO.simulacaoPorDia = {};
+            recalcularPainel();
+            salvarEstadoServidor(true, true);
+        }
+
+        function aoAlterarMetaManual() {
+            const input = document.getElementById('input-meta-mensal');
+            const val = parseFloat(input?.value);
+            ESTADO.metaMensal = Number.isNaN(val) ? 0 : Math.max(0, val);
+            ESTADO.metasPorMes[obterChaveMesAtual()] = ESTADO.metaMensal;
+            atualizarTagTipoMeta(ESTADO.metaMensal);
+            renderizarSugestoesMetas();
+            ESTADO.simulacaoPorDia = {};
+            recalcularPainel();
+            salvarEstadoServidor(false, true);
+        }
+
+        function toggleDiaSemana(dow) {
+            if (ESTADO.diasSemanaAbertos.has(dow)) {
+                if (ESTADO.diasSemanaAbertos.size === 1) return;
+                ESTADO.diasSemanaAbertos.delete(dow);
+            } else {
+                ESTADO.diasSemanaAbertos.add(dow);
+            }
+
+            const diasMes = obterDiasNoMes(ESTADO.ano, ESTADO.mes);
+            for (let d = 1; d <= diasMes; d++) {
+                const dt = new Date(ESTADO.ano, ESTADO.mes - 1, d);
+                if (dt.getDay() === dow) {
+                    const iso = gerarISO(ESTADO.ano, ESTADO.mes, d);
+                    ESTADO.diasFechadosManual.delete(iso);
+                    ESTADO.diasAbertosManual.delete(iso);
+                }
+            }
+
+            atualizarBotoesDiasSemana();
+            ESTADO.simulacaoPorDia = {};
+            recalcularPainel();
+            salvarEstadoServidor(true, true);
+        }
+
+        function alternarDiaEspecifico(event, iso, dow) {
+            if (event) event.stopPropagation();
+            const atualmenteAberto = isDiaAberto(iso, dow);
+            if (atualmenteAberto) {
+                ESTADO.diasAbertosManual.delete(iso);
+                ESTADO.diasFechadosManual.add(iso);
+            } else {
+                ESTADO.diasFechadosManual.delete(iso);
+                ESTADO.diasAbertosManual.add(iso);
+            }
+            ESTADO.simulacaoPorDia = {};
+            recalcularPainel();
+            salvarEstadoServidor(true, true);
+        }
+
+        function selecionarPresetDias(tipo) {
+            if (tipo === 'seg-sab') {
+                ESTADO.diasSemanaAbertos = new Set([1, 2, 3, 4, 5, 6]);
+            } else {
+                ESTADO.diasSemanaAbertos = new Set([0, 1, 2, 3, 4, 5, 6]);
+            }
+
+            const prefixo = `${ESTADO.ano}-${pad2(ESTADO.mes)}-`;
+            Array.from(ESTADO.diasFechadosManual).forEach(k => {
+                if (k.startsWith(prefixo)) ESTADO.diasFechadosManual.delete(k);
+            });
+            Array.from(ESTADO.diasAbertosManual).forEach(k => {
+                if (k.startsWith(prefixo)) ESTADO.diasAbertosManual.delete(k);
+            });
+
+            atualizarBotoesDiasSemana();
+            ESTADO.simulacaoPorDia = {};
+            recalcularPainel();
+            salvarEstadoServidor(false, true);
+        }
+
+        function atualizarBotoesDiasSemana() {
+            document.querySelectorAll('#dias-semana-selector button').forEach(btn => {
+                const dow = parseInt(btn.getAttribute('data-dow'), 10);
+                if (ESTADO.diasSemanaAbertos.has(dow)) {
+                    btn.classList.remove('day-btn-inactive');
+                    btn.classList.add('day-btn-active');
+                } else {
+                    btn.classList.remove('day-btn-active');
+                    btn.classList.add('day-btn-inactive');
+                }
+            });
+        }
+
+        function popularSeletorDiaCorte() {
+            const select = document.getElementById('select-dia-corte');
+            if (!select) return;
+            const diasMes = obterDiasNoMes(ESTADO.ano, ESTADO.mes);
+            if (ESTADO.diaCorte < 1) ESTADO.diaCorte = 1;
+            if (ESTADO.diaCorte > diasMes) ESTADO.diaCorte = diasMes;
+
+            let html = '';
+            for (let d = 1; d <= diasMes; d++) {
+                const dow = new Date(ESTADO.ano, ESTADO.mes - 1, d).getDay();
+                html += `<option value="${d}" ${d === ESTADO.diaCorte ? 'selected' : ''}>Dia ${pad2(d)}/${pad2(ESTADO.mes)} (${NOMES_SEMANA[dow]})</option>`;
+            }
+            select.innerHTML = html;
+        }
+
+        function recalcularPainel() {
+            const selectCorte = document.getElementById('select-dia-corte');
+            if (selectCorte) ESTADO.diaCorte = parseInt(selectCorte.value, 10) || 1;
+
+            const diasMes = obterDiasNoMes(ESTADO.ano, ESTADO.mes);
+            const metaTotal = ESTADO.metaMensal;
+
+            const diasEstrutura = [];
+            let totalDiasAtivosMes = 0;
+
+            for (let d = 1; d <= diasMes; d++) {
+                const dt = new Date(ESTADO.ano, ESTADO.mes - 1, d);
+                const dow = dt.getDay();
+                const iso = gerarISO(ESTADO.ano, ESTADO.mes, d);
+                const ativo = isDiaAberto(iso, dow);
+                const realizado = d <= ESTADO.diaCorte ? obterVendaRealDoDia(iso) : 0;
+
+                if (ativo) totalDiasAtivosMes++;
+
+                diasEstrutura.push({
+                    dia: d,
+                    iso,
+                    dow,
+                    nomeSemana: NOMES_SEMANA[dow],
+                    ativo,
+                    passadoOuHoje: d <= ESTADO.diaCorte,
+                    realizado
+                });
+            }
+
+            const mediaInicialPlanejada = totalDiasAtivosMes > 0 ? metaTotal / totalDiasAtivosMes : 0;
+
+            let acumuladoAteMomento = 0;
+            let diasAtivosRestantesNoInicioDoDia = totalDiasAtivosMes;
+
+            for (const item of diasEstrutura) {
+                if (item.ativo && diasAtivosRestantesNoInicioDoDia > 0) {
+                    const saldoAntesDoDia = Math.max(0, metaTotal - acumuladoAteMomento);
+                    item.metaDinamicaDia = saldoAntesDoDia / diasAtivosRestantesNoInicioDoDia;
+                } else {
+                    item.metaDinamicaDia = 0;
+                }
+
+                if (item.passadoOuHoje) {
+                    acumuladoAteMomento += item.realizado;
+                    if (item.ativo) {
+                        diasAtivosRestantesNoInicioDoDia = Math.max(0, diasAtivosRestantesNoInicioDoDia - 1);
+                    }
+                }
+            }
+
+            const faturamentoAcumulado = diasEstrutura
+                .filter(d => d.passadoOuHoje)
+                .reduce((acc, d) => acc + d.realizado, 0);
+
+            const faltaParaMeta = Math.max(0, metaTotal - faturamentoAcumulado);
+            const percentualAlcancado = metaTotal > 0 ? (faturamentoAcumulado / metaTotal) * 100 : 0;
+
+            const diasAtivosRealizados = diasEstrutura.filter(d => d.passadoOuHoje && d.ativo).length;
+            const diasAtivosRestantes = diasEstrutura.filter(d => !d.passadoOuHoje && d.ativo).length;
+
+            const mediaDiariaNecessaria = diasAtivosRestantes > 0
+                ? faltaParaMeta / diasAtivosRestantes
+                : 0;
+
+            const mediaRealAtual = diasAtivosRealizados > 0
+                ? faturamentoAcumulado / diasAtivosRealizados
+                : 0;
+
+            document.getElementById('kpi-acumulado').innerText = fmtBRL(faturamentoAcumulado);
+            document.getElementById('kpi-sub-acumulado').innerText = `de ${fmtBRL(metaTotal)} planejados`;
+            document.getElementById('kpi-percentual').innerText = `${percentualAlcancado.toFixed(1).replace('.', ',')}%`;
+            document.getElementById('barra-progresso-meta').style.width = `${Math.min(100, percentualAlcancado)}%`;
+            document.getElementById('kpi-dias-passados').innerText = `${diasAtivosRealizados} dias ativos realizados`;
+            document.getElementById('kpi-ritmo-atual').innerText = `Média atual: ${fmtBRL(mediaRealAtual)}/dia`;
+
+            document.getElementById('kpi-falta').innerText = faltaParaMeta === 0 && metaTotal > 0 ? 'Meta Batida! 🎉' : fmtBRL(faltaParaMeta);
+            document.getElementById('kpi-falta-detalhe').innerText = faltaParaMeta === 0 && metaTotal > 0
+                ? `Superávit de ${fmtBRL(faturamentoAcumulado - metaTotal)}`
+                : `${(100 - Math.min(100, percentualAlcancado)).toFixed(1).replace('.', ',')}% restante do objetivo`;
+
+            document.getElementById('kpi-dias-restantes').innerText = diasAtivosRestantes;
+            document.getElementById('kpi-total-dias-ativos').innerText = `de ${totalDiasAtivosMes} dias abertos no mês`;
+
+            document.getElementById('kpi-media-necessaria').innerText = diasAtivosRestantes > 0
+                ? fmtBRL(mediaDiariaNecessaria)
+                : (faltaParaMeta === 0 ? 'R$ 0,00' : fmtBRL(faltaParaMeta));
+
+            document.getElementById('kpi-comparacao-inicial').innerText = `Meta inicial: ${fmtBRL(mediaInicialPlanejada)}/dia`;
+
+            const statusRitmoEl = document.getElementById('kpi-status-ritmo');
+            if (statusRitmoEl) {
+                if (faltaParaMeta === 0 && metaTotal > 0) {
+                    statusRitmoEl.innerText = 'Objetivo mensal 100% concluído!';
+                    statusRitmoEl.className = 'text-xs font-extrabold text-emerald-300';
+                } else if (faturamentoAcumulado === 0) {
+                    statusRitmoEl.innerText = 'Aguardando vendas reais no período';
+                    statusRitmoEl.className = 'text-xs font-extrabold text-amber-300';
+                } else if (mediaDiariaNecessaria <= mediaInicialPlanejada) {
+                    statusRitmoEl.innerText = 'Ritmo confortável — abaixo da média inicial!';
+                    statusRitmoEl.className = 'text-xs font-extrabold text-emerald-300';
+                } else {
+                    const diffPct = mediaInicialPlanejada > 0
+                        ? Math.round(((mediaDiariaNecessaria - mediaInicialPlanejada) / mediaInicialPlanejada) * 100)
+                        : 0;
+                    statusRitmoEl.innerText = `Exige +${diffPct}% sobre a média inicial para compensar`;
+                    statusRitmoEl.className = 'text-xs font-extrabold text-amber-300';
+                }
+            }
+
+            renderizarMarcos(faturamentoAcumulado, metaTotal);
+            renderizarCalendario(diasEstrutura, mediaDiariaNecessaria);
+            renderizarSimulador(diasEstrutura, faturamentoAcumulado, metaTotal, mediaDiariaNecessaria);
+            renderizarProjecoes(faturamentoAcumulado, mediaRealAtual, diasAtivosRestantes, metaTotal);
+        }
+
+        function renderizarMarcos(acumulado, metaTotal) {
+            const marcos = [
+                Math.round(metaTotal * 0.25),
+                Math.round(metaTotal * 0.5),
+                Math.round(metaTotal * 0.75),
+                metaTotal
+            ];
+
+            const proximo = marcos.find(m => acumulado < m);
+            const badgeProx = document.getElementById('proximo-marco-badge');
+            if (badgeProx) {
+                if (proximo) {
+                    badgeProx.className = 'px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-900';
+                    badgeProx.innerHTML = `🎯 Próximo marco: <strong>${fmtBRL(proximo)}</strong> (faltam ${fmtBRL(proximo - acumulado)})`;
+                } else if (metaTotal > 0) {
+                    badgeProx.className = 'px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800';
+                    badgeProx.innerHTML = '👑 Todos os marcos do mês foram conquistados!';
+                } else {
+                    badgeProx.innerHTML = 'Defina uma meta mensal';
+                }
+            }
+
+            const grid = document.getElementById('milestones-grid');
+            if (!grid) return;
+
+            grid.innerHTML = marcos.map((valorMarco, index) => {
+                const conquistado = acumulado >= valorMarco && valorMarco > 0;
+                const ehAlvo = !conquistado && valorMarco === proximo;
+                const pctMarco = valorMarco > 0 ? Math.min(100, (acumulado / valorMarco) * 100) : 0;
+
+                let cardStyle = 'border-slate-200 bg-slate-50/60';
+                let statusBadge = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">${pctMarco.toFixed(0)}%</span>`;
+                let icone = `<span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-black">${index + 1}</span>`;
+
+                if (conquistado) {
+                    cardStyle = 'border-emerald-300 bg-emerald-50/70';
+                    statusBadge = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-600 text-white">✓ CONQUISTADO</span>`;
+                    icone = `<span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs"><i class="bi bi-trophy-fill"></i></span>`;
+                } else if (ehAlvo) {
+                    cardStyle = 'border-amber-300 bg-amber-50/60 ring-2 ring-amber-400/30';
+                    statusBadge = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500 text-white">EM DISPUTA</span>`;
+                    icone = `<span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs"><i class="bi bi-lightning-fill"></i></span>`;
+                }
+
+                return `
+                    <div class="p-4 rounded-2xl border ${cardStyle} transition">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2">
+                                ${icone}
+                                <span class="text-xs font-extrabold text-slate-500">Marco ${index + 1}</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                        <div class="text-xl font-black text-slate-900">${fmtBRL(valorMarco)}</div>
+                        <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden mt-2.5">
+                            <div class="h-full ${conquistado ? 'bg-emerald-500' : (ehAlvo ? 'bg-amber-500' : 'bg-slate-400')} rounded-full" style="width:${pctMarco}%"></div>
+                        </div>
+                        <div class="text-[11px] font-semibold text-slate-500 mt-1.5">
+                            ${conquistado ? 'Objetivo superado!' : `Faltam ${fmtBRL(Math.max(0, valorMarco - acumulado))}`}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderizarCalendario(diasEstrutura, mediaDiariaNecessaria) {
+            const grid = document.getElementById('calendario-grid');
+            if (!grid) return;
+
+            const primeiroDow = new Date(ESTADO.ano, ESTADO.mes - 1, 1).getDay();
+            let html = '';
+
+            for (let i = 0; i < primeiroDow; i++) {
+                html += `<div class="hidden md:block rounded-2xl bg-slate-100/50 border border-dashed border-slate-200 min-h-[120px]"></div>`;
+            }
+
+            for (const item of diasEstrutura) {
+                const ehHoje = item.dia === ESTADO.diaCorte;
+                const ehFeriado = isFeriado(item.iso);
+                const toggleBtnHtml = `
+                    <button type="button"
+                        onclick="alternarDiaEspecifico(event, '${item.iso}', ${item.dow})"
+                        title="Alternar entre Aberto e Fechado (salva no JSON e Git)"
+                        class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border cursor-pointer transition ${
+                            item.ativo
+                                ? 'bg-white text-slate-700 border-slate-300 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300'
+                                : 'bg-slate-200 text-slate-700 border-slate-300 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300'
+                        }">
+                        ${item.ativo ? 'Aberto' : 'Fechado'}
+                    </button>
+                `;
+                const feriadoBtnHtml = `
+                    <button type="button"
+                        onclick="alternarFeriadoDia(event, '${item.iso}', ${item.dow})"
+                        title="Marcar ou desmarcar como Feriado (salva no JSON e Git)"
+                        class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border cursor-pointer transition ${
+                            ehFeriado
+                                ? 'bg-amber-400 text-slate-950 border-amber-500'
+                                : 'bg-white text-slate-500 border-slate-200 hover:bg-amber-50 hover:text-amber-800'
+                        }">
+                        ${ehFeriado ? 'Feriado' : 'Feriado?'}
+                    </button>
+                `;
+
+                if (!item.ativo) {
+                    html += `
+                        <div onclick="abrirModalDia('${item.iso}')"
+                            class="cal-cell cursor-pointer rounded-2xl border ${ehFeriado ? 'border-amber-300 bg-amber-50/70' : 'border-slate-200 bg-slate-100/80'} p-3 min-h-[120px] flex flex-col justify-between opacity-90">
+                            <div class="flex items-center justify-between gap-1 flex-wrap">
+                                <span class="text-xs font-extrabold text-slate-600">${pad2(item.dia)} · ${item.nomeSemana}</span>
+                                <div class="flex items-center gap-1 flex-wrap">
+                                    ${feriadoBtnHtml}
+                                    ${toggleBtnHtml}
+                                </div>
+                            </div>
+                            <div class="my-1">
+                                <div class="text-sm font-extrabold text-slate-700">${fmtBRL(item.realizado)}</div>
+                                <div class="text-[10px] font-semibold ${ehFeriado ? 'text-amber-800' : 'text-slate-400'}">${ehFeriado ? 'Feriado / Fechado' : 'Dia fechado'}</div>
+                            </div>
+                            <div class="text-[10px] text-slate-400 font-semibold">Clique p/ lançar venda</div>
+                        </div>
+                    `;
+                    continue;
+                }
+
+                if (item.passadoOuHoje) {
+                    const refMeta = item.metaDinamicaDia > 0 ? item.metaDinamicaDia : 1;
+                    const ratio = item.realizado / refMeta;
+
+                    let estiloCard = 'border-sky-200 bg-sky-50/60';
+                    let badge = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">Bom</span>`;
+                    let corValor = 'text-slate-900';
+
+                    if (item.realizado === 0 && item.metaDinamicaDia > 0) {
+                        estiloCard = 'border-rose-200 bg-rose-50/70';
+                        badge = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Sem venda</span>`;
+                        corValor = 'text-slate-700';
+                    } else if (ratio >= 1.15) {
+                        estiloCard = 'border-emerald-300 bg-emerald-50/80';
+                        badge = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-600 text-white">👑 Excelente</span>`;
+                        corValor = 'text-emerald-800';
+                    } else if (ratio < 0.7) {
+                        estiloCard = 'border-rose-200 bg-rose-50/70';
+                        badge = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">📉 Fraco</span>`;
+                        corValor = 'text-rose-800';
+                    }
+
+                    if (ehHoje) {
+                        estiloCard += ' ring-2 ring-slate-900';
+                    }
+
+                    html += `
+                        <div onclick="abrirModalDia('${item.iso}')"
+                            class="cal-cell cursor-pointer rounded-2xl border ${estiloCard} p-3 min-h-[120px] flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-1 flex-wrap">
+                                <span class="text-xs font-black text-slate-700">${pad2(item.dia)} · ${item.nomeSemana}</span>
+                                <div class="flex items-center gap-1 flex-wrap">
+                                    ${badge}
+                                    ${feriadoBtnHtml}
+                                    ${toggleBtnHtml}
+                                </div>
+                            </div>
+                            <div class="my-1">
+                                <div class="text-base font-black ${corValor}">${fmtBRL(item.realizado)}</div>
+                                <div class="text-[10px] font-semibold text-slate-500">Alvo: ${fmtBRL(item.metaDinamicaDia)}</div>
+                            </div>
+                            <div class="text-[10px] font-bold text-slate-400 flex items-center justify-between">
+                                <span>${Math.round(ratio * 100)}% do alvo</span>
+                                <i class="bi bi-pencil-square"></i>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div onclick="abrirModalDia('${item.iso}')"
+                            class="cal-cell cursor-pointer rounded-2xl border border-dashed border-slate-300 bg-white p-3 min-h-[120px] flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-1 flex-wrap">
+                                <span class="text-xs font-bold text-slate-500">${pad2(item.dia)} · ${item.nomeSemana}</span>
+                                <div class="flex items-center gap-1 flex-wrap">
+                                    ${feriadoBtnHtml}
+                                    ${toggleBtnHtml}
+                                </div>
+                            </div>
+                            <div class="my-1">
+                                <div class="text-[10px] font-extrabold uppercase text-emerald-700">Nova Meta/Dia</div>
+                                <div class="text-sm font-black text-slate-800">${fmtBRL(mediaDiariaNecessaria)}</div>
+                            </div>
+                            <div class="text-[10px] text-slate-400 font-semibold">Clique p/ lançar</div>
+                        </div>
+                    `;
+                }
+            }
+
+            grid.innerHTML = html;
+        }
+
+        function renderizarSimulador(diasEstrutura, faturamentoAcumulado, metaTotal, mediaDiariaNecessaria) {
+            const listaEl = document.getElementById('simulador-lista-dias');
+            if (!listaEl) return;
+
+            const diasFuturosAtivos = diasEstrutura.filter(d => !d.passadoOuHoje && d.ativo);
+
+            if (diasFuturosAtivos.length === 0) {
+                listaEl.innerHTML = `
+                    <div class="text-center py-8 text-xs font-semibold text-slate-500">
+                        Não há dias abertos restantes após a data de corte selecionada.
+                    </div>
+                `;
+                atualizarResumoSimulacao(faturamentoAcumulado, 0, metaTotal);
+                return;
+            }
+
+            diasFuturosAtivos.forEach(d => {
+                if (ESTADO.simulacaoPorDia[d.iso] === undefined) {
+                    ESTADO.simulacaoPorDia[d.iso] = Number(mediaDiariaNecessaria.toFixed(2));
+                }
+            });
+
+            listaEl.innerHTML = diasFuturosAtivos.map(d => {
+                const valSim = ESTADO.simulacaoPorDia[d.iso] ?? 0;
+                const ehFds = d.dow === 5 || d.dow === 6 || d.dow === 0;
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-3.5 py-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg ${ehFds ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-slate-100 text-slate-700'} flex items-center justify-center text-xs font-black">
+                                ${pad2(d.dia)}
+                            </span>
+                            <div>
+                                <div class="text-xs font-extrabold text-slate-800">${pad2(d.dia)}/${pad2(ESTADO.mes)} · ${d.nomeSemana}</div>
+                                <div class="text-[10px] font-semibold text-slate-400">${ehFds ? 'Movimento forte' : 'Dia regular'}</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 focus-within:border-emerald-600 rounded-lg px-2.5 py-1.5 w-36">
+                            <span class="text-xs font-bold text-slate-400">R$</span>
+                            <input type="number" step="50" min="0" value="${valSim}"
+                                oninput="atualizarValorSimuladoDia('${d.iso}', this.value)"
+                                class="w-full bg-transparent text-right text-xs font-black text-slate-900 outline-none">
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const somaSimulada = diasFuturosAtivos.reduce((acc, d) => acc + (parseFloat(ESTADO.simulacaoPorDia[d.iso]) || 0), 0);
+            atualizarResumoSimulacao(faturamentoAcumulado, somaSimulada, metaTotal);
+        }
+
+        function atualizarValorSimuladoDia(iso, valorStr) {
+            ESTADO.simulacaoPorDia[iso] = Math.max(0, parseFloat(valorStr) || 0);
+
+            const diasMes = obterDiasNoMes(ESTADO.ano, ESTADO.mes);
+            let faturamentoAcumulado = 0;
+            let somaSimulada = 0;
+
+            for (let d = 1; d <= diasMes; d++) {
+                const dt = new Date(ESTADO.ano, ESTADO.mes - 1, d);
+                const dow = dt.getDay();
+                const isoDia = gerarISO(ESTADO.ano, ESTADO.mes, d);
+                const ativo = isDiaAberto(isoDia, dow);
+
+                if (d <= ESTADO.diaCorte) {
+                    faturamentoAcumulado += obterVendaRealDoDia(isoDia);
+                } else if (ativo) {
+                    somaSimulada += parseFloat(ESTADO.simulacaoPorDia[isoDia]) || 0;
+                }
+            }
+
+            atualizarResumoSimulacao(faturamentoAcumulado, somaSimulada, ESTADO.metaMensal);
+            salvarEstadoServidor(false, false);
+        }
+
+        function atualizarResumoSimulacao(acumulado, somaSimulada, metaTotal) {
+            const totalFechamento = acumulado + somaSimulada;
+            const diff = totalFechamento - metaTotal;
+
+            document.getElementById('sim-total-fechamento').innerText = fmtBRL(totalFechamento);
+            document.getElementById('sim-soma-restante').innerText = `(+ ${fmtBRL(somaSimulada)} simulados)`;
+
+            const badge = document.getElementById('sim-resultado-badge');
+            if (!badge) return;
+
+            if (diff >= 0 && metaTotal > 0) {
+                badge.className = 'px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold';
+                badge.innerText = diff > 0 ? `✓ Bate a meta (+${fmtBRL(diff)})` : '✓ Bate a meta exata!';
+            } else {
+                badge.className = 'px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-300 text-xs font-extrabold';
+                badge.innerText = `Faltam ${fmtBRL(Math.abs(diff))}`;
+            }
+        }
+
+        function aplicarPerfilSimulacao(perfil) {
+            const diasMes = obterDiasNoMes(ESTADO.ano, ESTADO.mes);
+            let acumulado = 0;
+            const futuros = [];
+
+            for (let d = 1; d <= diasMes; d++) {
+                const dt = new Date(ESTADO.ano, ESTADO.mes - 1, d);
+                const dow = dt.getDay();
+                const iso = gerarISO(ESTADO.ano, ESTADO.mes, d);
+                const ativo = isDiaAberto(iso, dow);
+
+                if (d <= ESTADO.diaCorte) {
+                    acumulado += obterVendaRealDoDia(iso);
+                } else if (ativo) {
+                    futuros.push({ d, dow, iso });
+                }
+            }
+
+            const restante = Math.max(0, ESTADO.metaMensal - acumulado);
+            if (futuros.length === 0) return;
+
+            if (perfil === 'igual') {
+                const cota = Number((restante / futuros.length).toFixed(2));
+                futuros.forEach(f => { ESTADO.simulacaoPorDia[f.iso] = cota; });
+            } else if (perfil === 'fim-de-semana') {
+                const pesos = futuros.map(f => (f.dow === 5 || f.dow === 6 || f.dow === 0) ? 1.6 : 0.75);
+                const somaPesos = pesos.reduce((a, b) => a + b, 0);
+                futuros.forEach((f, idx) => {
+                    ESTADO.simulacaoPorDia[f.iso] = Math.round((restante * pesos[idx]) / somaPesos);
+                });
+            } else if (perfil === 'progressivo') {
+                const pesos = futuros.map((_, idx) => 0.7 + (idx / Math.max(1, futuros.length - 1)) * 0.9);
+                const somaPesos = pesos.reduce((a, b) => a + b, 0);
+                futuros.forEach((f, idx) => {
+                    ESTADO.simulacaoPorDia[f.iso] = Math.round((restante * pesos[idx]) / somaPesos);
+                });
+            }
+
+            recalcularPainel();
+            salvarEstadoServidor(false, false);
+        }
+
+        function renderizarProjecoes(acumulado, mediaRealAtual, diasRestantes, metaTotal) {
+            const baseRitmo = mediaRealAtual;
+
+            const cenarios = [
+                {
+                    prefixo: 'cons',
+                    ritmo: baseRitmo * 0.75,
+                    labelRitmo: `Ritmo cauteloso (${fmtBRL(baseRitmo * 0.75)}/dia)`
+                },
+                {
+                    prefixo: 'prov',
+                    ritmo: baseRitmo,
+                    labelRitmo: `Ritmo atual (${fmtBRL(baseRitmo)}/dia)`
+                },
+                {
+                    prefixo: 'otim',
+                    ritmo: baseRitmo * 1.25,
+                    labelRitmo: `Ritmo acelerado (${fmtBRL(baseRitmo * 1.25)}/dia)`
+                }
+            ];
+
+            cenarios.forEach(c => {
+                const projetado = acumulado + (c.ritmo * diasRestantes);
+                const pct = metaTotal > 0 ? (projetado / metaTotal) * 100 : 0;
+                const diff = projetado - metaTotal;
+
+                document.getElementById(`cen-${c.prefixo}-valor`).innerText = fmtBRL(projetado);
+                document.getElementById(`cen-${c.prefixo}-pct`).innerText = `${pct.toFixed(1).replace('.', ',')}%`;
+                document.getElementById(`cen-${c.prefixo}-ritmo`).innerText = c.labelRitmo;
+
+                const diffEl = document.getElementById(`cen-${c.prefixo}-diff`);
+                if (diff >= 0 && metaTotal > 0) {
+                    diffEl.innerText = `+ ${fmtBRL(diff)}`;
+                    diffEl.className = c.prefixo === 'prov' ? 'font-extrabold text-emerald-400' : 'font-extrabold text-emerald-700';
+                } else {
+                    diffEl.innerText = `- ${fmtBRL(Math.abs(diff))}`;
+                    diffEl.className = c.prefixo === 'prov' ? 'font-extrabold text-rose-400' : 'font-extrabold text-rose-700';
+                }
+            });
+        }
+
+        function abrirModalDia(iso) {
+            ESTADO.diaEditandoISO = iso;
+            const [a, m, d] = iso.split('-').map(Number);
+            const dt = new Date(a, m - 1, d);
+            const dow = dt.getDay();
+
+            document.getElementById('modal-dia-titulo').innerText = `Dia ${pad2(d)}/${pad2(m)}/${a} (${NOMES_SEMANA[dow]})`;
+
+            const diasMes = obterDiasNoMes(ESTADO.ano, ESTADO.mes);
+            let totalAtivos = 0;
+            for (let i = 1; i <= diasMes; i++) {
+                const isoI = gerarISO(ESTADO.ano, ESTADO.mes, i);
+                if (isDiaAberto(isoI, new Date(ESTADO.ano, ESTADO.mes - 1, i).getDay())) totalAtivos++;
+            }
+            const metaRef = totalAtivos > 0 ? ESTADO.metaMensal / totalAtivos : 0;
+            document.getElementById('modal-dia-meta-ref').innerText = fmtBRL(metaRef);
+
+            const valAtual = obterVendaRealDoDia(iso);
+            const input = document.getElementById('modal-dia-valor');
+            input.value = valAtual > 0 ? valAtual : '';
+
+            document.getElementById('modal-editar-dia').classList.remove('hidden');
+            setTimeout(() => input.focus(), 60);
+        }
+
+        function setValorModalDia(val) {
+            const input = document.getElementById('modal-dia-valor');
+            if (input) input.value = val;
+        }
+
+        function fecharModalDia() {
+            document.getElementById('modal-editar-dia').classList.add('hidden');
+            ESTADO.diaEditandoISO = null;
+        }
+
+        async function salvarValorDiaModal() {
+            if (!ESTADO.diaEditandoISO) return;
+            const iso = ESTADO.diaEditandoISO;
+            const valorDesejado = Math.max(0, parseFloat(document.getElementById('modal-dia-valor').value) || 0);
+            const vendaPdv = parseFloat(ESTADO.vendasPdvPorDia[iso]) || 0;
+
+            const ajusteManual = valorDesejado - vendaPdv;
+            if (Math.abs(ajusteManual) < 0.005) {
+                delete ESTADO.lancamentosManuais[iso];
+            } else {
+                ESTADO.lancamentosManuais[iso] = Number(ajusteManual.toFixed(2));
+            }
+
+            const diaLancado = parseInt(iso.split('-')[2], 10);
+            if (diaLancado > ESTADO.diaCorte && valorDesejado > 0) {
+                ESTADO.diaCorte = diaLancado;
+                popularSeletorDiaCorte();
+            }
+
+            fecharModalDia();
+            recalcularPainel();
+            await salvarEstadoServidor(true, true);
+        }
+
+        document.getElementById('input-mes-ano').addEventListener('change', async function (e) {
+            const val = e.target.value;
+            if (!val) return;
+            const [ano, mes] = val.split('-').map(Number);
+            ESTADO.ano = ano;
+            ESTADO.mes = mes;
+            const chaveMes = obterChaveMesAtual();
+            if (ESTADO.metasPorMes && ESTADO.metasPorMes[chaveMes] !== undefined) {
+                ESTADO.metaMensal = Math.max(0, parseFloat(ESTADO.metasPorMes[chaveMes]) || 0);
+            } else {
+                ESTADO.metaMensal = mes === 12 ? 35000 : 5000;
+            }
+            ESTADO.diaCorte = Math.min(new Date().getDate(), obterDiasNoMes(ano, mes));
+            ESTADO.simulacaoPorDia = {};
+            sincronizarControlesComEstado();
+            recalcularPainel();
+            await salvarEstadoServidor(false, true);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') fecharModalDia();
+            if (e.key === 'Enter' && !document.getElementById('modal-editar-dia').classList.contains('hidden')) {
+                e.preventDefault();
+                salvarValorDiaModal();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            sincronizarControlesComEstado();
+            recalcularPainel();
+            await sincronizarComServidor();
+            iniciarSincronizacaoAutomatica();
+        });
+    </script>
+</body>
+</html>
