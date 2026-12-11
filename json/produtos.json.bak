@@ -16904,7 +16904,8 @@
       },
       "imagem_principal": "uploads/produtos/1795549583462-IMG_1196.jpg",
       "imagens": [
-        "uploads/produtos/1795549583462-IMG_1196.jpg"
+        "uploads/produtos/1795549583462-IMG_1196.jpg",
+        "uploads/produtos/1796956208432-IMG_1257.jpg"
       ],
       "marketing": {
         "postado": false,
@@ -16915,7 +16916,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T19:46:23.396Z",
-      "atualizado_em": "2026-12-08T21:53:18.283Z"
+      "atualizado_em": "2026-12-11T02:30:08.428Z"
     },
     {
       "id": "43c1bbd3-a81f-4afb-9da8-c3f4bf05fe75",
