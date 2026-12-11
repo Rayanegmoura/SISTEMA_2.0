@@ -1,73 +1,4 @@
 {
-  "estatisticas": {
-    "totalMetas": 5,
-    "metasAtingidas": 1,
-    "performanceMedia": 87.3,
-    "diasRestantes": 4
-  },
-  "metas": [
-    {
-      "id": "1",
-      "icone": "bi-currency-dollar",
-      "titulo": "Meta de Receita Janeiro",
-      "periodo": "Mensal",
-      "equipe": "Equipe de Vendas",
-      "progresso": 68.5,
-      "cor": "var(--orange)",
-      "realizado": "R$ 68.500",
-      "meta": "R$ 100.000"
-    },
-    {
-      "id": "2",
-      "icone": "bi-cart",
-      "titulo": "Vendas do Trimestre",
-      "periodo": "Trimestral",
-      "equipe": "Todos",
-      "progresso": 71.2,
-      "cor": "var(--orange)",
-      "realizado": "356",
-      "meta": "500"
-    },
-    {
-      "id": "3",
-      "icone": "bi-person-plus",
-      "titulo": "Novos Clientes Janeiro",
-      "periodo": "Mensal",
-      "equipe": "Marketing",
-      "progresso": 76,
-      "cor": "var(--orange)",
-      "realizado": "38",
-      "meta": "50"
-    }
-  ],
-  "ranking": [
-    {
-      "posicao": 1,
-      "nome": "Carlos Santos",
-      "performance": 129.7,
-      "vendas": 76,
-      "receita": "R$ 38.900"
-    },
-    {
-      "posicao": 2,
-      "nome": "Ana Silva",
-      "performance": 91.2,
-      "vendas": 89,
-      "receita": "R$ 45.600"
-    },
-    {
-      "posicao": 3,
-      "nome": "Maria Costa",
-      "performance": 108.3,
-      "vendas": 65,
-      "receita": "R$ 32.500"
-    }
-  ],
-  "premioMes": {
-    "percentual": 120,
-    "valor": "R$ 1.000 em Bônus",
-    "adicional": "+ Certificado de Destaque"
-  },
   "config": {
     "mesAno": "2026-12",
     "metaMensal": 44000,
@@ -115,5 +46,5 @@
     "2026-12-30": 1770.24,
     "2026-12-31": 1770.24
   },
-  "atualizado_em": "2026-12-11T02:43:43.342Z"
+  "atualizado_em": "2026-12-11T02:46:00.479Z"
 }
