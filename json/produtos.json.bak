@@ -15298,7 +15298,7 @@
         {
           "cor": "LILÁS",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0030LIU"
         },
         {
@@ -15331,7 +15331,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T17:08:44.278Z",
-      "atualizado_em": "2026-11-25T14:20:00.766Z"
+      "atualizado_em": "2026-12-11T19:53:48.942Z"
     },
     {
       "id": "0edb52f6-a16e-463c-96be-ef5ba28fce74",
