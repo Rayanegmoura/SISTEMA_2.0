@@ -16262,7 +16262,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0034AZCU"
         },
         {
@@ -16308,7 +16308,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T17:04:16.603Z",
-      "atualizado_em": "2026-12-12T16:18:45.855Z"
+      "atualizado_em": "2026-12-12T18:59:36.597Z"
     },
     {
       "id": "318a6a9b-c940-4b57-9ebd-b695c92c25d0",
