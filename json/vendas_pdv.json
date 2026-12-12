@@ -13916,6 +13916,35 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "d9e6ea98-a31d-47fa-914d-5368a0b17358",
+      "data": "2026-12-12T20:47:06.963Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "4c451391-3ee8-4457-9b7a-cbbbfc7c399c",
+          "nome": "Cropped Scuba",
+          "sku_variacao": "CRO0027OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 45,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "c4dbf4e7-bac2-43b7-8a73-d45fef3a19f2",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0041VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 105,
+      "desconto": 0,
+      "total": 105,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
