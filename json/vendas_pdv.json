@@ -13556,6 +13556,27 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "911d57d5-635c-43ef-93c4-9bc7b49451c3",
+      "data": "2026-12-12T14:38:55.861Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5720839a-daff-412a-baba-d3ebd17739d8",
+          "nome": "Corselet Alfaiataria",
+          "sku_variacao": "COR0002ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

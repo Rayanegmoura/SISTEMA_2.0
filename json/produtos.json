@@ -17814,7 +17814,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "COR0002ARMU"
         }
       ],
@@ -17841,7 +17841,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T19:10:30.197Z",
-      "atualizado_em": "2026-12-10T18:14:44.510Z"
+      "atualizado_em": "2026-12-12T14:38:55.862Z"
     },
     {
       "id": "01e6ac26-67b5-4e48-a2a4-10267d22a98b",
