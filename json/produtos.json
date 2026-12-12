@@ -14401,7 +14401,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0041OFWU"
         },
         {
@@ -14453,7 +14453,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T16:25:13.941Z",
-      "atualizado_em": "2026-12-12T20:47:06.963Z"
+      "atualizado_em": "2026-12-12T23:01:52.794Z"
     },
     {
       "id": "dc607506-678c-4955-b909-4aaf2db98f93",
@@ -16511,7 +16511,7 @@
         {
           "cor": "MARROM",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0016MRP"
         },
         {
@@ -16702,7 +16702,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-12T19:46:08.769Z"
+      "atualizado_em": "2026-12-12T23:01:52.794Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
