@@ -14887,7 +14887,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEC0014OFWU"
         },
         {
@@ -14937,7 +14937,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T18:47:33.278Z",
-      "atualizado_em": "2026-09-24T17:55:36.087Z"
+      "atualizado_em": "2026-12-12T18:28:13.287Z"
     },
     {
       "id": "026e8923-bf84-49de-af04-ae84f8848bdd",
