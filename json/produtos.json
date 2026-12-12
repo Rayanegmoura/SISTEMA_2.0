@@ -17360,7 +17360,7 @@
         {
           "cor": "ROSA",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0014RSU"
         },
         {
@@ -17393,7 +17393,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T16:52:22.724Z",
-      "atualizado_em": "2026-12-07T14:29:26.903Z"
+      "atualizado_em": "2026-12-12T16:30:45.781Z"
     },
     {
       "id": "f58f37a7-e124-4251-a737-90b33405c328",
