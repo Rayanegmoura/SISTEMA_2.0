@@ -13834,7 +13834,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0026ARMU"
         }
       ],
@@ -13861,7 +13861,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T17:39:27.729Z",
-      "atualizado_em": "2026-12-02T14:25:53.548Z"
+      "atualizado_em": "2026-12-12T18:03:17.569Z"
     },
     {
       "id": "cda08e68-d2e1-40f3-979a-20937f2c2865",
