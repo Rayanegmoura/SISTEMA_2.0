@@ -14994,7 +14994,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CON0011BRM"
         },
         {
@@ -15028,7 +15028,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T14:54:05.621Z",
-      "atualizado_em": "2026-12-05T15:05:25.578Z"
+      "atualizado_em": "2026-12-12T20:37:50.045Z"
     },
     {
       "id": "9d697d33-a440-4138-87f4-259cedd7d567",
