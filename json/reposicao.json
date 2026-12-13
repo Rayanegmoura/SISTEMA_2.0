@@ -1,46 +1,64 @@
 {
   "itens": [
     {
-      "id": "38075d8e-5852-4d98-8e68-b16217458e6d",
-      "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
-      "nome": "Vestido Midi Ribana",
-      "sku": "VEM0013",
-      "sku_variacao": "VEM0013VMU",
+      "produtoId": "0d7d5c10-abec-4aaf-908a-7172414aa895",
+      "nome": "Conjunto",
+      "sku": "GEN0001",
+      "sku_variacao": "GEN0001VMU",
       "cor": "VERMELHO",
       "tamanho": "ÚNICO",
-      "fornecedor": "928a7822-841a-4b38-9908-df9f1d27abc3",
+      "fornecedor": "482630f6-b8db-49bb-a7f2-ef04d648f584",
       "preco_compra": 35,
-      "imagem": "uploads/produtos/1772935142741-IMG_0065.jpg",
-      "qtd_repor": 2,
-      "adicionado_em": "2026-12-13T17:15:30.986Z"
+      "imagem": "",
+      "qtd_repor": 2
     },
     {
-      "id": "7c17cd53-4bd7-4e2c-af16-9dc1f2800869",
-      "produtoId": "43c1bbd3-a81f-4afb-9da8-c3f4bf05fe75",
-      "nome": "Conjunto Alfaiataria",
-      "sku": "CON0013",
-      "sku_variacao": "CON0013ARMU",
+      "produtoId": "0d7d5c10-abec-4aaf-908a-7172414aa895",
+      "nome": "Conjunto",
+      "sku": "GEN0001",
+      "sku_variacao": "GEN0001PRU",
+      "cor": "PRETO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "482630f6-b8db-49bb-a7f2-ef04d648f584",
+      "preco_compra": 35,
+      "imagem": "",
+      "qtd_repor": 1
+    },
+    {
+      "produtoId": "0d7d5c10-abec-4aaf-908a-7172414aa895",
+      "nome": "Conjunto",
+      "sku": "GEN0001",
+      "sku_variacao": "GEN0001RSCU",
+      "cor": "ROSA CLARO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "482630f6-b8db-49bb-a7f2-ef04d648f584",
+      "preco_compra": 35,
+      "imagem": "",
+      "qtd_repor": 1
+    },
+    {
+      "produtoId": "0d7d5c10-abec-4aaf-908a-7172414aa895",
+      "nome": "Conjunto",
+      "sku": "GEN0001",
+      "sku_variacao": "GEN0001ARMU",
       "cor": "AMARELO MANTEIGA",
       "tamanho": "ÚNICO",
-      "fornecedor": "a4f71853-b046-4dbd-906b-ff4cdcf2fda6",
-      "preco_compra": 30,
-      "imagem": "uploads/produtos/1795550321735-IMG_1197.jpg",
-      "qtd_repor": 2,
-      "adicionado_em": "2026-12-13T15:29:29.379Z"
+      "fornecedor": "482630f6-b8db-49bb-a7f2-ef04d648f584",
+      "preco_compra": 35,
+      "imagem": "",
+      "qtd_repor": 2
     },
     {
-      "id": "d1a0b582-56c3-46c4-8fe8-d7f428b07672",
-      "produtoId": "43c1bbd3-a81f-4afb-9da8-c3f4bf05fe75",
-      "nome": "Conjunto Alfaiataria",
-      "sku": "CON0013",
-      "sku_variacao": "CON0013AZCU",
+      "produtoId": "0d7d5c10-abec-4aaf-908a-7172414aa895",
+      "nome": "Conjunto",
+      "sku": "GEN0001",
+      "sku_variacao": "GEN0001AZCU",
       "cor": "AZUL CLARO",
       "tamanho": "ÚNICO",
-      "fornecedor": "a4f71853-b046-4dbd-906b-ff4cdcf2fda6",
-      "preco_compra": 30,
-      "imagem": "uploads/produtos/1795550321735-IMG_1197.jpg",
-      "qtd_repor": 2,
-      "adicionado_em": "2026-12-13T15:29:28.658Z"
+      "fornecedor": "482630f6-b8db-49bb-a7f2-ef04d648f584",
+      "preco_compra": 35,
+      "imagem": "",
+      "qtd_repor": 2
     },
     {
       "id": "20f4e90b-0696-4eeb-b54c-6b1d557184bc",
@@ -195,62 +213,6 @@
       "imagem": "uploads/produtos/1795632830773-IMG_1212.jpg",
       "qtd_repor": 3,
       "adicionado_em": "2026-12-13T15:28:14.463Z"
-    },
-    {
-      "id": "bac99a95-d133-4412-adc5-6fdab73fdffb",
-      "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
-      "nome": "Vestido Midi Ribana",
-      "sku": "VEM0013",
-      "sku_variacao": "VEM0013RSCU",
-      "cor": "ROSA CLARO",
-      "tamanho": "ÚNICO",
-      "fornecedor": "928a7822-841a-4b38-9908-df9f1d27abc3",
-      "preco_compra": 35,
-      "imagem": "uploads/produtos/1772935142741-IMG_0065.jpg",
-      "qtd_repor": 1,
-      "adicionado_em": "2026-12-13T15:28:06.409Z"
-    },
-    {
-      "id": "9bf51cfe-fc55-46af-86fa-73644689ea18",
-      "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
-      "nome": "Vestido Midi Ribana",
-      "sku": "VEM0013",
-      "sku_variacao": "VEM0013VDCU",
-      "cor": "VERDE CLARO",
-      "tamanho": "ÚNICO",
-      "fornecedor": "928a7822-841a-4b38-9908-df9f1d27abc3",
-      "preco_compra": 35,
-      "imagem": "uploads/produtos/1772935142741-IMG_0065.jpg",
-      "qtd_repor": 1,
-      "adicionado_em": "2026-12-13T15:28:05.915Z"
-    },
-    {
-      "id": "b48b89ce-fbf6-4a76-997e-9880c29933ab",
-      "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
-      "nome": "Vestido Midi Ribana",
-      "sku": "VEM0013",
-      "sku_variacao": "VEM0013PRU",
-      "cor": "PRETO",
-      "tamanho": "ÚNICO",
-      "fornecedor": "928a7822-841a-4b38-9908-df9f1d27abc3",
-      "preco_compra": 35,
-      "imagem": "uploads/produtos/1772935142741-IMG_0065.jpg",
-      "qtd_repor": 2,
-      "adicionado_em": "2026-12-13T15:28:05.053Z"
-    },
-    {
-      "id": "c7cbe73e-83b1-45bf-a06d-847a901b1c73",
-      "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
-      "nome": "Vestido Midi Ribana",
-      "sku": "VEM0013",
-      "sku_variacao": "VEM0013AZU",
-      "cor": "AZUL",
-      "tamanho": "ÚNICO",
-      "fornecedor": "928a7822-841a-4b38-9908-df9f1d27abc3",
-      "preco_compra": 35,
-      "imagem": "uploads/produtos/1772935142741-IMG_0065.jpg",
-      "qtd_repor": 2,
-      "adicionado_em": "2026-12-13T15:28:04.546Z"
     },
     {
       "id": "d0820dae-5318-4646-a20c-a14945a306e9",
@@ -449,5 +411,6 @@
       "adicionado_em": "2026-12-13T15:15:39.367Z"
     }
   ],
-  "contatos": {}
+  "contatos": {},
+  "atualizado_em": "2026-12-13T18:02:55.148Z"
 }
