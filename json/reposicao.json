@@ -1,62 +1,6 @@
 {
   "itens": [
     {
-      "id": "f0d7b180-adc2-4c97-a692-694a0571bb03",
-      "produtoId": "612f658b-13c7-48e1-99e4-4226d3dea4fd",
-      "nome": "Vestido Midi Drapeado",
-      "sku": "VEM0001",
-      "sku_variacao": "VEM0001NDU",
-      "cor": "NUDE",
-      "tamanho": "ÚNICO",
-      "fornecedor": "50cc20b8-75d6-4c64-b6be-5f3ecc5b3854",
-      "preco_compra": 50,
-      "imagem": "uploads/produtos/1769753793142-IMG_9589.jpg",
-      "qtd_repor": 1,
-      "adicionado_em": "2026-12-13T15:33:54.984Z"
-    },
-    {
-      "id": "646c2c90-e099-4136-95cc-0ce868e57fe6",
-      "produtoId": "178d8377-1288-40b8-90f1-8a5589b35ef4",
-      "nome": "Vestido Midi Poliamida",
-      "sku": "VEM0018",
-      "sku_variacao": "VEM0018ARMU",
-      "cor": "AMARELO MANTEIGA",
-      "tamanho": "ÚNICO",
-      "fornecedor": "677dd72b-25d9-4105-a007-75d8c5dc492d",
-      "preco_compra": 65,
-      "imagem": "uploads/produtos/1778879325330-IMG_0951.jpg",
-      "qtd_repor": 1,
-      "adicionado_em": "2026-12-13T15:29:46.323Z"
-    },
-    {
-      "id": "9f6a39b5-d649-49ec-bd46-c2f9cb10cff2",
-      "produtoId": "178d8377-1288-40b8-90f1-8a5589b35ef4",
-      "nome": "Vestido Midi Poliamida",
-      "sku": "VEM0018",
-      "sku_variacao": "VEM0018VMU",
-      "cor": "VERMELHO",
-      "tamanho": "ÚNICO",
-      "fornecedor": "677dd72b-25d9-4105-a007-75d8c5dc492d",
-      "preco_compra": 65,
-      "imagem": "uploads/produtos/1778879325330-IMG_0951.jpg",
-      "qtd_repor": 1,
-      "adicionado_em": "2026-12-13T15:29:45.465Z"
-    },
-    {
-      "id": "6164e838-55f5-43e2-ab8e-f38f87d93c6a",
-      "produtoId": "178d8377-1288-40b8-90f1-8a5589b35ef4",
-      "nome": "Vestido Midi Poliamida",
-      "sku": "VEM0018",
-      "sku_variacao": "VEM0018OFWU",
-      "cor": "OFF WHITE",
-      "tamanho": "ÚNICO",
-      "fornecedor": "677dd72b-25d9-4105-a007-75d8c5dc492d",
-      "preco_compra": 65,
-      "imagem": "uploads/produtos/1778879325330-IMG_0951.jpg",
-      "qtd_repor": 2,
-      "adicionado_em": "2026-12-13T15:29:43.727Z"
-    },
-    {
       "id": "7c17cd53-4bd7-4e2c-af16-9dc1f2800869",
       "produtoId": "43c1bbd3-a81f-4afb-9da8-c3f4bf05fe75",
       "nome": "Conjunto Alfaiataria",
@@ -67,7 +11,7 @@
       "fornecedor": "a4f71853-b046-4dbd-906b-ff4cdcf2fda6",
       "preco_compra": 30,
       "imagem": "uploads/produtos/1795550321735-IMG_1197.jpg",
-      "qtd_repor": 1,
+      "qtd_repor": 2,
       "adicionado_em": "2026-12-13T15:29:29.379Z"
     },
     {
@@ -81,7 +25,7 @@
       "fornecedor": "a4f71853-b046-4dbd-906b-ff4cdcf2fda6",
       "preco_compra": 30,
       "imagem": "uploads/produtos/1795550321735-IMG_1197.jpg",
-      "qtd_repor": 1,
+      "qtd_repor": 2,
       "adicionado_em": "2026-12-13T15:29:28.658Z"
     },
     {
@@ -123,7 +67,7 @@
       "fornecedor": "50cc20b8-75d6-4c64-b6be-5f3ecc5b3854",
       "preco_compra": 50,
       "imagem": "uploads/produtos/1769753793142-IMG_9589.jpg",
-      "qtd_repor": 1,
+      "qtd_repor": 2,
       "adicionado_em": "2026-12-13T15:29:18.191Z"
     },
     {
@@ -211,20 +155,6 @@
       "adicionado_em": "2026-12-13T15:28:17.047Z"
     },
     {
-      "id": "67bd482a-cb64-43be-81ac-b12b231bc5e7",
-      "produtoId": "bdce6640-7064-4106-86d6-d1a6a2e269cc",
-      "nome": "Blusa Social",
-      "sku": "BLU0017",
-      "sku_variacao": "BLU0017PRU",
-      "cor": "PRETO",
-      "tamanho": "ÚNICO",
-      "fornecedor": "Não informado",
-      "preco_compra": 20,
-      "imagem": "uploads/produtos/1795632830773-IMG_1212.jpg",
-      "qtd_repor": 1,
-      "adicionado_em": "2026-12-13T15:28:16.300Z"
-    },
-    {
       "id": "320b911c-313e-4b9e-9022-bbfca91dea4b",
       "produtoId": "bdce6640-7064-4106-86d6-d1a6a2e269cc",
       "nome": "Blusa Social",
@@ -249,7 +179,7 @@
       "fornecedor": "Não informado",
       "preco_compra": 20,
       "imagem": "uploads/produtos/1795632830773-IMG_1212.jpg",
-      "qtd_repor": 2,
+      "qtd_repor": 3,
       "adicionado_em": "2026-12-13T15:28:14.463Z"
     },
     {
@@ -503,34 +433,6 @@
       "imagem": "uploads/produtos/1772935893184-IMG_0069.jpg",
       "qtd_repor": 1,
       "adicionado_em": "2026-12-13T15:15:39.367Z"
-    },
-    {
-      "id": "7b0e32a2-dbaf-4d9c-837e-3f17f6193167",
-      "produtoId": "a608df98-b692-49e1-823f-ae4e5d0e18a2",
-      "nome": "Blusa Social Renda",
-      "sku": "BLU0015",
-      "sku_variacao": "BLU0015BRU",
-      "cor": "BRANCO",
-      "tamanho": "ÚNICO",
-      "fornecedor": "68939ae7-69d7-4fcf-ad89-4bacc4295bc0",
-      "preco_compra": 20,
-      "imagem": "uploads/produtos/1795627840141-IMG_1210.jpg",
-      "qtd_repor": 2,
-      "adicionado_em": "2026-12-13T15:15:23.533Z"
-    },
-    {
-      "id": "077a7cc3-307b-4904-bc62-b0e2f79cadee",
-      "produtoId": "a608df98-b692-49e1-823f-ae4e5d0e18a2",
-      "nome": "Blusa Social Renda",
-      "sku": "BLU0015",
-      "sku_variacao": "BLU0015VMU",
-      "cor": "VERMELHO",
-      "tamanho": "ÚNICO",
-      "fornecedor": "68939ae7-69d7-4fcf-ad89-4bacc4295bc0",
-      "preco_compra": 20,
-      "imagem": "uploads/produtos/1795627840141-IMG_1210.jpg",
-      "qtd_repor": 3,
-      "adicionado_em": "2026-12-13T15:15:21.264Z"
     }
   ],
   "contatos": {}
