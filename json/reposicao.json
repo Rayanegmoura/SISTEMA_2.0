@@ -1,6 +1,20 @@
 {
   "itens": [
     {
+      "id": "38075d8e-5852-4d98-8e68-b16217458e6d",
+      "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
+      "nome": "Vestido Midi Ribana",
+      "sku": "VEM0013",
+      "sku_variacao": "VEM0013VMU",
+      "cor": "VERMELHO",
+      "tamanho": "ÚNICO",
+      "fornecedor": "928a7822-841a-4b38-9908-df9f1d27abc3",
+      "preco_compra": 35,
+      "imagem": "uploads/produtos/1772935142741-IMG_0065.jpg",
+      "qtd_repor": 2,
+      "adicionado_em": "2026-12-13T17:15:30.986Z"
+    },
+    {
       "id": "7c17cd53-4bd7-4e2c-af16-9dc1f2800869",
       "produtoId": "43c1bbd3-a81f-4afb-9da8-c3f4bf05fe75",
       "nome": "Conjunto Alfaiataria",

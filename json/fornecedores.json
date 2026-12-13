@@ -918,6 +918,19 @@
       "ultima-compra": "06/12/2026",
       "avaliacao": "5",
       "status": "status_confiavel"
+    },
+    {
+      "id": "482630f6-b8db-49bb-a7f2-ef04d648f584",
+      "nome": "MM Modas",
+      "telefone": "11980490898",
+      "celular": "",
+      "localizacao": "Rua Monsenhor de Andrade, 811 - Portão da feirinha",
+      "instagram": "marimedina7213",
+      "produto_principal": "Conjunto",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "13/12/2026",
+      "avaliacao": "0.0",
+      "status": "status_confiavel"
     }
   ]
 }
