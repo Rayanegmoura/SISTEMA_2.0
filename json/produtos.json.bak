@@ -10270,6 +10270,12 @@
           "tamanho": "ÚNICO",
           "estoque": 0,
           "sku_variacao": "VEM0013RSCU"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0013VMU"
         }
       ],
       "medidas": {
@@ -10296,7 +10302,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:59:02.729Z",
-      "atualizado_em": "2026-12-09T14:58:24.671Z"
+      "atualizado_em": "2026-12-13T17:05:55.154Z"
     },
     {
       "id": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
