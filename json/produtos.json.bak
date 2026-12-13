@@ -1881,6 +1881,18 @@
           "tamanho": "ÚNICO",
           "estoque": 0,
           "sku_variacao": "VEM0001VMU"
+        },
+        {
+          "cor": "AZUL MARINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0001AZMU"
+        },
+        {
+          "cor": "NUDE",
+          "tamanho": "ÚNICO",
+          "estoque": 0,
+          "sku_variacao": "VEM0001NDU"
         }
       ],
       "medidas": {
@@ -1907,7 +1919,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T06:16:33.043Z",
-      "atualizado_em": "2026-12-05T14:22:26.114Z"
+      "atualizado_em": "2026-12-13T15:33:27.666Z"
     },
     {
       "id": "35e41451-9ed7-4029-870d-9b974db10cd3",
