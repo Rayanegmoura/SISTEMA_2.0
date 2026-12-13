@@ -15002,6 +15002,30 @@
           "tamanho": "G",
           "estoque": 1,
           "sku_variacao": "CON0011BRG"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "CON0011RSCM"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "CON0011RSCG"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "CON0011AZCM"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "CON0011AZCG"
         }
       ],
       "medidas": {
@@ -15028,7 +15052,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T14:54:05.621Z",
-      "atualizado_em": "2026-12-12T20:37:50.045Z"
+      "atualizado_em": "2026-12-13T15:12:27.269Z"
     },
     {
       "id": "9d697d33-a440-4138-87f4-259cedd7d567",
