@@ -11360,7 +11360,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "BLU0010VNU"
         }
       ],
@@ -11387,7 +11387,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:42:38.313Z",
-      "atualizado_em": "2026-10-30T14:52:49.072Z"
+      "atualizado_em": "2026-12-14T17:06:24.685Z"
     },
     {
       "id": "c4c3ce6f-225e-4340-a165-cb8f0ab3425d",
