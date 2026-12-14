@@ -15940,7 +15940,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0032VMU"
         },
         {
@@ -15972,7 +15972,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T15:52:02.888Z",
-      "atualizado_em": "2026-12-06T22:13:39.868Z"
+      "atualizado_em": "2026-12-14T20:02:05.176Z"
     },
     {
       "id": "f5a72fe7-615a-4118-a8c9-3ca434a88499",
@@ -16463,7 +16463,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "M",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0016BRM"
         },
         {
@@ -16744,7 +16744,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-12T23:01:52.794Z"
+      "atualizado_em": "2026-12-14T21:03:16.342Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
