@@ -13995,6 +13995,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "017e90b6-ea8d-4ab2-8cf6-8e68af04f670",
+      "data": "2026-12-14T13:48:22.532Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "cc1f4763-0daa-48fc-a329-15bc0f13a6bf",
+          "nome": "Macaquinho Social",
+          "sku_variacao": "MAC0007AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 130,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 130,
+      "desconto": 20,
+      "total": 130,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

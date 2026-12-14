@@ -15584,7 +15584,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MAC0007AZU"
         },
         {
@@ -15622,7 +15622,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:36:18.507Z",
-      "atualizado_em": "2026-11-16T20:36:45.070Z"
+      "atualizado_em": "2026-12-14T13:48:22.534Z"
     },
     {
       "id": "766675fb-ecfa-494b-9e89-caecd9c746fe",
