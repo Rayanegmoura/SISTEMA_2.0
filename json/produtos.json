@@ -11360,7 +11360,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "BLU0010VNU"
         }
       ],
@@ -11387,7 +11387,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T18:42:38.313Z",
-      "atualizado_em": "2026-10-30T14:52:49.072Z"
+      "atualizado_em": "2026-12-14T17:06:24.685Z"
     },
     {
       "id": "c4c3ce6f-225e-4340-a165-cb8f0ab3425d",
@@ -18451,75 +18451,6 @@
       "observacoes": "",
       "criado_em": "2026-12-07T20:23:05.293Z",
       "atualizado_em": "2026-12-11T02:29:35.566Z"
-    },
-    {
-      "id": "0d7d5c10-abec-4aaf-908a-7172414aa895",
-      "nome": "Conjunto",
-      "colecao": "",
-      "categoria_id": "",
-      "subcategoria": "",
-      "sku": "GEN0001",
-      "preco_compra": 35,
-      "preco": 90,
-      "preco_promocional": 0,
-      "tags": [
-        ""
-      ],
-      "fornecedor": "482630f6-b8db-49bb-a7f2-ef04d648f584",
-      "descricao": "",
-      "variacoes": [
-        {
-          "cor": "AZUL CLARO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "GEN0001AZCU"
-        },
-        {
-          "cor": "AMARELO MANTEIGA",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "GEN0001ARMU"
-        },
-        {
-          "cor": "ROSA CLARO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "GEN0001RSCU"
-        },
-        {
-          "cor": "PRETO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "GEN0001PRU"
-        },
-        {
-          "cor": "VERMELHO",
-          "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "GEN0001VMU"
-        }
-      ],
-      "medidas": {
-        "peso_produto": 0,
-        "busto": "",
-        "cintura": "",
-        "quadril": "",
-        "comprimento": "",
-        "manga": "",
-        "observacoes-medidas": ""
-      },
-      "imagem_principal": "",
-      "imagens": [],
-      "marketing": {
-        "postado": false,
-        "data_programada": "",
-        "notas": "",
-        "redes_sociais": []
-      },
-      "status_produto": "status_ativo",
-      "observacoes": "",
-      "criado_em": "2026-12-13T17:33:32.415Z",
-      "atualizado_em": "2026-12-13T17:33:32.415Z"
     }
   ]
 }
