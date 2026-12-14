@@ -16463,7 +16463,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0016BRM"
         },
         {
@@ -16744,7 +16744,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-14T21:03:16.342Z"
+      "atualizado_em": "2026-12-14T21:03:56.180Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
