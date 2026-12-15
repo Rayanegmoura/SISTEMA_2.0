@@ -12682,7 +12682,7 @@
       "sku": "CON0007",
       "preco_compra": 55,
       "preco": 150,
-      "preco_promocional": 125,
+      "preco_promocional": 140,
       "tags": [
         "Coleção Nova"
       ],
@@ -12732,7 +12732,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:35:26.779Z",
-      "atualizado_em": "2026-08-31T23:56:41.731Z"
+      "atualizado_em": "2026-12-15T22:22:42.625Z"
     },
     {
       "id": "acb831c6-32ee-4861-bcf6-2f55c40a7139",
@@ -16475,25 +16475,25 @@
         {
           "cor": "BRANCO",
           "tamanho": "P",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SHO0016BRP"
         },
         {
           "cor": "BRANCO",
           "tamanho": "M",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "SHO0016BRM"
         },
         {
           "cor": "BRANCO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 3,
           "sku_variacao": "SHO0016BRG"
         },
         {
           "cor": "BRANCO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 3,
           "sku_variacao": "SHO0016BRGG"
         },
         {
@@ -16523,7 +16523,7 @@
         {
           "cor": "NUDE",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "SHO0016NDP"
         },
         {
@@ -16541,7 +16541,7 @@
         {
           "cor": "NUDE",
           "tamanho": "GG",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0016NDGG"
         },
         {
@@ -16589,13 +16589,13 @@
         {
           "cor": "MARROM",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "SHO0016MRGG"
         },
         {
           "cor": "VERMELHO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "SHO0016VMP"
         },
         {
@@ -16762,7 +16762,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-15T17:29:50.113Z"
+      "atualizado_em": "2026-12-15T22:06:17.251Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
@@ -18832,6 +18832,78 @@
           "tamanho": "GG",
           "estoque": 2,
           "sku_variacao": "SHS0011VMGG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "P",
+          "estoque": 2,
+          "sku_variacao": "SHS0011PRP"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "M",
+          "estoque": 0,
+          "sku_variacao": "SHS0011PRM"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0011PRG"
+        },
+        {
+          "cor": "PRETO",
+          "tamanho": "GG",
+          "estoque": 2,
+          "sku_variacao": "SHS0011PRGG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "P",
+          "estoque": 2,
+          "sku_variacao": "SHS0011BRP"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "M",
+          "estoque": 2,
+          "sku_variacao": "SHS0011BRM"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "G",
+          "estoque": 2,
+          "sku_variacao": "SHS0011BRG"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "GG",
+          "estoque": 2,
+          "sku_variacao": "SHS0011BRGG"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "P",
+          "estoque": 1,
+          "sku_variacao": "SHS0011AZCP"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "M",
+          "estoque": 1,
+          "sku_variacao": "SHS0011AZCM"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "G",
+          "estoque": 0,
+          "sku_variacao": "SHS0011AZCG"
+        },
+        {
+          "cor": "AZUL CLARO",
+          "tamanho": "GG",
+          "estoque": 2,
+          "sku_variacao": "SHS0011AZCGG"
         }
       ],
       "medidas": {
@@ -18857,7 +18929,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-15T19:34:27.007Z",
-      "atualizado_em": "2026-12-15T20:53:31.149Z"
+      "atualizado_em": "2026-12-15T22:02:03.872Z"
     }
   ]
 }
