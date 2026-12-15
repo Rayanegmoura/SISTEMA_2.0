@@ -14121,6 +14121,51 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "8ae91592-f3f3-4a2c-b1ab-db834bea9b6f",
+      "data": "2026-12-15T14:22:21.708Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "6b475fe4-7297-4c16-82d6-8ea770ae8177",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0046BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "6b475fe4-7297-4c16-82d6-8ea770ae8177",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0046VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "6b475fe4-7297-4c16-82d6-8ea770ae8177",
+          "nome": "Cropped Tricot Modal",
+          "sku_variacao": "CRO0046ARU",
+          "variacaoInfo": "AMARELO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "2ce6a7c1-960d-48e0-b233-26e754346f2b",
+          "nome": "Vestido Longo",
+          "sku_variacao": "VEL0014AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 125,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 245,
+      "desconto": 0,
+      "total": 245,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

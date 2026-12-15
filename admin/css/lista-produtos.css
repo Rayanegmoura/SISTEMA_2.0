@@ -652,17 +652,6 @@ tbody tr:hover {
     padding: 0;
 }
 
-.produto-nome {
-    top: calc(22mm + var(--ajuste-vertical));
-    font-size: 10px !important;
-    font-weight: bold;
-    text-transform: uppercase;
-    line-height: 1.15;
-    max-height: 6mm;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-}
-
 .info-variacao-linha {
     position: static;
     display: flex;
@@ -674,30 +663,41 @@ tbody tr:hover {
     padding: 0;
 }
 
+.produto-nome {
+    top: calc(19mm + var(--ajuste-vertical));
+    font-size: 9.5px !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    line-height: 1.05;
+    max-height: 6mm;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
 .produto-detalhes {
-    top: calc(29mm + var(--ajuste-vertical));
-    font-size: 10px !important;
+    top: calc(22.5mm + var(--ajuste-vertical));
+    font-size: 9.5px !important;
     font-weight: bold;
     color: #000;
     text-transform: uppercase;
     display: block;
-    line-height: 1.1;
+    line-height: 1.05;
 }
 
 .produto-tamanho {
-    top: calc(33mm + var(--ajuste-vertical));
-    font-size: 12px !important;
-    font-weight: 700;
+    top: calc(26mm + var(--ajuste-vertical));
+    font-size: 11px !important;
+    font-weight: 800;
     color: #000;
     text-transform: uppercase;
     display: block;
-    line-height: 1.1;
+    line-height: 1.05;
 }
 
 .etiqueta-barcode-container {
-    top: calc(27.2mm + var(--ajuste-vertical));
-    width: 30mm;
-    height: 16.5mm;
+    top: calc(37mm + var(--ajuste-vertical));
+    width: 46mm;
+    height: 12mm;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -707,8 +707,8 @@ tbody tr:hover {
 
 .barcode {
     display: block;
-    max-width: 30mm;
-    max-height: 16.5mm;
+    max-width: 100%;
+    max-height: 12mm;
     width: auto;
     height: auto;
     margin: 0 auto;
@@ -760,6 +760,64 @@ tbody tr:hover {
     line-height: 1.2;
 }
 
+@media print {
+    @page {
+        size: 50mm 75mm;
+        margin: 0 !important;
+    }
+
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    body > *:not(#area-impressao) {
+        display: none !important;
+    }
+
+    #area-impressao {
+        display: block !important;
+        width: 50mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .etiquetas-grid {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .etiqueta {
+        width: 50mm !important;
+        height: 74.5mm !important;
+        display: block !important;
+        position: relative !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .etiqueta:last-child {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+    }
+
+    .etiqueta::after {
+        display: none !important;
+    }
+}
+
 .header-direita {
     display: flex;
     gap: 8px;
@@ -795,338 +853,4 @@ tbody tr:hover {
 
 .girando-sync {
     animation: girarSync 0.8s linear infinite;
-}
-
-
-/* =========================================
-   ESTILOS PARA ETIQUETAS (40x60mm — PICOTE 43,5mm)
-   ========================================= */
-
-:root {
-    --etiqueta-largura: 40mm;
-    --etiqueta-altura: 60mm;
-    --etiqueta-picote: 43.5mm;
-    --ajuste-horizontal: 0mm;
-    --ajuste-vertical: 0mm;
-}
-
-#area-visualizacao-etiquetas {
-    min-height: 150px;
-    max-height: 400px;
-    overflow-y: auto;
-}
-
-.etiquetas-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-}
-
-.etiqueta {
-    width: var(--etiqueta-largura);
-    height: var(--etiqueta-altura);
-    padding: 0;
-    background: #ffffff;
-    color: #000000;
-    font-family: 'Arial', sans-serif;
-    display: block;
-    position: relative;
-    text-align: center;
-    box-sizing: border-box;
-    border: 1px solid #cbd5e1;
-    margin: 0 auto;
-    overflow: hidden;
-}
-
-.etiqueta-header,
-.produto-nome,
-.produto-detalhes,
-.produto-tamanho,
-.etiqueta-barcode-container,
-.etiqueta-preco,
-.etiqueta-pagamento {
-    position: absolute;
-    left: calc(50% + var(--ajuste-horizontal));
-    transform: translateX(-50%);
-    width: 36mm;
-    box-sizing: border-box;
-    text-align: center;
-    margin: 0;
-    padding: 0;
-}
-
-/* =========================================
-   ÁREA SUPERIOR (0mm a 43,5mm)
-   Furo livre no topo: começa em 10mm
-   ========================================= */
-.etiqueta-header {
-    top: calc(10mm + var(--ajuste-vertical));
-}
-
-.loja-nome {
-    font-size: 0;
-    line-height: 1;
-    margin: 0;
-    padding: 0;
-}
-
-.loja-nome::before {
-    content: "ER FASHION";
-    display: block;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 13.5px;
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: 0.2px;
-    color: #000000;
-    -webkit-text-stroke: 0.35px #000000;
-    white-space: nowrap;
-}
-
-.loja-nome::after {
-    content: "MODA FEMININA";
-    display: block;
-    font-family: Arial, sans-serif;
-    font-size: 6px;
-    font-weight: 700;
-    letter-spacing: 1.3px;
-    line-height: 1.1;
-    margin-top: 0.5mm;
-    color: #000000;
-    -webkit-text-stroke: 0.2px #000000;
-}
-
-.etiqueta-detalhes {
-    position: static;
-    margin: 0;
-    padding: 0;
-}
-
-.produto-nome {
-    top: calc(17.5mm + var(--ajuste-vertical));
-    font-size: 8px !important;
-    font-weight: bold;
-    text-transform: uppercase;
-    line-height: 1.1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.produto-detalhes {
-    top: calc(21.5mm + var(--ajuste-vertical));
-    font-size: 7.5px !important;
-    font-weight: 700;
-    color: #000000;
-    text-transform: uppercase;
-    display: block;
-    line-height: 1.1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.produto-tamanho {
-    top: calc(25mm + var(--ajuste-vertical));
-    font-size: 9px !important;
-    font-weight: 800;
-    color: #000000;
-    text-transform: uppercase;
-    display: block;
-    line-height: 1.1;
-}
-
-/* Código de barras: mesma largura (30mm) e altura maior */
-.etiqueta-barcode-container {
-    top: calc(28.2mm + var(--ajuste-vertical));
-    width: 30mm;
-    height: 15mm;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0;
-    padding: 0;
-}
-
-.barcode {
-    display: block;
-    max-width: 30mm;
-    max-height: 15mm;
-    width: auto;
-    height: auto;
-    margin: 0 auto;
-}
-
-.barcode text {
-    fill: #000000 !important;
-    font-weight: bold !important;
-}
-
-/* Linha do picote exatamente em 43,5mm (só na prévia) */
-.etiqueta::after {
-    content: "";
-    position: absolute;
-    top: var(--etiqueta-picote);
-    left: 0;
-    width: 100%;
-    border-top: 1px dashed #94a3b8;
-    pointer-events: none;
-}
-
-/* =========================================
-   PARTE DESTACÁVEL (43,5mm a 60mm = 16,5mm)
-   ========================================= */
-.etiqueta-preco {
-    top: calc(46mm + var(--ajuste-vertical));
-    font-size: 25px !important;
-    font-weight: 900;
-    line-height: 1.05;
-    color: #000000;
-    -webkit-text-stroke: 0.3px #000000;
-    white-space: nowrap;
-}
-
-.etiqueta-preco::before,
-.etiqueta-preco::after {
-    content: none !important;
-    display: none !important;
-}
-
-.etiqueta-pagamento {
-    top: calc(56mm + var(--ajuste-vertical));
-    font-size: 7.5px !important;
-    font-weight: 800;
-    color: #000000;
-    text-transform: uppercase;
-    line-height: 1.1;
-    white-space: nowrap;
-}
-
-/* =========================================
-   IMPRESSÃO (2 COLUNAS: 80mm x 60mm)
-   ========================================= */
-@media print {
-    @page {
-        size: 80mm 60mm;
-        margin: 0 !important;
-    }
-
-    html, body {
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 80mm !important;
-        height: 59mm !important;
-        overflow: hidden !important;
-        background: #ffffff !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-
-    body > *:not(#area-impressao) {
-        display: none !important;
-    }
-
-    #area-impressao {
-        display: block !important;
-        width: 80mm !important;
-        max-height: 59mm !important;
-        overflow: hidden !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    .etiquetas-grid {
-        display: grid !important;
-        grid-template-columns: 40mm 40mm !important;
-        width: 80mm !important;
-        max-height: 59mm !important;
-        overflow: hidden !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        gap: 0 !important;
-    }
-
-    .etiqueta {
-        width: 40mm !important;
-        height: 58.5mm !important;
-        position: relative !important;
-        display: block !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        border: none !important;
-        box-shadow: none !important;
-        overflow: hidden !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
-        page-break-after: avoid !important;
-        break-after: avoid !important;
-    }
-
-    .etiqueta::after {
-        display: none !important;
-    }
-
-@media print {
-    @page {
-        size: 80mm 60mm;
-        margin: 0 !important;
-    }
-
-    html, body {
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 80mm !important;
-        height: 59mm !important;
-        overflow: hidden !important;
-        background: #ffffff !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-
-    body > *:not(#area-impressao) {
-        display: none !important;
-    }
-
-    #area-impressao {
-        display: block !important;
-        width: 80mm !important;
-        height: 59mm !important;
-        overflow: hidden !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    .etiquetas-grid {
-        display: grid !important;
-        grid-template-columns: 40mm 40mm !important;
-        width: 80mm !important;
-        height: 59mm !important;
-        overflow: hidden !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        gap: 0 !important;
-    }
-
-    .etiqueta {
-        width: 40mm !important;
-        height: 58mm !important;
-        position: relative !important;
-        display: block !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        border: none !important;
-        box-shadow: none !important;
-        overflow: hidden !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
-        page-break-after: avoid !important;
-        break-after: avoid !important;
-    }
-
-    .etiqueta::after {
-        display: none !important;
-    }
-}
-
 }

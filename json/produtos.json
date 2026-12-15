@@ -15744,7 +15744,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "CRO0046BRU"
         },
         {
@@ -15762,13 +15762,13 @@
         {
           "cor": "AMARELO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "CRO0046ARU"
         },
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "CRO0046VMU"
         },
         {
@@ -15800,7 +15800,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:43:47.659Z",
-      "atualizado_em": "2026-12-11T22:14:21.696Z"
+      "atualizado_em": "2026-12-15T14:22:21.711Z"
     },
     {
       "id": "6b0c75ad-fc56-460f-95de-9d8a786e2d2f",
@@ -17337,7 +17337,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0014AZU"
         },
         {
@@ -17369,7 +17369,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T16:35:53.943Z",
-      "atualizado_em": "2026-12-10T22:29:57.033Z"
+      "atualizado_em": "2026-12-15T14:22:21.711Z"
     },
     {
       "id": "d4509a24-7ed4-4037-80f4-e34750223e8f",

@@ -907,13 +907,15 @@ function renderizarCodigosBarras(containerId) {
         try {
             JsBarcode(`#${el.id}`, codigo, {
                 format: "CODE128",
-                width: 0.95,
-                height: 46,
+                width: 1.5,         // Meio-termo: mais largo que 1, sem estourar como 2
+                height: 55,
                 displayValue: true,
-                fontSize: 13,
+                fontSize: 14,
                 fontOptions: "bold",
-                margin: 0,
-                textMargin: 1
+                margin: 4,
+                textMargin: 2,
+                background: "#ffffff",
+                lineColor: "#000000"
             });
         } catch (e) {
             console.error("Erro ao gerar código para: " + codigo, e);
