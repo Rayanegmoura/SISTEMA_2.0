@@ -18790,6 +18790,69 @@
       "observacoes": "",
       "criado_em": "2026-12-15T19:18:01.853Z",
       "atualizado_em": "2026-12-15T19:18:01.853Z"
+    },
+    {
+      "id": "02eeeec6-44a6-4d1c-9055-a8e420e0d994",
+      "nome": "Short Saia Alfaiataria",
+      "colecao": "",
+      "categoria_id": "SHS",
+      "subcategoria": "",
+      "sku": "SHS0011",
+      "preco_compra": 20,
+      "preco": 60,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "361dc4ea-6ae3-4495-afc2-4c00c4737487",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "P",
+          "estoque": 2,
+          "sku_variacao": "SHS0011VMP"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "M",
+          "estoque": 2,
+          "sku_variacao": "SHS0011VMM"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "G",
+          "estoque": 2,
+          "sku_variacao": "SHS0011VMG"
+        },
+        {
+          "cor": "VERMELHO",
+          "tamanho": "GG",
+          "estoque": 2,
+          "sku_variacao": "SHS0011VMGG"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-12-15T19:34:27.007Z",
+      "atualizado_em": "2026-12-15T19:34:27.007Z"
     }
   ]
 }
