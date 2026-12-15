@@ -8708,7 +8708,7 @@
       "subcategoria": "",
       "sku": "BLU0002",
       "preco_compra": 20,
-      "preco": 60,
+      "preco": 50,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -8801,7 +8801,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:31:45.480Z",
-      "atualizado_em": "2026-12-15T14:47:13.843Z"
+      "atualizado_em": "2026-12-15T14:48:28.614Z"
     },
     {
       "id": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
