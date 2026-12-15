@@ -10371,7 +10371,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 3,
           "sku_variacao": "SAM0002VMU"
         },
         {
@@ -10395,7 +10395,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "SAM0002RSCU"
         },
         {
@@ -10407,7 +10407,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": -1,
+          "estoque": 0,
           "sku_variacao": "SAM0002AZU"
         },
         {
@@ -10445,7 +10445,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-12-13T15:17:04.751Z"
+      "atualizado_em": "2026-12-15T16:47:36.405Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -17009,14 +17009,20 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "CON0013AZCU"
         },
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "CON0013ARMU"
+        },
+        {
+          "cor": "ROSA CLARO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CON0013RSCU"
         }
       ],
       "medidas": {
@@ -17045,7 +17051,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T19:58:41.703Z",
-      "atualizado_em": "2026-12-11T02:29:55.666Z"
+      "atualizado_em": "2026-12-15T17:01:10.902Z"
     },
     {
       "id": "ed7774f7-ee12-454a-8518-d504a787ab8d",
