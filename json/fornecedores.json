@@ -931,6 +931,19 @@
       "ultima-compra": "13/12/2026",
       "avaliacao": "0.0",
       "status": "status_confiavel"
+    },
+    {
+      "id": "9fe79eea-03ee-4a6f-a54e-8fa4828655fd",
+      "nome": "Anahi Fashion",
+      "telefone": "",
+      "celular": "",
+      "localizacao": "Canindé - Brás SP",
+      "instagram": "anahii_fashion",
+      "produto_principal": "",
+      "total-compra": "R$ 0,00",
+      "ultima-compra": "15/12/2026",
+      "avaliacao": "5",
+      "status": "status_confiavel"
     }
   ]
 }
