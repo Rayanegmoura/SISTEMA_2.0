@@ -8702,13 +8702,13 @@
     },
     {
       "id": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
-      "nome": "Blusa Social Lateral",
+      "nome": "Blusa Social",
       "colecao": "Coleção Março",
       "categoria_id": "BLU",
       "subcategoria": "",
       "sku": "BLU0002",
       "preco_compra": 20,
-      "preco": 60,
+      "preco": 50,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -8719,13 +8719,13 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 4,
           "sku_variacao": "BLU0002VMU"
         },
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 3,
           "sku_variacao": "BLU0002BRU"
         },
         {
@@ -8743,7 +8743,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "BLU0002ARMU"
         },
         {
@@ -8761,8 +8761,20 @@
         {
           "cor": "NUDE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "BLU0002NDU"
+        },
+        {
+          "cor": "VINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0002VNU"
+        },
+        {
+          "cor": "AZUL MARINHO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0002AZMU"
         }
       ],
       "medidas": {
@@ -8789,7 +8801,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:31:45.480Z",
-      "atualizado_em": "2026-12-12T16:17:26.630Z"
+      "atualizado_em": "2026-12-15T14:45:03.343Z"
     },
     {
       "id": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
