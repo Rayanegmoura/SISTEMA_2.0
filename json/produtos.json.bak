@@ -18739,6 +18739,57 @@
       "observacoes": "",
       "criado_em": "2026-12-15T19:11:53.896Z",
       "atualizado_em": "2026-12-15T19:11:53.896Z"
+    },
+    {
+      "id": "a6466c3b-987d-4b4c-b1bb-97eea3ebf34b",
+      "nome": "Conjunto Alfaiataria",
+      "colecao": "",
+      "categoria_id": "CON",
+      "subcategoria": "",
+      "sku": "CON0017",
+      "preco_compra": 35,
+      "preco": 90,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "9fe79eea-03ee-4a6f-a54e-8fa4828655fd",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CON0017VMU"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "CON0017RSU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-12-15T19:18:01.853Z",
+      "atualizado_em": "2026-12-15T19:18:01.853Z"
     }
   ]
 }
