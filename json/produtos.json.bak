@@ -16475,7 +16475,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "P",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "SHO0016BRP"
         },
         {
@@ -16762,7 +16762,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-14T21:03:56.180Z"
+      "atualizado_em": "2026-12-15T17:22:57.197Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
@@ -17575,13 +17575,13 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "BLU0015VMU"
         },
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "BLU0015BRU"
         },
         {
@@ -17599,8 +17599,14 @@
         {
           "cor": "AMARELO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "BLU0015ARU"
+        },
+        {
+          "cor": "VERDE BANDEIRA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "BLU0015VDBU"
         }
       ],
       "medidas": {
@@ -17628,7 +17634,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T17:29:38.444Z",
-      "atualizado_em": "2026-12-12T19:54:24.202Z"
+      "atualizado_em": "2026-12-15T17:20:04.273Z"
     },
     {
       "id": "1ee2d886-83de-4ec8-85fe-03bf46796f2d",
