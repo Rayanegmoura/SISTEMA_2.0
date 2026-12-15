@@ -18676,6 +18676,69 @@
       "observacoes": "",
       "criado_em": "2026-12-15T19:02:59.294Z",
       "atualizado_em": "2026-12-15T19:02:59.294Z"
+    },
+    {
+      "id": "7d1b27af-8ff4-429d-b799-5439643f310d",
+      "nome": "Macaquinho Alfaiataria",
+      "colecao": "",
+      "categoria_id": "MAC",
+      "subcategoria": "",
+      "sku": "MAC0011",
+      "preco_compra": 35,
+      "preco": 90,
+      "preco_promocional": 0,
+      "tags": [
+        "Coleção Nova"
+      ],
+      "fornecedor": "9fe79eea-03ee-4a6f-a54e-8fa4828655fd",
+      "descricao": "",
+      "variacoes": [
+        {
+          "cor": "VERMELHO",
+          "tamanho": "ÚNICO",
+          "estoque": 2,
+          "sku_variacao": "MAC0011VMU"
+        },
+        {
+          "cor": "ROSA",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0011RSU"
+        },
+        {
+          "cor": "AMARELO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0011ARU"
+        },
+        {
+          "cor": "BRANCO",
+          "tamanho": "ÚNICO",
+          "estoque": 1,
+          "sku_variacao": "MAC0011BRU"
+        }
+      ],
+      "medidas": {
+        "peso_produto": 0,
+        "busto": "",
+        "cintura": "",
+        "quadril": "",
+        "comprimento": "",
+        "manga": "",
+        "observacoes-medidas": ""
+      },
+      "imagem_principal": "",
+      "imagens": [],
+      "marketing": {
+        "postado": false,
+        "data_programada": "",
+        "notas": "",
+        "redes_sociais": []
+      },
+      "status_produto": "status_ativo",
+      "observacoes": "",
+      "criado_em": "2026-12-15T19:11:53.896Z",
+      "atualizado_em": "2026-12-15T19:11:53.896Z"
     }
   ]
 }
