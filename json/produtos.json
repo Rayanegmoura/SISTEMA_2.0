@@ -14912,7 +14912,7 @@
       "subcategoria": "",
       "sku": "VEC0014",
       "preco_compra": 60,
-      "preco": 130,
+      "preco": 110,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -18841,8 +18841,11 @@
         "manga": "",
         "observacoes-medidas": ""
       },
-      "imagem_principal": "",
-      "imagens": [],
+      "imagem_principal": "uploads/produtos/1797368011228-image.jpg",
+      "imagens": [
+        "uploads/produtos/1797368011228-image.jpg",
+        "uploads/produtos/1797368011252-image (1).jpg"
+      ],
       "marketing": {
         "postado": false,
         "data_programada": "",
@@ -18852,7 +18855,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-15T19:34:27.007Z",
-      "atualizado_em": "2026-12-15T19:34:27.007Z"
+      "atualizado_em": "2026-12-15T20:53:31.149Z"
     }
   ]
 }

@@ -14198,13 +14198,13 @@
           "nome": "Vestido Curto Poliamida",
           "sku_variacao": "VEC0014OFWU",
           "variacaoInfo": "OFF WHITE / ÚNICO",
-          "preco": 130,
+          "preco": 110,
           "quantidade": 1
         }
       ],
-      "subtotal": 130,
-      "desconto": 20,
-      "total": 130,
+      "subtotal": 110,
+      "desconto": 0,
+      "total": 110,
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
