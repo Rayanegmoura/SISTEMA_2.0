@@ -17773,7 +17773,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 3,
           "sku_variacao": "BLU0017VMU"
         },
         {
@@ -17783,15 +17783,15 @@
           "sku_variacao": "BLU0017AZU"
         },
         {
-          "cor": "ROSA",
+          "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 0,
-          "sku_variacao": "BLU0017RSU"
+          "estoque": 1,
+          "sku_variacao": "BLU0017RSCU"
         },
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 2,
           "sku_variacao": "BLU0017ARMU"
         },
         {
@@ -17823,7 +17823,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T18:53:50.717Z",
-      "atualizado_em": "2026-12-08T22:44:22.205Z"
+      "atualizado_em": "2026-12-15T15:13:22.844Z"
     },
     {
       "id": "5720839a-daff-412a-baba-d3ebd17739d8",
