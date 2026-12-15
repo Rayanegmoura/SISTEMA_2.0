@@ -8743,7 +8743,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0002ARMU"
         },
         {
@@ -8801,7 +8801,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:31:45.480Z",
-      "atualizado_em": "2026-12-15T14:48:28.614Z"
+      "atualizado_em": "2026-12-15T21:07:38.806Z"
     },
     {
       "id": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
@@ -10718,7 +10718,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012BRG"
         },
         {
@@ -11014,7 +11014,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-15T19:41:25.185Z"
+      "atualizado_em": "2026-12-15T21:07:38.806Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
@@ -13924,7 +13924,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEC0013OFWU"
         },
         {
@@ -13975,7 +13975,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T18:22:55.021Z",
-      "atualizado_em": "2026-09-24T16:26:02.060Z"
+      "atualizado_em": "2026-12-15T21:07:38.806Z"
     },
     {
       "id": "e2e1de8a-aabb-4969-984e-e1d74681e1e4",

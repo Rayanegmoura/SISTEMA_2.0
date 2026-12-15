@@ -14287,6 +14287,43 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "d27c019a-f66f-4175-98fd-fb1ff732160d",
+      "data": "2026-12-15T21:07:38.806Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "cda08e68-d2e1-40f3-979a-20937f2c2865",
+          "nome": "Vestido Curto Poliamida",
+          "sku_variacao": "VEC0013OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 110,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "sku_variacao": "SHO0012BRG",
+          "variacaoInfo": "BRANCO / G",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0002ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 220,
+      "desconto": 0,
+      "total": 220,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
