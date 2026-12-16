@@ -14353,6 +14353,43 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "41035da5-a73c-4a14-b4f6-27eb533b2f20",
+      "data": "2026-12-16T14:15:46.862Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "d4509a24-7ed4-4037-80f4-e34750223e8f",
+          "nome": "Blusa Regata Renda",
+          "sku_variacao": "BLU0014ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "61b83a91-f240-489a-a1bb-73d517a1b147",
+          "nome": "Saia Curta Poliamida",
+          "sku_variacao": "SAI0005ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 45,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "d4509a24-7ed4-4037-80f4-e34750223e8f",
+          "nome": "Blusa Regata Renda",
+          "sku_variacao": "BLU0014VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 145,
+      "desconto": 0,
+      "total": 145,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
