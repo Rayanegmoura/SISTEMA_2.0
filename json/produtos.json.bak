@@ -12178,7 +12178,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAI0005ARMU"
         },
         {
@@ -12218,7 +12218,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:32:50.643Z",
-      "atualizado_em": "2026-08-06T15:03:36.676Z"
+      "atualizado_em": "2026-12-16T14:15:46.863Z"
     },
     {
       "id": "0d571b91-de38-4f8b-ab15-8f10161e7b24",
@@ -17414,13 +17414,13 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "BLU0014VMU"
         },
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0014ARMU"
         },
         {
@@ -17459,7 +17459,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T16:52:22.724Z",
-      "atualizado_em": "2026-12-12T16:30:45.781Z"
+      "atualizado_em": "2026-12-16T14:15:46.863Z"
     },
     {
       "id": "f58f37a7-e124-4251-a737-90b33405c328",
