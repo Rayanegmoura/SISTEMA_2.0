@@ -14440,6 +14440,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "03710e9a-eb94-4312-936d-705c7721a041",
+      "data": "2026-12-16T16:42:34.027Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "272809a7-8bea-45c7-a7aa-b2d9fd234439",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0045MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
