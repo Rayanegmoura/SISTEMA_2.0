@@ -3215,7 +3215,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0012PRU"
         },
         {
@@ -3296,7 +3296,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-11-07T19:06:16.891Z"
+      "atualizado_em": "2026-12-16T20:14:08.149Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
@@ -10341,7 +10341,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 4,
           "sku_variacao": "SAM0002OFWU"
         },
         {
@@ -10445,7 +10445,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-12-16T14:16:31.315Z"
+      "atualizado_em": "2026-12-16T20:14:08.113Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -16395,7 +16395,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0016PRU"
         },
         {
@@ -16454,7 +16454,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T17:10:54.627Z",
-      "atualizado_em": "2026-12-02T16:15:51.321Z"
+      "atualizado_em": "2026-12-16T20:14:08.146Z"
     },
     {
       "id": "a634ee37-9919-4320-8220-f44f277cb707",

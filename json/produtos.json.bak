@@ -14510,7 +14510,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "CRO0042OFWU"
         },
         {
@@ -14528,7 +14528,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0042ARMU"
         }
       ],
@@ -14556,7 +14556,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T17:49:38.947Z",
-      "atualizado_em": "2026-12-07T15:02:09.773Z"
+      "atualizado_em": "2026-12-16T16:50:21.663Z"
     },
     {
       "id": "0a4d6dcd-d2f3-4f7a-85cd-797f358a846d",
@@ -15257,7 +15257,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0010RSCU"
         },
         {
@@ -15319,7 +15319,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T16:56:05.296Z",
-      "atualizado_em": "2026-12-08T17:57:11.023Z"
+      "atualizado_em": "2026-12-16T16:50:21.663Z"
     },
     {
       "id": "b667fb14-759f-4473-8257-82abc350107c",
@@ -16238,7 +16238,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0033RSCU"
         },
         {
@@ -16289,7 +16289,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T16:56:39.942Z",
-      "atualizado_em": "2026-12-11T18:18:45.649Z"
+      "atualizado_em": "2026-12-16T16:50:21.663Z"
     },
     {
       "id": "c1ad3473-fa8c-48ef-b9a3-23a9ca620ac4",
