@@ -10341,7 +10341,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 4,
+          "estoque": 3,
           "sku_variacao": "SAM0002OFWU"
         },
         {
@@ -10445,7 +10445,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-12-15T22:23:50.747Z"
+      "atualizado_em": "2026-12-16T14:16:31.315Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -17856,7 +17856,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "COR0002BRU"
         },
         {
@@ -17913,7 +17913,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T19:10:30.197Z",
-      "atualizado_em": "2026-12-15T19:41:25.186Z"
+      "atualizado_em": "2026-12-16T14:16:31.315Z"
     },
     {
       "id": "01e6ac26-67b5-4e48-a2a4-10267d22a98b",
