@@ -2399,7 +2399,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0002AZCU"
         },
         {
@@ -2468,7 +2468,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T17:23:29.685Z",
-      "atualizado_em": "2026-11-20T15:32:09.725Z"
+      "atualizado_em": "2026-12-17T21:11:03.303Z"
     },
     {
       "id": "a7457f8e-b793-43ad-8395-cf847a9a3583",
@@ -10341,7 +10341,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "SAM0002OFWU"
         },
         {
@@ -10445,7 +10445,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-12-17T18:23:30.320Z"
+      "atualizado_em": "2026-12-17T21:11:03.303Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
