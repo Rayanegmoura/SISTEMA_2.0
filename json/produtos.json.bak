@@ -10371,7 +10371,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "SAM0002VMU"
         },
         {
@@ -10445,7 +10445,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-12-16T20:14:08.113Z"
+      "atualizado_em": "2026-12-16T22:15:25.968Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -17952,7 +17952,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0052BRU"
         },
         {
@@ -17989,7 +17989,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T19:36:20.409Z",
-      "atualizado_em": "2026-11-25T19:36:20.409Z"
+      "atualizado_em": "2026-12-16T22:15:25.968Z"
     },
     {
       "id": "d425dd35-0898-4c28-a09e-28f8409371ed",
@@ -18200,7 +18200,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0054AZCU"
         },
         {
@@ -18254,7 +18254,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-02T15:30:59.391Z",
-      "atualizado_em": "2026-12-12T18:39:33.979Z"
+      "atualizado_em": "2026-12-16T22:29:31.995Z"
     },
     {
       "id": "51638733-d68b-4e54-8d7d-471d72e5a3b5",
