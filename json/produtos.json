@@ -17934,7 +17934,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "CRO0052VMU"
         },
         {
@@ -17989,7 +17989,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T19:36:20.409Z",
-      "atualizado_em": "2026-12-16T22:15:25.968Z"
+      "atualizado_em": "2026-12-17T16:12:49.531Z"
     },
     {
       "id": "d425dd35-0898-4c28-a09e-28f8409371ed",
