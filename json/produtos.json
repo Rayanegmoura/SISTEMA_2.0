@@ -11041,7 +11041,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "G2",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0013BRG2"
         },
         {
@@ -11103,7 +11103,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:57:59.799Z",
-      "atualizado_em": "2026-12-07T18:19:12.174Z"
+      "atualizado_em": "2026-12-17T22:08:39.346Z"
     },
     {
       "id": "09115f29-9882-4b1f-9c9b-7bc227f60793",
@@ -17581,7 +17581,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0015BRU"
         },
         {
@@ -17634,7 +17634,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T17:29:38.444Z",
-      "atualizado_em": "2026-12-17T15:54:06.204Z"
+      "atualizado_em": "2026-12-17T22:08:39.346Z"
     },
     {
       "id": "1ee2d886-83de-4ec8-85fe-03bf46796f2d",

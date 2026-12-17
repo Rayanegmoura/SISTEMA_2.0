@@ -14961,6 +14961,35 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "a0c5f9eb-5a3f-4fe5-8b77-dbaf53500646",
+      "data": "2026-12-17T22:08:39.346Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "7789f047-0025-4089-9a89-2a3967d22982",
+          "nome": "Short Alfaiataria Plus Size",
+          "sku_variacao": "SHO0013BRG2",
+          "variacaoInfo": "BRANCO / G2",
+          "preco": 75,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "a608df98-b692-49e1-823f-ae4e5d0e18a2",
+          "nome": "Blusa Social Renda",
+          "sku_variacao": "BLU0015BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 135,
+      "desconto": 0,
+      "total": 135,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
