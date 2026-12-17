@@ -10706,7 +10706,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "P",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHO0012BRP"
         },
         {
@@ -11014,7 +11014,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-15T21:07:38.806Z"
+      "atualizado_em": "2026-12-17T14:44:33.594Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
@@ -17779,7 +17779,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0017BRU"
         },
         {
@@ -17835,7 +17835,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T18:53:50.717Z",
-      "atualizado_em": "2026-12-15T15:13:22.844Z"
+      "atualizado_em": "2026-12-17T13:06:05.668Z"
     },
     {
       "id": "5720839a-daff-412a-baba-d3ebd17739d8",
