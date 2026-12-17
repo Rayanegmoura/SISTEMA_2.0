@@ -14803,6 +14803,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "d191046e-0d85-4577-b517-c1f2e7258498",
+      "data": "2026-12-17T19:45:29.269Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "37e05914-0035-4d2e-a752-3331d6632eef",
+          "nome": "Corselet Scuba",
+          "sku_variacao": "COR0001VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "a634ee37-9919-4320-8220-f44f277cb707",
+          "nome": "Short Alfaiataria ",
+          "sku_variacao": "SHO0016PRG",
+          "variacaoInfo": "PRETO / G",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 110,
+      "desconto": 0,
+      "total": 110,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
