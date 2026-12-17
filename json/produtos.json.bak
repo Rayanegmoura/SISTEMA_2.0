@@ -8719,7 +8719,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 4,
+          "estoque": 3,
           "sku_variacao": "BLU0002VMU"
         },
         {
@@ -8801,7 +8801,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T18:31:45.480Z",
-      "atualizado_em": "2026-12-15T21:07:38.806Z"
+      "atualizado_em": "2026-12-17T21:43:43.792Z"
     },
     {
       "id": "83d7684c-8a49-480e-a6ad-a46b3d07d095",
