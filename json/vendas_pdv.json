@@ -15032,6 +15032,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "47cf2c98-79ca-45dd-9c69-67502daffba7",
+      "data": "2026-12-18T14:33:56.842Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "026e8923-bf84-49de-af04-ae84f8848bdd",
+          "nome": "Conjunto Alfaiataria",
+          "sku_variacao": "CON0011PRM",
+          "variacaoInfo": "PRETO / M",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 10,
+      "total": 130,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
