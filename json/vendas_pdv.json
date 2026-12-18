@@ -15011,27 +15011,6 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
-    },
-    {
-      "id": "ff02fb1c-e658-4406-baaf-fe80d4ff0425",
-      "data": "2026-12-18T01:58:24.327Z",
-      "clienteId": null,
-      "itens": [
-        {
-          "produtoId": "413620d1-cbd2-4f72-b288-5a647038fee4",
-          "nome": "Vestido Decote",
-          "sku_variacao": "VEM0009SLU",
-          "variacaoInfo": "SALMÃO / ÚNICO",
-          "preco": 49.9,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 49.9,
-      "desconto": 0,
-      "total": 49.9,
-      "formaPagamento": "dinheiro",
-      "valor_recebido": 49.9,
-      "troco": 0
     }
   ]
 }
