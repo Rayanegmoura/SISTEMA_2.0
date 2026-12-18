@@ -2,6 +2,7 @@ let produtosData = [];
 let categoriasData = [];
 let carrinho = [];
 let formaPagamentoSelecionada = null;
+let pagamentosVenda = [];
 let subtotalCarrinho = 0;
 let descontoAplicado = 0;
 let clienteSelecionado = null; // {id, nome, telefone}
@@ -173,25 +174,21 @@ function renderizarBarraCategorias(lista) {
                 border-radius: 12px;
                 box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
             }
-           #barra-categorias-pdv {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    flex: 1;
-    min-width: 0;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    padding-bottom: 0;
-}
-#barra-categorias-pdv::-webkit-scrollbar {
-    display: none;
-}
-            #barra-categorias-pdv::-webkit-scrollbar-thumb {
-                background: #cbd5e1;
-                border-radius: 999px;
+            #barra-categorias-pdv {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                flex: 1;
+                min-width: 0;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                overflow-y: hidden;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+                padding-bottom: 0;
+            }
+            #barra-categorias-pdv::-webkit-scrollbar {
+                display: none;
             }
             .cat-pdv-btn {
                 height: 32px;
@@ -1813,6 +1810,7 @@ function ativarModoFocoCarrinho() {
     alternarTecladinhoDescontoFocus(false);
     sincronizarBadgeClienteFoco();
     atualizarCarrinhoFocus();
+    renderizarPainelPagamentoMistoFocus();
 
     if (formaPagamentoSelecionada) {
         selecionarPagamentoFocus(formaPagamentoSelecionada);
@@ -3705,6 +3703,8 @@ function atualizarCarrinhoFocus() {
         const totalItens = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
         badge.innerText = `${totalItens} ${totalItens === 1 ? 'Item' : 'Itens'}`;
     }
+
+    renderizarPainelPagamentoMistoFocus();
 }
 
 // ============================================================
@@ -3727,6 +3727,8 @@ function calcularTotalComDescontoFocus() {
 
     if (descontoEl) descontoEl.innerText = `- R$ ${desconto.toFixed(2).replace('.', ',')}`;
     if (totalEl) totalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+    renderizarPainelPagamentoMistoFocus();
 }
 
 // ============================================================
@@ -3874,7 +3876,7 @@ function adicionarAoCarrinho(produtoId, skuVariacao) {
 }
 
 // ============================================================
-// MODIFICAR A FUNÇÃO finalizarVenda (com desconto real)
+// PAGAMENTO MISTO NO MODO FOCO + FINALIZAÇÃO DE VENDA
 // ============================================================
 
 function obterDescontoAtualVenda() {
@@ -3895,13 +3897,162 @@ function obterDescontoAtualVenda() {
     return Math.max(0, desc);
 }
 
+function obterTotalLiquidoAtual() {
+    const subtotal = carrinho.reduce(
+        (acc, item) => acc + ((parseFloat(item.preco) || 0) * (parseInt(item.quantidade, 10) || 1)),
+        0
+    );
+    const desconto = obterDescontoAtualVenda();
+    return Math.max(0, subtotal - desconto);
+}
+
+function formatarNomePagamentoCurto(tipo) {
+    const nomes = {
+        dinheiro: 'Dinheiro',
+        pix: 'PIX',
+        cartao_credito: 'Crédito',
+        cartao_debito: 'Débito'
+    };
+    return nomes[tipo] || String(tipo || '').replace(/_/g, ' ').toUpperCase();
+}
+
+function adicionarPagamentoMisto(tipo, valorInformado) {
+    const totalLiquido = obterTotalLiquidoAtual();
+    if (totalLiquido <= 0) {
+        mostrarNotificacao('Adicione itens ao carrinho antes de lançar pagamento.', 'aviso');
+        return;
+    }
+
+    const pagoAtual = pagamentosVenda.reduce((acc, p) => acc + (parseFloat(p.valor) || 0), 0);
+    const restante = Math.max(0, Number((totalLiquido - pagoAtual).toFixed(2)));
+    const valor = Number((parseFloat(valorInformado) || 0).toFixed(2));
+
+    if (!tipo) {
+        mostrarNotificacao('Escolha a forma de pagamento.', 'aviso');
+        return;
+    }
+    if (valor <= 0) {
+        mostrarNotificacao('Informe um valor maior que zero.', 'aviso');
+        return;
+    }
+    if (tipo !== 'dinheiro' && valor > restante + 0.009) {
+        mostrarNotificacao(
+            `Valor excede o que falta pagar (${restante.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}).`,
+            'aviso'
+        );
+        return;
+    }
+
+    pagamentosVenda.push({ tipo, valor });
+    formaPagamentoSelecionada = tipo;
+    renderizarPainelPagamentoMistoFocus();
+}
+
+function removerPagamentoMisto(index) {
+    if (index < 0 || index >= pagamentosVenda.length) return;
+    pagamentosVenda.splice(index, 1);
+    formaPagamentoSelecionada = pagamentosVenda.length
+        ? pagamentosVenda[pagamentosVenda.length - 1].tipo
+        : null;
+    renderizarPainelPagamentoMistoFocus();
+}
+
+function limparPagamentosMistos() {
+    pagamentosVenda = [];
+    renderizarPainelPagamentoMistoFocus();
+}
+
+function renderizarPainelPagamentoMistoFocus() {
+    const cardsGrid = document.getElementById('cards-pagamento-focus');
+    if (!cardsGrid || !cardsGrid.parentElement) return;
+
+    let box = document.getElementById('pagamento-misto-focus');
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'pagamento-misto-focus';
+        box.style.cssText = `
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+            font-variant-numeric: tabular-nums;
+        `;
+        cardsGrid.insertAdjacentElement('afterend', box);
+    }
+
+    const totalLiquido = obterTotalLiquidoAtual();
+    const pago = pagamentosVenda.reduce((acc, p) => acc + (parseFloat(p.valor) || 0), 0);
+    const faltaPagar = Math.max(0, Number((totalLiquido - pago).toFixed(2)));
+
+    const pagoDinheiro = pagamentosVenda
+        .filter(p => p.tipo === 'dinheiro')
+        .reduce((acc, p) => acc + (parseFloat(p.valor) || 0), 0);
+    const pagoOutros = pago - pagoDinheiro;
+    const troco = pagoDinheiro > 0 && pago > totalLiquido && pagoOutros <= totalLiquido + 0.009
+        ? Number((pago - totalLiquido).toFixed(2))
+        : 0;
+
+    const tipoPadrao = formaPagamentoSelecionada || 'dinheiro';
+    const fmt = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    const listaHtml = pagamentosVenda.length
+        ? pagamentosVenda.map((p, idx) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:6px; font-size:12px;">
+                <strong style="color:#0f172a;">${formatarNomePagamentoCurto(p.tipo)}</strong>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-weight:800; color:#059669;">${fmt(p.valor)}</span>
+                    <button type="button" onclick="removerPagamentoMisto(${idx})" title="Remover"
+                        style="border:none; background:#fee2e2; color:#dc2626; border-radius:6px; width:22px; height:22px; font-weight:800; cursor:pointer;">&times;</button>
+                </div>
+            </div>
+        `).join('')
+        : '<div style="font-size:11.5px; color:#64748b; margin-bottom:8px;">Pagamento único pelo card acima ou adicione parciais abaixo.</div>';
+
+    box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569;">Pagamento Misto</span>
+            <span style="font-size:12px; font-weight:900; color:${faltaPagar > 0 ? '#dc2626' : '#059669'};">
+                Falta pagar: ${fmt(faltaPagar)}
+            </span>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 96px auto auto; gap:6px; margin-bottom:8px;">
+            <select id="misto-tipo-focus" style="padding:7px 8px; border-radius:8px; border:1px solid #cbd5e1; font-size:12px; font-weight:700; color:#0f172a; background:#fff;">
+                <option value="dinheiro" ${tipoPadrao === 'dinheiro' ? 'selected' : ''}>Dinheiro</option>
+                <option value="pix" ${tipoPadrao === 'pix' ? 'selected' : ''}>PIX</option>
+                <option value="cartao_credito" ${tipoPadrao === 'cartao_credito' ? 'selected' : ''}>Crédito</option>
+                <option value="cartao_debito" ${tipoPadrao === 'cartao_debito' ? 'selected' : ''}>Débito</option>
+            </select>
+            <input type="number" id="misto-valor-focus" step="0.01" min="0" placeholder="${faltaPagar.toFixed(2)}"
+                style="padding:7px 8px; border-radius:8px; border:1px solid #cbd5e1; font-size:12px; font-weight:700; text-align:right;">
+            <button type="button" onclick="document.getElementById('misto-valor-focus').value = ${faltaPagar.toFixed(2)}"
+                style="padding:7px 8px; border-radius:8px; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:11px; font-weight:800; cursor:pointer;">
+                Restante
+            </button>
+            <button type="button" onclick="adicionarPagamentoMisto(document.getElementById('misto-tipo-focus').value, document.getElementById('misto-valor-focus').value)"
+                style="padding:7px 10px; border-radius:8px; border:none; background:#0f172a; color:#fff; font-size:12px; font-weight:800; cursor:pointer;">
+                + Add
+            </button>
+        </div>
+
+        ${listaHtml}
+
+        <div style="display:flex; justify-content:space-between; font-size:12px; padding-top:6px; border-top:1px dashed #e2e8f0; color:#334155;">
+            <span>Pago: <strong>${fmt(pago)}</strong></span>
+            <span>Troco: <strong style="color:#059669;">${fmt(troco)}</strong></span>
+        </div>
+    `;
+}
+
 async function finalizarVenda() {
     if (carrinho.length === 0) {
         mostrarNotificacao('Carrinho vazio!', 'aviso');
         return;
     }
 
-    if (!formaPagamentoSelecionada) {
+    const temPagamentosMistos = Array.isArray(pagamentosVenda) && pagamentosVenda.length > 0;
+    if (!temPagamentosMistos && !formaPagamentoSelecionada) {
         mostrarNotificacao('Por favor, selecione uma forma de pagamento!', 'erro');
         return;
     }
@@ -3912,19 +4063,49 @@ async function finalizarVenda() {
     descontoAplicado = descontoReal;
     const totalLiquido = Math.max(0, subtotalCalculado - descontoReal);
 
-    const recebidoEl = cartFocusMode
-        ? (document.getElementById('valor-recebido-focus') || document.getElementById('valor-recebido'))
-        : (document.getElementById('valor-recebido') || document.getElementById('valor-recebido-focus'));
+    let recebido = 0;
+    let troco = 0;
+    let formaPagamentoFinal = formaPagamentoSelecionada;
+    let pagamentosPayload = null;
 
-    const recebido = recebidoEl ? parseFloat(recebidoEl.value) || 0 : 0;
-    const troco = Math.max(0, recebido - totalLiquido);
+    if (temPagamentosMistos) {
+        const pago = pagamentosVenda.reduce((acc, p) => acc + (parseFloat(p.valor) || 0), 0);
+        const falta = Math.max(0, Number((totalLiquido - pago).toFixed(2)));
+        if (falta > 0.009) {
+            mostrarNotificacao(
+                `Ainda falta pagar ${falta.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}.`,
+                'aviso'
+            );
+            return;
+        }
+        const pagoDinheiro = pagamentosVenda
+            .filter(p => p.tipo === 'dinheiro')
+            .reduce((acc, p) => acc + (parseFloat(p.valor) || 0), 0);
+        const pagoOutros = pago - pagoDinheiro;
+        if (pagoOutros > totalLiquido + 0.009) {
+            mostrarNotificacao('Pagamentos digitais excedem o total líquido da venda.', 'erro');
+            return;
+        }
+        recebido = Number(pago.toFixed(2));
+        troco = pagoDinheiro > 0 ? Math.max(0, Number((pago - totalLiquido).toFixed(2))) : 0;
+        formaPagamentoFinal = [...new Set(pagamentosVenda.map(p => p.tipo))].join(' + ');
+        pagamentosPayload = pagamentosVenda.map(p => ({ tipo: p.tipo, valor: Number(p.valor.toFixed(2)) }));
+    } else {
+        const recebidoEl = cartFocusMode
+            ? (document.getElementById('valor-recebido-focus') || document.getElementById('valor-recebido'))
+            : (document.getElementById('valor-recebido') || document.getElementById('valor-recebido-focus'));
+
+        recebido = recebidoEl ? parseFloat(recebidoEl.value) || 0 : 0;
+        troco = formaPagamentoSelecionada === 'dinheiro' ? Math.max(0, recebido - totalLiquido) : 0;
+    }
 
     const venda = {
         itens: carrinho,
         subtotal: subtotalCalculado,
         desconto: descontoReal,
         total: totalLiquido,
-        formaPagamento: formaPagamentoSelecionada,
+        formaPagamento: formaPagamentoFinal,
+        pagamentos: pagamentosPayload,
         clienteId: clienteSelecionado?.id || null,
         clienteNome: clienteSelecionado?.nome || null,
         clienteTelefone: clienteSelecionado?.telefone || null,
@@ -4005,6 +4186,7 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
     clienteSelecionado = null;
     descontoAplicado = 0;
     subtotalCarrinho = 0;
+    pagamentosVenda = [];
 
     const inputDesconto = document.getElementById('input-desconto');
     const inputRecebido = document.getElementById('valor-recebido');
@@ -4022,6 +4204,7 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
     if (typeof window.mostrarTodasFormasPagamentoFocus === 'function') {
         window.mostrarTodasFormasPagamentoFocus();
     }
+    renderizarPainelPagamentoMistoFocus();
 
     const nomeEl = document.getElementById('nome-forma-pagamento');
     if (nomeEl) {
@@ -4109,6 +4292,10 @@ window.togglePaymentMenuFocus = togglePaymentMenuFocus;
 window.calcularTrocoFocus = calcularTrocoFocus;
 window.atualizarCarrinhoFocus = atualizarCarrinhoFocus;
 window.calcularTotalComDescontoFocus = calcularTotalComDescontoFocus;
+window.adicionarPagamentoMisto = adicionarPagamentoMisto;
+window.removerPagamentoMisto = removerPagamentoMisto;
+window.limparPagamentosMistos = limparPagamentosMistos;
+window.renderizarPainelPagamentoMistoFocus = renderizarPainelPagamentoMistoFocus;
 
 window.selecionarPagamento = selecionarPagamento;
 window.finalizarVenda = finalizarVenda;
