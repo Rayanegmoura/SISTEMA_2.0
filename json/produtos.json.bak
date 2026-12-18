@@ -10353,7 +10353,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0002MRU"
         },
         {
@@ -10445,7 +10445,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-12-18T15:12:39.194Z"
+      "atualizado_em": "2026-12-18T18:08:19.448Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -14311,7 +14311,7 @@
         {
           "cor": "CARAMELO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0040CRLU"
         },
         {
@@ -14350,7 +14350,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T20:07:22.455Z",
-      "atualizado_em": "2026-09-18T19:11:44.904Z"
+      "atualizado_em": "2026-12-18T18:08:19.448Z"
     },
     {
       "id": "4947daee-f789-47dd-a106-c88f4a7ff110",
