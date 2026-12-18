@@ -15774,7 +15774,7 @@
         {
           "cor": "AMARELO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0046ARU"
         },
         {
@@ -15812,7 +15812,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:43:47.659Z",
-      "atualizado_em": "2026-12-15T14:22:21.711Z"
+      "atualizado_em": "2026-12-18T16:59:05.522Z"
     },
     {
       "id": "6b0c75ad-fc56-460f-95de-9d8a786e2d2f",
