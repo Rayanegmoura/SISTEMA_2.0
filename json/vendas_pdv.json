@@ -15166,6 +15166,27 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "469d0c65-71dc-4306-85af-6b244989aac0",
+      "data": "2026-12-18T16:43:43.139Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "272809a7-8bea-45c7-a7aa-b2d9fd234439",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0045VDTU",
+          "variacaoInfo": "VERDE MILITAR / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
