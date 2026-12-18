@@ -4761,7 +4761,7 @@
         {
           "cor": "VERDE MENTA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0015VDMU"
         }
       ],
@@ -4789,7 +4789,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-09T20:47:36.348Z",
-      "atualizado_em": "2026-08-29T20:22:53.912Z"
+      "atualizado_em": "2026-12-18T15:17:57.057Z"
     },
     {
       "id": "29db9cc8-b09c-4ad0-93a6-0dd25ae0a8f3",
@@ -15898,7 +15898,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0048ARMU"
         },
         {
@@ -15931,7 +15931,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:47:22.434Z",
-      "atualizado_em": "2026-12-09T15:57:15.739Z"
+      "atualizado_em": "2026-12-18T15:17:57.057Z"
     },
     {
       "id": "ecbd3a5f-d1b7-46c8-b41e-2d445feb3394",
@@ -16334,7 +16334,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 2,
           "sku_variacao": "VEM0034ARMU"
         },
         {
@@ -16368,7 +16368,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T17:04:16.603Z",
-      "atualizado_em": "2026-12-17T17:44:24.477Z"
+      "atualizado_em": "2026-12-18T15:17:57.052Z"
     },
     {
       "id": "318a6a9b-c940-4b57-9ebd-b695c92c25d0",
@@ -16493,7 +16493,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "GG",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHO0016BRGG"
         },
         {
@@ -16762,7 +16762,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-17T21:58:48.800Z"
+      "atualizado_em": "2026-12-18T15:17:57.057Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
