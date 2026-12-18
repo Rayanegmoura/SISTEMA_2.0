@@ -15250,6 +15250,43 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "cc1d8ab8-888e-4036-9682-b7b102cf7829",
+      "data": "2026-12-18T17:18:31.524Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "dc607506-678c-4955-b909-4aaf2db98f93",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0042OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "d4509a24-7ed4-4037-80f4-e34750223e8f",
+          "nome": "Blusa Regata Renda",
+          "sku_variacao": "BLU0014VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "02eeeec6-44a6-4d1c-9055-a8e420e0d994",
+          "nome": "Short Saia Alfaiataria",
+          "sku_variacao": "SHS0011VMP",
+          "variacaoInfo": "VERMELHO / P",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 170,
+      "desconto": 0,
+      "total": 170,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
