@@ -6754,7 +6754,7 @@
         {
           "cor": "SALMÃO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0009SLU"
         },
         {
@@ -6801,7 +6801,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:29:49.480Z",
-      "atualizado_em": "2026-02-17T06:35:49.784Z"
+      "atualizado_em": "2026-12-18T01:58:24.327Z"
     },
     {
       "id": "e34663d9-fe89-452e-90d7-108328d7b885",

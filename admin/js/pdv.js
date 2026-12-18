@@ -1,4 +1,5 @@
 let produtosData = [];
+let categoriasData = [];
 let carrinho = [];
 let formaPagamentoSelecionada = null;
 let subtotalCarrinho = 0;
@@ -7,8 +8,25 @@ let clienteSelecionado = null; // {id, nome, telefone}
 let clientesData = [];
 let mostrandoFormCliente = false;
 let cartFocusMode = false;
+let categoriaSelecionada = 'TODAS';
 
-// Inicialização
+const CATEGORIAS_PADRAO_PDV = [
+    { id: 'CRO', nome: 'Cropped' },
+    { id: 'BOD', nome: 'Body' },
+    { id: 'CAL', nome: 'Calça' },
+    { id: 'VEM', nome: 'Vestido Midi' },
+    { id: 'VEL', nome: 'Vestido Longo' },
+    { id: 'VEC', nome: 'Vestido Curto' },
+    { id: 'SHO', nome: 'Short' },
+    { id: 'SHS', nome: 'Short Saia' },
+    { id: 'SAI', nome: 'Saia' },
+    { id: 'CON', nome: 'Conjunto' },
+    { id: 'MAC', nome: 'Macacão' },
+    { id: 'BLU', nome: 'Blusa' },
+    { id: 'CAR', nome: 'Cardigan' },
+    { id: 'SUT', nome: 'Sutiã' }
+];
+
 // Inicialização
 document.addEventListener('DOMContentLoaded', async function () {
     await Promise.all([
@@ -23,14 +41,15 @@ document.addEventListener('DOMContentLoaded', async function () {
     const inputBusca = document.getElementById('input-busca');
     if (inputBusca) inputBusca.focus();
 
-    // 2. Garante que se o operador clicar fora por engano, o foco volta após 3 segundos
+    // 2. Garante que se o operador clicar fora por engano, o foco volta após meio segundo
     document.addEventListener('click', function (e) {
-        // Se não clicou em nenhum botão, link ou outro input importante, devolve o foco para a busca
         const tagsIgnorar = ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'];
-        if (!tagsIgnorar.includes(e.target.tagName)) {
+        if (!tagsIgnorar.includes(e.target.tagName) && !e.target.closest('#tecladinho-desconto-focus')) {
             setTimeout(() => {
-                if (inputBusca) inputBusca.focus();
-            }, 500); // Meio segundo após o clique fora, o foco retorna sozinho
+                if (!cartFocusMode && inputBusca && document.activeElement?.tagName !== 'INPUT') {
+                    inputBusca.focus();
+                }
+            }, 500);
         }
     });
 
@@ -38,13 +57,293 @@ document.addEventListener('DOMContentLoaded', async function () {
     document.addEventListener('keydown', function (e) {
         if (e.key === 'F2') {
             e.preventDefault();
-            if (inputBusca) inputBusca.focus();
+            if (cartFocusMode) {
+                document.getElementById('input-busca-focus')?.focus();
+            } else if (inputBusca) {
+                inputBusca.focus();
+            }
         } else if (e.key === 'F5') {
             e.preventDefault();
             finalizarVenda();
+        } else if (e.key === 'Escape' && cartFocusMode) {
+            desativarModoFocoCarrinho();
         }
     });
 });
+
+// ==================================================================
+// BARRA DE CATEGORIAS RÁPIDAS NA GRADE DE PRODUTOS (produtos.json)
+// ==================================================================
+
+function formatarNomeCategoria(nome) {
+    const limpo = String(nome || '').trim();
+    if (!limpo) return '';
+    return limpo
+        .toLowerCase()
+        .replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function obterMapaCategorias() {
+    const mapa = new Map();
+
+    CATEGORIAS_PADRAO_PDV.forEach(c => {
+        mapa.set(String(c.id).toUpperCase(), c.nome);
+    });
+
+    (categoriasData || []).forEach(c => {
+        const id = String(c.id || c.sigla || '').trim().toUpperCase();
+        if (id) {
+            mapa.set(id, formatarNomeCategoria(c.nome) || id);
+        }
+    });
+
+    return mapa;
+}
+
+function obterSiglaCategoriaProduto(produto) {
+    if (!produto || typeof produto !== 'object') return '';
+    const direto = String(
+        produto.categoria_id ||
+        produto.categoria ||
+        produto.categoria_nome ||
+        produto.nome_categoria ||
+        (Array.isArray(produto.categorias) ? produto.categorias[0] : '') ||
+        ''
+    ).trim().toUpperCase();
+
+    if (direto) return direto;
+
+    const sku = String(produto.sku || '').trim().toUpperCase();
+    const matchPrefixo = sku.match(/^[A-Z]{2,4}/);
+    return matchPrefixo ? matchPrefixo[0] : '';
+}
+
+function obterCategoriaProduto(produto) {
+    const sigla = obterSiglaCategoriaProduto(produto);
+    if (!sigla) return '';
+    const mapa = obterMapaCategorias();
+    return mapa.get(sigla) || formatarNomeCategoria(sigla);
+}
+
+function selecionarCategoria(categoria) {
+    categoriaSelecionada = categoria || 'TODAS';
+    renderizarBarraCategorias(produtosData);
+
+    const inputBusca = document.getElementById('input-busca');
+    const termo = (inputBusca?.value || '').toLowerCase().trim();
+    const alvo = categoriaSelecionada.toUpperCase();
+
+    const filtrados = produtosData.filter(p => {
+        const siglaProd = obterSiglaCategoriaProduto(p).toUpperCase();
+        const nomeCatProd = obterCategoriaProduto(p).toUpperCase();
+        const bateCategoria =
+            alvo === 'TODAS' ||
+            siglaProd === alvo ||
+            nomeCatProd === alvo ||
+            (termo === '' && (p.nome || '').toLowerCase().includes(categoriaSelecionada.toLowerCase()));
+
+        if (!bateCategoria) return false;
+        if (!termo) return true;
+
+        const nomeMatch = (p.nome || '').toLowerCase().includes(termo);
+        const skuBaseMatch = (p.sku || '').toLowerCase().includes(termo);
+        const skuVariacaoMatch = p.variacoes?.some(v => (v.sku_variacao || '').toLowerCase().includes(termo));
+        return nomeMatch || skuBaseMatch || skuVariacaoMatch;
+    });
+
+    renderizarGradeProdutos(filtrados, { pularBarraCategorias: true });
+}
+
+function renderizarBarraCategorias(lista) {
+    const grid = document.querySelector('.products-grid');
+    if (!grid || !grid.parentElement) return;
+
+    if (!document.getElementById('estilo-barra-categorias-pdv')) {
+        const styleCat = document.createElement('style');
+        styleCat.id = 'estilo-barra-categorias-pdv';
+        styleCat.textContent = `
+            #wrap-categorias-pdv {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                margin-bottom: 12px;
+                padding: 6px;
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+            }
+           #barra-categorias-pdv {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 0;
+}
+#barra-categorias-pdv::-webkit-scrollbar {
+    display: none;
+}
+            #barra-categorias-pdv::-webkit-scrollbar-thumb {
+                background: #cbd5e1;
+                border-radius: 999px;
+            }
+            .cat-pdv-btn {
+                height: 32px;
+                padding: 0 10px;
+                border-radius: 8px;
+                border: 1px solid #e2e8f0;
+                background: #f8fafc;
+                color: #334155;
+                font-size: 11px;
+                font-weight: 800;
+                letter-spacing: 0.03em;
+                text-transform: uppercase;
+                cursor: pointer;
+                white-space: nowrap;
+                flex-shrink: 0;
+                transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            }
+            .cat-pdv-btn:hover {
+                background: #f1f5f9;
+                border-color: #cbd5e1;
+                color: #0f172a;
+            }
+            .cat-pdv-btn.ativa {
+                background: #0f172a;
+                border-color: #0f172a;
+                color: #ffffff;
+            }
+            .cat-nav-pdv {
+                width: 30px;
+                height: 32px;
+                border-radius: 8px;
+                border: 1px solid #e2e8f0;
+                background: #f8fafc;
+                color: #0f172a;
+                font-size: 13px;
+                font-weight: 800;
+                cursor: pointer;
+                flex-shrink: 0;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .cat-nav-pdv:hover {
+                background: #e2e8f0;
+            }
+        `;
+        document.head.appendChild(styleCat);
+    }
+
+    let wrap = document.getElementById('wrap-categorias-pdv');
+    let barra = document.getElementById('barra-categorias-pdv');
+
+    if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'wrap-categorias-pdv';
+
+        const btnPrev = document.createElement('button');
+        btnPrev.type = 'button';
+        btnPrev.className = 'cat-nav-pdv';
+        btnPrev.title = 'Categorias anteriores';
+        btnPrev.innerHTML = '<i class="bi bi-chevron-left"></i>';
+        btnPrev.onclick = () => {
+            barra?.scrollBy({ left: -260, behavior: 'smooth' });
+        };
+
+        barra = document.createElement('div');
+        barra.id = 'barra-categorias-pdv';
+
+        const btnNext = document.createElement('button');
+        btnNext.type = 'button';
+        btnNext.className = 'cat-nav-pdv';
+        btnNext.title = 'Mais categorias';
+        btnNext.innerHTML = '<i class="bi bi-chevron-right"></i>';
+        btnNext.onclick = () => {
+            barra?.scrollBy({ left: 260, behavior: 'smooth' });
+        };
+
+        wrap.appendChild(btnPrev);
+        wrap.appendChild(barra);
+        wrap.appendChild(btnNext);
+        grid.parentElement.insertBefore(wrap, grid);
+    }
+
+    const mapa = obterMapaCategorias();
+    const siglasPresentes = new Set();
+
+    (lista || []).forEach(p => {
+        const sigla = obterSiglaCategoriaProduto(p);
+        if (sigla) siglasPresentes.add(sigla);
+    });
+
+    const opcoes = [...siglasPresentes]
+        .map(sigla => ({
+            id: sigla,
+            nome: (mapa.get(sigla) || formatarNomeCategoria(sigla)).toUpperCase()
+        }))
+        .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
+    const todasOpcoes = [{ id: 'TODAS', nome: 'TODAS' }, ...opcoes];
+
+    barra.innerHTML = todasOpcoes.map(cat => {
+        const ativa = categoriaSelecionada.toUpperCase() === cat.id.toUpperCase();
+        const idEscapado = String(cat.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+        return `
+            <button type="button"
+                class="cat-pdv-btn ${ativa ? 'ativa' : ''}"
+                onclick="selecionarCategoria('${idEscapado}')">
+                ${cat.nome}
+            </button>
+        `;
+    }).join('');
+}
+
+window.selecionarCategoria = selecionarCategoria;
+
+// Aquecimento suave de imagens em segundo plano após iniciar (evita recarregar ao rolar)
+let _preaquecimentoTimer = null;
+function preaquecerImagensEmLotes(lista) {
+    if (_preaquecimentoTimer) clearTimeout(_preaquecimentoTimer);
+
+    const urls = [...new Set(
+        (lista || [])
+            .map(p => p?.imagem_principal ? `http://localhost:3000/${p.imagem_principal}` : '')
+            .filter(Boolean)
+    )];
+
+    if (!urls.length) return;
+
+    let indice = 0;
+    const tamanhoLote = 12;
+
+    const processarLote = () => {
+        const lote = urls.slice(indice, indice + tamanhoLote);
+        indice += tamanhoLote;
+
+        lote.forEach(src => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = src;
+            if (typeof img.decode === 'function') {
+                img.decode().catch(() => {});
+            }
+        });
+
+        if (indice < urls.length) {
+            _preaquecimentoTimer = setTimeout(processarLote, 180);
+        }
+    };
+
+    _preaquecimentoTimer = setTimeout(processarLote, 350);
+}
 
 // Carrega produtos
 async function carregarProdutos() {
@@ -52,21 +351,28 @@ async function carregarProdutos() {
         const response = await fetch('http://localhost:3000/produtos');
         const dados = await response.json();
         produtosData = dados.produtos || [];
-        renderizarGradeProdutos(produtosData);
+        categoriasData = Array.isArray(dados.categorias) ? dados.categorias : [];
+        renderizarBarraCategorias(produtosData);
+        renderizarGradeProdutos(produtosData, { pularBarraCategorias: true });
+        preaquecerImagensEmLotes(produtosData);
     } catch (err) {
         console.error("Erro ao carregar produtos:", err);
     }
 }
 
 // ==================================================================
-// Renderizar Grade Produtos
+// Renderizar Grade Produtos (sem lazy-reload brusco no scroll)
 // ==================================================================
 
-function renderizarGradeProdutos(lista) {
+function renderizarGradeProdutos(lista, opcoes = {}) {
     const grid = document.querySelector('.products-grid');
     if (!grid) return;
 
-    const temEstoque = (p) => p.variacoes.reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) > 0;
+    if (!opcoes.pularBarraCategorias) {
+        renderizarBarraCategorias(produtosData);
+    }
+
+    const temEstoque = (p) => (p.variacoes || []).reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) > 0;
 
     const listaOrdenada = [...(lista || [])].reverse().sort((a, b) => {
         const estoqueA = temEstoque(a);
@@ -79,19 +385,17 @@ function renderizarGradeProdutos(lista) {
         if (!pausadoA && pausadoB) return -1;
         if (pausadoA && !pausadoB) return 1;
 
-        return 0; // Mantém a nova ordem invertida para os que empatarem
+        return 0;
     });
 
     grid.innerHTML = listaOrdenada.map(p => {
         const esgotado = !temEstoque(p);
         const pausado = p.status_produto === 'status_pausado';
 
-        // Estilos do Card Moderno
         const estiloCard = esgotado
-            ? 'position: relative; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; filter: grayscale(1); opacity: 0.4; cursor: not-allowed; display: flex; flex-direction: column;'
-            : 'position: relative; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 2px 5px rgba(0,0,0,0.03); transition: all 0.25s ease; cursor: pointer; display: flex; flex-direction: column;';
+            ? 'position: relative; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; filter: grayscale(1); opacity: 0.45; cursor: not-allowed; display: flex; flex-direction: column; contain: layout style;'
+            : 'position: relative; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.03); cursor: pointer; display: flex; flex-direction: column; contain: layout style;';
 
-        // Lógica de Preço Promocional
         const temPromo = p.preco_promocional && parseFloat(p.preco_promocional) > 0;
         const precoHTML = temPromo ? `
             <div style="display: flex; flex-direction: column; gap: 0px;">
@@ -108,22 +412,23 @@ function renderizarGradeProdutos(lista) {
             </span>
         `;
 
-        // Badges de Status (Esgotado / Pausado)
         let badge = '';
         if (esgotado) {
-            badge = '<span style="position: absolute; top: 10px; right: 10px; background: #475569; color: white; font-size: 10px; padding: 4px 8px; border-radius: 6px; font-weight: bold; z-index: 20; letter-spacing: 0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">ESGOTADO</span>';
+            badge = '<span style="position: absolute; top: 10px; right: 10px; background: #475569; color: white; font-size: 10px; padding: 4px 8px; border-radius: 6px; font-weight: bold; z-index: 20; letter-spacing: 0.5px;">ESGOTADO</span>';
         } else if (pausado) {
-            badge = '<span style="position: absolute; top: 10px; right: 10px; background: #f59e0b; color: white; font-size: 10px; padding: 4px 8px; border-radius: 6px; font-weight: bold; z-index: 20; letter-spacing: 0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">PAUSADO</span>';
+            badge = '<span style="position: absolute; top: 10px; right: 10px; background: #f59e0b; color: white; font-size: 10px; padding: 4px 8px; border-radius: 6px; font-weight: bold; z-index: 20; letter-spacing: 0.5px;">PAUSADO</span>';
         }
 
+        const idEscapado = String(p.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
         return `
-        <div class="product-card" onclick="${esgotado ? '' : `abrirVariacoes('${p.id}')`}" style="${estiloCard}" onmouseover="if(!${esgotado}) { this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 24px rgba(0,0,0,0.08)'; }" onmouseout="if(!${esgotado}) { this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 5px rgba(0,0,0,0.03)'; }">
+        <div class="product-card" onclick="${esgotado ? '' : `abrirVariacoes('${idEscapado}')`}" style="${estiloCard}">
             ${badge}
             <div class="product-img" style="position: relative; width: 100%; height: 180px; background: #f8fafc; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                <span style="position: absolute; top: 10px; left: 10px; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(4px); color: #ffffff; font-size: 10px; padding: 3px 8px; border-radius: 6px; font-weight: 600; letter-spacing: 0.5px; z-index: 10; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <span style="position: absolute; top: 10px; left: 10px; background: rgba(15, 23, 42, 0.82); color: #ffffff; font-size: 10px; padding: 3px 8px; border-radius: 6px; font-weight: 600; letter-spacing: 0.5px; z-index: 10;">
                     ${p.sku || 'N/A'}
                 </span>
-                <img src="http://localhost:3000/${p.imagem_principal || 'admin/img/sem-foto.jpg'}" alt="${p.nome}" style="width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <img src="http://localhost:3000/${p.imagem_principal || 'admin/img/sem-foto.jpg'}" alt="${p.nome}" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block;">
             </div>
             <div class="product-info" style="display: flex; flex-direction: column; padding: 12px 14px; text-align: left; background: #ffffff;">
                 <strong class="product-name" style="font-size: 13px; line-height: 1.4; color: #1e293b; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; font-weight: 600;">
@@ -223,7 +528,6 @@ function renderizarDuasColunasModal(produto, precoFormatado) {
 
     const ehUnico = eTamanhoUnico(variacoes);
 
-    // ÁREA SUPERIOR: Tamanho Único OU Grade Completa de Cores (sem scroll interno)
     if (coresArea) {
         if (ehUnico) {
             const tamLabel = tamanhosUnicos[0] || 'ÚNICO';
@@ -261,7 +565,7 @@ function renderizarDuasColunasModal(produto, precoFormatado) {
                     return (
                         '<button type="button" class="cor-tab ' + (ativo ? 'active' : '') + '" ' +
                         'onclick="selecionarCorColuna(\'' + corJs + '\')" ' +
-                        'style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:7px 9px; border-radius:10px; cursor:pointer; font-size:11px; font-weight:700; text-align:left; transition:all 0.15s; font-variant-numeric:tabular-nums; ' +
+                        'style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:7px 9px; border-radius:10px; cursor:pointer; font-size:11px; font-weight:700; text-align:left; font-variant-numeric:tabular-nums; ' +
                         'background:' + (ativo ? '#0f172a' : '#ffffff') + '; border:1.5px solid ' + (ativo ? '#0f172a' : '#cbd5e1') + '; color:' + (ativo ? '#ffffff' : '#1e293b') + ';">' +
                         '<span style="display:flex; align-items:center; gap:6px; min-width:0;">' +
                         '<span style="width:9px; height:9px; border-radius:50%; flex-shrink:0; border:1px solid rgba(15,23,42,0.22); background:' + corColor + ';"></span>' +
@@ -276,7 +580,6 @@ function renderizarDuasColunasModal(produto, precoFormatado) {
         }
     }
 
-    // ÁREA INFERIOR: Cores (se tamanho único) OU Tamanhos da cor selecionada (sem scroll interno)
     if (tamanhosArea) {
         tamanhosArea.style.display = 'grid';
         tamanhosArea.style.gridTemplateColumns = 'repeat(auto-fill, minmax(118px, 1fr))';
@@ -300,7 +603,7 @@ function renderizarDuasColunasModal(produto, precoFormatado) {
 
                 return (
                     '<button type="button" class="tamanho-card" ' + (temEstoque ? 'onclick="adicionarAoCarrinho(\'' + idJs + '\', \'' + skuJs + '\')"' : 'disabled') + ' ' +
-                    'style="background:' + (temEstoque ? '#ffffff' : '#f8fafc') + '; border:1.5px solid ' + (temEstoque ? '#cbd5e1' : '#e2e8f0') + '; border-radius:12px; padding:12px 10px; text-align:center; cursor:' + (temEstoque ? 'pointer' : 'not-allowed') + '; opacity:' + (temEstoque ? '1' : '0.45') + '; transition:all 0.15s; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:5px; min-height:112px; font-variant-numeric:tabular-nums;">' +
+                    'style="background:' + (temEstoque ? '#ffffff' : '#f8fafc') + '; border:1.5px solid ' + (temEstoque ? '#cbd5e1' : '#e2e8f0') + '; border-radius:12px; padding:12px 10px; text-align:center; cursor:' + (temEstoque ? 'pointer' : 'not-allowed') + '; opacity:' + (temEstoque ? '1' : '0.45') + '; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:5px; min-height:112px; font-variant-numeric:tabular-nums;">' +
                     '<span style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:800; color:#0f172a;">' +
                     '<span style="width:10px; height:10px; border-radius:50%; border:1px solid rgba(15,23,42,0.22); background:' + corColor + ';"></span>' +
                     '<span>' + cor + '</span>' +
@@ -334,7 +637,7 @@ function renderizarDuasColunasModal(produto, precoFormatado) {
 
                     return (
                         '<button type="button" class="tamanho-card" ' + (temEstoque ? 'onclick="selecionarTamanhoColuna(\'' + tamJs + '\', \'' + idJs + '\', \'' + skuJs + '\')"' : 'disabled') + ' ' +
-                        'style="background:' + (temEstoque ? '#ffffff' : '#f8fafc') + '; border:1.5px solid ' + (temEstoque ? '#cbd5e1' : '#e2e8f0') + '; border-radius:12px; padding:12px 10px; text-align:center; cursor:' + (temEstoque ? 'pointer' : 'not-allowed') + '; opacity:' + (temEstoque ? '1' : '0.45') + '; transition:all 0.15s; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:5px; min-height:112px; font-variant-numeric:tabular-nums;">' +
+                        'style="background:' + (temEstoque ? '#ffffff' : '#f8fafc') + '; border:1.5px solid ' + (temEstoque ? '#cbd5e1' : '#e2e8f0') + '; border-radius:12px; padding:12px 10px; text-align:center; cursor:' + (temEstoque ? 'pointer' : 'not-allowed') + '; opacity:' + (temEstoque ? '1' : '0.45') + '; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:5px; min-height:112px; font-variant-numeric:tabular-nums;">' +
                         '<span style="font-size:17px; font-weight:800; color:#0f172a;">' + tam + '</span>' +
                         '<span style="font-size:9px; font-family:monospace; color:#475569; background:#f1f5f9; padding:2px 6px; border-radius:4px;">' + (vExata?.sku_variacao || '-') + '</span>' +
                         '<span style="font-size:13px; font-weight:800; color:#059669;">R$ ' + precoFormatado + '</span>' +
@@ -365,7 +668,7 @@ function selecionarTamanhoColuna(tamanho, produtoId, skuAlvo) {
 }
 
 function abrirVariacoes(produtoId) {
-    const produto = produtosData.find(p => p.id === produtoId);
+    const produto = produtosData.find(p => String(p.id) === String(produtoId));
     if (!produto) return;
 
     produtoModalAtual = produto;
@@ -387,8 +690,7 @@ function abrirVariacoes(produtoId) {
     renderizarDuasColunasModal(produto, precoFormatado);
 
     if (modal) {
-        modal.style.background = 'rgba(15, 23, 42, 0.62)';
-        modal.style.backdropFilter = 'blur(3px)';
+        modal.style.background = 'rgba(15, 23, 42, 0.58)';
         modal.style.display = 'flex';
     }
 }
@@ -404,7 +706,8 @@ function trocarCor(cor) {
 }
 
 function fecharModal() {
-    document.getElementById('modal-variacoes').style.display = 'none';
+    const modal = document.getElementById('modal-variacoes');
+    if (modal) modal.style.display = 'none';
     produtoModalAtual = null;
     corSelecionadaDuasColunas = null;
     tamanhoSelecionadoDuasColunas = null;
@@ -424,7 +727,6 @@ function atualizarCarrinho() {
     if (carrinho.length === 0) {
         container.innerHTML = '<div style="text-align:center; padding:20px; color:#94a3b8;">Carrinho vazio</div>';
     } else {
-        // ✅ GERA HTML NA ORDEM DO ARRAY (mais recente primeiro)
         container.innerHTML = carrinho.map((item, index) => {
             const valorItem = item.preco * item.quantidade;
             return `
@@ -457,7 +759,7 @@ function calcularTotalComDesconto() {
     const inputDesconto = document.getElementById('input-desconto');
     if (!inputDesconto) return;
 
-    descontoAplicado = parseFloat(inputDesconto.value) || 0;
+    descontoAplicado = Math.max(0, parseFloat(inputDesconto.value) || 0);
     const totalComDesconto = Math.max(0, subtotalCarrinho - descontoAplicado);
 
     const subtotalFormatado = `R$ ${subtotalCarrinho.toFixed(2).replace('.', ',')}`;
@@ -518,13 +820,12 @@ function togglePaymentMenu() {
     }
 }
 
-// Fecha o menu se clicar fora
 document.addEventListener('click', function (e) {
     const dropdown = document.getElementById('payment-dropdown');
     const btnPayment = document.querySelector('.payment-selected');
 
     if (dropdown && dropdown.style.display === 'block') {
-        if (!dropdown.contains(e.target) && !btnPayment.contains(e.target)) {
+        if (!dropdown.contains(e.target) && !btnPayment?.contains(e.target)) {
             dropdown.style.display = 'none';
             const seta = document.getElementById('seta-pagamento');
             if (seta) seta.style.transform = 'rotate(0deg)';
@@ -535,29 +836,24 @@ document.addEventListener('click', function (e) {
 function selecionarPagamento(tipo) {
     formaPagamentoSelecionada = tipo;
 
-    // ✅ CORREÇÃO: Usa a classe correta que existe no seu HTML
     document.querySelectorAll('.payment-option').forEach(opt => {
-        opt.classList.remove('active'); // Opcional: se quiser adicionar estilo CSS para item ativo
+        opt.classList.remove('active');
         opt.style.background = 'transparent';
     });
 
     const botaoClicado = document.querySelector(`.payment-option[data-tipo="${tipo}"]`);
     if (botaoClicado) {
-        botaoClicado.style.background = '#f0fdf4'; // Verde claro para indicar seleção
+        botaoClicado.style.background = '#f0fdf4';
     }
 
-    // Atualiza o texto visível
     const nomeEl = document.getElementById('nome-forma-pagamento');
-    const nomeFormatado = tipo.replace('_', ' ').toUpperCase(); // Ex: "cartao_credito" -> "CARTAO CREDITO"
     if (nomeEl) nomeEl.innerText = botaoClicado ? botaoClicado.innerText.trim() : tipo;
 
-    // Fecha o dropdown após selecionar
-    document.getElementById('payment-dropdown').style.display = 'none';
-    document.getElementById('seta-pagamento').style.transform = 'rotate(0deg)';
+    const dropdown = document.getElementById('payment-dropdown');
+    if (dropdown) dropdown.style.display = 'none';
+    const seta = document.getElementById('seta-pagamento');
+    if (seta) seta.style.transform = 'rotate(0deg)';
 
-    // Lógica de Troco
-    // ✅ CORREÇÃO: Seleciona apenas um elemento para evitar erro de ID duplicada
-    // Primeiro tenta pega o primeiro que encontrar (o que está dentro do card de pagamento)
     const areasTroco = document.getElementsByClassName('troco-area');
     const areaTroco = areasTroco.length > 0 ? areasTroco[0] : document.getElementById('area-troco');
 
@@ -597,7 +893,7 @@ async function carregarClientes() {
     try {
         const response = await fetch('http://localhost:3000/clientes');
         clientesData = await response.json();
-        configurarBuscaCliente(); // Ativa os listeners de busca instantânea
+        configurarBuscaCliente();
     } catch (err) {
         console.error("Erro ao carregar clientes:", err);
     }
@@ -610,7 +906,6 @@ function configurarBuscaCliente() {
 
     if (!inputBusca || !containerResultados) return;
 
-    // Escuta tudo o que o operador digita no campo de cliente
     inputBusca.addEventListener('input', function () {
         const termo = inputBusca.value.trim().toLowerCase();
 
@@ -622,7 +917,6 @@ function configurarBuscaCliente() {
 
         const listaClientes = clientesData.clientes || [];
 
-        // Filtra por Nome ou Telefone de forma inteligente
         const filtrados = listaClientes.filter(c =>
             (c.nome && c.nome.toLowerCase().includes(termo)) ||
             (c.telefone && c.telefone.includes(termo))
@@ -640,10 +934,8 @@ function configurarBuscaCliente() {
         }
 
         containerResultados.style.display = 'block';
-    }
-    );
+    });
 
-    // Fecha a janelinha suspensa se clicar em qualquer outro lugar do sistema
     document.addEventListener('click', function (e) {
         if (!inputBusca.contains(e.target) && !containerResultados.contains(e.target)) {
             containerResultados.style.display = 'none';
@@ -651,7 +943,6 @@ function configurarBuscaCliente() {
     });
 }
 
-// Executado ao clicar em um cliente da lista suspensa
 function selecionarClientePorId(id) {
     const listaClientes = clientesData.clientes || [];
     const cliente = listaClientes.find(c => c.id === id);
@@ -662,10 +953,9 @@ function selecionarClientePorId(id) {
         const inputBusca = document.getElementById('input-busca-cliente');
         const botaoLimpar = document.getElementById('limpar-busca-cliente');
 
-        // Trava o nome do cliente selecionado no próprio input e estiliza
         inputBusca.value = cliente.nome;
         inputBusca.disabled = true;
-        inputBusca.style.backgroundColor = "#f0fdf4"; // Fundo sutil esverdeado de sucesso
+        inputBusca.style.backgroundColor = "#f0fdf4";
         inputBusca.style.fontWeight = "600";
 
         if (botaoLimpar) botaoLimpar.style.display = 'block';
@@ -676,7 +966,6 @@ function selecionarClientePorId(id) {
     document.getElementById('cliente-results').style.display = 'none';
 }
 
-// Reseta o campo para buscar outro cliente ou deixar como avulso
 function resetarSelecaoCliente() {
     clienteSelecionado = null;
 
@@ -694,7 +983,6 @@ function resetarSelecaoCliente() {
     inputBusca.focus();
 }
 
-// Atualiza o texto pequeno de status logo abaixo do campo
 function atualizarInfoCliente() {
     const infoEl = document.getElementById('cliente-info');
     if (!infoEl) return;
@@ -708,20 +996,17 @@ function atualizarInfoCliente() {
     }
 }
 
-// Toggle form novo cliente
 function toggleClienteForm() {
     const form = document.getElementById('form-novo-cliente');
     const existente = document.getElementById('cliente-existente');
     const btn = document.getElementById('btn-novo-cliente');
 
     if (mostrandoFormCliente) {
-        // Esconder form
         form.style.display = 'none';
         existente.style.display = 'block';
         btn.innerHTML = '<i class="bi bi-plus-circle"></i>';
         mostrandoFormCliente = false;
     } else {
-        // Mostrar form
         form.style.display = 'block';
         existente.style.display = 'none';
         btn.innerHTML = '<i class="bi bi-x-circle"></i>';
@@ -730,31 +1015,27 @@ function toggleClienteForm() {
     }
 }
 
-// Listener para aplicar a máscara de telefone dinamicamente ao digitar
 document.addEventListener('input', function (e) {
     if (e.target && e.target.id === 'cliente-telefone') {
         let input = e.target;
-        let valor = input.value.replace(/\D/g, ""); // Remove tudo o que não for número
+        let valor = input.value.replace(/\D/g, "");
 
-        // Limita a quantidade máxima a 11 dígitos (DDD + 9 dígitos)
         if (valor.length > 11) {
             valor = valor.substring(0, 11);
         }
 
-        // Aplica a formatação de acordo com o tamanho digitado
         if (valor.length > 6) {
             input.value = `(${valor.substring(0, 2)}) ${valor.substring(2, 7)}-${valor.substring(7)}`;
         } else if (valor.length > 2) {
             input.value = `(${valor.substring(0, 2)}) ${valor.substring(2)}`;
         } else if (valor.length > 0) {
-            input.value = `(${valor}`;
+            input.value = `(${valor})`;
         } else {
             input.value = "";
         }
     }
 });
 
-// Salva novo cliente
 async function salvarNovoCliente() {
     const nome = document.getElementById('cliente-nome').value.trim();
     const telefone = document.getElementById('cliente-telefone').value.trim();
@@ -789,7 +1070,6 @@ async function salvarNovoCliente() {
             clienteSelecionado = { id: result.cliente.id, nome: result.cliente.nome, telefone: result.cliente.telefone };
             alert(`✅ Cliente "${nome}" cadastrado com sucesso!`);
 
-            // Recarrega clientes e fecha form
             await carregarClientes();
             toggleClienteForm();
             limparFormCliente();
@@ -801,19 +1081,16 @@ async function salvarNovoCliente() {
     }
 }
 
-// Cancela novo cliente
 function cancelarNovoCliente() {
     toggleClienteForm();
     limparFormCliente();
 }
 
-// Limpa form cliente
 function limparFormCliente() {
     document.getElementById('cliente-nome').value = '';
     document.getElementById('cliente-telefone').value = '';
 }
 
-// Função para mostrar notificação visual no centro da tela
 function mostrarNotificacao(mensagem, tipo = 'sucesso', detalhes = null) {
     const notifExistente = document.getElementById('notificacao-pdv');
     if (notifExistente) notifExistente.remove();
@@ -864,8 +1141,6 @@ function mostrarNotificacao(mensagem, tipo = 'sucesso', detalhes = null) {
         transform: translate(-50%, -50%);
         width: min(410px, calc(100vw - 32px));
         background: ${t.bg};
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
         color: ${t.texto};
         padding: 24px 26px;
         border-radius: 22px;
@@ -915,7 +1190,6 @@ function mostrarNotificacao(mensagem, tipo = 'sucesso', detalhes = null) {
     }, 2400);
 }
 
-// Animação CSS (adicione no seu CSS ou via JS)
 const style = document.createElement('style');
 style.textContent = `
     @keyframes notifAparecer {
@@ -929,10 +1203,6 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
-function fecharModal() {
-    document.getElementById('modal-variacoes').style.display = 'none';
-}
-
 function removerItem(index) {
     if (carrinho[index]) {
         carrinho.splice(index, 1);
@@ -944,30 +1214,37 @@ function configurarBusca() {
     const inputBusca = document.getElementById('input-busca');
     if (!inputBusca) return;
 
-    // 1. Filtro visual na grade enquanto o operador digita manualmente
     inputBusca.addEventListener('input', function (e) {
         const termo = e.target.value.toLowerCase().trim();
+        const alvo = categoriaSelecionada.toUpperCase();
+
         const filtrados = produtosData.filter(p => {
-            const nomeMatch = p.nome.toLowerCase().includes(termo);
+            const siglaProd = obterSiglaCategoriaProduto(p).toUpperCase();
+            const nomeCatProd = obterCategoriaProduto(p).toUpperCase();
+            const bateCategoria =
+                alvo === 'TODAS' ||
+                siglaProd === alvo ||
+                nomeCatProd === alvo;
+            if (!bateCategoria) return false;
+
+            const nomeMatch = (p.nome || '').toLowerCase().includes(termo);
             const skuBaseMatch = (p.sku || '').toLowerCase().includes(termo);
             const skuVariacaoMatch = p.variacoes?.some(v => (v.sku_variacao || '').toLowerCase().includes(termo));
             return nomeMatch || skuBaseMatch || skuVariacaoMatch;
         });
-        renderizarGradeProdutos(filtrados);
+        renderizarGradeProdutos(filtrados, { pularBarraCategorias: true });
     });
 
-    // 2. Lógica exata para o Leitor de Código de Barras (Gatilho no Enter)
     inputBusca.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') {
-            e.preventDefault(); // Impede o comportamento padrão de recarregar a página
+            e.preventDefault();
 
-            const termo = e.target.value.trim(); // Mantém o formato original para segurança
+            const termo = e.target.value.trim();
             if (!termo) return;
 
             let produtoEncontrado = null;
             let variacaoEncontrada = null;
 
-            // Busca ignorando maiúsculas/minúsculas de forma robusta
             for (const p of produtosData) {
                 const v = p.variacoes?.find(v => (v.sku_variacao || '').trim().toLowerCase() === termo.toLowerCase());
                 if (v) {
@@ -981,7 +1258,7 @@ function configurarBusca() {
                 adicionarAoCarrinho(produtoEncontrado.id, variacaoEncontrada.sku_variacao);
 
                 e.target.value = '';
-                renderizarGradeProdutos(produtosData);
+                renderizarGradeProdutos(produtosData, { pularBarraCategorias: true });
                 setTimeout(() => {
                     const inputAtual = cartFocusMode
                         ? document.getElementById('input-busca-focus')
@@ -1089,6 +1366,65 @@ function selecionarPagamentoFocus(tipo) {
     }
 }
 
+// ============================================================
+// TECLADINHO DO DESCONTO NO MODO FOCO (5, 10, 20, Limpar, OK)
+// ============================================================
+
+function alternarTecladinhoDescontoFocus(forcarEstado = null) {
+    const painel = document.getElementById('tecladinho-desconto-focus');
+    if (!painel) return;
+
+    const deveAbrir = forcarEstado !== null ? Boolean(forcarEstado) : painel.style.display === 'none';
+    painel.style.display = deveAbrir ? 'block' : 'none';
+}
+
+function aplicarTeclaDescontoFocus(tecla) {
+    const inputFocus = document.getElementById('input-desconto-focus');
+    if (!inputFocus) return;
+
+    let atual = String(inputFocus.value || '');
+
+    if (tecla === 'LIMPAR') {
+        atual = '';
+    } else if (typeof tecla === 'string' && tecla.startsWith('+')) {
+        const soma = parseFloat(tecla.replace('+', '').replace(',', '.')) || 0;
+        const valorAtual = parseFloat(atual.replace(',', '.')) || 0;
+        const novo = Number((valorAtual + soma).toFixed(2));
+        atual = novo > 0 ? String(novo) : '';
+    }
+
+    inputFocus.value = atual;
+    calcularTotalComDescontoFocus();
+    if (formaPagamentoSelecionada === 'dinheiro' && typeof window.calcularTrocoFocus === 'function') {
+        window.calcularTrocoFocus();
+    }
+}
+
+function configurarTecladinhoDescontoFocus() {
+    const blocoDesconto = document.getElementById('bloco-desconto-focus');
+    const inputFocus = document.getElementById('input-desconto-focus');
+    const painel = document.getElementById('tecladinho-desconto-focus');
+    if (!blocoDesconto || !inputFocus || !painel) return;
+
+    if (!blocoDesconto.dataset.boundTeclado) {
+        blocoDesconto.addEventListener('click', function (e) {
+            if (e.target.closest('#tecladinho-desconto-focus')) return;
+            alternarTecladinhoDescontoFocus(true);
+        });
+        blocoDesconto.dataset.boundTeclado = '1';
+    }
+
+    if (!inputFocus.dataset.boundFocusTeclado) {
+        inputFocus.addEventListener('focus', function () {
+            alternarTecladinhoDescontoFocus(true);
+        });
+        inputFocus.dataset.boundFocusTeclado = '1';
+    }
+}
+
+window.alternarTecladinhoDescontoFocus = alternarTecladinhoDescontoFocus;
+window.aplicarTeclaDescontoFocus = aplicarTeclaDescontoFocus;
+
 function ativarModoFocoCarrinho() {
     if (cartFocusMode) return;
     cartFocusMode = true;
@@ -1105,8 +1441,7 @@ function ativarModoFocoCarrinho() {
                 display: none;
                 position: fixed;
                 inset: 0;
-                background: rgba(15, 23, 42, 0.62);
-                backdrop-filter: blur(3px);
+                background: rgba(15, 23, 42, 0.56);
                 z-index: 9990;
             }
             #cart-focus-overlay.ativo {
@@ -1261,6 +1596,36 @@ function ativarModoFocoCarrinho() {
                 font-size: 18px;
                 flex-shrink: 0;
             }
+            .tecladinho-desconto-box {
+                display: none;
+                margin-top: 10px;
+                padding-top: 10px;
+                border-top: 1px dashed #cbd5e1;
+            }
+            .tecladinho-atalhos {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+                margin-bottom: 6px;
+            }
+            .tecladinho-acoes-finais {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+            }
+            .tecladinho-btn {
+                padding: 9px 6px;
+                border-radius: 8px;
+                border: 1px solid #cbd5e1;
+                background: #f8fafc;
+                color: #0f172a;
+                font-weight: 800;
+                font-size: 13px;
+                cursor: pointer;
+            }
+            .tecladinho-btn:hover {
+                background: #e2e8f0;
+            }
             @media (max-width: 900px) {
                 #cart-container-focus {
                     width: 96vw !important;
@@ -1339,14 +1704,32 @@ function ativarModoFocoCarrinho() {
                         <span id="total-valor-focus">R$ 0,00</span>
                     </div>
 
-                    <div style="display: flex; gap: 10px; align-items: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 11px 14px; margin-bottom: 14px;">
-                        <label for="input-desconto-focus" style="font-size: 13px; font-weight: 700; color: #334155; white-space: nowrap;">
-                            <i class="bi bi-tag-fill" style="color: #64748b;"></i> Desconto
-                        </label>
-                        <input type="number" id="input-desconto-focus" placeholder="0,00"
-                            style="flex: 1; min-width: 0; padding: 7px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; text-align: right; font-weight: 700; color: #0f172a;"
-                            oninput="calcularTotalComDescontoFocus()" step="0.01" min="0">
-                        <span style="font-size: 12px; font-weight: 700; color: #64748b;">R$</span>
+                    <div id="bloco-desconto-focus" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 11px 14px; margin-bottom: 14px; cursor: pointer;">
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <label for="input-desconto-focus" style="font-size: 13px; font-weight: 700; color: #334155; white-space: nowrap; cursor: pointer;">
+                                <i class="bi bi-tag-fill" style="color: #64748b;"></i> Desconto
+                            </label>
+                            <input type="number" id="input-desconto-focus" placeholder="0,00"
+                                style="flex: 1; min-width: 0; padding: 7px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; text-align: right; font-weight: 700; color: #0f172a;"
+                                oninput="calcularTotalComDescontoFocus()" step="0.01" min="0">
+                            <span style="font-size: 12px; font-weight: 700; color: #64748b;">R$</span>
+                            <button type="button" onclick="event.stopPropagation(); alternarTecladinhoDescontoFocus();" title="Abrir/fechar desconto rápido"
+                                style="background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 7px; padding: 6px 9px; cursor: pointer; font-size: 12px; font-weight: 700;">
+                                <i class="bi bi-tag"></i>
+                            </button>
+                        </div>
+
+                        <div id="tecladinho-desconto-focus" class="tecladinho-desconto-box" onclick="event.stopPropagation()">
+                            <div class="tecladinho-atalhos">
+                                <button type="button" class="tecladinho-btn" style="background:#ecfdf5; border-color:#a7f3d0; color:#047857;" onclick="aplicarTeclaDescontoFocus('+5')">5</button>
+                                <button type="button" class="tecladinho-btn" style="background:#ecfdf5; border-color:#a7f3d0; color:#047857;" onclick="aplicarTeclaDescontoFocus('+10')">10</button>
+                                <button type="button" class="tecladinho-btn" style="background:#ecfdf5; border-color:#a7f3d0; color:#047857;" onclick="aplicarTeclaDescontoFocus('+20')">20</button>
+                            </div>
+                            <div class="tecladinho-acoes-finais">
+                                <button type="button" class="tecladinho-btn" style="background:#fef2f2; border-color:#fecaca; color:#dc2626;" onclick="aplicarTeclaDescontoFocus('LIMPAR')">Limpar</button>
+                                <button type="button" class="tecladinho-btn" style="background:#0f172a; border-color:#0f172a; color:#ffffff;" onclick="alternarTecladinhoDescontoFocus(false)">OK</button>
+                            </div>
+                        </div>
                     </div>
 
                     <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 12px 15px; margin-bottom: 16px;">
@@ -1426,6 +1809,8 @@ function ativarModoFocoCarrinho() {
     }
 
     configurarBuscaFocus();
+    configurarTecladinhoDescontoFocus();
+    alternarTecladinhoDescontoFocus(false);
     sincronizarBadgeClienteFoco();
     atualizarCarrinhoFocus();
 
@@ -1451,6 +1836,7 @@ function desativarModoFocoCarrinho() {
     if (!cartFocusMode) return;
     cartFocusMode = false;
 
+    alternarTecladinhoDescontoFocus(false);
     const overlay = document.getElementById('cart-focus-overlay');
     const containerFocus = document.getElementById('cart-container-focus');
 
@@ -1700,6 +2086,27 @@ function reproduzirSomSucesso() {
     }
 }
 
+// Calcula o valor líquido da venda (já descontando v.desconto quando necessário)
+function calcularValorLiquidoVenda(v) {
+    if (!v || typeof v !== 'object') return 0;
+
+    const desconto = Math.max(0, parseFloat(v.desconto || 0));
+    const brutoItens = Array.isArray(v.itens)
+        ? v.itens.reduce((soma, item) => soma + ((parseFloat(item.preco) || 0) * (parseInt(item.quantidade, 10) || 1)), 0)
+        : 0;
+    const baseBruta = brutoItens > 0 ? brutoItens : parseFloat(v.subtotal || v.total || 0);
+
+    let valorVenda = v.total !== undefined && v.total !== null
+        ? parseFloat(v.total) || 0
+        : Math.max(0, baseBruta - desconto);
+
+    if (desconto > 0 && v.total !== undefined && v.total !== null && Math.abs((parseFloat(v.total) || 0) - baseBruta) < 0.01) {
+        valorVenda = Math.max(0, baseBruta - desconto);
+    }
+
+    return Math.max(0, valorVenda);
+}
+
 async function atualizarResumoDiario() {
     try {
         const response = await fetch('http://localhost:3000/vendas-pdv');
@@ -1707,17 +2114,14 @@ async function atualizarResumoDiario() {
 
         const vendas = vendasData.vendas || [];
 
-        // ✅ CORREÇÃO: Gera a data de hoje no formato yyyy-mm-dd respeitando o fuso horário local
         const hojeLocal = new Date();
         const ano = hojeLocal.getFullYear();
         const mes = String(hojeLocal.getMonth() + 1).padStart(2, '0');
         const dia = String(hojeLocal.getDate()).padStart(2, '0');
         const hojeFormatado = `${ano}-${mes}-${dia}`;
 
-        // Filtra comparando apenas a parte da data convertida para o fuso local
         const vendasHoje = vendas.filter(v => {
             if (!v.data) return false;
-            // Pega a data original salva em UTC e converte para a data local correspondente
             const dataLocalVenda = new Date(v.data);
             const anoV = dataLocalVenda.getFullYear();
             const mesV = String(dataLocalVenda.getMonth() + 1).padStart(2, '0');
@@ -1727,9 +2131,8 @@ async function atualizarResumoDiario() {
             return dataVendaFormatada === hojeFormatado;
         });
 
-        const total = vendasHoje.reduce((acc, v) => acc + parseFloat(v.total || 0), 0);
+        const total = vendasHoje.reduce((acc, v) => acc + calcularValorLiquidoVenda(v), 0);
 
-        // Atualiza o elemento no header
         const totalEl = document.getElementById('resumo-total-header');
         if (totalEl) {
             totalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
@@ -1740,7 +2143,7 @@ async function atualizarResumoDiario() {
     }
 }
 
-let vendasCache = []; // Guarda todas as vendas para filtrar sem precisar buscar de novo
+let vendasCache = [];
 let modalJaCarregado = false;
 
 async function abrirModalHistorico() {
@@ -1801,12 +2204,77 @@ function obterCustoUnitarioItemPdv(item) {
     return prod ? (parseFloat(prod.preco_compra) || 0) : 0;
 }
 
+function extrairDetalhesTrocaVenda(v) {
+    if (!v || typeof v !== 'object') return { houveTroca: false, entrou: [], saiu: [] };
+
+    const entrou = [];
+    const saiu = [];
+
+    const adicionarLista = (lista, destino) => {
+        if (!Array.isArray(lista)) return;
+        lista.forEach(item => {
+            if (!item) return;
+            destino.push({
+                nome: item.nome || 'Produto',
+                variacaoInfo: item.variacaoInfo || '-',
+                sku_variacao: item.sku_variacao || '',
+                quantidade: parseInt(item.quantidade, 10) || 1,
+                preco: parseFloat(item.preco) || 0
+            });
+        });
+    };
+
+    adicionarLista(v.produtosRetorno, saiu);
+    adicionarLista(v.itensDevolvidos, saiu);
+    adicionarLista(v.devolvidos, saiu);
+
+    if (v.produtoRetorno && typeof v.produtoRetorno === 'object') {
+        saiu.push({
+            nome: v.produtoRetorno.nome || 'Produto devolvido',
+            variacaoInfo: v.produtoRetorno.variacaoInfo || '-',
+            sku_variacao: v.produtoRetorno.sku_variacao || '',
+            quantidade: parseInt(v.produtoRetorno.quantidade, 10) || 1,
+            preco: parseFloat(v.produtoRetorno.preco) || 0
+        });
+    }
+
+    adicionarLista(v.produtosNovos, entrou);
+    adicionarLista(v.itensNovos, entrou);
+    adicionarLista(v.novosProdutos, entrou);
+
+    if (Array.isArray(v.historicoTrocas)) {
+        v.historicoTrocas.forEach(tr => {
+            if (!tr) return;
+            adicionarLista(tr.produtosRetorno || tr.itensDevolvidos, saiu);
+            if (tr.produtoRetorno && typeof tr.produtoRetorno === 'object') {
+                saiu.push({
+                    nome: tr.produtoRetorno.nome || 'Produto devolvido',
+                    variacaoInfo: tr.produtoRetorno.variacaoInfo || '-',
+                    sku_variacao: tr.produtoRetorno.sku_variacao || '',
+                    quantidade: parseInt(tr.produtoRetorno.quantidade, 10) || 1,
+                    preco: parseFloat(tr.produtoRetorno.preco) || 0
+                });
+            }
+            adicionarLista(tr.produtosNovos || tr.itensNovos, entrou);
+        });
+    }
+
+    const houveTroca =
+        entrou.length > 0 ||
+        saiu.length > 0 ||
+        Boolean(v.troca) ||
+        Boolean(v.teveTroca) ||
+        String(v.tipo || '').toLowerCase().includes('troca') ||
+        String(v.formaPagamento || '').toLowerCase().includes('troca');
+
+    return { houveTroca, entrou, saiu };
+}
+
 function renderizarVendas() {
     const listaVendas = document.getElementById('lista-vendas-dia');
     const filtroData = document.getElementById('filtro-data');
     if (!listaVendas) return;
 
-    // Cria ou reaproveita o topo fixo logo acima de #lista-vendas-dia
     let topoResumo = document.getElementById('resumo-topo-historico');
     if (!topoResumo && listaVendas.parentElement) {
         topoResumo = document.createElement('div');
@@ -1847,13 +2315,11 @@ function renderizarVendas() {
             : 'Cliente avulso';
         const idEscapado = String(v.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
-        let brutoVenda = 0;
         let pecasDaVenda = 0;
 
         const itensHtml = (v.itens || []).map(item => {
             const qtd = parseInt(item.quantidade, 10) || 1;
             const totalItemVenda = (parseFloat(item.preco) || 0) * qtd;
-            brutoVenda += totalItemVenda;
             pecasDaVenda += qtd;
 
             return `
@@ -1872,14 +2338,55 @@ function renderizarVendas() {
             `;
         }).join('');
 
+        const infoTroca = extrairDetalhesTrocaVenda(v);
+
+        let blocoTrocaHtml = '';
+        if (infoTroca.houveTroca) {
+            const renderLinhaTroca = (item, corBadge, prefixo) => {
+                const qtd = parseInt(item.quantidade, 10) || 1;
+                const val = (parseFloat(item.preco) || 0) * (item.preco > 0 && qtd > 1 ? 1 : qtd);
+                return `
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; padding:4px 0;">
+                        <span>
+                            <strong style="color:${corBadge};">${prefixo} ${qtd}x</strong> ${item.nome}
+                            <span style="color:#64748b;">(${item.variacaoInfo || '-'})</span>
+                        </span>
+                        <strong style="color:#334155;">${val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong>
+                    </div>
+                `;
+            };
+
+            const entrouHtml = infoTroca.entrou.length
+                ? infoTroca.entrou.map(i => renderLinhaTroca(i, '#059669', '+ Entrou:')).join('')
+                : '<div style="font-size:11.5px; color:#64748b;">Nenhum item novo registrado</div>';
+
+            const saiuHtml = infoTroca.saiu.length
+                ? infoTroca.saiu.map(i => renderLinhaTroca(i, '#dc2626', '- Saiu/Devolvido:')).join('')
+                : '<div style="font-size:11.5px; color:#64748b;">Nenhum item devolvido registrado</div>';
+
+            blocoTrocaHtml = `
+                <div style="margin-top:10px; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:10px 12px;">
+                    <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:#92400e; margin-bottom:6px;">
+                        🔄 Detalhes da Troca
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+                        <div style="background:#ffffff; border:1px solid #fecaca; border-radius:8px; padding:8px 10px;">
+                            <div style="font-size:11px; font-weight:800; color:#b91c1c; margin-bottom:4px;">Devolvido pela cliente</div>
+                            ${saiuHtml}
+                        </div>
+                        <div style="background:#ffffff; border:1px solid #bbf7d0; border-radius:8px; padding:8px 10px;">
+                            <div style="font-size:11px; font-weight:800; color:#047857; margin-bottom:4px;">Produto que entrou / trocado</div>
+                            ${entrouHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
         totalProdutosDia += pecasDaVenda;
 
         const desconto = parseFloat(v.desconto || 0);
-        const baseBruta = brutoVenda > 0 ? brutoVenda : parseFloat(v.subtotal || v.total || 0);
-        let finalVenda = v.total !== undefined ? parseFloat(v.total) : Math.max(0, baseBruta - desconto);
-        if (desconto > 0 && v.total !== undefined && Math.abs(parseFloat(v.total) - baseBruta) < 0.01) {
-            finalVenda = Math.max(0, baseBruta - desconto);
-        }
+        const finalVenda = calcularValorLiquidoVenda(v);
 
         totalDia += finalVenda;
 
@@ -1891,6 +2398,7 @@ function renderizarVendas() {
                             <strong style="color:#3b82f6;">#${String(v.id || '').slice(-6).toUpperCase()}</strong>
                             <span style="font-size:12px; color:#64748b; font-weight:600;">${hora}</span>
                             <span style="font-size:12px; color:#1e293b; font-weight:700;">• 👤 ${clienteTexto}</span>
+                            ${infoTroca.houveTroca ? '<span style="font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:#fef3c7; color:#b45309; border:1px solid #fcd34d;">🔄 TROCA</span>' : ''}
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
                             <span style="font-size:11px; font-weight:700; padding:3px 9px; border-radius:12px; background:#dcfce7; color:#166534;">💳 ${formaLabel}</span>
@@ -1909,6 +2417,7 @@ function renderizarVendas() {
                 <div style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">
                     ${itensHtml || '<div style="font-size:12px; color:#94a3b8;">Sem itens detalhados</div>'}
                 </div>
+                ${blocoTrocaHtml}
             </div>
         `;
     }).join('');
@@ -1936,7 +2445,6 @@ function renderizarVendas() {
 }
 
 function filtrarVendasPorData() {
-    // ✅ SO CHAMA O RENDER COM A NOVA DATA
     renderizarVendas();
 }
 
@@ -1959,7 +2467,7 @@ let formaPagamentoTroca = null;
     let vendaAtualTroca = null;
     let itensRetornoSelecionados = [];
     let itensNovosSelecionados = [];
-    let modalidadeTroca = 'produto'; // 'produto' | 'vale'
+    let modalidadeTroca = 'produto';
 
     function fmtBRL(v) {
         return `R$ ${Number(v || 0).toFixed(2).replace('.', ',')}`;
@@ -1986,8 +2494,6 @@ let formaPagamentoTroca = null;
                 position: fixed;
                 inset: 0;
                 background: rgba(15, 23, 42, 0.52);
-                backdrop-filter: blur(3px);
-                -webkit-backdrop-filter: blur(3px);
                 z-index: 9992;
                 justify-content: center;
                 align-items: center;
@@ -2113,8 +2619,6 @@ let formaPagamentoTroca = null;
                 position: fixed;
                 inset: 0;
                 background: rgba(15, 23, 42, 0.68);
-                backdrop-filter: blur(3px);
-                -webkit-backdrop-filter: blur(3px);
                 z-index: 10010;
                 justify-content: center;
                 align-items: center;
@@ -2836,7 +3340,6 @@ let formaPagamentoTroca = null;
                 itensDevolvidos: [...itensRetornoSelecionados]
             };
 
-            // Salva local para consulta rápida caso o servidor esteja offline
             try {
                 const rawVales = localStorage.getItem('vales_troca_erfashion');
                 const listaLocal = rawVales ? JSON.parse(rawVales) : [];
@@ -2844,7 +3347,6 @@ let formaPagamentoTroca = null;
                 localStorage.setItem('vales_troca_erfashion', JSON.stringify(listaLocal));
             } catch (_) { }
 
-            // Abre o cartão na hora e envia para o servidor sem bloquear a tela
             exibirCartaoValeTroca(valeObj);
             enviarValeParaServidor(valeObj);
             return;
@@ -3017,12 +3519,10 @@ async function sincronizarSistema() {
     const icone = document.getElementById('icone-sincronizar');
     if (!icone) return;
 
-    // Adiciona efeito visual de rotação no ícone
     icone.classList.add('bi-spin');
     icone.style.transition = "transform 1s linear";
     icone.style.display = "inline-block";
 
-    // Cria uma animação CSS temporária se ela não existir
     if (!document.getElementById('style-spin')) {
         const style = document.createElement('style');
         style.id = 'style-spin';
@@ -3039,15 +3539,12 @@ async function sincronizarSistema() {
 
         const resultado = await response.json();
 
-        // Para a animação do ícone giratório
         icone.classList.remove('bi-spin');
 
         if (resultado.sucesso) {
             if (resultado.jaAtualizado) {
-                // Alerta discreto informando que está tudo OK, sem dar F5 desnecessário
                 alert(`✨ Tudo pronto!\n${resultado.mensagem}`);
             } else {
-                // Se trouxe mudanças, avisa e atualiza a tela
                 alert(`🔄 Sincronização Concluída:\n${resultado.mensagem}`);
                 window.location.reload();
             }
@@ -3061,8 +3558,6 @@ async function sincronizarSistema() {
     }
 }
 
-
-
 // ============================================================
 // BUSCA DE CLIENTE NO MODO FOCO
 // ============================================================
@@ -3071,7 +3566,6 @@ function configurarBuscaClienteFocus() {
     const inputBusca = document.getElementById('input-cliente-focus');
     if (!inputBusca) return;
 
-    // Se já tem cliente selecionado, mostra o nome
     if (clienteSelecionado) {
         inputBusca.value = clienteSelecionado.nome;
         inputBusca.disabled = true;
@@ -3080,6 +3574,8 @@ function configurarBuscaClienteFocus() {
     inputBusca.addEventListener('input', function () {
         const termo = this.value.toLowerCase().trim();
         const container = document.getElementById('cliente-results-focus');
+
+        if (!container) return;
 
         if (termo.length === 0) {
             container.style.display = 'none';
@@ -3109,11 +3605,10 @@ function configurarBuscaClienteFocus() {
         container.style.display = 'block';
     });
 
-    // Fecha ao clicar fora
     document.addEventListener('click', function (e) {
         const container = document.getElementById('cliente-results-focus');
         const input = document.getElementById('input-cliente-focus');
-        if (container && !input.contains(e.target) && !container.contains(e.target)) {
+        if (container && input && !input.contains(e.target) && !container.contains(e.target)) {
             container.style.display = 'none';
         }
     });
@@ -3159,17 +3654,6 @@ function atualizarInfoClienteFocus() {
     }
 }
 
-function desativarModoFocoCarrinho() {
-    if (!cartFocusMode) return;
-    cartFocusMode = false;
-
-    const overlay = document.getElementById('cart-focus-overlay');
-    const containerFocus = document.getElementById('cart-container-focus');
-
-    if (overlay) overlay.classList.remove('ativo');
-    if (containerFocus) containerFocus.classList.remove('ativo');
-}
-
 // ============================================================
 // ATUALIZAÇÃO DO CARRINHO EM MODO FOCO
 // ============================================================
@@ -3180,12 +3664,11 @@ function atualizarCarrinhoFocus() {
 
     if (!container) return;
 
-    // Calcula o subtotal
     subtotalCarrinho = carrinho.reduce((acc, item) => acc + (item.preco * item.quantidade), 0);
-    const desconto = parseFloat(inputDesconto?.value) || 0;
+    const desconto = Math.max(0, parseFloat(inputDesconto?.value) || 0);
+    descontoAplicado = desconto;
     const total = Math.max(0, subtotalCarrinho - desconto);
 
-    // Atualiza os itens
     container.innerHTML = carrinho.map((item, index) => {
         const valorItem = item.preco * item.quantidade;
         return `
@@ -3209,7 +3692,6 @@ function atualizarCarrinhoFocus() {
         `;
     }).join('') || '<div style="text-align:center; padding:20px; color:#94a3b8;">Carrinho vazio</div>';
 
-    // Atualiza os totais
     const subtotalEl = document.getElementById('subtotal-valor-focus');
     const descontoEl = document.getElementById('desconto-valor-focus');
     const totalEl = document.getElementById('total-valor-focus');
@@ -3218,7 +3700,6 @@ function atualizarCarrinhoFocus() {
     if (descontoEl) descontoEl.innerText = `- R$ ${desconto.toFixed(2).replace('.', ',')}`;
     if (totalEl) totalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
 
-    // Atualiza também o badge de itens
     const badge = document.querySelector('.badge-cart');
     if (badge) {
         const totalItens = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
@@ -3234,15 +3715,13 @@ function calcularTotalComDescontoFocus() {
     const inputDesconto = document.getElementById('input-desconto-focus');
     if (!inputDesconto) return;
 
-    const desconto = parseFloat(inputDesconto.value) || 0;
+    const desconto = Math.max(0, parseFloat(inputDesconto.value) || 0);
     const total = Math.max(0, subtotalCarrinho - desconto);
 
-    // Sincroniza também com o carrinho original
     const inputDescontoOriginal = document.getElementById('input-desconto');
     if (inputDescontoOriginal) inputDescontoOriginal.value = inputDesconto.value;
     descontoAplicado = desconto;
 
-    // Atualiza os valores na tela de foco
     const descontoEl = document.getElementById('desconto-valor-focus');
     const totalEl = document.getElementById('total-valor-focus');
 
@@ -3254,22 +3733,23 @@ function calcularTotalComDescontoFocus() {
 // BUSCA NO MODO FOCO (para digitar código)
 // ============================================================
 
+let handleBuscaFocusKeydown = null;
+let handleBuscaFocusInput = null;
+
 function configurarBuscaFocus() {
     const inputBusca = document.getElementById('input-busca-focus');
     if (!inputBusca) return;
 
-    // Limpa eventos anteriores para evitar duplicação
-    inputBusca.removeEventListener('keydown', handleBuscaFocusKeydown);
-    inputBusca.removeEventListener('input', handleBuscaFocusInput);
+    if (handleBuscaFocusKeydown) inputBusca.removeEventListener('keydown', handleBuscaFocusKeydown);
+    if (handleBuscaFocusInput) inputBusca.removeEventListener('input', handleBuscaFocusInput);
 
-    inputBusca.addEventListener('keydown', function (e) {
+    handleBuscaFocusKeydown = function (e) {
         if (e.key === 'Enter') {
             e.preventDefault();
             const termo = inputBusca.value.toLowerCase().trim();
 
             if (!termo) return;
 
-            // Primeiro tenta encontrar por SKU de variação completo
             for (const p of produtosData) {
                 const v = p.variacoes?.find(v => (v.sku_variacao || '').toLowerCase() === termo);
                 if (v) {
@@ -3280,19 +3760,16 @@ function configurarBuscaFocus() {
                 }
             }
 
-            // Se não encontrou, busca por nomeparcial
             const filtrados = produtosData.filter(p =>
-                p.nome.toLowerCase().includes(termo) ||
+                (p.nome || '').toLowerCase().includes(termo) ||
                 (p.sku || '').toLowerCase().includes(termo)
             );
 
             if (filtrados.length === 1) {
-                // Se encontrou apenas 1, abre as variações
                 abrirVariacoes(filtrados[0].id);
                 inputBusca.value = '';
                 inputBusca.focus();
             } else if (filtrados.length > 1) {
-                // Se encontrou muitos, mostra o primeiro em ordem
                 const p = filtrados[0];
                 const v = p.variacoes?.find(v => parseInt(v.estoque || 0) > 0);
                 if (v) {
@@ -3308,12 +3785,10 @@ function configurarBuscaFocus() {
                 inputBusca.focus();
             }
         }
-    });
-}
+    };
 
-// Handlers separados para poder remover
-let handleBuscaFocusKeydown = null;
-let handleBuscaFocusInput = null;
+    inputBusca.addEventListener('keydown', handleBuscaFocusKeydown);
+}
 
 // ============================================================
 // PAGAMENTO EM MODO FOCO
@@ -3323,52 +3798,14 @@ function togglePaymentMenuFocus() {
     const dropdown = document.getElementById('payment-dropdown-focus');
     const seta = document.getElementById('seta-pagamento-focus');
 
+    if (!dropdown) return;
+
     if (dropdown.style.display === 'none' || dropdown.style.display === '') {
         dropdown.style.display = 'block';
         if (seta) seta.style.transform = 'rotate(180deg)';
     } else {
         dropdown.style.display = 'none';
         if (seta) seta.style.transform = 'rotate(0deg)';
-    }
-}
-
-function selecionarPagamentoFocus(tipo) {
-    formaPagamentoSelecionada = tipo;
-
-    // Atualiza visual
-    document.querySelectorAll('#payment-dropdown-focus .payment-option').forEach(opt => {
-        opt.style.background = 'transparent';
-    });
-
-    const botaoClicado = document.querySelector(`#payment-dropdown-focus .payment-option[data-tipo="${tipo}"]`);
-    if (botaoClicado) {
-        botaoClicado.style.background = '#f0fdf4';
-        const nomeEl = document.getElementById('nome-forma-pagamento-focus');
-        if (nomeEl) nomeEl.innerText = botaoClicado.innerText.trim();
-        nomeEl.style.color = '#1e293b';
-    }
-
-    // Fecha o dropdown
-    const dropdown = document.getElementById('payment-dropdown-focus');
-    const seta = document.getElementById('seta-pagamento-focus');
-    if (dropdown) dropdown.style.display = 'none';
-    if (seta) seta.style.transform = 'rotate(0deg)';
-
-    // Lógica de Troco
-    const areaTroco = document.getElementById('area-troco-focus');
-    if (areaTroco) {
-        if (tipo === 'dinheiro') {
-            areaTroco.style.display = 'block';
-            setTimeout(() => {
-                document.getElementById('valor-recebido-focus')?.focus();
-            }, 100);
-        } else {
-            areaTroco.style.display = 'none';
-            const input = document.getElementById('valor-recebido-focus');
-            if (input) input.value = '';
-            const labelTroco = document.getElementById('valor-troco-focus');
-            if (labelTroco) labelTroco.innerText = 'R$ 0,00';
-        }
     }
 }
 
@@ -3391,7 +3828,7 @@ function calcularTrocoFocus() {
 // ============================================================
 
 function adicionarAoCarrinho(produtoId, skuVariacao) {
-    const produto = produtosData.find(p => p.id === produtoId);
+    const produto = produtosData.find(p => String(p.id) === String(produtoId));
     const variacao = produto?.variacoes?.find(v => v.sku_variacao === skuVariacao);
 
     if (!produto || !variacao) {
@@ -3426,29 +3863,39 @@ function adicionarAoCarrinho(produtoId, skuVariacao) {
     }
 
     fecharModal();
-    atualizarCarrinho();      // Atualiza carrinho original
+    atualizarCarrinho();
     reproduzirSomSucesso();
 
-    // Ativa modo foco se for o produto for adicionado
     if (!cartFocusMode) {
         ativarModoFocoCarrinho();
     } else {
-        // Já está em modo foco - atualiza os itens
         atualizarCarrinhoFocus();
     }
 }
 
 // ============================================================
-// MODIFICAR A FUNÇÃO finalizarVenda
+// MODIFICAR A FUNÇÃO finalizarVenda (com desconto real)
 // ============================================================
 
-// Guarda referência da função original
-const finalizarVendaOriginal = finalizarVenda;
+function obterDescontoAtualVenda() {
+    const descFocus = document.getElementById('input-desconto-focus');
+    const descNormal = document.getElementById('input-desconto');
+
+    let desc = 0;
+    if (cartFocusMode && descFocus && descFocus.value !== '') {
+        desc = parseFloat(descFocus.value) || 0;
+    } else if (descNormal && descNormal.value !== '') {
+        desc = parseFloat(descNormal.value) || 0;
+    } else if (descFocus && descFocus.value !== '') {
+        desc = parseFloat(descFocus.value) || 0;
+    } else {
+        desc = parseFloat(descontoAplicado) || 0;
+    }
+
+    return Math.max(0, desc);
+}
 
 async function finalizarVenda() {
-    // ============================================
-    // 1. VALIDAÇÕES INICIAIS
-    // ============================================
     if (carrinho.length === 0) {
         mostrarNotificacao('Carrinho vazio!', 'aviso');
         return;
@@ -3459,21 +3906,24 @@ async function finalizarVenda() {
         return;
     }
 
-    // ============================================
-    // 2. PREPARA DADOS DA VENDA
-    // ============================================
-    const totalEl = document.getElementById('total-valor');
-    const recebidoEl = document.getElementById('valor-recebido');
+    const subtotalCalculado = carrinho.reduce((acc, item) => acc + ((parseFloat(item.preco) || 0) * (parseInt(item.quantidade, 10) || 1)), 0);
+    subtotalCarrinho = subtotalCalculado;
+    const descontoReal = obterDescontoAtualVenda();
+    descontoAplicado = descontoReal;
+    const totalLiquido = Math.max(0, subtotalCalculado - descontoReal);
 
-    const total = totalEl ? parseFloat(totalEl.innerText.replace('R$ ', '').replace(',', '.')) || 0 : 0;
+    const recebidoEl = cartFocusMode
+        ? (document.getElementById('valor-recebido-focus') || document.getElementById('valor-recebido'))
+        : (document.getElementById('valor-recebido') || document.getElementById('valor-recebido-focus'));
+
     const recebido = recebidoEl ? parseFloat(recebidoEl.value) || 0 : 0;
-    const troco = Math.max(0, recebido - total);
+    const troco = Math.max(0, recebido - totalLiquido);
 
     const venda = {
         itens: carrinho,
-        subtotal: subtotalCarrinho,
-        desconto: descontoAplicado,
-        total: total,
+        subtotal: subtotalCalculado,
+        desconto: descontoReal,
+        total: totalLiquido,
         formaPagamento: formaPagamentoSelecionada,
         clienteId: clienteSelecionado?.id || null,
         clienteNome: clienteSelecionado?.nome || null,
@@ -3483,48 +3933,34 @@ async function finalizarVenda() {
         data: new Date().toISOString()
     };
 
-    // 💡 GUARDAMOS O CARRINHO ANTES DE ENVIAR PARA CASOS DE LIMPEZA EM SUCESSO PARCIAL
     const itensVendidos = [...carrinho];
 
     try {
-        // ============================================
-        // 3. ENVIA PARA O SERVIDOR
-        // ============================================
         const response = await fetch('http://localhost:3000/finalizar-venda-pdv', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(venda)
         });
 
-        // 🔍 SE O SERVIDOR DEVOLVEU OK (Status 200 a 299), A VENDA FOI COMPUTADA!
         if (response.ok) {
-            // Se o servidor deu OK, limpamos o carrinho na hora para evitar duplicidade
             carrinho = [];
             atualizarCarrinho();
         }
 
-        // ============================================
-        // 4. TRATA RESPOSTA COM SEGURANÇA
-        // ============================================
         let result;
         try {
             result = await response.json();
         } catch (e) {
-            // Se cair aqui, a venda foi salva (response.ok), mas o JSON falhou ou sumiu
             if (response.ok) {
-                concluirInterfaceSucesso(total);
-                return; // Encerra com sucesso simulado
+                concluirInterfaceSucesso(totalLiquido);
+                return;
             }
             const text = await response.text();
             console.error("Resposta inválida do servidor:", text);
             throw new Error(`Servidor retornou erro ${response.status}`);
         }
 
-        // ============================================
-        // 5. VERIFICA STATUS DA RESPOSTA SE NÃO CONCLUIU ANTES
-        // ============================================
         if (!response.ok) {
-            // Se deu erro real, devolvemos os itens pro carrinho se ele foi limpo antes
             if (carrinho.length === 0) {
                 carrinho = itensVendidos;
                 atualizarCarrinho();
@@ -3542,19 +3978,12 @@ async function finalizarVenda() {
             throw new Error(result.erro || result.message || "Erro ao processar venda");
         }
 
-        // ============================================
-        // 7. SUCESSO TOTAL - FINALIZA
-        // ============================================
         const vendaId = result.vendaId || result.id || 'N/A';
-        concluirInterfaceSucesso(total, vendaId);
+        concluirInterfaceSucesso(totalLiquido, vendaId);
 
     } catch (err) {
-        // ============================================
-        // 8. TRATAMENTO DE ERROS DE CONEXÃO
-        // ============================================
         console.error("Erro detalhado:", err);
 
-        // Mensagem amigável para o operador se a venda foi gravada mas a rede oscilou
         mostrarNotificacao(
             err.message || 'Erro de conexão, mas verifique o histórico se a venda foi computada!',
             'erro'
@@ -3564,15 +3993,18 @@ async function finalizarVenda() {
 
 function concluirInterfaceSucesso(total, vendaId = 'N/A') {
     const clienteTexto = clienteSelecionado ? clienteSelecionado.nome : 'Avulso';
-    const idFormatado = vendaId !== 'N/A' ? `#${vendaId.slice(-6).toUpperCase()}` : '';
+    const idFormatado = vendaId !== 'N/A' ? `#${String(vendaId).slice(-6).toUpperCase()}` : '';
+    const valorLiquido = Math.max(0, Number(total || 0));
 
     mostrarNotificacao(
-        `Venda ${idFormatado}\nR$ ${total.toFixed(2).replace('.', ',')}\n${clienteTexto}`,
+        `Venda ${idFormatado}\nR$ ${valorLiquido.toFixed(2).replace('.', ',')}\n${clienteTexto}`,
         'sucesso'
     );
 
     carrinho = [];
     clienteSelecionado = null;
+    descontoAplicado = 0;
+    subtotalCarrinho = 0;
 
     const inputDesconto = document.getElementById('input-desconto');
     const inputRecebido = document.getElementById('valor-recebido');
@@ -3583,6 +4015,8 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
     if (inputRecebido) inputRecebido.value = '';
     if (inputDescontoFocus) inputDescontoFocus.value = '';
     if (inputRecebidoFocus) inputRecebidoFocus.value = '';
+
+    alternarTecladinhoDescontoFocus(false);
 
     formaPagamentoSelecionada = null;
     if (typeof window.mostrarTodasFormasPagamentoFocus === 'function') {
@@ -3599,7 +4033,6 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
         opt.removeAttribute('style');
     });
 
-    // Fecha o modal/overlay do modo foco se estiver aberto
     cartFocusMode = false;
     const overlayFocus = document.getElementById('cart-focus-overlay');
     const containerFocus = document.getElementById('cart-container-focus');
@@ -3619,7 +4052,6 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
 // FUNÇÃO NO FRONT-END (Sem depender de variáveis globais frágeis)
 async function registrarNovaCompraCliente(clienteId, valorNovaCompra) {
     try {
-        // 1. Vai buscar os dados atualizados dessa cliente específica na API
         const responseCliente = await fetch(`${API_URL}/clientes/${clienteId}`);
         const cliente = await responseCliente.json();
 
@@ -3628,11 +4060,9 @@ async function registrarNovaCompraCliente(clienteId, valorNovaCompra) {
             return;
         }
 
-        // 2. Soma o total antigo com o valor da nova compra atual
         const totalAcumulado = parseFloat(cliente.totalComprado || 0) + parseFloat(valorNovaCompra);
         const qtdComprasAtualizada = parseInt(cliente.quantidade_compras || 0) + 1;
 
-        // 3. Aplica as regras de negócio de pontos e nível VIP
         let vipId = 0;
         if (totalAcumulado >= 8000) vipId = 5;
         else if (totalAcumulado >= 5500) vipId = 4;
@@ -3640,9 +4070,8 @@ async function registrarNovaCompraCliente(clienteId, valorNovaCompra) {
         else if (totalAcumulado >= 1200) vipId = 2;
         else if (totalAcumulado >= 320) vipId = 1;
 
-        const pontosGanhos = Math.floor(totalAcumulado); // Respeitando o Math.floor
+        const pontosGanhos = Math.floor(totalAcumulado);
 
-        // 4. Monta o payload limpo para enviar de volta para o servidor
         const dadosProntos = {
             totalComprado: totalAcumulado,
             quantidade_compras: qtdComprasAtualizada,
@@ -3650,9 +4079,8 @@ async function registrarNovaCompraCliente(clienteId, valorNovaCompra) {
             pontos: pontosGanhos
         };
 
-        // 5. Envia para a rota padrão de edição de cliente que você já tem funcionando
         const responseUpdate = await fetch(`${API_URL}/clientes/editar/${clienteId}`, {
-            method: 'PUT', // ou 'POST' dependendo de como está o seu back-end
+            method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(dadosProntos)
         });
@@ -3661,7 +4089,6 @@ async function registrarNovaCompraCliente(clienteId, valorNovaCompra) {
 
         if (resultado.sucesso || responseUpdate.ok) {
             console.log("Histórico recalculado com sucesso!");
-            // Recarrega a tabela de clientes na tela para atualizar os pontos e badges dinamicamente
             if (typeof carregarClientes === 'function') await carregarClientes();
         } else {
             alert("Erro ao salvar os novos valores da cliente.");
@@ -3673,34 +4100,7 @@ async function registrarNovaCompraCliente(clienteId, valorNovaCompra) {
 }
 
 // ============================================================
-// HOTKEYS ADICIONAIS
-// ============================================================
-
-document.addEventListener('keydown', function (e) {
-    // F5 - Finalizar
-    if (e.key === 'F5') {
-        e.preventDefault();
-        finalizarVenda();
-    }
-
-    // Escape - Sair do modo foco
-    if (e.key === 'Escape' && cartFocusMode) {
-        desativarModoFocoCarrinho();
-    }
-
-    // F2 - Focar na busca
-    if (e.key === 'F2') {
-        e.preventDefault();
-        if (cartFocusMode) {
-            document.getElementById('input-busca-focus')?.focus();
-        } else {
-            document.getElementById('input-busca')?.focus();
-        }
-    }
-});
-
-// ============================================================
-// VINcula as funções ao window para funcionar no HTML
+// Vínculo das funções ao window para funcionar no HTML
 // ============================================================
 
 window.desativarModoFocoCarrinho = desativarModoFocoCarrinho;
@@ -3710,20 +4110,11 @@ window.calcularTrocoFocus = calcularTrocoFocus;
 window.atualizarCarrinhoFocus = atualizarCarrinhoFocus;
 window.calcularTotalComDescontoFocus = calcularTotalComDescontoFocus;
 
-// Vinculação global das funções para o HTML encontrar
 window.selecionarPagamento = selecionarPagamento;
 window.finalizarVenda = finalizarVenda;
 window.abrirModalHistorico = abrirModalHistorico;
 window.fecharModalHistorico = fecharModalHistorico;
 window.fecharModal = fecharModal;
-window.iniciarTroca = iniciarTroca;
-window.selecionarProdutoNovo = selecionarProdutoNovo;
-window.finalizarSelecaoProdutoNovo = finalizarSelecaoProdutoNovo;
-window.confirmarTroca = confirmarTroca;
-window.fecharModalTroca = fecharModalTroca;
-window.fecharModalPagamentoTroca = fecharModalPagamentoTroca;
-window.confirmarPagamentoTroca = confirmarPagamentoTroca;
-window.removerProdutoNovoTroca = removerProdutoNovoTroca;
 window.sincronizarSistema = sincronizarSistema;
 window.abrirVariacoes = abrirVariacoes;
 window.trocarCor = trocarCor;
@@ -3733,10 +4124,6 @@ window.atualizarCarrinho = atualizarCarrinho;
 window.calcularTotalComDesconto = calcularTotalComDesconto;
 window.calcularTroco = calcularTroco;
 window.togglePaymentMenu = togglePaymentMenu;
-window.selecionarPagamentoFocus = selecionarPagamentoFocus;
-window.togglePaymentMenuFocus = togglePaymentMenuFocus;
-window.desativarModoFocoCarrinho = desativarModoFocoCarrinho;
-window.atualizarCarrinhoFocus = atualizarCarrinhoFocus;
 window.filtrarVendasPorData = filtrarVendasPorData;
 
 window.selecionarProdutoRetorno = function (index) {
