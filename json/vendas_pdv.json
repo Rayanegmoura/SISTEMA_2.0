@@ -15011,6 +15011,27 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "ec0fb4eb-9e37-4b89-888c-78692cff1f15",
+      "data": "2026-12-18T13:53:20.979Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "4947daee-f789-47dd-a106-c88f4a7ff110",
+          "nome": "Short Saia Poliamida",
+          "sku_variacao": "SHS0009OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 80,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 80,
+      "desconto": 10,
+      "total": 70,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

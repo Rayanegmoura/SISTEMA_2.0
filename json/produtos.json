@@ -14371,7 +14371,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0009OFWU"
         },
         {
@@ -14416,7 +14416,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T16:03:50.194Z",
-      "atualizado_em": "2026-11-21T15:10:49.937Z"
+      "atualizado_em": "2026-12-18T13:53:20.981Z"
     },
     {
       "id": "c4dbf4e7-bac2-43b7-8a73-d45fef3a19f2",

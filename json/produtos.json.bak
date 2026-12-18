@@ -6754,7 +6754,7 @@
         {
           "cor": "SALMÃO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0009SLU"
         },
         {
@@ -6801,7 +6801,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-11T18:29:49.480Z",
-      "atualizado_em": "2026-02-17T06:35:49.784Z"
+      "atualizado_em": "2026-12-18T01:58:24.327Z"
     },
     {
       "id": "e34663d9-fe89-452e-90d7-108328d7b885",
@@ -15484,7 +15484,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0011PRU"
         },
         {
@@ -15516,7 +15516,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T17:42:38.963Z",
-      "atualizado_em": "2026-10-06T18:22:53.297Z"
+      "atualizado_em": "2026-12-17T22:33:15.817Z"
     },
     {
       "id": "d5067041-b216-474e-863e-850ae6c4f96d",
