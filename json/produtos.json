@@ -17803,7 +17803,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0017ARMU"
         },
         {
@@ -17835,7 +17835,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T18:53:50.717Z",
-      "atualizado_em": "2026-12-18T17:05:22.486Z"
+      "atualizado_em": "2026-12-18T17:14:32.353Z"
     },
     {
       "id": "5720839a-daff-412a-baba-d3ebd17739d8",
