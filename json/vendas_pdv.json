@@ -15124,6 +15124,27 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "26e7357c-5034-4ec2-bcd5-d71a6fe64d7d",
+      "data": "2026-12-18T16:02:39.772Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "bdce6640-7064-4106-86d6-d1a6a2e269cc",
+          "nome": "Blusa Social",
+          "sku_variacao": "BLU0017VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
