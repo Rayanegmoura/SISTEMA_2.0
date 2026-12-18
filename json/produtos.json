@@ -10371,7 +10371,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SAM0002VMU"
         },
         {
@@ -10445,7 +10445,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-12-18T18:08:19.448Z"
+      "atualizado_em": "2026-12-18T21:44:44.276Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
@@ -15904,7 +15904,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0048PRU"
         }
       ],
@@ -15931,7 +15931,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:47:22.434Z",
-      "atualizado_em": "2026-12-18T15:17:57.057Z"
+      "atualizado_em": "2026-12-18T21:44:44.276Z"
     },
     {
       "id": "ecbd3a5f-d1b7-46c8-b41e-2d445feb3394",
