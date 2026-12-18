@@ -16595,7 +16595,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "P",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHO0016VMP"
         },
         {
@@ -16762,7 +16762,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-18T18:36:39.302Z"
+      "atualizado_em": "2026-12-18T19:16:49.801Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
