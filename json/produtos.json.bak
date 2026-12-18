@@ -11231,7 +11231,7 @@
         {
           "cor": "CARAMELO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0015CRLU"
         },
         {
@@ -11280,7 +11280,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:50:55.354Z",
-      "atualizado_em": "2026-11-07T12:57:36.896Z"
+      "atualizado_em": "2026-12-18T14:39:09.036Z"
     },
     {
       "id": "bfe3d87b-8957-41e8-947f-a0bec293f954",

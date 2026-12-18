@@ -15095,6 +15095,35 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "b7aae2a2-99bc-4c5d-8a6e-d2cbff6bca92",
+      "data": "2026-12-18T15:12:39.193Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "2ee8a6c7-774b-47ae-8431-766580eba1bf",
+          "nome": "Cropped Poliamida",
+          "sku_variacao": "CRO0050OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Ribana",
+          "sku_variacao": "SAM0002OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 75,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 115,
+      "desconto": 0,
+      "total": 115,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
