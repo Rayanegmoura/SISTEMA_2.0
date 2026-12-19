@@ -15526,7 +15526,7 @@
       "subcategoria": "",
       "sku": "VEL0012",
       "preco_compra": 50,
-      "preco": 140,
+      "preco": 125,
       "preco_promocional": 0,
       "tags": [
         "Coleção Nova"
@@ -15581,7 +15581,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:29:52.324Z",
-      "atualizado_em": "2026-11-06T18:09:24.175Z"
+      "atualizado_em": "2026-12-19T02:17:08.828Z"
     },
     {
       "id": "cc1f4763-0daa-48fc-a329-15bc0f13a6bf",
