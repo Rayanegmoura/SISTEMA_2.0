@@ -10784,7 +10784,7 @@
         {
           "cor": "PRETO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012PRM"
         },
         {
@@ -11014,7 +11014,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-18T21:41:48.832Z"
+      "atualizado_em": "2026-12-19T16:42:36.120Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
