@@ -3269,7 +3269,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0012AZU"
         }
       ],
@@ -3296,7 +3296,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-12-16T20:14:08.149Z"
+      "atualizado_em": "2026-12-19T18:51:09.967Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
@@ -16511,7 +16511,7 @@
         {
           "cor": "PRETO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0016PRG"
         },
         {
@@ -16762,7 +16762,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-19T13:46:00.298Z"
+      "atualizado_em": "2026-12-19T18:51:09.966Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
@@ -17726,7 +17726,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0016AZU"
         },
         {
@@ -17758,7 +17758,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T18:12:11.670Z",
-      "atualizado_em": "2026-12-17T21:58:48.800Z"
+      "atualizado_em": "2026-12-19T18:51:09.966Z"
     },
     {
       "id": "bdce6640-7064-4106-86d6-d1a6a2e269cc",
