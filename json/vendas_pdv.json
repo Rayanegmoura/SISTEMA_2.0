@@ -15755,6 +15755,28 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "8d30d1fc-26d3-4422-8b58-2c7e0894319f",
+      "data": "2026-12-19T16:42:36.120Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "imagem": "uploads/produtos/1776822022056-IMG_0586.jpg",
+          "sku_variacao": "SHO0012PRM",
+          "variacaoInfo": "PRETO / M",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
