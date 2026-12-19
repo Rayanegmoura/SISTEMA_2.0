@@ -15649,6 +15649,46 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 200,
       "troco": 60
+    },
+    {
+      "id": "b8ba03ec-cd47-4cfd-a086-29baed4a726c",
+      "data": "2026-12-19T13:46:00.298Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "a634ee37-9919-4320-8220-f44f277cb707",
+          "nome": "Short Alfaiataria ",
+          "imagem": "uploads/produtos/1794402179648-IMG_3224.jpg",
+          "sku_variacao": "SHO0016BRG",
+          "variacaoInfo": "BRANCO / G",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "272809a7-8bea-45c7-a7aa-b2d9fd234439",
+          "nome": "Cropped Poliamida",
+          "imagem": "uploads/produtos/1787337674437-1f3508aa-9857-472d-8f09-767a50adcca8.jpg",
+          "sku_variacao": "CRO0045AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "293df082-19ae-46b3-b31a-0083ba046be3",
+          "nome": "Vestido Midi Poliamida",
+          "imagem": "uploads/produtos/1787331713017-IMG_1043.jpg",
+          "sku_variacao": "VEM0026AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 260,
+      "desconto": 0,
+      "total": 260,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
