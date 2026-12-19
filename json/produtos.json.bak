@@ -13858,7 +13858,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0026AZCU"
         },
         {
@@ -13897,7 +13897,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T17:39:27.729Z",
-      "atualizado_em": "2026-12-18T23:21:45.855Z"
+      "atualizado_em": "2026-12-19T13:46:00.298Z"
     },
     {
       "id": "cda08e68-d2e1-40f3-979a-20937f2c2865",
@@ -14850,7 +14850,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0045AZU"
         },
         {
@@ -14902,7 +14902,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T18:41:14.373Z",
-      "atualizado_em": "2026-12-18T16:43:43.139Z"
+      "atualizado_em": "2026-12-19T13:46:00.298Z"
     },
     {
       "id": "4f8bfd74-936e-470d-8ea2-679992867263",
@@ -16487,7 +16487,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "G",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "SHO0016BRG"
         },
         {
@@ -16762,7 +16762,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-18T22:02:52.000Z"
+      "atualizado_em": "2026-12-19T13:46:00.298Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
