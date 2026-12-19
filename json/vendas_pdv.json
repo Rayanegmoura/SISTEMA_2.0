@@ -15861,6 +15861,28 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "48f4b47f-97fc-462c-b8f0-b468d0af447b",
+      "data": "2026-12-19T20:00:05.633Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "ed5228e0-3d35-4e1d-9101-6f4d67ba64ba",
+          "nome": "Macaquinho Alfaiataria",
+          "imagem": "uploads/produtos/1795549583462-IMG_1196.jpg",
+          "sku_variacao": "MAC0009AZCU",
+          "variacaoInfo": "AZUL CLARO / ÚNICO",
+          "preco": 120,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 120,
+      "desconto": 0,
+      "total": 120,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
