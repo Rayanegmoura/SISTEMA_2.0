@@ -15756,7 +15756,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0046BRU"
         },
         {
@@ -15812,7 +15812,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:43:47.659Z",
-      "atualizado_em": "2026-12-18T16:59:05.522Z"
+      "atualizado_em": "2026-12-19T20:41:46.784Z"
     },
     {
       "id": "6b0c75ad-fc56-460f-95de-9d8a786e2d2f",
@@ -16697,7 +16697,7 @@
         {
           "cor": "VERDE CLARO",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0016VDCM"
         },
         {
@@ -16762,7 +16762,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-19T18:51:09.966Z"
+      "atualizado_em": "2026-12-19T20:41:46.784Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
