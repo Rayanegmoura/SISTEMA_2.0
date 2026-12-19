@@ -17015,7 +17015,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CON0013ARMU"
         },
         {
@@ -17051,7 +17051,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T19:58:41.703Z",
-      "atualizado_em": "2026-12-19T21:05:52.442Z"
+      "atualizado_em": "2026-12-19T23:08:02.067Z"
     },
     {
       "id": "ed7774f7-ee12-454a-8518-d504a787ab8d",
@@ -18501,7 +18501,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0018ARMU"
         },
         {
@@ -18551,7 +18551,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-15T18:04:46.846Z",
-      "atualizado_em": "2026-12-17T20:17:13.249Z"
+      "atualizado_em": "2026-12-19T23:08:02.067Z"
     },
     {
       "id": "1dfa1e22-d138-42da-a7ce-796018785939",
