@@ -15945,6 +15945,28 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "683cbc3a-ee6f-416d-9a60-77222144d65a",
+      "data": "2026-12-19T20:46:17.856Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "a634ee37-9919-4320-8220-f44f277cb707",
+          "nome": "Short Alfaiataria ",
+          "imagem": "uploads/produtos/1794402179648-IMG_3224.jpg",
+          "sku_variacao": "SHO0016BRM",
+          "variacaoInfo": "BRANCO / M",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 60,
+      "troco": 0
     }
   ]
 }
