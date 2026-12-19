@@ -15967,6 +15967,28 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 60,
       "troco": 0
+    },
+    {
+      "id": "bdb0926e-dc24-4548-9d20-781655211364",
+      "data": "2026-12-19T20:56:29.084Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "a6466c3b-987d-4b4c-b1bb-97eea3ebf34b",
+          "nome": "Conjunto Alfaiataria",
+          "imagem": "uploads/produtos/1797370237850-image (2).jpg",
+          "sku_variacao": "CON0017VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 90,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 90,
+      "desconto": 0,
+      "total": 90,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
