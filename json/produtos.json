@@ -17003,7 +17003,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "CON0013VMU"
         },
         {
@@ -17051,7 +17051,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T19:58:41.703Z",
-      "atualizado_em": "2026-12-15T17:01:10.902Z"
+      "atualizado_em": "2026-12-19T21:05:52.442Z"
     },
     {
       "id": "ed7774f7-ee12-454a-8518-d504a787ab8d",

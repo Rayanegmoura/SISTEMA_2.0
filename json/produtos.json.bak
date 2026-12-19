@@ -18779,7 +18779,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CON0017VMU"
         },
         {
@@ -18811,7 +18811,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-15T19:18:01.853Z",
-      "atualizado_em": "2026-12-19T12:51:04.366Z"
+      "atualizado_em": "2026-12-19T20:56:29.084Z"
     },
     {
       "id": "02eeeec6-44a6-4d1c-9055-a8e420e0d994",
