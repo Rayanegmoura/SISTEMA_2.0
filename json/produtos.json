@@ -16023,7 +16023,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0015ARMU"
         },
         {
@@ -16068,7 +16068,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T16:19:00.918Z",
-      "atualizado_em": "2026-12-18T18:35:38.679Z"
+      "atualizado_em": "2026-12-19T19:48:44.433Z"
     },
     {
       "id": "f8bdc741-356b-40f8-9533-daafb3c3bc4d",
