@@ -16064,6 +16064,28 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "50ad0f7f-df50-4144-8ed9-e8cdb27af2af",
+      "data": "2026-12-19T23:50:48.108Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "748e49f3-fcc7-446c-8a6b-4d865b118cf7",
+          "nome": "Vestido Curto Tricot Modal",
+          "imagem": "uploads/produtos/1778884409079-IMG_0996.jpg",
+          "sku_variacao": "VEC0012PKU",
+          "variacaoInfo": "PINK / ÚNICO",
+          "preco": 90,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 90,
+      "desconto": 0,
+      "total": 90,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

@@ -12626,7 +12626,7 @@
         {
           "cor": "PINK",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEC0012PKU"
         },
         {
@@ -12671,7 +12671,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T22:33:29.065Z",
-      "atualizado_em": "2026-08-31T23:55:11.025Z"
+      "atualizado_em": "2026-12-19T23:50:48.108Z"
     },
     {
       "id": "bd949e21-a20e-4563-a83a-f6dffbb0e91c",
