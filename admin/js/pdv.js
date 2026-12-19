@@ -1,5 +1,6 @@
 let produtosData = [];
 let categoriasData = [];
+let vendasHistoricoProdutos = [];
 let carrinho = [];
 let formaPagamentoSelecionada = null;
 let pagamentosVenda = [];
@@ -70,6 +71,93 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
     });
 });
+
+// ==================================================================
+// RANKING DE VENDAS, REPOSIÇÃO E CATEGORIAS
+// ==================================================================
+
+function obterTimestampReposicao(produto) {
+    if (!produto || typeof produto !== 'object') return 0;
+    const candidatos = [
+        produto.ultima_reposicao,
+        produto.data_reposicao,
+        produto.reposicao_em,
+        produto.reposicaoEm,
+        produto.atualizado_em,
+        produto.atualizadoEm
+    ];
+
+    for (const val of candidatos) {
+        if (!val) continue;
+        const ts = typeof val === 'number' ? val : Date.parse(String(val));
+        if (!Number.isNaN(ts) && ts > 0) return ts;
+    }
+
+    if (Array.isArray(produto.historico_reposicoes) && produto.historico_reposicoes.length) {
+        const ultimo = produto.historico_reposicoes[produto.historico_reposicoes.length - 1];
+        const ts = Date.parse(String(ultimo?.data || ultimo || ''));
+        if (!Number.isNaN(ts) && ts > 0) return ts;
+    }
+
+    return 0;
+}
+
+function obterIndiceOriginalProduto(produto) {
+    if (!Array.isArray(produtosData) || !produto) return 0;
+    const idx = produtosData.findIndex(p => String(p.id) === String(produto.id));
+    return idx === -1 ? 0 : idx;
+}
+
+function calcularMapaVendasPorProduto(vendas = vendasHistoricoProdutos) {
+    const mapa = new Map();
+    if (!Array.isArray(vendas)) return mapa;
+
+    const produtosPorSku = new Map();
+    (produtosData || []).forEach(p => {
+        if (p?.sku) produtosPorSku.set(String(p.sku).trim().toUpperCase(), String(p.id));
+        (p?.variacoes || []).forEach(v => {
+            if (v?.sku_variacao) {
+                produtosPorSku.set(String(v.sku_variacao).trim().toUpperCase(), String(p.id));
+            }
+        });
+    });
+
+    vendas.forEach(v => {
+        if (!Array.isArray(v?.itens)) return;
+        v.itens.forEach(item => {
+            if (!item) return;
+            const qtd = Math.max(1, parseInt(item.quantidade, 10) || 1);
+            let prodId = item.produtoId ? String(item.produtoId) : '';
+
+            if (!prodId && item.sku_variacao) {
+                prodId = produtosPorSku.get(String(item.sku_variacao).trim().toUpperCase()) || '';
+            }
+            if (!prodId && item.sku) {
+                prodId = produtosPorSku.get(String(item.sku).trim().toUpperCase()) || '';
+            }
+            if (!prodId && item.nome) {
+                const matchNome = (produtosData || []).find(
+                    p => String(p.nome || '').trim().toLowerCase() === String(item.nome).trim().toLowerCase()
+                );
+                if (matchNome) prodId = String(matchNome.id);
+            }
+
+            if (prodId) {
+                mapa.set(prodId, (mapa.get(prodId) || 0) + qtd);
+            }
+        });
+    });
+
+    return mapa;
+}
+
+function obterTotalVendidoProduto(produto) {
+    if (!produto) return 0;
+    const mapa = calcularMapaVendasPorProduto();
+    const doHistorico = mapa.get(String(produto.id)) || 0;
+    const doCampo = parseInt(produto.total_vendido ?? produto.vendas_total ?? 0, 10) || 0;
+    return Math.max(doHistorico, doCampo);
+}
 
 // ==================================================================
 // BARRA DE CATEGORIAS RÁPIDAS NA GRADE DE PRODUTOS (produtos.json)
@@ -272,19 +360,27 @@ function renderizarBarraCategorias(lista) {
     }
 
     const mapa = obterMapaCategorias();
+    const vendasPorCategoria = new Map();
     const siglasPresentes = new Set();
 
     (lista || []).forEach(p => {
         const sigla = obterSiglaCategoriaProduto(p);
-        if (sigla) siglasPresentes.add(sigla);
+        if (!sigla) return;
+        siglasPresentes.add(sigla);
+        const vendidos = obterTotalVendidoProduto(p);
+        vendasPorCategoria.set(sigla, (vendasPorCategoria.get(sigla) || 0) + vendidos);
     });
 
     const opcoes = [...siglasPresentes]
         .map(sigla => ({
             id: sigla,
-            nome: (mapa.get(sigla) || formatarNomeCategoria(sigla)).toUpperCase()
+            nome: (mapa.get(sigla) || formatarNomeCategoria(sigla)).toUpperCase(),
+            vendidos: vendasPorCategoria.get(sigla) || 0
         }))
-        .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+        .sort((a, b) => {
+            if (b.vendidos !== a.vendidos) return b.vendidos - a.vendidos;
+            return a.nome.localeCompare(b.nome, 'pt-BR');
+        });
 
     const todasOpcoes = [{ id: 'TODAS', nome: 'TODAS' }, ...opcoes];
 
@@ -364,7 +460,8 @@ function renderizarGradeProdutos(lista, opcoes = {}) {
 
     const temEstoque = (p) => (p.variacoes || []).reduce((acc, v) => acc + (parseInt(v.estoque) || 0), 0) > 0;
 
-    const listaOrdenada = [...(lista || [])].reverse().sort((a, b) => {
+    // Padrão: 1) em estoque, 2) não pausado, 3) último cadastrado primeiro
+    const listaOrdenada = [...(lista || [])].sort((a, b) => {
         const estoqueA = temEstoque(a);
         const estoqueB = temEstoque(b);
         const pausadoA = a.status_produto === 'status_pausado';
@@ -375,7 +472,9 @@ function renderizarGradeProdutos(lista, opcoes = {}) {
         if (!pausadoA && pausadoB) return -1;
         if (pausadoA && !pausadoB) return 1;
 
-        return 0;
+        const idxA = produtosData.findIndex(p => String(p.id) === String(a.id));
+        const idxB = produtosData.findIndex(p => String(p.id) === String(b.id));
+        return idxB - idxA;
     });
 
     grid.innerHTML = listaOrdenada.map(p => {
@@ -475,6 +574,7 @@ function atualizarResumoEstoqueModal(produto) {
 
     const variacoes = Array.isArray(produto.variacoes) ? produto.variacoes : [];
     const totalGeralUnidades = variacoes.reduce((acc, v) => acc + (parseInt(v.estoque, 10) || 0), 0);
+    const totalVendidos = obterTotalVendidoProduto(produto);
 
     const variacaoAtiva = variacoes.find(
         v => v.cor === corSelecionadaDuasColunas &&
@@ -489,12 +589,18 @@ function atualizarResumoEstoqueModal(produto) {
         linhaPrincipal += ' · Escolha o tamanho';
     }
 
+    const textoVendas = totalVendidos > 0
+        ? (totalVendidos === 1 ? '1 un. vendida deste produto' : `${totalVendidos} un. vendidas deste produto`)
+        : 'Ainda não houve venda deste produto';
+
     estoqueDisplay.innerHTML =
         '<strong style="color:#34d399; font-size:14px; font-weight:900; display:block;">' +
         linhaPrincipal +
         '</strong>' +
-        '<span style="color:#cbd5e1; font-size:11px; font-weight:600;">' +
-        totalGeralUnidades + ' un. no total do produto</span>';
+        '<span style="color:#cbd5e1; font-size:11px; font-weight:600; display:block;">' +
+        totalGeralUnidades + ' un. no total do produto</span>' +
+        '<span style="color:#d1fae5; font-size:10.5px; font-weight:700; display:block; margin-top:2px;">' +
+        textoVendas + '</span>';
 }
 
 function renderizarDuasColunasModal(produto, precoFormatado) {
@@ -656,7 +762,7 @@ function selecionarTamanhoColuna(tamanho, produtoId, skuAlvo) {
     }
 }
 
-function abrirVariacoes(produtoId) {
+async function abrirVariacoes(produtoId) {
     const produto = produtosData.find(p => String(p.id) === String(produtoId));
     if (!produto) return;
 
@@ -681,6 +787,18 @@ function abrirVariacoes(produtoId) {
     if (modal) {
         modal.style.background = 'rgba(15, 23, 42, 0.58)';
         modal.style.display = 'flex';
+    }
+
+    if (!vendasHistoricoProdutos.length) {
+        try {
+            const res = await fetch('http://localhost:3000/vendas-pdv');
+            const dadosVendas = await res.json();
+            vendasHistoricoProdutos = Array.isArray(dadosVendas.vendas) ? dadosVendas.vendas : [];
+            if (produtoModalAtual && String(produtoModalAtual.id) === String(produtoId)) {
+                atualizarResumoEstoqueModal(produtoModalAtual);
+                renderizarBarraCategorias(produtosData);
+            }
+        } catch (_) {}
     }
 }
 
@@ -1083,38 +1201,10 @@ function mostrarNotificacao(mensagem, tipo = 'sucesso', detalhes = null) {
     if (notifExistente) notifExistente.remove();
 
     const temas = {
-        sucesso: {
-            bg: 'rgba(15, 23, 42, 0.96)',
-            texto: '#ffffff',
-            destaque: '#34d399',
-            borda: '#10b981',
-            pillBg: 'rgba(255, 255, 255, 0.08)',
-            icone: '<i class="bi bi-check-lg"></i>'
-        },
-        erro: {
-            bg: 'rgba(15, 23, 42, 0.96)',
-            texto: '#ffffff',
-            destaque: '#f87171',
-            borda: '#ef4444',
-            pillBg: 'rgba(239, 68, 68, 0.14)',
-            icone: '<i class="bi bi-x-lg"></i>'
-        },
-        aviso: {
-            bg: 'rgba(15, 23, 42, 0.96)',
-            texto: '#ffffff',
-            destaque: '#fbbf24',
-            borda: '#f59e0b',
-            pillBg: 'rgba(245, 158, 11, 0.14)',
-            icone: '<i class="bi bi-exclamation-triangle"></i>'
-        },
-        info: {
-            bg: 'rgba(15, 23, 42, 0.96)',
-            texto: '#ffffff',
-            destaque: '#60a5fa',
-            borda: '#3b82f6',
-            pillBg: 'rgba(59, 130, 246, 0.14)',
-            icone: '<i class="bi bi-info-lg"></i>'
-        }
+        sucesso: { bg: 'rgba(15, 23, 42, 0.96)', texto: '#ffffff', destaque: '#34d399', borda: '#10b981', pillBg: 'rgba(255, 255, 255, 0.08)', icone: '<i class="bi bi-check-lg"></i>' },
+        erro: { bg: 'rgba(15, 23, 42, 0.96)', texto: '#ffffff', destaque: '#f87171', borda: '#ef4444', pillBg: 'rgba(239, 68, 68, 0.14)', icone: '<i class="bi bi-x-lg"></i>' },
+        aviso: { bg: 'rgba(15, 23, 42, 0.96)', texto: '#ffffff', destaque: '#fbbf24', borda: '#f59e0b', pillBg: 'rgba(245, 158, 11, 0.14)', icone: '<i class="bi bi-exclamation-triangle"></i>' },
+        info: { bg: 'rgba(15, 23, 42, 0.96)', texto: '#ffffff', destaque: '#60a5fa', borda: '#3b82f6', pillBg: 'rgba(59, 130, 246, 0.14)', icone: '<i class="bi bi-info-lg"></i>' }
     };
 
     const t = temas[tipo] || temas.sucesso;
@@ -1122,24 +1212,12 @@ function mostrarNotificacao(mensagem, tipo = 'sucesso', detalhes = null) {
     const notif = document.createElement('div');
     notif.id = 'notificacao-pdv';
     notif.style.cssText = `
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: min(410px, calc(100vw - 32px));
-        background: ${t.bg};
-        color: ${t.texto};
-        padding: 24px 26px;
-        border-radius: 22px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-top: 5px solid ${t.borda};
-        font-family: inherit;
-        font-variant-numeric: tabular-nums;
-        box-shadow: 0 30px 75px rgba(15, 23, 42, 0.45);
-        z-index: 10050;
-        text-align: center;
-        overflow: hidden;
-        animation: notifAparecer 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        width: min(410px, calc(100vw - 32px)); background: ${t.bg}; color: ${t.texto};
+        padding: 24px 26px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.12);
+        border-top: 5px solid ${t.borda}; font-family: inherit; font-variant-numeric: tabular-nums;
+        box-shadow: 0 30px 75px rgba(15, 23, 42, 0.45); z-index: 10050; text-align: center;
+        overflow: hidden; animation: notifAparecer 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     `;
 
     const idBadge = detalhes?.vendaId && detalhes.vendaId !== 'N/A'
@@ -1296,8 +1374,7 @@ function mostrarTodasFormasPagamentoFocus() {
     formaPagamentoSelecionada = null;
 
     document.querySelectorAll('#cards-pagamento-focus .foco-pay-card').forEach(card => {
-        card.classList.remove('selecionado');
-        card.classList.remove('oculto');
+        card.classList.remove('selecionado', 'oculto');
         card.style.removeProperty('display');
         card.style.removeProperty('grid-column');
         card.style.removeProperty('background');
@@ -1408,10 +1485,7 @@ function abrirModoPagamentoMistoFocus() {
 
     setTimeout(() => {
         const inputMisto = document.getElementById('misto-valor-focus');
-        const falta = Math.max(0, Number((obterTotalLiquidoAtual() - pagamentosVenda.reduce((a, p) => a + (parseFloat(p.valor) || 0), 0)).toFixed(2)));
-        if (inputMisto && !inputMisto.value && falta > 0) {
-            inputMisto.value = falta.toFixed(2);
-        }
+        if (inputMisto) inputMisto.value = '';
         inputMisto?.focus();
     }, 60);
 }
@@ -1421,10 +1495,6 @@ function voltarDoPagamentoMistoFocus() {
     modoPagamentoMistoAtivo = false;
     mostrarTodasFormasPagamentoFocus();
 }
-
-// ============================================================
-// TECLADINHO DO DESCONTO NO MODO FOCO (5, 10, 20, Limpar, OK)
-// ============================================================
 
 function alternarTecladinhoDescontoFocus(forcarEstado = null) {
     const painel = document.getElementById('tecladinho-desconto-focus');
@@ -1489,288 +1559,53 @@ function ativarModoFocoCarrinho() {
         const styleFoco = document.createElement('style');
         styleFoco.id = 'estilo-modo-foco-pdv';
         styleFoco.textContent = `
-            #cart-focus-overlay,
-            #cart-focus-overlay * {
-                box-sizing: border-box;
-            }
-            #cart-focus-overlay {
-                display: none;
-                position: fixed;
-                inset: 0;
-                background: rgba(15, 23, 42, 0.56);
-                z-index: 9990;
-            }
-            #cart-focus-overlay.ativo {
-                display: block;
-            }
+            #cart-focus-overlay, #cart-focus-overlay * { box-sizing: border-box; }
+            #cart-focus-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); z-index: 9990; }
+            #cart-focus-overlay.ativo { display: block; }
             #cart-container-focus {
-                display: none;
-                position: fixed;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                width: min(1240px, 96vw) !important;
-                max-width: 96vw !important;
-                min-height: min(720px, 88vh);
-                max-height: 94vh;
-                overflow-y: auto;
-                background: #ffffff;
-                border: 1px solid #e2e8f0;
-                border-radius: 20px;
-                padding: 24px 28px 28px;
-                box-shadow: 0 30px 70px rgba(15, 23, 42, 0.34);
-                z-index: 9995;
-                font-family: inherit;
-                font-variant-numeric: tabular-nums;
+                display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                width: min(1240px, 96vw) !important; max-width: 96vw !important; min-height: min(720px, 88vh); max-height: 94vh;
+                overflow-y: auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px;
+                padding: 24px 28px 28px; box-shadow: 0 30px 70px rgba(15, 23, 42, 0.34); z-index: 9995;
+                font-family: inherit; font-variant-numeric: tabular-nums;
             }
-            #cart-container-focus.ativo {
-                display: block;
-            }
-            .foco-topbar {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 16px;
-                padding-bottom: 18px;
-                margin-bottom: 22px;
-                border-bottom: 1px solid #e2e8f0;
-                flex-wrap: wrap;
-            }
-            .foco-topbar-esquerda {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                flex-wrap: wrap;
-            }
-            .foco-cliente-pill {
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                padding: 6px 13px;
-                border-radius: 999px;
-                font-size: 12px;
-                font-weight: 700;
-                border: 1px solid #e2e8f0;
-                background: #f1f5f9;
-                color: #475569;
-            }
-            .foco-valor-pagar-card {
-                background: #0f172a;
-                color: #ffffff;
-                border-radius: 16px;
-                padding: 18px 20px;
-                margin-bottom: 14px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 14px;
-                flex-wrap: wrap;
-            }
-            .foco-valor-pagar-label {
-                display: block;
-                font-size: 12px;
-                font-weight: 800;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                color: #94a3b8;
-                margin-bottom: 3px;
-            }
-            #total-valor-focus {
-                font-size: 42px !important;
-                font-weight: 900 !important;
-                color: #34d399 !important;
-                line-height: 1 !important;
-                white-space: nowrap;
-            }
-            .foco-grid {
-                display: grid;
-                grid-template-columns: minmax(0, 1.38fr) minmax(350px, 0.92fr);
-                gap: 26px;
-                align-items: start;
-                width: 100%;
-            }
-            .foco-col {
-                min-width: 0;
-                width: 100%;
-            }
-            .foco-pay-header {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                margin-bottom: 10px;
-                min-height: 22px;
-            }
-            .foco-pay-grid {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 11px;
-                margin-bottom: 10px;
-            }
-            .foco-pay-card {
-                display: flex;
-                align-items: center;
-                gap: 11px;
-                padding: 15px 16px;
-                background: #ffffff !important;
-                border: 2px solid #cbd5e1 !important;
-                border-radius: 12px;
-                cursor: pointer;
-                font-size: 14px;
-                font-weight: 700;
-                color: #1e293b !important;
-                transition: all 0.15s ease;
-                text-align: left;
-                width: 100%;
-            }
-            .foco-pay-card:hover {
-                border-color: #64748b !important;
-                background: #f8fafc !important;
-            }
-            .foco-pay-card.selecionado {
-                grid-column: 1 / -1 !important;
-                background: #059669 !important;
-                border-color: #047857 !important;
-                color: #ffffff !important;
-                box-shadow: 0 8px 20px rgba(5, 150, 105, 0.32) !important;
-            }
-            .foco-pay-card.selecionado i {
-                color: #ffffff !important;
-            }
-            .foco-pay-tag-ativo {
-                margin-left: auto;
-                font-size: 11px;
-                font-weight: 800;
-                padding: 4px 10px;
-                border-radius: 999px;
-                background: rgba(255, 255, 255, 0.22);
-                color: #ffffff;
-            }
-            .foco-pay-card.oculto {
-                display: none !important;
-            }
-            .foco-pay-card i {
-                font-size: 18px;
-                flex-shrink: 0;
-            }
-            .foco-misto-barra-btn {
-                width: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 10px;
-                padding: 12px 15px;
-                margin-bottom: 16px;
-                background: #f8fafc;
-                border: 1.5px dashed #94a3b8;
-                border-radius: 12px;
-                color: #0f172a;
-                font-size: 13px;
-                font-weight: 800;
-                cursor: pointer;
-                transition: all 0.15s ease;
-            }
-            .foco-misto-barra-btn:hover {
-                background: #ecfdf5;
-                border-color: #059669;
-                color: #047857;
-            }
-            .misto-painel-novo {
-                background: #ffffff;
-                border: 1.5px solid #cbd5e1;
-                border-radius: 14px;
-                padding: 14px;
-                margin-bottom: 16px;
-                box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-            }
-            .misto-pills-grid {
-                display: grid;
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 6px;
-                margin-bottom: 10px;
-            }
-            .misto-pill-btn {
-                padding: 9px 6px;
-                border-radius: 9px;
-                border: 1.5px solid #cbd5e1;
-                background: #f8fafc;
-                color: #1e293b;
-                font-size: 11.5px;
-                font-weight: 800;
-                cursor: pointer;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                gap: 5px;
-            }
-            .misto-pill-btn.ativo {
-                background: #0f172a;
-                border-color: #0f172a;
-                color: #ffffff;
-            }
-            .misto-notas-grid {
-                display: grid;
-                grid-template-columns: repeat(6, 1fr);
-                gap: 5px;
-                margin-bottom: 10px;
-            }
-            .misto-nota-btn {
-                padding: 7px 3px;
-                border-radius: 8px;
-                border: 1px solid #cbd5e1;
-                background: #f8fafc;
-                color: #0f172a;
-                font-size: 12px;
-                font-weight: 800;
-                cursor: pointer;
-            }
-            .misto-nota-btn:hover {
-                background: #e2e8f0;
-            }
-            .tecladinho-desconto-box {
-                display: none;
-                margin-top: 10px;
-                padding-top: 10px;
-                border-top: 1px dashed #cbd5e1;
-            }
-            .tecladinho-atalhos {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 6px;
-                margin-bottom: 6px;
-            }
-            .tecladinho-acoes-finais {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 6px;
-            }
-            .tecladinho-btn {
-                padding: 9px 6px;
-                border-radius: 8px;
-                border: 1px solid #cbd5e1;
-                background: #f8fafc;
-                color: #0f172a;
-                font-weight: 800;
-                font-size: 13px;
-                cursor: pointer;
-            }
-            .tecladinho-btn:hover {
-                background: #e2e8f0;
-            }
+            #cart-container-focus.ativo { display: block; }
+            .foco-topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+            .foco-topbar-esquerda { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+            .foco-cliente-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid #e2e8f0; background: #f1f5f9; color: #475569; }
+            .foco-valor-pagar-card { background: #0f172a; color: #ffffff; border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+            .foco-valor-pagar-label { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #94a3b8; margin-bottom: 3px; }
+            #total-valor-focus { font-size: 42px !important; font-weight: 900 !important; color: #34d399 !important; line-height: 1 !important; white-space: nowrap; }
+            .foco-grid { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(350px, 0.92fr); gap: 26px; align-items: start; width: 100%; }
+            .foco-col { min-width: 0; width: 100%; }
+            .foco-pay-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; min-height: 22px; }
+            .foco-pay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-bottom: 10px; }
+            .foco-pay-card { display: flex; align-items: center; gap: 11px; padding: 15px 16px; background: #ffffff !important; border: 2px solid #cbd5e1 !important; border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: 700; color: #1e293b !important; transition: all 0.15s ease; text-align: left; width: 100%; }
+            .foco-pay-card:hover { border-color: #64748b !important; background: #f8fafc !important; }
+            .foco-pay-card.selecionado { grid-column: 1 / -1 !important; background: #059669 !important; border-color: #047857 !important; color: #ffffff !important; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.32) !important; }
+            .foco-pay-card.selecionado i { color: #ffffff !important; }
+            .foco-pay-tag-ativo { margin-left: auto; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+            .foco-pay-card.oculto { display: none !important; }
+            .foco-pay-card i { font-size: 18px; flex-shrink: 0; }
+            .foco-misto-barra-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 15px; margin-bottom: 16px; background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 12px; color: #0f172a; font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.15s ease; }
+            .foco-misto-barra-btn:hover { background: #ecfdf5; border-color: #059669; color: #047857; }
+            .misto-painel-novo { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 14px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); }
+            .misto-pills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+            .misto-pill-btn { padding: 9px 6px; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-size: 11.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+            .misto-pill-btn.ativo { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+            .misto-notas-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-bottom: 10px; }
+            .misto-nota-btn { padding: 7px 3px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 12px; font-weight: 800; cursor: pointer; }
+            .misto-nota-btn:hover { background: #e2e8f0; }
+            .tecladinho-desconto-box { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
+            .tecladinho-atalhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
+            .tecladinho-acoes-finais { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+            .tecladinho-btn { padding: 9px 6px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 800; font-size: 13px; cursor: pointer; }
+            .tecladinho-btn:hover { background: #e2e8f0; }
             @media (max-width: 900px) {
-                #cart-container-focus {
-                    width: 96vw !important;
-                    min-height: auto;
-                    padding: 18px;
-                }
-                .foco-grid {
-                    grid-template-columns: minmax(0, 1fr);
-                }
-                #total-valor-focus {
-                    font-size: 32px !important;
-                }
-                .misto-pills-grid {
-                    grid-template-columns: repeat(2, minmax(0, 1fr));
-                }
+                #cart-container-focus { width: 96vw !important; min-height: auto; padding: 18px; }
+                .foco-grid { grid-template-columns: minmax(0, 1fr); }
+                #total-valor-focus { font-size: 32px !important; }
+                .misto-pills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             }
         `;
         document.head.appendChild(styleFoco);
@@ -1812,7 +1647,6 @@ function ativarModoFocoCarrinho() {
             </div>
 
             <div class="foco-grid">
-                <!-- ESQUERDA: LEITURA DE SKU + ITENS -->
                 <div class="foco-col">
                     <div style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px 14px; margin-bottom: 16px;">
                         <i class="bi bi-upc-scan" style="font-size: 19px; color: #0f172a; flex-shrink: 0;"></i>
@@ -1827,7 +1661,6 @@ function ativarModoFocoCarrinho() {
                     <div id="cart-items-focus" style="min-height: 460px; max-height: 520px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 14px; padding: 6px 16px; background: #ffffff;"></div>
                 </div>
 
-                <!-- DIREITA: VALOR A PAGAR + DESCONTO + RESUMO + PAGAMENTO + FINALIZAR -->
                 <div class="foco-col" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px;">
                     <div class="foco-valor-pagar-card">
                         <div>
@@ -1887,22 +1720,10 @@ function ativarModoFocoCarrinho() {
                     </div>
 
                     <div class="foco-pay-grid" id="cards-pagamento-focus">
-                        <button type="button" class="foco-pay-card" data-tipo="pix">
-                            <i class="bi bi-qr-code"></i>
-                            <span>PIX</span>
-                        </button>
-                        <button type="button" class="foco-pay-card" data-tipo="cartao_credito">
-                            <i class="bi bi-credit-card"></i>
-                            <span>Crédito</span>
-                        </button>
-                        <button type="button" class="foco-pay-card" data-tipo="cartao_debito">
-                            <i class="bi bi-credit-card-2-front"></i>
-                            <span>Débito</span>
-                        </button>
-                        <button type="button" class="foco-pay-card" data-tipo="dinheiro">
-                            <i class="bi bi-cash-stack"></i>
-                            <span>Dinheiro</span>
-                        </button>
+                        <button type="button" class="foco-pay-card" data-tipo="pix"><i class="bi bi-qr-code"></i><span>PIX</span></button>
+                        <button type="button" class="foco-pay-card" data-tipo="cartao_credito"><i class="bi bi-credit-card"></i><span>Crédito</span></button>
+                        <button type="button" class="foco-pay-card" data-tipo="cartao_debito"><i class="bi bi-credit-card-2-front"></i><span>Débito</span></button>
+                        <button type="button" class="foco-pay-card" data-tipo="dinheiro"><i class="bi bi-cash-stack"></i><span>Dinheiro</span></button>
                     </div>
 
                     <button type="button" id="btn-abrir-pagamento-misto-focus" class="foco-misto-barra-btn" onclick="abrirModoPagamentoMistoFocus()">
@@ -1943,8 +1764,7 @@ function ativarModoFocoCarrinho() {
                 if (!card) return;
                 e.preventDefault();
                 e.stopPropagation();
-                const tipo = card.getAttribute('data-tipo');
-                selecionarPagamentoFocus(tipo);
+                selecionarPagamentoFocus(card.getAttribute('data-tipo'));
             });
         }
     }
@@ -2021,9 +1841,7 @@ window.voltarDoPagamentoMistoFocus = voltarDoPagamentoMistoFocus;
 
     function limparValorRecebidoFocus() {
         const inputRecebido = document.getElementById('valor-recebido-focus');
-        if (inputRecebido) {
-            inputRecebido.value = '';
-        }
+        if (inputRecebido) inputRecebido.value = '';
         calcularTrocoFocus();
     }
 
@@ -2058,8 +1876,7 @@ window.voltarDoPagamentoMistoFocus = voltarDoPagamentoMistoFocus;
             btnLimpar.id = 'btn-limpar-troco-focus';
             btnLimpar.title = 'Apagar valor recebido';
             btnLimpar.textContent = '×';
-            btnLimpar.style.cssText =
-                'width:34px; height:34px; border-radius:8px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; font-weight:900; font-size:17px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;';
+            btnLimpar.style.cssText = 'width:34px; height:34px; border-radius:8px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; font-weight:900; font-size:17px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;';
             btnLimpar.addEventListener('click', function (e) {
                 e.preventDefault();
                 e.stopPropagation();
@@ -2072,22 +1889,18 @@ window.voltarDoPagamentoMistoFocus = voltarDoPagamentoMistoFocus;
         if (!barraNotas) {
             barraNotas = document.createElement('div');
             barraNotas.id = 'barra-notas-troco-focus';
-            barraNotas.style.cssText =
-                'display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; margin-bottom:10px;';
+            barraNotas.style.cssText = 'display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; margin-bottom:10px;';
 
             NOTAS_TROCO.forEach((nota) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.textContent = String(nota);
-                btn.style.cssText =
-                    'padding:9px 4px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-weight:800; font-size:13px; cursor:pointer;';
-
+                btn.style.cssText = 'padding:9px 4px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-weight:800; font-size:13px; cursor:pointer;';
                 btn.addEventListener('click', function (e) {
                     e.preventDefault();
                     e.stopPropagation();
                     somarNotaTrocoFocus(nota);
                 });
-
                 barraNotas.appendChild(btn);
             });
 
@@ -2096,15 +1909,12 @@ window.voltarDoPagamentoMistoFocus = voltarDoPagamentoMistoFocus;
             btnExato.id = 'btn-valor-exato-focus';
             btnExato.title = 'Preencher com o valor total da venda';
             btnExato.textContent = 'Exato';
-            btnExato.style.cssText =
-                'padding:9px 4px; border-radius:8px; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-weight:800; font-size:12px; cursor:pointer;';
-
+            btnExato.style.cssText = 'padding:9px 4px; border-radius:8px; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-weight:800; font-size:12px; cursor:pointer;';
             btnExato.addEventListener('click', function (e) {
                 e.preventDefault();
                 e.stopPropagation();
                 preencherValorExatoFocus();
             });
-
             barraNotas.appendChild(btnExato);
 
             const linhaRecebido = inputRecebido.closest('div')?.parentElement;
@@ -2214,8 +2024,7 @@ window.voltarDoPagamentoMistoFocus = voltarDoPagamentoMistoFocus;
         e.stopPropagation();
         e.stopImmediatePropagation();
 
-        const tipo = card.getAttribute('data-tipo');
-        aplicarEstadoCardFoco(tipo);
+        aplicarEstadoCardFoco(card.getAttribute('data-tipo'));
     }, true);
 
     window.selecionarPagamentoFocus = aplicarEstadoCardFoco;
@@ -2230,13 +2039,10 @@ function reproduzirSomSucesso() {
         const context = new (window.AudioContext || window.webkitAudioContext)();
         const oscillator = context.createOscillator();
         const gain = context.createGain();
-
         oscillator.type = 'sine';
         oscillator.frequency.setValueAtTime(880, context.currentTime);
-
         gain.gain.setValueAtTime(0.1, context.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.1);
-
         oscillator.connect(gain);
         gain.connect(context.destination);
         oscillator.start();
@@ -2270,6 +2076,8 @@ async function atualizarResumoDiario() {
         const vendasData = await response.json();
 
         const vendas = vendasData.vendas || [];
+        vendasHistoricoProdutos = vendas;
+        renderizarBarraCategorias(produtosData);
 
         const hojeLocal = new Date();
         const ano = hojeLocal.getFullYear();
@@ -2283,9 +2091,7 @@ async function atualizarResumoDiario() {
             const anoV = dataLocalVenda.getFullYear();
             const mesV = String(dataLocalVenda.getMonth() + 1).padStart(2, '0');
             const diaV = String(dataLocalVenda.getDate()).padStart(2, '0');
-            const dataVendaFormatada = `${anoV}-${mesV}-${diaV}`;
-
-            return dataVendaFormatada === hojeFormatado;
+            return `${anoV}-${mesV}-${diaV}` === hojeFormatado;
         });
 
         const total = vendasHoje.reduce((acc, v) => acc + calcularValorLiquidoVenda(v), 0);
@@ -2294,7 +2100,6 @@ async function atualizarResumoDiario() {
         if (totalEl) {
             totalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
         }
-
     } catch (err) {
         console.error("Erro ao atualizar resumo:", err);
     }
@@ -2332,6 +2137,7 @@ async function abrirModalHistorico() {
         const vendasData = await resVendas.json();
 
         vendasCache = vendasData.vendas || [];
+        vendasHistoricoProdutos = vendasCache;
         modalJaCarregado = true;
 
         renderizarVendas();
@@ -2486,6 +2292,16 @@ function renderizarVendas() {
 
         const infoTroca = extrairDetalhesTrocaVenda(v);
 
+        const botaoTrocaHtml = infoTroca.houveTroca
+            ? `<span title="Esta venda já possui troca registrada"
+                  style="font-size:11px; font-weight:800; padding:3px 9px; border-radius:12px; background:#f1f5f9; color:#64748b; border:1px solid #cbd5e1; cursor:not-allowed; opacity:0.85;">
+                  🔒 Troca realizada
+               </span>`
+            : `<span onclick="event.stopPropagation(); iniciarTroca('${idEscapado}');"
+                  style="font-size:11px; font-weight:800; padding:3px 9px; border-radius:12px; background:#fffbeb; color:#b45309; border:1px solid #fcd34d; cursor:pointer;">
+                  🔄 Trocar
+               </span>`;
+
         let blocoTrocaHtml = '';
         if (infoTroca.houveTroca) {
             const renderLinhaTroca = (item, corBadge, prefixo) => {
@@ -2549,10 +2365,7 @@ function renderizarVendas() {
                         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
                             <span style="font-size:11px; font-weight:700; padding:3px 9px; border-radius:12px; background:#dcfce7; color:#166534;">💳 ${formaLabel}</span>
                             <span style="font-size:11px; font-weight:700; padding:3px 9px; border-radius:12px; background:#f1f5f9; color:#334155;">🛍️ ${pecasDaVenda} ${pecasDaVenda === 1 ? 'produto' : 'produtos'}</span>
-                            <span onclick="event.stopPropagation(); iniciarTroca('${idEscapado}');"
-                                  style="font-size:11px; font-weight:800; padding:3px 9px; border-radius:12px; background:#fffbeb; color:#b45309; border:1px solid #fcd34d; cursor:pointer;">
-                                🔄 Trocar
-                            </span>
+                            ${botaoTrocaHtml}
                         </div>
                     </div>
                     <div style="text-align:right; flex-shrink:0;">
@@ -2630,173 +2443,29 @@ let formaPagamentoTroca = null;
         const style = document.createElement('style');
         style.id = 'estilo-troca-focus-er';
         style.textContent = `
-            #modal-troca-overlay,
-            #modal-troca-overlay * {
-                box-sizing: border-box;
-                font-variant-numeric: tabular-nums;
-            }
-            #modal-troca-overlay {
-                display: none;
-                position: fixed;
-                inset: 0;
-                background: rgba(15, 23, 42, 0.52);
-                z-index: 9992;
-                justify-content: center;
-                align-items: center;
-                padding: 16px;
-            }
-            #modal-troca-overlay.ativo {
-                display: flex;
-            }
-            #modal-troca-box {
-                width: min(1220px, 96vw);
-                max-height: 93vh;
-                overflow-y: auto;
-                background: #f8fafc;
-                border: 1px solid #e2e8f0;
-                border-radius: 20px;
-                padding: 22px 26px 26px;
-                box-shadow: 0 30px 70px rgba(15, 23, 42, 0.32);
-            }
-            .troca-topbar {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 14px;
-                padding-bottom: 16px;
-                margin-bottom: 20px;
-                border-bottom: 1px solid #e2e8f0;
-                flex-wrap: wrap;
-            }
-            .troca-modo-switch {
-                display: inline-flex;
-                background: #e2e8f0;
-                padding: 4px;
-                border-radius: 11px;
-                gap: 4px;
-            }
-            .troca-modo-btn {
-                border: none;
-                background: transparent;
-                color: #475569;
-                padding: 8px 14px;
-                border-radius: 8px;
-                font-size: 12px;
-                font-weight: 800;
-                cursor: pointer;
-                transition: all 0.15s ease;
-            }
-            .troca-modo-btn.ativo {
-                background: #0f172a;
-                color: #ffffff;
-                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
-            }
-            .troca-grid {
-                display: grid;
-                grid-template-columns: minmax(0, 1.32fr) minmax(350px, 0.98fr);
-                gap: 24px;
-                align-items: start;
-            }
-            .troca-card-item {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 10px;
-                padding: 11px 13px;
-                border: 1.5px solid #e2e8f0;
-                border-radius: 12px;
-                background: #ffffff;
-                cursor: pointer;
-                margin-bottom: 8px;
-                transition: all 0.15s ease;
-            }
-            .troca-card-item:hover {
-                border-color: #94a3b8;
-            }
-            .troca-card-item.selecionado-retorno {
-                border-color: #ef4444;
-                background: #fef2f2;
-            }
-            .troca-resultados-dropdown {
-                display: none;
-                margin-top: 8px;
-                max-height: 220px;
-                overflow-y: auto;
-                border: 1px solid #cbd5e1;
-                border-radius: 10px;
-                background: #ffffff;
-            }
-            .troca-resultados-dropdown.ativo {
-                display: block;
-            }
-            .troca-resumo-box {
-                background: #0f172a;
-                color: #ffffff;
-                border-radius: 15px;
-                padding: 16px 18px;
-                margin-bottom: 14px;
-                box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
-            }
-            .troca-resumo-linha {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                font-size: 13px;
-                color: #cbd5e1;
-                margin-bottom: 8px;
-            }
-            .troca-diferenca-destaque {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                padding-top: 10px;
-                border-top: 1px solid rgba(148, 163, 184, 0.25);
-                font-size: 15px;
-                font-weight: 800;
-            }
-            #troca-diferenca-valor {
-                font-size: 26px;
-                font-weight: 900;
-                color: #34d399;
-            }
-            #troca-seletor-variacao,
-            #modal-voucher-vale-overlay {
-                display: none;
-                position: fixed;
-                inset: 0;
-                background: rgba(15, 23, 42, 0.68);
-                z-index: 10010;
-                justify-content: center;
-                align-items: center;
-                padding: 16px;
-            }
-            #troca-seletor-variacao.ativo,
-            #modal-voucher-vale-overlay.ativo {
-                display: flex;
-            }
-            .voucher-card-design {
-                width: min(440px, 95vw);
-                background: linear-gradient(145deg, #fffdf9 0%, #f8f5ef 100%);
-                border: 2px solid #d6c7a8;
-                border-radius: 22px;
-                padding: 24px;
-                box-shadow: 0 28px 65px rgba(15, 23, 42, 0.42);
-                color: #0f172a;
-            }
-            .voucher-codigo-box {
-                background: #0f172a;
-                color: #fbbf24;
-                border-radius: 14px;
-                padding: 14px 16px;
-                text-align: center;
-                margin: 16px 0;
-                border: 1px dashed rgba(251, 191, 36, 0.45);
-            }
-            @media (max-width: 900px) {
-                .troca-grid {
-                    grid-template-columns: minmax(0, 1fr);
-                }
-            }
+            #modal-troca-overlay, #modal-troca-overlay * { box-sizing: border-box; font-variant-numeric: tabular-nums; }
+            #modal-troca-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52); z-index: 9992; justify-content: center; align-items: center; padding: 16px; }
+            #modal-troca-overlay.ativo { display: flex; }
+            #modal-troca-box { width: min(1220px, 96vw); max-height: 93vh; overflow-y: auto; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 20px; padding: 22px 26px 26px; box-shadow: 0 30px 70px rgba(15, 23, 42, 0.32); }
+            .troca-topbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+            .troca-modo-switch { display: inline-flex; background: #e2e8f0; padding: 4px; border-radius: 11px; gap: 4px; }
+            .troca-modo-btn { border: none; background: transparent; color: #475569; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; transition: all 0.15s ease; }
+            .troca-modo-btn.ativo { background: #0f172a; color: #ffffff; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); }
+            .troca-grid { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(350px, 0.98fr); gap: 24px; align-items: start; }
+            .troca-card-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 13px; border: 1.5px solid #e2e8f0; border-radius: 12px; background: #ffffff; cursor: pointer; margin-bottom: 8px; transition: all 0.15s ease; }
+            .troca-card-item:hover { border-color: #94a3b8; }
+            .troca-card-item.selecionado-retorno { border-color: #ef4444; background: #fef2f2; }
+            .troca-resultados-dropdown { display: none; margin-top: 8px; max-height: 220px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; }
+            .troca-resultados-dropdown.ativo { display: block; }
+            .troca-resumo-box { background: #0f172a; color: #ffffff; border-radius: 15px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14); }
+            .troca-resumo-linha { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #cbd5e1; margin-bottom: 8px; }
+            .troca-diferenca-destaque { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid rgba(148, 163, 184, 0.25); font-size: 15px; font-weight: 800; }
+            #troca-diferenca-valor { font-size: 26px; font-weight: 900; color: #34d399; }
+            #troca-seletor-variacao, #modal-voucher-vale-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68); z-index: 10010; justify-content: center; align-items: center; padding: 16px; }
+            #troca-seletor-variacao.ativo, #modal-voucher-vale-overlay.ativo { display: flex; }
+            .voucher-card-design { width: min(440px, 95vw); background: linear-gradient(145deg, #fffdf9 0%, #f8f5ef 100%); border: 2px solid #d6c7a8; border-radius: 22px; padding: 24px; box-shadow: 0 28px 65px rgba(15, 23, 42, 0.42); color: #0f172a; }
+            .voucher-codigo-box { background: #0f172a; color: #fbbf24; border-radius: 14px; padding: 14px 16px; text-align: center; margin: 16px 0; border: 1px dashed rgba(251, 191, 36, 0.45); }
+            @media (max-width: 900px) { .troca-grid { grid-template-columns: minmax(0, 1fr); } }
         `;
         document.head.appendChild(style);
     }
@@ -3073,7 +2742,6 @@ let formaPagamentoTroca = null;
 
         ctx.fillStyle = '#faf7f2';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-
         ctx.strokeStyle = '#cbb892';
         ctx.lineWidth = 6;
         ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
@@ -3206,8 +2874,7 @@ let formaPagamentoTroca = null;
         container.querySelectorAll('.troca-card-item').forEach(card => {
             card.addEventListener('click', function (e) {
                 e.stopPropagation();
-                const idx = parseInt(this.getAttribute('data-idx-ret'), 10);
-                toggleItemRetorno(idx);
+                toggleItemRetorno(parseInt(this.getAttribute('data-idx-ret'), 10));
             });
         });
     }
@@ -3316,13 +2983,11 @@ let formaPagamentoTroca = null;
         lista.querySelectorAll('.troca-op-var:not([disabled])').forEach(btn => {
             btn.addEventListener('click', function (e) {
                 e.stopPropagation();
-                const variacaoEscolhida = {
+                adicionarItemNovoDireto(produto, {
                     sku_variacao: this.getAttribute('data-sku'),
                     cor: this.getAttribute('data-cor'),
                     tamanho: this.getAttribute('data-tam')
-                };
-
-                adicionarItemNovoDireto(produto, variacaoEscolhida);
+                });
                 fecharSeletorVariacaoTroca();
 
                 const inputBusca = document.getElementById('troca-input-busca-novo');
@@ -3365,8 +3030,7 @@ let formaPagamentoTroca = null;
         container.querySelectorAll('[data-rem-novo]').forEach(btn => {
             btn.addEventListener('click', function (e) {
                 e.stopPropagation();
-                const i = parseInt(this.getAttribute('data-rem-novo'), 10);
-                itensNovosSelecionados.splice(i, 1);
+                itensNovosSelecionados.splice(parseInt(this.getAttribute('data-rem-novo'), 10), 1);
                 produtosNovosTroca = [...itensNovosSelecionados];
                 renderizarNovosSelecionados();
                 atualizarResumoTroca();
@@ -3605,6 +3269,26 @@ let formaPagamentoTroca = null;
                 }
                 alert(msgSucesso);
 
+                if (typeof vendasCache !== 'undefined' && Array.isArray(vendasCache)) {
+                    const idxVenda = vendasCache.findIndex(v => String(v.id) === String(vendaAtualTroca.id));
+                    if (idxVenda !== -1) {
+                        const vendaAlvo = vendasCache[idxVenda];
+                        vendaAlvo.troca = true;
+                        vendaAlvo.teveTroca = true;
+                        vendaAlvo.produtosRetorno = [...(vendaAlvo.produtosRetorno || []), ...itensRetornoSelecionados];
+                        vendaAlvo.produtosNovos = [...(vendaAlvo.produtosNovos || []), ...itensNovosSelecionados];
+                        vendaAlvo.historicoTrocas = [
+                            ...(vendaAlvo.historicoTrocas || []),
+                            {
+                                data: new Date().toISOString(),
+                                tipo: dadosTroca.tipo,
+                                produtosRetorno: [...itensRetornoSelecionados],
+                                produtosNovos: [...itensNovosSelecionados]
+                            }
+                        ];
+                    }
+                }
+
                 fecharTrocaFoco();
                 if (typeof fecharModalHistorico === 'function') fecharModalHistorico();
                 if (typeof carregarProdutos === 'function') await carregarProdutos();
@@ -3626,6 +3310,15 @@ let formaPagamentoTroca = null;
         const venda = cache.find(v => String(v.id) === String(vendaId));
         if (!venda) {
             alert('Não foi possível localizar esta venda no histórico.');
+            return;
+        }
+
+        const infoExistente = typeof extrairDetalhesTrocaVenda === 'function'
+            ? extrairDetalhesTrocaVenda(venda)
+            : { houveTroca: false };
+
+        if (infoExistente.houveTroca) {
+            alert('Esta venda já possui troca registrada.');
             return;
         }
 
@@ -3677,13 +3370,8 @@ async function sincronizarSistema() {
 
     try {
         const response = await fetch('http://localhost:3000/api/atualizar-sistema');
-
-        if (!response.ok) {
-            throw new Error(`Erro no servidor: ${response.status}`);
-        }
-
+        if (!response.ok) throw new Error(`Erro no servidor: ${response.status}`);
         const resultado = await response.json();
-
         icone.classList.remove('bi-spin');
 
         if (resultado.sucesso) {
@@ -3719,7 +3407,6 @@ function configurarBuscaClienteFocus() {
     inputBusca.addEventListener('input', function () {
         const termo = this.value.toLowerCase().trim();
         const container = document.getElementById('cliente-results-focus');
-
         if (!container) return;
 
         if (termo.length === 0) {
@@ -3734,18 +3421,14 @@ function configurarBuscaClienteFocus() {
             (c.telefone && c.telefone.includes(termo))
         );
 
-        if (filtrados.length === 0) {
-            container.innerHTML = '<div style="padding: 10px; color: var(--text-sub); font-size: 12px;">Nenhum cliente encontrado</div>';
-        } else {
-            container.innerHTML = filtrados.map(c => `
-                <div onclick="selecionarClienteFocus('${c.id}')" 
-                    style="padding: 8px 10px; cursor: pointer; border-bottom: 1px solid #f1f5f9; font-size: 13px;">
-                    <i class="bi bi-person-fill"></i> 
-                    <strong>${c.nome}</strong> 
+        container.innerHTML = filtrados.length === 0
+            ? '<div style="padding: 10px; color: var(--text-sub); font-size: 12px;">Nenhum cliente encontrado</div>'
+            : filtrados.map(c => `
+                <div onclick="selecionarClienteFocus('${c.id}')" style="padding: 8px 10px; cursor: pointer; border-bottom: 1px solid #f1f5f9; font-size: 13px;">
+                    <i class="bi bi-person-fill"></i> <strong>${c.nome}</strong>
                     ${c.telefone ? `<span style="color: var(--text-sub); font-size:11px;">(${c.telefone})</span>` : ''}
                 </div>
             `).join('');
-        }
 
         container.style.display = 'block';
     });
@@ -3760,43 +3443,37 @@ function configurarBuscaClienteFocus() {
 }
 
 function selecionarClienteFocus(id) {
-    const listaClientes = clientesData.clientes || [];
-    const cliente = listaClientes.find(c => c.id === id);
+    const cliente = (clientesData.clientes || []).find(c => c.id === id);
+    if (!cliente) return;
 
-    if (cliente) {
-        clienteSelecionado = { id: cliente.id, nome: cliente.nome, telefone: cliente.telefone };
-
-        const inputBusca = document.getElementById('input-cliente-focus');
-        const container = document.getElementById('cliente-results-focus');
-
+    clienteSelecionado = { id: cliente.id, nome: cliente.nome, telefone: cliente.telefone };
+    const inputBusca = document.getElementById('input-cliente-focus');
+    const container = document.getElementById('cliente-results-focus');
+    if (inputBusca) {
         inputBusca.value = cliente.nome;
         inputBusca.disabled = true;
-        container.style.display = 'none';
-
-        atualizarInfoClienteFocus();
     }
+    if (container) container.style.display = 'none';
+    atualizarInfoClienteFocus();
 }
 
 function limparClienteFocus() {
     clienteSelecionado = null;
-
     const inputBusca = document.getElementById('input-cliente-focus');
-    inputBusca.value = '';
-    inputBusca.disabled = false;
-    inputBusca.focus();
-
+    if (inputBusca) {
+        inputBusca.value = '';
+        inputBusca.disabled = false;
+        inputBusca.focus();
+    }
     atualizarInfoClienteFocus();
 }
 
 function atualizarInfoClienteFocus() {
     const infoEl = document.getElementById('cliente-info-focus');
     if (!infoEl) return;
-
-    if (clienteSelecionado) {
-        infoEl.innerHTML = `👤 Cliente: ${clienteSelecionado.nome}${clienteSelecionado.telefone ? ` (${clienteSelecionado.telefone})` : ''}`;
-    } else {
-        infoEl.innerHTML = 'Cliente avulso - sem cadastro';
-    }
+    infoEl.innerHTML = clienteSelecionado
+        ? `👤 Cliente: ${clienteSelecionado.nome}${clienteSelecionado.telefone ? ` (${clienteSelecionado.telefone})` : ''}`
+        : 'Cliente avulso - sem cadastro';
 }
 
 // ============================================================
@@ -3806,7 +3483,6 @@ function atualizarInfoClienteFocus() {
 function atualizarCarrinhoFocus() {
     const container = document.getElementById('cart-items-focus');
     const inputDesconto = document.getElementById('input-desconto-focus');
-
     if (!container) return;
 
     subtotalCarrinho = carrinho.reduce((acc, item) => acc + (item.preco * item.quantidade), 0);
@@ -3816,14 +3492,17 @@ function atualizarCarrinhoFocus() {
 
     container.innerHTML = carrinho.map((item, index) => {
         const valorItem = item.preco * item.quantidade;
+        const prodRef = produtosData.find(p => String(p.id) === String(item.produtoId));
+        const imgPath = item.imagem || prodRef?.imagem_principal || 'admin/img/sem-foto.jpg';
+        const imgSrc = String(imgPath).startsWith('http') ? imgPath : `http://localhost:3000/${imgPath}`;
+
         return `
-            <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9;">
-                <div style="flex: 1;">
+            <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9;">
+                <img src="${imgSrc}" alt="${item.nome}" decoding="async" style="width: 44px; height: 54px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0; flex-shrink: 0; background: #f8fafc;">
+                <div style="flex: 1; min-width: 0;">
                     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                         <strong style="font-size: 14px; color: #1e293b;">${item.nome}</strong>
-                        <span style="background: #f1f5f9; color: #64748b; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-family: monospace;">
-                            ${item.sku_variacao || 'N/A'}
-                        </span>
+                        <span style="background: #f1f5f9; color: #64748b; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-family: monospace;">${item.sku_variacao || 'N/A'}</span>
                     </div>
                     <small style="color: #64748b;">${item.variacaoInfo} (x${item.quantidade})</small>
                 </div>
@@ -3854,10 +3533,6 @@ function atualizarCarrinhoFocus() {
     renderizarPainelPagamentoMistoFocus();
 }
 
-// ============================================================
-// CÁLCULO DO TOTAL COM DESCONTO EM MODO FOCO
-// ============================================================
-
 function calcularTotalComDescontoFocus() {
     const inputDesconto = document.getElementById('input-desconto-focus');
     if (!inputDesconto) return;
@@ -3878,10 +3553,6 @@ function calcularTotalComDescontoFocus() {
     renderizarPainelPagamentoMistoFocus();
 }
 
-// ============================================================
-// BUSCA NO MODO FOCO (para digitar código)
-// ============================================================
-
 let handleBuscaFocusKeydown = null;
 let handleBuscaFocusInput = null;
 
@@ -3896,7 +3567,6 @@ function configurarBuscaFocus() {
         if (e.key === 'Enter') {
             e.preventDefault();
             const termo = inputBusca.value.toLowerCase().trim();
-
             if (!termo) return;
 
             for (const p of produtosData) {
@@ -3939,14 +3609,9 @@ function configurarBuscaFocus() {
     inputBusca.addEventListener('keydown', handleBuscaFocusKeydown);
 }
 
-// ============================================================
-// PAGAMENTO EM MODO FOCO
-// ============================================================
-
 function togglePaymentMenuFocus() {
     const dropdown = document.getElementById('payment-dropdown-focus');
     const seta = document.getElementById('seta-pagamento-focus');
-
     if (!dropdown) return;
 
     if (dropdown.style.display === 'none' || dropdown.style.display === '') {
@@ -3962,14 +3627,11 @@ function calcularTrocoFocus() {
     const totalEl = document.getElementById('total-valor-focus');
     const trocoEl = document.getElementById('valor-troco-focus');
     const recebidoEl = document.getElementById('valor-recebido-focus');
-
     if (!totalEl || !trocoEl || !recebidoEl) return;
 
     const total = parseFloat(totalEl.innerText.replace('R$ ', '').replace(',', '.')) || 0;
     const recebido = parseFloat(recebidoEl.value) || 0;
-    const troco = recebido - total;
-
-    trocoEl.innerText = `R$ ${Math.max(0, troco).toFixed(2).replace('.', ',')}`;
+    trocoEl.innerText = `R$ ${Math.max(0, recebido - total).toFixed(2).replace('.', ',')}`;
 }
 
 function adicionarAoCarrinho(produtoId, skuVariacao) {
@@ -3996,15 +3658,15 @@ function adicionarAoCarrinho(produtoId, skuVariacao) {
             return;
         }
     } else {
-        const novoItem = {
+        carrinho.unshift({
             produtoId: produto.id,
             nome: produto.nome,
+            imagem: produto.imagem_principal || 'admin/img/sem-foto.jpg',
             sku_variacao: skuVariacao,
             variacaoInfo: `${variacao.cor || ''} / ${variacao.tamanho || ''}`,
             preco: precoParaCarrinho,
             quantidade: 1
-        };
-        carrinho.unshift(novoItem);
+        });
     }
 
     fecharModal();
@@ -4027,35 +3689,21 @@ function obterDescontoAtualVenda() {
     const descNormal = document.getElementById('input-desconto');
 
     let desc = 0;
-    if (cartFocusMode && descFocus && descFocus.value !== '') {
-        desc = parseFloat(descFocus.value) || 0;
-    } else if (descNormal && descNormal.value !== '') {
-        desc = parseFloat(descNormal.value) || 0;
-    } else if (descFocus && descFocus.value !== '') {
-        desc = parseFloat(descFocus.value) || 0;
-    } else {
-        desc = parseFloat(descontoAplicado) || 0;
-    }
+    if (cartFocusMode && descFocus && descFocus.value !== '') desc = parseFloat(descFocus.value) || 0;
+    else if (descNormal && descNormal.value !== '') desc = parseFloat(descNormal.value) || 0;
+    else if (descFocus && descFocus.value !== '') desc = parseFloat(descFocus.value) || 0;
+    else desc = parseFloat(descontoAplicado) || 0;
 
     return Math.max(0, desc);
 }
 
 function obterTotalLiquidoAtual() {
-    const subtotal = carrinho.reduce(
-        (acc, item) => acc + ((parseFloat(item.preco) || 0) * (parseInt(item.quantidade, 10) || 1)),
-        0
-    );
-    const desconto = obterDescontoAtualVenda();
-    return Math.max(0, subtotal - desconto);
+    const subtotal = carrinho.reduce((acc, item) => acc + ((parseFloat(item.preco) || 0) * (parseInt(item.quantidade, 10) || 1)), 0);
+    return Math.max(0, subtotal - obterDescontoAtualVenda());
 }
 
 function formatarNomePagamentoCurto(tipo) {
-    const nomes = {
-        dinheiro: 'Dinheiro',
-        pix: 'PIX',
-        cartao_credito: 'Crédito',
-        cartao_debito: 'Débito'
-    };
+    const nomes = { dinheiro: 'Dinheiro', pix: 'PIX', cartao_credito: 'Crédito', cartao_debito: 'Débito' };
     return nomes[tipo] || String(tipo || '').replace(/_/g, ' ').toUpperCase();
 }
 
@@ -4064,12 +3712,7 @@ function selecionarTipoPagamentoMisto(tipo) {
     renderizarPainelPagamentoMistoFocus();
     setTimeout(() => {
         const input = document.getElementById('misto-valor-focus');
-        if (input && !input.value) {
-            const totalLiquido = obterTotalLiquidoAtual();
-            const pago = pagamentosVenda.reduce((acc, p) => acc + (parseFloat(p.valor) || 0), 0);
-            const falta = Math.max(0, Number((totalLiquido - pago).toFixed(2)));
-            if (falta > 0) input.value = falta.toFixed(2);
-        }
+        if (input) input.value = '';
         input?.focus();
     }, 40);
 }
@@ -4109,10 +3752,7 @@ function adicionarPagamentoMisto(tipo, valorInformado) {
         return;
     }
     if (tipoFinal !== 'dinheiro' && valor > restante + 0.009) {
-        mostrarNotificacao(
-            `Valor excede o que falta pagar (${restante.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}).`,
-            'aviso'
-        );
+        mostrarNotificacao(`Valor excede o que falta pagar (${restante.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}).`, 'aviso');
         return;
     }
 
@@ -4120,19 +3760,17 @@ function adicionarPagamentoMisto(tipo, valorInformado) {
     formaMistaSelecionada = tipoFinal;
     renderizarPainelPagamentoMistoFocus();
 
-    const novoRestante = Math.max(0, Number((totalLiquido - pagamentosVenda.reduce((a, p) => a + p.valor, 0)).toFixed(2)));
     const input = document.getElementById('misto-valor-focus');
     if (input) {
-        input.value = novoRestante > 0 ? novoRestante.toFixed(2) : '';
+        input.value = '';
+        input.focus();
     }
 }
 
 function removerPagamentoMisto(index) {
     if (index < 0 || index >= pagamentosVenda.length) return;
     pagamentosVenda.splice(index, 1);
-    formaMistaSelecionada = pagamentosVenda.length
-        ? pagamentosVenda[pagamentosVenda.length - 1].tipo
-        : 'dinheiro';
+    formaMistaSelecionada = pagamentosVenda.length ? pagamentosVenda[pagamentosVenda.length - 1].tipo : 'dinheiro';
     renderizarPainelPagamentoMistoFocus();
 }
 
@@ -4151,11 +3789,8 @@ function renderizarPainelPagamentoMistoFocus() {
         box = document.createElement('div');
         box.id = 'pagamento-misto-focus';
         box.className = 'misto-painel-novo';
-        if (barraBtn) {
-            barraBtn.insertAdjacentElement('afterend', box);
-        } else {
-            cardsGrid.insertAdjacentElement('afterend', box);
-        }
+        if (barraBtn) barraBtn.insertAdjacentElement('afterend', box);
+        else cardsGrid.insertAdjacentElement('afterend', box);
     }
 
     atualizarVisibilidadeBarraMistoFocus();
@@ -4170,10 +3805,7 @@ function renderizarPainelPagamentoMistoFocus() {
     const totalLiquido = obterTotalLiquidoAtual();
     const pago = pagamentosVenda.reduce((acc, p) => acc + (parseFloat(p.valor) || 0), 0);
     const faltaPagar = Math.max(0, Number((totalLiquido - pago).toFixed(2)));
-
-    const pagoDinheiro = pagamentosVenda
-        .filter(p => p.tipo === 'dinheiro')
-        .reduce((acc, p) => acc + (parseFloat(p.valor) || 0), 0);
+    const pagoDinheiro = pagamentosVenda.filter(p => p.tipo === 'dinheiro').reduce((acc, p) => acc + (parseFloat(p.valor) || 0), 0);
     const pagoOutros = pago - pagoDinheiro;
     const troco = pagoDinheiro > 0 && pago > totalLiquido && pagoOutros <= totalLiquido + 0.009
         ? Number((pago - totalLiquido).toFixed(2))
@@ -4189,21 +3821,18 @@ function renderizarPainelPagamentoMistoFocus() {
     ];
 
     const pillsHtml = opcoesPill.map(op => `
-        <button type="button" class="misto-pill-btn ${formaMistaSelecionada === op.id ? 'ativo' : ''}"
-            onclick="selecionarTipoPagamentoMisto('${op.id}')">
+        <button type="button" class="misto-pill-btn ${formaMistaSelecionada === op.id ? 'ativo' : ''}" onclick="selecionarTipoPagamentoMisto('${op.id}')">
             <i class="bi ${op.icon}"></i> ${op.label}
         </button>
     `).join('');
 
-    const tecladoNotasHtml = formaMistaSelecionada === 'dinheiro' ? `
-        <div class="misto-notas-grid">
-            ${[5, 10, 20, 50, 100].map(n => `
-                <button type="button" class="misto-nota-btn" onclick="somarNotaMisto(${n})">${n}</button>
-            `).join('')}
-            <button type="button" class="misto-nota-btn" style="background:#ecfdf5; border-color:#a7f3d0; color:#047857;"
-                onclick="preencherRestanteMisto()">Exato</button>
+    const tecladoNotasHtml = `
+        <div class="misto-notas-grid" style="grid-template-columns: repeat(7, 1fr);">
+            ${[5, 10, 20, 50, 100].map(n => `<button type="button" class="misto-nota-btn" onclick="somarNotaMisto(${n})">${n}</button>`).join('')}
+            <button type="button" class="misto-nota-btn" style="background:#ecfdf5; border-color:#a7f3d0; color:#047857;" onclick="preencherRestanteMisto()">Exato</button>
+            <button type="button" class="misto-nota-btn" style="background:#fef2f2; border-color:#fecaca; color:#dc2626;" onclick="limparValorMisto()">Limpar</button>
         </div>
-    ` : '';
+    `;
 
     const listaHtml = pagamentosVenda.length
         ? pagamentosVenda.map((p, idx) => `
@@ -4211,8 +3840,7 @@ function renderizarPainelPagamentoMistoFocus() {
                 <strong style="color:#0f172a;">${formatarNomePagamentoCurto(p.tipo)}</strong>
                 <div style="display:flex; align-items:center; gap:8px;">
                     <span style="font-weight:800; color:#059669;">${fmt(p.valor)}</span>
-                    <button type="button" onclick="removerPagamentoMisto(${idx})" title="Remover"
-                        style="border:none; background:#fee2e2; color:#dc2626; border-radius:6px; width:22px; height:22px; font-weight:800; cursor:pointer;">&times;</button>
+                    <button type="button" onclick="removerPagamentoMisto(${idx})" title="Remover" style="border:none; background:#fee2e2; color:#dc2626; border-radius:6px; width:22px; height:22px; font-weight:800; cursor:pointer;">&times;</button>
                 </div>
             </div>
         `).join('')
@@ -4225,39 +3853,35 @@ function renderizarPainelPagamentoMistoFocus() {
                 <span style="font-size:12px; font-weight:900; color:${faltaPagar > 0 ? '#dc2626' : '#059669'};">
                     ${faltaPagar > 0 ? `Falta: ${fmt(faltaPagar)}` : 'Quitado'}
                 </span>
-                <button type="button" onclick="voltarDoPagamentoMistoFocus()"
-                    style="border:1px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:7px; padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">
+                <button type="button" onclick="voltarDoPagamentoMistoFocus()" style="border:1px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:7px; padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">
                     ← Voltar
                 </button>
             </div>
         </div>
-
         <div class="misto-pills-grid">${pillsHtml}</div>
-
         <div style="display:grid; grid-template-columns: 1fr auto auto; gap:6px; margin-bottom:8px;">
-            <input type="number" id="misto-valor-focus" step="0.01" min="0" placeholder="${faltaPagar.toFixed(2)}"
+            <input type="number" id="misto-valor-focus" step="0.01" min="0" placeholder="0,00"
                 onkeydown="if(event.key==='Enter'){event.preventDefault();adicionarPagamentoMisto(formaMistaSelecionada,this.value);}"
-                style="padding:8px 10px; border-radius:9px; border:1.5px solid #cbd5e1; font-size:13px; font-weight:800; text-align:right; color:#0f172a;">
-            <button type="button" onclick="preencherRestanteMisto()"
-                style="padding:8px 10px; border-radius:9px; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:11.5px; font-weight:800; cursor:pointer;">
-                Restante
-            </button>
-            <button type="button" onclick="adicionarPagamentoMisto(formaMistaSelecionada, document.getElementById('misto-valor-focus').value)"
-                style="padding:8px 12px; border-radius:9px; border:none; background:#0f172a; color:#fff; font-size:12px; font-weight:800; cursor:pointer;">
-                + Adicionar
-            </button>
+                style="min-width:0; padding:8px 10px; border-radius:9px; border:1.5px solid #cbd5e1; font-size:13px; font-weight:800; text-align:right; color:#0f172a; font-variant-numeric:tabular-nums;">
+            <button type="button" onclick="preencherRestanteMisto()" style="padding:8px 10px; border-radius:9px; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:11.5px; font-weight:800; cursor:pointer;">Restante</button>
+            <button type="button" onclick="adicionarPagamentoMisto(formaMistaSelecionada, document.getElementById('misto-valor-focus').value)" style="padding:8px 12px; border-radius:9px; border:none; background:#0f172a; color:#fff; font-size:12px; font-weight:800; cursor:pointer;">+ Adicionar</button>
         </div>
-
         ${tecladoNotasHtml}
-
         ${listaHtml}
-
         <div style="display:flex; justify-content:space-between; font-size:12px; padding-top:6px; border-top:1px dashed #e2e8f0; color:#334155;">
             <span>Pago: <strong>${fmt(pago)}</strong></span>
             <span>Troco: <strong style="color:#059669;">${fmt(troco)}</strong></span>
         </div>
     `;
 }
+
+function limparValorMisto() {
+    const input = document.getElementById('misto-valor-focus');
+    if (!input) return;
+    input.value = '';
+    input.focus();
+}
+window.limparValorMisto = limparValorMisto;
 
 async function finalizarVenda() {
     if (carrinho.length === 0) {
@@ -4268,9 +3892,7 @@ async function finalizarVenda() {
     const temPagamentosMistos = Array.isArray(pagamentosVenda) && pagamentosVenda.length > 0;
     if (!temPagamentosMistos && !formaPagamentoSelecionada) {
         mostrarNotificacao(
-            modoPagamentoMistoAtivo
-                ? 'Adicione pelo menos uma parcela no pagamento misto!'
-                : 'Por favor, selecione uma forma de pagamento!',
+            modoPagamentoMistoAtivo ? 'Adicione pelo menos uma parcela no pagamento misto!' : 'Por favor, selecione uma forma de pagamento!',
             'erro'
         );
         return;
@@ -4291,15 +3913,10 @@ async function finalizarVenda() {
         const pago = pagamentosVenda.reduce((acc, p) => acc + (parseFloat(p.valor) || 0), 0);
         const falta = Math.max(0, Number((totalLiquido - pago).toFixed(2)));
         if (falta > 0.009) {
-            mostrarNotificacao(
-                `Ainda falta pagar ${falta.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}.`,
-                'aviso'
-            );
+            mostrarNotificacao(`Ainda falta pagar ${falta.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}.`, 'aviso');
             return;
         }
-        const pagoDinheiro = pagamentosVenda
-            .filter(p => p.tipo === 'dinheiro')
-            .reduce((acc, p) => acc + (parseFloat(p.valor) || 0), 0);
+        const pagoDinheiro = pagamentosVenda.filter(p => p.tipo === 'dinheiro').reduce((acc, p) => acc + (parseFloat(p.valor) || 0), 0);
         const pagoOutros = pago - pagoDinheiro;
         if (pagoOutros > totalLiquido + 0.009) {
             mostrarNotificacao('Pagamentos digitais excedem o total líquido da venda.', 'erro');
@@ -4380,14 +3997,9 @@ async function finalizarVenda() {
 
         const vendaId = result.vendaId || result.id || 'N/A';
         concluirInterfaceSucesso(totalLiquido, vendaId);
-
     } catch (err) {
         console.error("Erro detalhado:", err);
-
-        mostrarNotificacao(
-            err.message || 'Erro de conexão, mas verifique o histórico se a venda foi computada!',
-            'erro'
-        );
+        mostrarNotificacao(err.message || 'Erro de conexão, mas verifique o histórico se a venda foi computada!', 'erro');
     }
 }
 
@@ -4396,10 +4008,7 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
     const idFormatado = vendaId !== 'N/A' ? `#${String(vendaId).slice(-6).toUpperCase()}` : '';
     const valorLiquido = Math.max(0, Number(total || 0));
 
-    mostrarNotificacao(
-        `Venda ${idFormatado}\nR$ ${valorLiquido.toFixed(2).replace('.', ',')}\n${clienteTexto}`,
-        'sucesso'
-    );
+    mostrarNotificacao(`Venda ${idFormatado}\nR$ ${valorLiquido.toFixed(2).replace('.', ',')}\n${clienteTexto}`, 'sucesso');
 
     carrinho = [];
     clienteSelecionado = null;
@@ -4432,9 +4041,7 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
         nomeEl.style.color = '#64748b';
     }
 
-    document.querySelectorAll('.payment-option').forEach(opt => {
-        opt.removeAttribute('style');
-    });
+    document.querySelectorAll('.payment-option').forEach(opt => opt.removeAttribute('style'));
 
     cartFocusMode = false;
     const overlayFocus = document.getElementById('cart-focus-overlay');
@@ -4449,6 +4056,7 @@ function concluirInterfaceSucesso(total, vendaId = 'N/A') {
     atualizarResumoDiario();
     carregarClientes();
     vendasCache = [];
+    vendasHistoricoProdutos = [];
     modalJaCarregado = false;
 }
 
@@ -4456,11 +4064,7 @@ async function registrarNovaCompraCliente(clienteId, valorNovaCompra) {
     try {
         const responseCliente = await fetch(`${API_URL}/clientes/${clienteId}`);
         const cliente = await responseCliente.json();
-
-        if (!cliente || responseCliente.status !== 200) {
-            console.error("Não foi possível resgatar o histórico da cliente.");
-            return;
-        }
+        if (!cliente || responseCliente.status !== 200) return;
 
         const totalAcumulado = parseFloat(cliente.totalComprado || 0) + parseFloat(valorNovaCompra);
         const qtdComprasAtualizada = parseInt(cliente.quantidade_compras || 0) + 1;
@@ -4472,30 +4076,23 @@ async function registrarNovaCompraCliente(clienteId, valorNovaCompra) {
         else if (totalAcumulado >= 1200) vipId = 2;
         else if (totalAcumulado >= 320) vipId = 1;
 
-        const pontosGanhos = Math.floor(totalAcumulado);
-
-        const dadosProntos = {
-            totalComprado: totalAcumulado,
-            quantidade_compras: qtdComprasAtualizada,
-            vip: vipId,
-            pontos: pontosGanhos
-        };
-
         const responseUpdate = await fetch(`${API_URL}/clientes/editar/${clienteId}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(dadosProntos)
+            body: JSON.stringify({
+                totalComprado: totalAcumulado,
+                quantidade_compras: qtdComprasAtualizada,
+                vip: vipId,
+                pontos: Math.floor(totalAcumulado)
+            })
         });
 
         const resultado = await responseUpdate.json();
-
         if (resultado.sucesso || responseUpdate.ok) {
-            console.log("Histórico recalculado com sucesso!");
             if (typeof carregarClientes === 'function') await carregarClientes();
         } else {
             alert("Erro ao salvar os novos valores da cliente.");
         }
-
     } catch (error) {
         console.error("Erro crítico ao processar pontos/gastos:", error);
     }
@@ -4532,7 +4129,5 @@ window.togglePaymentMenu = togglePaymentMenu;
 window.filtrarVendasPorData = filtrarVendasPorData;
 
 window.selecionarProdutoRetorno = function (index) {
-    if (typeof toggleItemRetorno === 'function') {
-        toggleItemRetorno(index);
-    }
+    if (typeof toggleItemRetorno === 'function') toggleItemRetorno(index);
 };
