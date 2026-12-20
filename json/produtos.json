@@ -16949,7 +16949,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MAC0009VMU"
         }
       ],
@@ -16976,7 +16976,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T19:46:23.396Z",
-      "atualizado_em": "2026-12-19T20:00:05.633Z"
+      "atualizado_em": "2026-12-20T16:27:22.954Z"
     },
     {
       "id": "43c1bbd3-a81f-4afb-9da8-c3f4bf05fe75",

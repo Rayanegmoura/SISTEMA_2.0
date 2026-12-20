@@ -16161,6 +16161,28 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "1661b7b9-fd61-4cbd-b750-465cbd24961b",
+      "data": "2026-12-20T16:27:22.953Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "ed5228e0-3d35-4e1d-9101-6f4d67ba64ba",
+          "nome": "Macaquinho Alfaiataria",
+          "imagem": "uploads/produtos/1795549583462-IMG_1196.jpg",
+          "sku_variacao": "MAC0009VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 120,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 120,
+      "desconto": 0,
+      "total": 120,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 120,
+      "troco": 0
     }
   ]
 }
