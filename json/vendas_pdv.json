@@ -16086,6 +16086,37 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "6057807e-cdb5-479f-8b53-743b54061b1a",
+      "data": "2026-12-20T00:07:31.536Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "02eeeec6-44a6-4d1c-9055-a8e420e0d994",
+          "nome": "Short Saia Alfaiataria",
+          "imagem": "uploads/produtos/1797368011228-image.jpg",
+          "sku_variacao": "SHS0011BRP",
+          "variacaoInfo": "BRANCO / P",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "37e05914-0035-4d2e-a752-3331d6632eef",
+          "nome": "Corselet Scuba",
+          "imagem": "uploads/produtos/1795552835144-IMG_1202.jpg",
+          "sku_variacao": "COR0001RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 110,
+      "desconto": 0,
+      "total": 110,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 120,
+      "troco": 10
     }
   ]
 }
