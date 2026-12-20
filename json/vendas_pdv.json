@@ -16205,6 +16205,28 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "8e9026c0-752e-4a5a-9cbe-b00d1b24a398",
+      "data": "2026-12-20T16:59:32.335Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "4228ec80-8965-4237-a228-f892de07a64c",
+          "nome": "Blusa Alfaiataria",
+          "imagem": "uploads/produtos/1795546468078-IMG_1188.jpg",
+          "sku_variacao": "BLU0013ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 45,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 45,
+      "desconto": 0,
+      "total": 45,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
