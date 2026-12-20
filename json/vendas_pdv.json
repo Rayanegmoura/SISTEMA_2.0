@@ -16117,6 +16117,28 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 120,
       "troco": 10
+    },
+    {
+      "id": "4674787b-af64-4906-9c13-7b0144a3fa93",
+      "data": "2026-12-20T14:50:30.640Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "a608df98-b692-49e1-823f-ae4e5d0e18a2",
+          "nome": "Blusa Social Renda",
+          "imagem": "uploads/produtos/1795627840141-IMG_1210.jpg",
+          "sku_variacao": "BLU0015VDBU",
+          "variacaoInfo": "VERDE BANDEIRA / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

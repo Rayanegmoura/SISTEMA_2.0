@@ -17167,7 +17167,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "COR0001RSCU"
         }
       ],
@@ -17193,7 +17193,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T20:40:35.066Z",
-      "atualizado_em": "2026-12-18T23:38:27.161Z"
+      "atualizado_em": "2026-12-20T00:07:31.538Z"
     },
     {
       "id": "c90aeb8c-f490-4c57-ab39-92cfaa66cdec",
@@ -18880,7 +18880,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "P",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHS0011BRP"
         },
         {
@@ -18949,7 +18949,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-15T19:34:27.007Z",
-      "atualizado_em": "2026-12-18T17:18:31.525Z"
+      "atualizado_em": "2026-12-20T00:07:31.538Z"
     }
   ]
 }
