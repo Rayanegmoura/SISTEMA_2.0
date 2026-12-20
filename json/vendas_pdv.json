@@ -16227,6 +16227,28 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "99a55588-1d00-44a0-bb05-666f33308029",
+      "data": "2026-12-20T18:50:06.999Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "4f8bfd74-936e-470d-8ea2-679992867263",
+          "nome": "Vestido Curto Poliamida",
+          "imagem": "uploads/produtos/1787338053342-IMG_0991.jpg",
+          "sku_variacao": "VEC0014PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 110,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 110,
+      "desconto": 0,
+      "total": 110,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
