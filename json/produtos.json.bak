@@ -15036,7 +15036,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CON0011BRG"
         },
         {
@@ -15088,7 +15088,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T14:54:05.621Z",
-      "atualizado_em": "2026-12-18T14:33:56.843Z"
+      "atualizado_em": "2026-12-20T18:52:22.910Z"
     },
     {
       "id": "9d697d33-a440-4138-87f4-259cedd7d567",
