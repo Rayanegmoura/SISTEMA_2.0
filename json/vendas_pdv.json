@@ -16452,6 +16452,28 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "1a9729fb-268c-40eb-8bf2-9e9826f0bd7a",
+      "data": "2026-12-21T16:17:47.640Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "dde7b9de-a1be-4c14-b4ac-9fc6c0c9ae9a",
+          "nome": "Blusa Social",
+          "imagem": "uploads/produtos/1778869964199-IMG_1632.jpg",
+          "sku_variacao": "BLU0002AZMU",
+          "variacaoInfo": "AZUL MARINHO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 50,
+      "desconto": 0,
+      "total": 50,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
