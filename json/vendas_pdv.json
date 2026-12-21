@@ -16897,6 +16897,37 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "eeee4b43-3126-434c-8327-2268655f8f37",
+      "data": "2026-12-21T21:26:58.323Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "a608df98-b692-49e1-823f-ae4e5d0e18a2",
+          "nome": "Blusa Social Renda",
+          "imagem": "uploads/produtos/1795627840141-IMG_1210.jpg",
+          "sku_variacao": "BLU0015VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "imagem": "uploads/produtos/1776822022056-IMG_0586.jpg",
+          "sku_variacao": "SHO0012NDP",
+          "variacaoInfo": "NUDE / P",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 120,
+      "desconto": 0,
+      "total": 120,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 120,
+      "troco": 0
     }
   ]
 }

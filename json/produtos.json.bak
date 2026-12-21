@@ -14752,7 +14752,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0044OFWU"
         },
         {
@@ -14811,7 +14811,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T18:34:51.648Z",
-      "atualizado_em": "2026-12-21T21:21:21.837Z"
+      "atualizado_em": "2026-12-21T21:21:31.761Z"
     },
     {
       "id": "272809a7-8bea-45c7-a7aa-b2d9fd234439",
