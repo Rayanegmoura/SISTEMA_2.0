@@ -16950,6 +16950,37 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "88f66ea9-13bd-4898-8ede-667e56787112",
+      "data": "2026-12-21T22:16:27.729Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "imagem": "uploads/produtos/1770406310477-IMG_7138.jpg",
+          "sku_variacao": "CRO0012OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 25,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "02eeeec6-44a6-4d1c-9055-a8e420e0d994",
+          "nome": "Short Saia Alfaiataria",
+          "imagem": "uploads/produtos/1797368011228-image.jpg",
+          "sku_variacao": "SHS0011VMGG",
+          "variacaoInfo": "VERMELHO / GG",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 85,
+      "desconto": 0,
+      "total": 85,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
