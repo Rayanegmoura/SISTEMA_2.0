@@ -16346,6 +16346,37 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "15ebedc6-2e6b-497b-9567-b5846d0baf03",
+      "data": "2026-12-21T13:28:18.619Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "d425dd35-0898-4c28-a09e-28f8409371ed",
+          "nome": "Cropped Tricot Modal",
+          "imagem": "uploads/produtos/1796390900743-IMG_3628.jpg",
+          "sku_variacao": "CRO0053BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "imagem": "uploads/produtos/1776822022056-IMG_0586.jpg",
+          "sku_variacao": "SHO0012RSCG",
+          "variacaoInfo": "ROSA CLARO / G",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 100,
+      "desconto": 0,
+      "total": 100,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

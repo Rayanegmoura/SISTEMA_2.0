@@ -10868,7 +10868,7 @@
         {
           "cor": "VERDE CLARO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012VDCGG"
         },
         {
@@ -11014,7 +11014,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-19T16:42:36.120Z"
+      "atualizado_em": "2026-12-21T13:06:25.929Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
@@ -17940,7 +17940,7 @@
         {
           "cor": "VERDE BANDEIRA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0052VDBU"
         },
         {
@@ -17989,7 +17989,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T19:36:20.409Z",
-      "atualizado_em": "2026-12-17T18:06:20.844Z"
+      "atualizado_em": "2026-12-21T13:06:25.929Z"
     },
     {
       "id": "d425dd35-0898-4c28-a09e-28f8409371ed",
