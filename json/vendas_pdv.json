@@ -16540,6 +16540,28 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 100,
       "troco": 10
+    },
+    {
+      "id": "d13ee33c-0207-4e5f-878b-492ea727485b",
+      "data": "2026-12-21T17:03:01.482Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "4228ec80-8965-4237-a228-f892de07a64c",
+          "nome": "Blusa Alfaiataria",
+          "imagem": "uploads/produtos/1795546468078-IMG_1188.jpg",
+          "sku_variacao": "BLU0013BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 45,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 45,
+      "desconto": 0,
+      "total": 45,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
