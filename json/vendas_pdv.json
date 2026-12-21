@@ -16855,28 +16855,6 @@
       "troco": 0
     },
     {
-      "id": "e541bb1f-a0a6-4152-a9e8-1c7bf0f71f5b",
-      "data": "2026-12-21T21:21:21.743Z",
-      "clienteId": null,
-      "itens": [
-        {
-          "produtoId": "27f0e13f-d9c2-4dbf-8435-c60c452579ed",
-          "nome": "Cropped Poliamida",
-          "imagem": "uploads/produtos/1787337291716-36535ef1-cd38-4678-9251-cb46013ccdd4.jpg",
-          "sku_variacao": "CRO0044OFWU",
-          "variacaoInfo": "OFF WHITE / ÚNICO",
-          "preco": 60,
-          "quantidade": 1
-        }
-      ],
-      "subtotal": 60,
-      "desconto": 0,
-      "total": 60,
-      "formaPagamento": "cartao_debito",
-      "valor_recebido": 0,
-      "troco": 0
-    },
-    {
       "id": "7ef50bc5-a0e8-4a69-8c08-5e88e0f6bdb9",
       "data": "2026-12-21T21:21:31.761Z",
       "clienteId": null,
@@ -16948,6 +16926,28 @@
       "desconto": 0,
       "total": 75,
       "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
+    },
+    {
+      "id": "4dbb6e02-f1da-4146-a9ba-b22c298846f8",
+      "data": "2026-12-21T22:14:21.724Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "026e8923-bf84-49de-af04-ae84f8848bdd",
+          "nome": "Conjunto Alfaiataria",
+          "imagem": "uploads/produtos/1791299762249-IMG_1097.jpg",
+          "sku_variacao": "CON0011VMG",
+          "variacaoInfo": "VERMELHO / G",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
     }

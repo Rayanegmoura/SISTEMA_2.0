@@ -14752,7 +14752,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 0,
+          "estoque": 1,
           "sku_variacao": "CRO0044OFWU"
         },
         {
@@ -15024,7 +15024,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "G",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CON0011VMG"
         },
         {
@@ -15088,7 +15088,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T14:54:05.621Z",
-      "atualizado_em": "2026-12-20T18:52:22.910Z"
+      "atualizado_em": "2026-12-21T22:14:21.727Z"
     },
     {
       "id": "9d697d33-a440-4138-87f4-259cedd7d567",
