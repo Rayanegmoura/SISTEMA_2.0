@@ -14752,7 +14752,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0044OFWU"
         },
         {
@@ -14811,7 +14811,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T18:34:51.648Z",
-      "atualizado_em": "2026-11-30T12:44:10.288Z"
+      "atualizado_em": "2026-12-21T21:21:21.837Z"
     },
     {
       "id": "272809a7-8bea-45c7-a7aa-b2d9fd234439",
@@ -15697,7 +15697,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0012MRU"
         },
         {
@@ -15729,7 +15729,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:39:39.056Z",
-      "atualizado_em": "2026-12-17T20:00:04.083Z"
+      "atualizado_em": "2026-12-21T20:38:45.598Z"
     },
     {
       "id": "6b475fe4-7297-4c16-82d6-8ea770ae8177",
@@ -16161,7 +16161,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0050OFWU"
         },
         {
@@ -16217,7 +16217,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T16:27:08.750Z",
-      "atualizado_em": "2026-12-18T15:12:39.194Z"
+      "atualizado_em": "2026-12-21T20:38:45.599Z"
     },
     {
       "id": "5ee4e33c-9369-4482-b86c-17eeaded8018",
@@ -16655,7 +16655,7 @@
         {
           "cor": "ROSA CLARO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0016RSCG"
         },
         {
@@ -16762,7 +16762,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-21T17:34:46.826Z"
+      "atualizado_em": "2026-12-21T20:38:45.599Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
@@ -17137,7 +17137,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "COR0001PRU"
         },
         {
@@ -17193,7 +17193,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T20:40:35.066Z",
-      "atualizado_em": "2026-12-21T16:23:45.512Z"
+      "atualizado_em": "2026-12-21T20:50:37.616Z"
     },
     {
       "id": "c90aeb8c-f490-4c57-ab39-92cfaa66cdec",

@@ -16831,6 +16831,72 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "199c3b1e-043e-4a05-ab5b-4938abd55c78",
+      "data": "2026-12-21T20:50:37.616Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "37e05914-0035-4d2e-a752-3331d6632eef",
+          "nome": "Corselet Scuba",
+          "imagem": "uploads/produtos/1795552835144-IMG_1202.jpg",
+          "sku_variacao": "COR0001PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 50,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 50,
+      "desconto": 0,
+      "total": 50,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
+    },
+    {
+      "id": "e541bb1f-a0a6-4152-a9e8-1c7bf0f71f5b",
+      "data": "2026-12-21T21:21:21.743Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "27f0e13f-d9c2-4dbf-8435-c60c452579ed",
+          "nome": "Cropped Poliamida",
+          "imagem": "uploads/produtos/1787337291716-36535ef1-cd38-4678-9251-cb46013ccdd4.jpg",
+          "sku_variacao": "CRO0044OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
+    },
+    {
+      "id": "7ef50bc5-a0e8-4a69-8c08-5e88e0f6bdb9",
+      "data": "2026-12-21T21:21:31.761Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "27f0e13f-d9c2-4dbf-8435-c60c452579ed",
+          "nome": "Cropped Poliamida",
+          "imagem": "uploads/produtos/1787337291716-36535ef1-cd38-4678-9251-cb46013ccdd4.jpg",
+          "sku_variacao": "CRO0044OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
