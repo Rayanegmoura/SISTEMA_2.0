@@ -10413,7 +10413,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0002AZCU"
         },
         {
@@ -10445,7 +10445,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T02:11:33.173Z",
-      "atualizado_em": "2026-12-21T21:31:20.221Z"
+      "atualizado_em": "2026-12-21T22:23:58.085Z"
     },
     {
       "id": "457f98e9-dd45-4dab-8cf1-b7f6f017254e",
