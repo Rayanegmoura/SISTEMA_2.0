@@ -16791,6 +16791,46 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "e41be7a8-b78c-4159-b040-cdb2e410a260",
+      "data": "2026-12-21T20:38:45.598Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "766675fb-ecfa-494b-9e89-caecd9c746fe",
+          "nome": "Blusa Social",
+          "imagem": "uploads/produtos/1791313652107-34C84A0D-36C5-4329-ACA0-8D6BFD8592BE.jpg",
+          "sku_variacao": "BLU0012MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "a634ee37-9919-4320-8220-f44f277cb707",
+          "nome": "Short Alfaiataria ",
+          "imagem": "uploads/produtos/1794402179648-IMG_3224.jpg",
+          "sku_variacao": "SHO0016RSCG",
+          "variacaoInfo": "ROSA CLARO / G",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "2ee8a6c7-774b-47ae-8431-766580eba1bf",
+          "nome": "Cropped Poliamida",
+          "imagem": "uploads/produtos/1793994286603-IMG_3200.jpg",
+          "sku_variacao": "CRO0050OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
