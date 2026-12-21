@@ -3233,7 +3233,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0012OFWU"
         },
         {
@@ -3296,7 +3296,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-12-19T18:51:09.967Z"
+      "atualizado_em": "2026-12-21T22:16:27.730Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
@@ -17880,7 +17880,7 @@
         {
           "cor": "AZUL",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "COR0002AZU"
         },
         {
@@ -17913,7 +17913,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T19:10:30.197Z",
-      "atualizado_em": "2026-12-17T15:28:57.537Z"
+      "atualizado_em": "2026-12-21T22:17:08.490Z"
     },
     {
       "id": "01e6ac26-67b5-4e48-a2a4-10267d22a98b",
@@ -18850,7 +18850,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "GG",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHS0011VMGG"
         },
         {
@@ -18949,7 +18949,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-15T19:34:27.007Z",
-      "atualizado_em": "2026-12-21T19:06:57.358Z"
+      "atualizado_em": "2026-12-21T22:16:27.730Z"
     }
   ]
 }
