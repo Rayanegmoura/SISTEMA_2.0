@@ -16928,6 +16928,28 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 120,
       "troco": 0
+    },
+    {
+      "id": "0129c1ec-13cb-43aa-902e-786057f83cb3",
+      "data": "2026-12-21T21:31:20.221Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Ribana",
+          "imagem": "uploads/produtos/1772935893184-IMG_0069.jpg",
+          "sku_variacao": "SAM0002NDU",
+          "variacaoInfo": "NUDE / ÚNICO",
+          "preco": 75,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 75,
+      "desconto": 0,
+      "total": 75,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

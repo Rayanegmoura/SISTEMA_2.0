@@ -10730,7 +10730,7 @@
         {
           "cor": "NUDE",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012NDP"
         },
         {
@@ -11014,7 +11014,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-21T18:14:20.485Z"
+      "atualizado_em": "2026-12-21T21:26:58.324Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
@@ -17575,7 +17575,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "BLU0015VMU"
         },
         {
@@ -17634,7 +17634,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T17:29:38.444Z",
-      "atualizado_em": "2026-12-20T14:50:30.642Z"
+      "atualizado_em": "2026-12-21T21:26:58.324Z"
     },
     {
       "id": "1ee2d886-83de-4ec8-85fe-03bf46796f2d",
