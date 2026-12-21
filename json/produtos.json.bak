@@ -17003,7 +17003,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CON0013VMU"
         },
         {
@@ -17051,7 +17051,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T19:58:41.703Z",
-      "atualizado_em": "2026-12-19T23:08:02.067Z"
+      "atualizado_em": "2026-12-21T17:30:18.150Z"
     },
     {
       "id": "ed7774f7-ee12-454a-8518-d504a787ab8d",
@@ -17785,7 +17785,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0017VMU"
         },
         {
@@ -17835,7 +17835,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T18:53:50.717Z",
-      "atualizado_em": "2026-12-18T17:14:32.353Z"
+      "atualizado_em": "2026-12-21T17:16:12.461Z"
     },
     {
       "id": "5720839a-daff-412a-baba-d3ebd17739d8",

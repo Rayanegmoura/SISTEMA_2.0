@@ -16584,6 +16584,59 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 60,
       "troco": 0
+    },
+    {
+      "id": "573707fa-1184-4e15-8c58-30e9e3064956",
+      "data": "2026-12-21T17:30:18.149Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "43c1bbd3-a81f-4afb-9da8-c3f4bf05fe75",
+          "nome": "Conjunto Alfaiataria",
+          "imagem": "uploads/produtos/1795550321735-IMG_1197.jpg",
+          "sku_variacao": "CON0013VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 90,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 90,
+      "desconto": 0,
+      "total": 90,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 100,
+      "troco": 10
+    },
+    {
+      "id": "15327988-0f2f-427a-aef7-5863c8150667",
+      "data": "2026-12-21T17:34:46.824Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "047b2fcc-7e05-48e7-a770-d2e71cdb7b34",
+          "nome": "Blusa Social",
+          "imagem": "uploads/produtos/1795630407491-IMG_1220.jpg",
+          "sku_variacao": "BLU0016VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "a634ee37-9919-4320-8220-f44f277cb707",
+          "nome": "Short Alfaiataria ",
+          "imagem": "uploads/produtos/1794402179648-IMG_3224.jpg",
+          "sku_variacao": "SHO0016VMM",
+          "variacaoInfo": "VERMELHO / M",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 120,
+      "desconto": 0,
+      "total": 120,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
