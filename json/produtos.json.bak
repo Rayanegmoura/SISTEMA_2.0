@@ -17161,7 +17161,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "COR0001AZCU"
         },
         {
@@ -17193,7 +17193,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T20:40:35.066Z",
-      "atualizado_em": "2026-12-20T00:07:31.538Z"
+      "atualizado_em": "2026-12-20T19:36:54.092Z"
     },
     {
       "id": "c90aeb8c-f490-4c57-ab39-92cfaa66cdec",

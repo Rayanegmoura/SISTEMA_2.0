@@ -16315,6 +16315,37 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "bbe70ed2-3fe9-48a8-be5e-b513ab4a6b2d",
+      "data": "2026-12-21T13:06:25.925Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "imagem": "uploads/produtos/1776822022056-IMG_0586.jpg",
+          "sku_variacao": "SHO0012VDCGG",
+          "variacaoInfo": "VERDE CLARO / GG",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "01e6ac26-67b5-4e48-a2a4-10267d22a98b",
+          "nome": "Cropped Tricot Modal",
+          "imagem": "uploads/produtos/1795635380487-IMG_8009.jpg",
+          "sku_variacao": "CRO0052VDBU",
+          "variacaoInfo": "VERDE BANDEIRA / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 100,
+      "desconto": 0,
+      "total": 100,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
