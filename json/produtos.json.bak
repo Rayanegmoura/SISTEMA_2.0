@@ -10706,7 +10706,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012BRP"
         },
         {
@@ -11014,7 +11014,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-21T13:28:18.619Z"
+      "atualizado_em": "2026-12-21T17:49:59.937Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
