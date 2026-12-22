@@ -18713,7 +18713,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "MAC0011VMU"
         },
         {
@@ -18758,7 +18758,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-15T19:11:53.896Z",
-      "atualizado_em": "2026-12-15T22:31:43.591Z"
+      "atualizado_em": "2026-12-22T21:58:13.395Z"
     },
     {
       "id": "a6466c3b-987d-4b4c-b1bb-97eea3ebf34b",
