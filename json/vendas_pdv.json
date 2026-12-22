@@ -17277,6 +17277,28 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "0bc2da64-72b4-4bf0-a42f-6bf88cc2e4e7",
+      "data": "2026-12-22T15:21:32.303Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
+          "nome": "Vestido Midi Ribana",
+          "imagem": "uploads/produtos/1772935142741-IMG_0065.jpg",
+          "sku_variacao": "VEM0013VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 90,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 90,
+      "desconto": 0,
+      "total": 90,
+      "formaPagamento": "dinheiro",
+      "valor_recebido": 100,
+      "troco": 10
     }
   ]
 }
