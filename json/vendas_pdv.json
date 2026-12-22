@@ -17352,6 +17352,37 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 60,
       "troco": 0
+    },
+    {
+      "id": "e7dd8823-004f-4141-8886-68113eecb654",
+      "data": "2026-12-22T15:59:52.689Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "7a78b891-16d8-4e9e-aca5-285dfe9fc54a",
+          "nome": "Short de Napa",
+          "imagem": "uploads/produtos/1782139397628-IMG_1015.jpg",
+          "sku_variacao": "SHO0015MRM",
+          "variacaoInfo": "MARROM / M",
+          "preco": 50,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "5720839a-daff-412a-baba-d3ebd17739d8",
+          "nome": "Corselet Alfaiataria",
+          "imagem": "uploads/produtos/1795633830251-IMG_1221.jpg",
+          "sku_variacao": "COR0002ARU",
+          "variacaoInfo": "AREIA / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 110,
+      "desconto": 0,
+      "total": 110,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
