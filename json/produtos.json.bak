@@ -17655,7 +17655,7 @@
         {
           "cor": "AREIA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0015ARU"
         },
         {
@@ -17699,7 +17699,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T18:00:40.784Z",
-      "atualizado_em": "2026-12-21T22:58:27.019Z"
+      "atualizado_em": "2026-12-22T18:23:18.712Z"
     },
     {
       "id": "047b2fcc-7e05-48e7-a770-d2e71cdb7b34",
@@ -17862,7 +17862,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "COR0002VMU"
         },
         {
@@ -17913,7 +17913,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T19:10:30.197Z",
-      "atualizado_em": "2026-12-22T15:59:52.689Z"
+      "atualizado_em": "2026-12-22T17:47:33.452Z"
     },
     {
       "id": "01e6ac26-67b5-4e48-a2a4-10267d22a98b",

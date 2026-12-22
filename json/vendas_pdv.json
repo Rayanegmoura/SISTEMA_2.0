@@ -17427,6 +17427,50 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "a936a0c5-e7e2-4cc7-99fb-3be085d5f278",
+      "data": "2026-12-22T18:23:18.711Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "1ee2d886-83de-4ec8-85fe-03bf46796f2d",
+          "nome": "Vestido Longo",
+          "imagem": "uploads/produtos/1795629640817-IMG_1218.jpg",
+          "sku_variacao": "VEL0015ARU",
+          "variacaoInfo": "AREIA / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
+    },
+    {
+      "id": "29ebc40a-1fd9-4662-b3ab-621a843a55b0",
+      "data": "2026-12-22T18:30:53.402Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "293df082-19ae-46b3-b31a-0083ba046be3",
+          "nome": "Vestido Midi Poliamida",
+          "imagem": "uploads/produtos/1787331713017-IMG_1043.jpg",
+          "sku_variacao": "VEM0026OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

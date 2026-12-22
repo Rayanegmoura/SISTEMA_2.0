@@ -13846,7 +13846,7 @@
         {
           "cor": "OFF WHITE",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEM0026OFWU"
         },
         {
@@ -13897,7 +13897,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-19T17:39:27.729Z",
-      "atualizado_em": "2026-12-19T13:46:00.298Z"
+      "atualizado_em": "2026-12-22T18:30:53.404Z"
     },
     {
       "id": "cda08e68-d2e1-40f3-979a-20937f2c2865",
@@ -17655,7 +17655,7 @@
         {
           "cor": "AREIA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "VEL0015ARU"
         },
         {
@@ -17699,7 +17699,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T18:00:40.784Z",
-      "atualizado_em": "2026-12-21T22:58:27.019Z"
+      "atualizado_em": "2026-12-22T18:23:18.712Z"
     },
     {
       "id": "047b2fcc-7e05-48e7-a770-d2e71cdb7b34",
