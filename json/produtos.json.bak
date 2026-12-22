@@ -10286,7 +10286,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "VEM0013VMU"
         },
         {
@@ -10320,7 +10320,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:59:02.729Z",
-      "atualizado_em": "2026-12-21T16:46:20.220Z"
+      "atualizado_em": "2026-12-22T15:21:32.303Z"
     },
     {
       "id": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
@@ -12245,7 +12245,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SAM0003BRU"
         },
         {
@@ -12296,7 +12296,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T21:35:04.624Z",
-      "atualizado_em": "2026-12-19T20:12:02.802Z"
+      "atualizado_em": "2026-12-22T15:22:39.683Z"
     },
     {
       "id": "09e4e73c-ba98-4db8-8e50-437ff5218539",
@@ -18218,7 +18218,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0054MRU"
         },
         {
@@ -18254,7 +18254,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-02T15:30:59.391Z",
-      "atualizado_em": "2026-12-18T14:35:10.920Z"
+      "atualizado_em": "2026-12-22T15:22:39.683Z"
     },
     {
       "id": "51638733-d68b-4e54-8d7d-471d72e5a3b5",
