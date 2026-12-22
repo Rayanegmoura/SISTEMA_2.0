@@ -17069,6 +17069,121 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "8f487464-65c4-4d9c-8c10-8417a91c059e",
+      "data": "2026-12-21T22:58:52.211Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "27f0e13f-d9c2-4dbf-8435-c60c452579ed",
+          "nome": "Cropped Poliamida",
+          "imagem": "uploads/produtos/1787337291716-36535ef1-cd38-4678-9251-cb46013ccdd4.jpg",
+          "sku_variacao": "CRO0044PKU",
+          "variacaoInfo": "PINK / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
+    },
+    {
+      "id": "1a359364-b323-40bb-a845-d707f88b049b",
+      "data": "2026-12-22T00:05:52.175Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "01e6ac26-67b5-4e48-a2a4-10267d22a98b",
+          "nome": "Cropped Tricot Modal",
+          "imagem": "uploads/produtos/1795635380487-IMG_8009.jpg",
+          "sku_variacao": "CRO0052VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 40,
+      "desconto": 0,
+      "total": 40,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
+    },
+    {
+      "id": "8db7f76f-dfec-4ce4-8b79-86916a10c5cc",
+      "data": "2026-12-22T00:51:03.010Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5bc39d9c-750f-4796-8c96-93c9f1e6be12",
+          "nome": "Body Poliamida",
+          "imagem": "uploads/produtos/1786641659746-IMG_0977.jpg",
+          "sku_variacao": "BOD0010PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "6b1568a6-daf2-4389-bc30-b7eb33b1b5fb",
+          "nome": "Body Poliamida",
+          "imagem": "uploads/produtos/1776358086862-IMG_0442.jpg",
+          "sku_variacao": "BOD0008MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 80,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "02eeeec6-44a6-4d1c-9055-a8e420e0d994",
+          "nome": "Short Saia Alfaiataria",
+          "imagem": "uploads/produtos/1797368011228-image.jpg",
+          "sku_variacao": "SHS0011PRGG",
+          "variacaoInfo": "PRETO / GG",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "02eeeec6-44a6-4d1c-9055-a8e420e0d994",
+          "nome": "Short Saia Alfaiataria",
+          "imagem": "uploads/produtos/1797368011228-image.jpg",
+          "sku_variacao": "SHS0011AZCGG",
+          "variacaoInfo": "AZUL CLARO / GG",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 260,
+      "desconto": 0,
+      "total": 260,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
+    },
+    {
+      "id": "6e631fdf-acd0-409a-91bb-86a0eeade2a4",
+      "data": "2026-12-22T13:15:48.199Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "imagem": "uploads/produtos/1770406310477-IMG_7138.jpg",
+          "sku_variacao": "CRO0012VDCU",
+          "variacaoInfo": "VERDE CLARO / ÚNICO",
+          "preco": 25,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 25,
+      "desconto": 0,
+      "total": 25,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
