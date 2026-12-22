@@ -17215,6 +17215,37 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "349b20dc-4f9c-4f26-bca2-24cba2dd7181",
+      "data": "2026-12-22T14:19:48.503Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "bc4a065c-60ea-4e6c-9f9b-544e85ff4bd3",
+          "nome": "Saia Midi Ribana",
+          "imagem": "uploads/produtos/1772935893184-IMG_0069.jpg",
+          "sku_variacao": "SAM0002VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 75,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "e6f3dc99-2462-4602-8bf5-46abde7db348",
+          "nome": "Cropped Tricot Modal",
+          "imagem": "uploads/produtos/1770398257919-IMG_6426.jpg",
+          "sku_variacao": "CRO0001VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 115,
+      "desconto": 0,
+      "total": 115,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
