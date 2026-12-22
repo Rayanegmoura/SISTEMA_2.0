@@ -17246,6 +17246,37 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "a7ad77d5-e9d2-4ae0-aa56-8db8a2e85eb9",
+      "data": "2026-12-22T14:59:39.983Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "0a4d6dcd-d2f3-4f7a-85cd-797f358a846d",
+          "nome": "Body Poliamida",
+          "imagem": "uploads/produtos/1787335005667-IMG_0998.jpg",
+          "sku_variacao": "BOD0012PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 85,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "imagem": "uploads/produtos/1776822022056-IMG_0586.jpg",
+          "sku_variacao": "SHO0012NDGG",
+          "variacaoInfo": "NUDE / GG",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 145,
+      "desconto": 0,
+      "total": 145,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
