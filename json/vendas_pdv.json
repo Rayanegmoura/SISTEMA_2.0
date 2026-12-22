@@ -17471,6 +17471,28 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "d8fea1f1-031a-4574-a7ab-da30c1d51ba6",
+      "data": "2026-12-22T19:10:42.625Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "293df082-19ae-46b3-b31a-0083ba046be3",
+          "nome": "Vestido Midi Poliamida",
+          "imagem": "uploads/produtos/1787331713017-IMG_1043.jpg",
+          "sku_variacao": "VEM0026MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 140,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 140,
+      "desconto": 0,
+      "total": 140,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
