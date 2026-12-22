@@ -17184,6 +17184,37 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "38be02d0-676c-4fe9-ba22-459482b2f173",
+      "data": "2026-12-22T13:44:59.374Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "272809a7-8bea-45c7-a7aa-b2d9fd234439",
+          "nome": "Cropped Poliamida",
+          "imagem": "uploads/produtos/1787337674437-1f3508aa-9857-472d-8f09-767a50adcca8.jpg",
+          "sku_variacao": "CRO0045ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "02eeeec6-44a6-4d1c-9055-a8e420e0d994",
+          "nome": "Short Saia Alfaiataria",
+          "imagem": "uploads/produtos/1797368011228-image.jpg",
+          "sku_variacao": "SHS0011BRG",
+          "variacaoInfo": "BRANCO / G",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 120,
+      "desconto": 0,
+      "total": 120,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
