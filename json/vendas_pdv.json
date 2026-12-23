@@ -17916,6 +17916,28 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "3c6e58af-83ca-4fb3-bc64-3fd2bc0762d6",
+      "data": "2026-12-23T16:17:51.131Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "f7fd4c19-2390-45dd-9c3d-8cca98ac12e0",
+          "nome": "Vestido Midi Ribana",
+          "imagem": "uploads/produtos/1772935142741-IMG_0065.jpg",
+          "sku_variacao": "VEM0013OFWU",
+          "variacaoInfo": "OFF WHITE / ÚNICO",
+          "preco": 90,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 90,
+      "desconto": 0,
+      "total": 90,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
