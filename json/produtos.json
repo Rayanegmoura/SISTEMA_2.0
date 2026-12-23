@@ -3239,7 +3239,7 @@
         {
           "cor": "VINHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0012VNU"
         },
         {
@@ -3296,7 +3296,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-12-23T19:18:22.679Z"
+      "atualizado_em": "2026-12-23T22:15:21.307Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
@@ -9919,7 +9919,7 @@
         {
           "cor": "MARROM",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0032MRU"
         },
         {
@@ -9969,7 +9969,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-08T01:01:17.606Z",
-      "atualizado_em": "2026-09-12T21:20:42.913Z"
+      "atualizado_em": "2026-12-23T22:15:21.307Z"
     },
     {
       "id": "c2e35a78-aa29-4538-992a-5006ba12f3d9",

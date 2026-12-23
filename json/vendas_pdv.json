@@ -18185,6 +18185,37 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 40,
       "troco": 0
+    },
+    {
+      "id": "6f12b7f9-81bd-42ed-986d-4210cd714ac4",
+      "data": "2026-12-23T22:15:21.305Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "30500d02-38dc-4400-8117-5cc687893561",
+          "nome": "Cropped Scuba",
+          "imagem": "uploads/produtos/1772931677615-IMG_0060.jpg",
+          "sku_variacao": "CRO0032MRU",
+          "variacaoInfo": "MARROM / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "imagem": "uploads/produtos/1770406310477-IMG_7138.jpg",
+          "sku_variacao": "CRO0012VNU",
+          "variacaoInfo": "VINHO / ÚNICO",
+          "preco": 25,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 65,
+      "desconto": 0,
+      "total": 65,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
