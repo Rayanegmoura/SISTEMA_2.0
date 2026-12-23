@@ -17991,6 +17991,28 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "776758a4-1c1e-4f2f-be68-9bb5d0afc23c",
+      "data": "2026-12-23T17:35:01.402Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "a634ee37-9919-4320-8220-f44f277cb707",
+          "nome": "Short Alfaiataria ",
+          "imagem": "uploads/produtos/1794402179648-IMG_3224.jpg",
+          "sku_variacao": "SHO0016NDGG",
+          "variacaoInfo": "NUDE / GG",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

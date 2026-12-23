@@ -16541,7 +16541,7 @@
         {
           "cor": "NUDE",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0016NDGG"
         },
         {
@@ -16762,7 +16762,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-21T22:58:02.725Z"
+      "atualizado_em": "2026-12-23T17:35:01.403Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
