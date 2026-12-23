@@ -16167,13 +16167,13 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0050PRU"
         },
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CRO0050VMU"
         },
         {
@@ -16217,7 +16217,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-04T16:27:08.750Z",
-      "atualizado_em": "2026-12-21T20:38:45.599Z"
+      "atualizado_em": "2026-12-23T16:01:38.649Z"
     },
     {
       "id": "5ee4e33c-9369-4482-b86c-17eeaded8018",

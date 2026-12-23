@@ -17863,6 +17863,37 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 100,
       "troco": 40
+    },
+    {
+      "id": "feb30342-982d-4b2a-b9e6-45a5273164eb",
+      "data": "2026-12-23T16:01:38.649Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "2ee8a6c7-774b-47ae-8431-766580eba1bf",
+          "nome": "Cropped Poliamida",
+          "imagem": "uploads/produtos/1793994286603-IMG_3200.jpg",
+          "sku_variacao": "CRO0050PRU",
+          "variacaoInfo": "PRETO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "2ee8a6c7-774b-47ae-8431-766580eba1bf",
+          "nome": "Cropped Poliamida",
+          "imagem": "uploads/produtos/1793994286603-IMG_3200.jpg",
+          "sku_variacao": "CRO0050VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 80,
+      "desconto": 10,
+      "total": 70,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
