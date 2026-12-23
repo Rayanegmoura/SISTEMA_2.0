@@ -18110,6 +18110,37 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "c7c7b5d9-c2a5-4256-9794-28bbd63e64f8",
+      "data": "2026-12-23T21:16:48.429Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5720839a-daff-412a-baba-d3ebd17739d8",
+          "nome": "Corselet Alfaiataria",
+          "imagem": "uploads/produtos/1795633830251-IMG_1221.jpg",
+          "sku_variacao": "COR0002BRU",
+          "variacaoInfo": "BRANCO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "a634ee37-9919-4320-8220-f44f277cb707",
+          "nome": "Short Alfaiataria ",
+          "imagem": "uploads/produtos/1794402179648-IMG_3224.jpg",
+          "sku_variacao": "SHO0016VMGG",
+          "variacaoInfo": "VERMELHO / GG",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 120,
+      "desconto": 0,
+      "total": 120,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }

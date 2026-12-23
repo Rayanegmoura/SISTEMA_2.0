@@ -16613,7 +16613,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0016VMGG"
         },
         {
@@ -16762,7 +16762,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-23T17:35:01.403Z"
+      "atualizado_em": "2026-12-23T21:16:48.429Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
@@ -17856,7 +17856,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "COR0002BRU"
         },
         {
@@ -17913,7 +17913,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-25T19:10:30.197Z",
-      "atualizado_em": "2026-12-22T17:47:33.452Z"
+      "atualizado_em": "2026-12-23T21:16:48.429Z"
     },
     {
       "id": "01e6ac26-67b5-4e48-a2a4-10267d22a98b",
