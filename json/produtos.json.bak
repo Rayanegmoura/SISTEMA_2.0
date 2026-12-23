@@ -3263,7 +3263,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0012ARMU"
         },
         {
@@ -3296,7 +3296,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-02-06T19:31:50.451Z",
-      "atualizado_em": "2026-12-23T18:10:08.353Z"
+      "atualizado_em": "2026-12-23T19:18:22.679Z"
     },
     {
       "id": "41e04957-b282-469c-80f1-b1c798b10c1e",
@@ -10838,7 +10838,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0012ARMG"
         },
         {
@@ -11014,7 +11014,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-04-22T01:40:21.989Z",
-      "atualizado_em": "2026-12-23T17:08:07.475Z"
+      "atualizado_em": "2026-12-23T19:18:22.679Z"
     },
     {
       "id": "7789f047-0025-4089-9a89-2a3967d22982",
