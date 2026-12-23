@@ -17009,7 +17009,7 @@
         {
           "cor": "AZUL CLARO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CON0013AZCU"
         },
         {
@@ -17051,7 +17051,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T19:58:41.703Z",
-      "atualizado_em": "2026-12-22T22:13:58.971Z"
+      "atualizado_em": "2026-12-22T23:41:47.606Z"
     },
     {
       "id": "ed7774f7-ee12-454a-8518-d504a787ab8d",
