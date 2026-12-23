@@ -18057,6 +18057,37 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "d0cd59bd-d99e-4afc-a6b5-f8ddf496cdb2",
+      "data": "2026-12-23T19:18:22.679Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "imagem": "uploads/produtos/1776822022056-IMG_0586.jpg",
+          "sku_variacao": "SHO0012ARMG",
+          "variacaoInfo": "AMARELO MANTEIGA / G",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "imagem": "uploads/produtos/1770406310477-IMG_7138.jpg",
+          "sku_variacao": "CRO0012ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 25,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 85,
+      "desconto": 0,
+      "total": 85,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
