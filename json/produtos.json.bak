@@ -9214,7 +9214,7 @@
       "sku": "BLU0003",
       "preco_compra": 20,
       "preco": 50,
-      "preco_promocional": 0,
+      "preco_promocional": 30,
       "tags": [
         "Sem Tag"
       ],
@@ -9280,7 +9280,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-03-07T21:26:19.208Z",
-      "atualizado_em": "2026-08-10T17:23:32.713Z"
+      "atualizado_em": "2026-12-23T18:09:03.745Z"
     },
     {
       "id": "c9c8e2bf-4fc6-457e-a092-4849809dfc0e",
@@ -15774,7 +15774,7 @@
         {
           "cor": "AMARELO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "CRO0046ARU"
         },
         {
@@ -15812,7 +15812,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-10-06T18:43:47.659Z",
-      "atualizado_em": "2026-12-19T20:41:46.784Z"
+      "atualizado_em": "2026-12-23T18:07:31.987Z"
     },
     {
       "id": "6b0c75ad-fc56-460f-95de-9d8a786e2d2f",
