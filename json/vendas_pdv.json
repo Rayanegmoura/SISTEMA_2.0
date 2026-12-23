@@ -17969,6 +17969,28 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "47fdd028-6e87-4b8b-8a0f-62c98912a6e2",
+      "data": "2026-12-23T17:16:52.811Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "a608df98-b692-49e1-823f-ae4e5d0e18a2",
+          "nome": "Blusa Social Renda",
+          "imagem": "uploads/produtos/1795627840141-IMG_1210.jpg",
+          "sku_variacao": "BLU0015AZU",
+          "variacaoInfo": "AZUL / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 10,
+      "total": 50,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
