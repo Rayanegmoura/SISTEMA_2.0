@@ -18141,6 +18141,28 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "11262f62-6e4d-4d39-9c1e-623b2670ab1b",
+      "data": "2026-12-23T21:35:59.285Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "26ed236e-f076-4c1c-9f25-c46bfee33274",
+          "nome": "Cropped Poliamida",
+          "imagem": "uploads/produtos/1796391125717-81277682-9f3a-429f-994e-2bbb1a2c675d.jpg",
+          "sku_variacao": "CRO0056VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 60,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 60,
+      "desconto": 0,
+      "total": 60,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
