@@ -18898,7 +18898,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "GG",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHS0011BRGG"
         },
         {
@@ -18949,7 +18949,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-15T19:34:27.007Z",
-      "atualizado_em": "2026-12-22T20:25:36.343Z"
+      "atualizado_em": "2026-12-23T15:26:34.618Z"
     }
   ]
 }
