@@ -17938,6 +17938,37 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "3e931aba-dc37-438b-9b72-a7dbc5a386d2",
+      "data": "2026-12-23T17:08:07.475Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "5532c616-064b-420d-b06f-6baecc614626",
+          "nome": "Short Alfaiataria",
+          "imagem": "uploads/produtos/1776822022056-IMG_0586.jpg",
+          "sku_variacao": "SHO0012ARMP",
+          "variacaoInfo": "AMARELO MANTEIGA / P",
+          "preco": 60,
+          "quantidade": 1
+        },
+        {
+          "produtoId": "d425dd35-0898-4c28-a09e-28f8409371ed",
+          "nome": "Cropped Tricot Modal",
+          "imagem": "uploads/produtos/1796390900743-IMG_3628.jpg",
+          "sku_variacao": "CRO0053ARU",
+          "variacaoInfo": "AMARELO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 100,
+      "desconto": 0,
+      "total": 100,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
