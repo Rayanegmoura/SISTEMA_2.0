@@ -18568,6 +18568,28 @@
       "formaPagamento": "dinheiro",
       "valor_recebido": 100,
       "troco": 55
+    },
+    {
+      "id": "88840e6f-2dad-4b88-95fd-c99bb9170241",
+      "data": "2026-12-24T19:57:15.157Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "6b475fe4-7297-4c16-82d6-8ea770ae8177",
+          "nome": "Cropped Tricot Modal",
+          "imagem": "uploads/produtos/1793991215459-IMG_3192.jpg",
+          "sku_variacao": "CRO0046VMU",
+          "variacaoInfo": "VERMELHO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 40,
+      "desconto": 0,
+      "total": 40,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
