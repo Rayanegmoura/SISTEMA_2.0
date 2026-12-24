@@ -18502,6 +18502,28 @@
       "formaPagamento": "cartao_debito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "322be827-2472-48bd-8946-d77ac7ff207b",
+      "data": "2026-12-24T18:11:24.810Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "e6f3dc99-2462-4602-8bf5-46abde7db348",
+          "nome": "Cropped Tricot Modal",
+          "imagem": "uploads/produtos/1770398257919-IMG_6426.jpg",
+          "sku_variacao": "CRO0001ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 40,
+      "desconto": 0,
+      "total": 40,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
