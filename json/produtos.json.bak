@@ -16487,7 +16487,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "G",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHO0016BRG"
         },
         {
@@ -16762,7 +16762,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-11T13:02:59.250Z",
-      "atualizado_em": "2026-12-24T15:36:37.254Z"
+      "atualizado_em": "2026-12-24T21:16:08.189Z"
     },
     {
       "id": "8c020a49-f39e-402c-b67d-c05f483d9a7f",
