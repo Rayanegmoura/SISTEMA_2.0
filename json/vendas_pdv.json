@@ -18326,6 +18326,28 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "0463d49b-ec44-49e4-a1a9-3266fa53b80b",
+      "data": "2026-12-24T13:23:46.141Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "43c1bbd3-a81f-4afb-9da8-c3f4bf05fe75",
+          "nome": "Conjunto Alfaiataria",
+          "imagem": "uploads/produtos/1795550321735-IMG_1197.jpg",
+          "sku_variacao": "CON0013RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 90,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 90,
+      "desconto": 0,
+      "total": 90,
+      "formaPagamento": "cartao_credito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
