@@ -18436,6 +18436,28 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "8e27d8a8-6fa4-49d8-be15-681810592317",
+      "data": "2026-12-24T15:39:43.523Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "29a17d10-c160-4681-a90b-30478f95a17e",
+          "nome": "Cropped Basic",
+          "imagem": "uploads/produtos/1770406310477-IMG_7138.jpg",
+          "sku_variacao": "CRO0012RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 25,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 25,
+      "desconto": 0,
+      "total": 25,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
