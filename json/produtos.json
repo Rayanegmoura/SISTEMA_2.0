@@ -16997,7 +16997,7 @@
         {
           "cor": "PRETO",
           "tamanho": "ÚNICO",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "CON0013PRU"
         },
         {
@@ -17051,7 +17051,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-11-24T19:58:41.703Z",
-      "atualizado_em": "2026-12-24T13:23:46.142Z"
+      "atualizado_em": "2026-12-24T20:21:11.260Z"
     },
     {
       "id": "ed7774f7-ee12-454a-8518-d504a787ab8d",
