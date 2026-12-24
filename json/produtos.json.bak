@@ -18507,7 +18507,7 @@
         {
           "cor": "BRANCO",
           "tamanho": "ÚNICO",
-          "estoque": 3,
+          "estoque": 2,
           "sku_variacao": "BLU0018BRU"
         },
         {
@@ -18551,7 +18551,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-15T18:04:46.846Z",
-      "atualizado_em": "2026-12-19T23:08:02.067Z"
+      "atualizado_em": "2026-12-24T13:27:39.678Z"
     },
     {
       "id": "1dfa1e22-d138-42da-a7ce-796018785939",
