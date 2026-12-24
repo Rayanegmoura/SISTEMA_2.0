@@ -11154,7 +11154,7 @@
         {
           "cor": "TELHA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0008TLU"
         },
         {
@@ -11198,7 +11198,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:33:44.445Z",
-      "atualizado_em": "2026-08-14T13:48:12.125Z"
+      "atualizado_em": "2026-12-24T22:39:18.606Z"
     },
     {
       "id": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
