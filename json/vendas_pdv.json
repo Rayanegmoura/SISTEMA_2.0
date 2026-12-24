@@ -18590,6 +18590,28 @@
       "formaPagamento": "cartao_credito",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "b6c93104-5445-45f8-b28d-a778619af80f",
+      "data": "2026-12-24T19:59:54.031Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "6b475fe4-7297-4c16-82d6-8ea770ae8177",
+          "nome": "Cropped Tricot Modal",
+          "imagem": "uploads/produtos/1793991215459-IMG_3192.jpg",
+          "sku_variacao": "CRO0046RSCU",
+          "variacaoInfo": "ROSA CLARO / ÚNICO",
+          "preco": 40,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 40,
+      "desconto": 0,
+      "total": 40,
+      "formaPagamento": "pix",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
