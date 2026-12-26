@@ -642,13 +642,13 @@
         {
           "cor": "VERDE MENTA",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0002VDMP"
         },
         {
           "cor": "VERDE MENTA",
           "tamanho": "M",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "MOP0002VDMM"
         },
         {
@@ -754,7 +754,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-01-30T01:31:35.201Z",
-      "atualizado_em": "2026-08-29T19:15:01.141Z"
+      "atualizado_em": "2026-12-26T18:07:10.708Z"
     },
     {
       "id": "8a078a5e-1ee9-4564-929a-947d947fb717",
@@ -11148,7 +11148,7 @@
         {
           "cor": "CARAMELO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0008CRLU"
         },
         {
@@ -11172,7 +11172,7 @@
         {
           "cor": "VERMELHO",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "BLU0008VMU"
         }
       ],
@@ -11198,7 +11198,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-05-15T17:33:44.445Z",
-      "atualizado_em": "2026-12-24T22:39:18.606Z"
+      "atualizado_em": "2026-12-26T18:12:57.174Z"
     },
     {
       "id": "d7cf7e3f-f292-4d93-a1f5-4859ecb0f8ad",
@@ -14383,7 +14383,7 @@
         {
           "cor": "AMARELO MANTEIGA",
           "tamanho": "ÚNICO",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0009ARMU"
         },
         {
@@ -14416,7 +14416,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-08-21T16:03:50.194Z",
-      "atualizado_em": "2026-12-18T13:53:20.981Z"
+      "atualizado_em": "2026-12-26T14:04:46.855Z"
     },
     {
       "id": "c4dbf4e7-bac2-43b7-8a73-d45fef3a19f2",
@@ -18832,25 +18832,25 @@
         {
           "cor": "VERMELHO",
           "tamanho": "P",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0011VMP"
         },
         {
           "cor": "VERMELHO",
           "tamanho": "M",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHS0011VMM"
         },
         {
           "cor": "VERMELHO",
           "tamanho": "G",
-          "estoque": 2,
+          "estoque": 1,
           "sku_variacao": "SHS0011VMG"
         },
         {
           "cor": "VERMELHO",
           "tamanho": "GG",
-          "estoque": 1,
+          "estoque": 0,
           "sku_variacao": "SHS0011VMGG"
         },
         {
@@ -18949,7 +18949,7 @@
       "status_produto": "status_ativo",
       "observacoes": "",
       "criado_em": "2026-12-15T19:34:27.007Z",
-      "atualizado_em": "2026-12-23T15:26:34.618Z"
+      "atualizado_em": "2026-12-26T18:06:46.306Z"
     }
   ]
 }
