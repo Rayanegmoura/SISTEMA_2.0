@@ -18744,6 +18744,28 @@
       "formaPagamento": "pix",
       "valor_recebido": 0,
       "troco": 0
+    },
+    {
+      "id": "deb84347-7c88-46df-8f72-ca3a938f56fe",
+      "data": "2026-12-26T14:04:46.853Z",
+      "clienteId": null,
+      "itens": [
+        {
+          "produtoId": "4947daee-f789-47dd-a106-c88f4a7ff110",
+          "nome": "Short Saia Poliamida",
+          "imagem": "uploads/produtos/1787334223047-ed8a0f6b-a510-4d3b-9842-f65ccac74d13.jpg",
+          "sku_variacao": "SHS0009ARMU",
+          "variacaoInfo": "AMARELO MANTEIGA / ÚNICO",
+          "preco": 80,
+          "quantidade": 1
+        }
+      ],
+      "subtotal": 80,
+      "desconto": 20,
+      "total": 60,
+      "formaPagamento": "cartao_debito",
+      "valor_recebido": 0,
+      "troco": 0
     }
   ]
 }
